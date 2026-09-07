@@ -1,0 +1,47 @@
+# Visual Studio user-specific files and caches
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.opendb
+*.sdf
+*.opensdf
+ipch/
+
+# Build output directories
+/Debug/
+/Release/
+/x64/
+/*/Debug/
+/*/Release/
+/*/x64/
+
+# C/C++ compiler and linker artifacts
+*.aps
+*.iobj
+*.ipdb
+*.idb
+*.ilk
+*.obj
+*.pch
+*.pdb
+*.tlog
+*.lastbuildstate
+*.recipe
+
+# Generated executables and logs
+*.exe
+*.log
+
+# Test and analysis output
+TestResults/
+*.coverage
+*.coveragexml
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
