@@ -45,3 +45,7 @@ TestResults/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# AI generated markdown docs
+*.md
+!README.md
