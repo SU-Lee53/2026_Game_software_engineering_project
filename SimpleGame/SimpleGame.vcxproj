@@ -161,6 +161,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="FirstLevel.cpp" />
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="TutorialWorld.cpp" />
     <ClCompile Include="RendererHud.cpp" />
@@ -176,6 +177,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Shaders\Environment.vs" />
+    <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs" />
     <None Include="Shaders\PostProcess.fs" />
     <None Include="Shaders\PostProcess.vs" />
@@ -186,7 +189,7 @@
   </ImportGroup>
   <Target Name="CopyTutorialShaders" AfterTargets="Build">
     <ItemGroup>
-      <TutorialShader Include="$(ProjectDir)Shaders\PostProcess.vs;$(ProjectDir)Shaders\PostProcess.fs" />
+      <TutorialShader Include="$(ProjectDir)Shaders\*.vs;$(ProjectDir)Shaders\*.fs" />
     </ItemGroup>
     <MakeDir Directories="$(OutDir)Shaders" />
     <Copy SourceFiles="@(TutorialShader)" DestinationFolder="$(OutDir)Shaders" SkipUnchangedFiles="true" />

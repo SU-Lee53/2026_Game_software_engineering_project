@@ -29,6 +29,8 @@ TutorialGame::TutorialGame()
 
 void TutorialGame::Reset()
 {
+	m_FirstLevel = false;
+	m_Loot.clear();
 	BuildWorld();
 	m_Effects.clear();
 	m_HitMarker = 0;
@@ -100,10 +102,14 @@ void TutorialGame::Move(Actor& actor, Vec2 delta)
 void TutorialGame::Reward(int xp)
 {
 	m_Xp += xp;
-	while (m_Xp >= m_Level * 100)
+	while (m_Level < 50 && m_Xp >= NextLevelXp())
 	{
 		++m_Level;
 		++m_Points;
+		if (m_FirstLevel)
+		{
+			m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 10);
+		}
 	}
 }
 
@@ -125,6 +131,10 @@ int TutorialGame::NearestResident() const
 
 std::string TutorialGame::Interaction() const
 {
+	if (m_FirstLevel)
+	{
+		return "E: collect nearby loot   Tab: stats (1-4)   Q: medkit";
+	}
 	if (Length(Difference(m_Player.m_Position, Camera)) < 5 && !m_Camera)
 	{
 		return "E: inspect camera control box (Investigation 1) / shoot to destroy";
@@ -139,6 +149,11 @@ std::string TutorialGame::Interaction() const
 
 void TutorialGame::Interact()
 {
+	if (m_FirstLevel)
+	{
+		CollectLoot();
+		return;
+	}
 	if (!m_Camera && Length(Difference(m_Player.m_Position, Camera)) < 5)
 	{
 		m_Camera = 1;
@@ -283,11 +298,16 @@ void TutorialGame::Attack(bool nonlethal)
 		m_HitMarker = 0.2f;
 		AddEffect(EffectKind::Hit, enemy.m_Position, enemy.m_Position, 0.4f);
 		enemy.m_Health -= nonlethal && surrendered ? 100 : pistol ? 28 + m_Skills[0] * 4 : (m_Weapon == 2 && !nonlethal ? 32 : 24) + m_Skills[1] * 5;
+		enemy.m_Health -= DamageBonus();
 		enemy.m_Alert = true;
 		if (enemy.m_Health <= 0)
 		{
 			++m_Defeated;
-			Reward(nonlethal ? 45 : 30);
+			Reward(m_FirstLevel ? 40 : nonlethal ? 45 : 30);
+			if (m_FirstLevel)
+			{
+				m_Loot.push_back({ enemy.m_Position, static_cast<LootKind>(m_Defeated % 3) });
+			}
 			if (surrendered)
 			{
 				m_Organization += nonlethal ? 0 : 1;
@@ -325,6 +345,21 @@ void TutorialGame::SaveCheckpoint()
 
 void TutorialGame::Respawn()
 {
+	if (m_FirstLevel)
+	{
+		m_Player.m_Position = Vec2(16, 16);
+		m_Player.m_Health = MaxHealth();
+		m_Player.m_Cooldown = 0;
+		m_Reload = m_Dodge = m_DodgeCooldown = m_Noise = 0;
+		m_Effects.clear();
+		for (Actor& enemy : m_Enemies)
+		{
+			enemy.m_Position = enemy.m_Home;
+			enemy.m_Alert = false;
+		}
+		m_Message = "Returned to camp. Experience and collected items retained.";
+		return;
+	}
 	if (!m_Checkpoint)
 	{
 		Reset();
@@ -364,7 +399,7 @@ void TutorialGame::Press(unsigned char key)
 	{
 		if (key == 13)
 		{
-			Reset();
+			StartLevel();
 		}
 		return;
 	}
@@ -375,6 +410,14 @@ void TutorialGame::Press(unsigned char key)
 	}
 	if (m_Paused)
 	{
+		if (key == 't')
+		{
+			Reset();
+		}
+		else if (key == 'n')
+		{
+			StartLevel();
+		}
 		return;
 	}
 	if (m_Choice)
@@ -409,6 +452,14 @@ void TutorialGame::Press(unsigned char key)
 		if (key >= '1' && key <= '4' && m_Points > 0)
 		{
 			++m_Skills[key - '1'];
+			if (m_FirstLevel)
+			{
+				++m_SpentPoints;
+				if (key == '3')
+				{
+					m_Player.m_Health += 15;
+				}
+			}
 			--m_Points;
 		}
 		return;
@@ -425,10 +476,10 @@ void TutorialGame::Press(unsigned char key)
 	{
 		m_Reload = 1.5f / (1 + m_Skills[0] * 0.15f);
 	}
-	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < 100)
+	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < MaxHealth())
 	{
 		--m_Heals;
-		m_Player.m_Health = (std::min)(100, m_Player.m_Health + 45);
+		m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 45);
 	}
 	else if (key >= '1' && key <= '3')
 	{
@@ -491,16 +542,22 @@ void TutorialGame::Update(float dt, const GameInput& input)
 	{
 		movement = Unit(movement);
 		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : 8.4f;
+		speed *= m_FirstLevel ? 1 + m_Skills[3] * 0.04f : 1;
 		Move(m_Player, Vec2(movement.x * speed * dt, movement.y * speed * dt));
 	}
 	m_Player.m_Facing = Unit(Difference(input.m_Target, m_Player.m_Position));
-	if (!m_Checkpoint && m_Quest == 1 && (m_Player.m_Position.y > 176 || input.m_Fire || m_Noise > 0))
+	if (!m_FirstLevel && !m_Checkpoint && m_Quest == 1 && (m_Player.m_Position.y > 176 || input.m_Fire || m_Noise > 0))
 	{
 		SaveCheckpoint();
 	}
 	if (input.m_Fire)
 	{
 		Attack(false);
+	}
+	if (m_FirstLevel)
+	{
+		UpdateLevel(dt);
+		return;
 	}
 	if (!m_Camera && m_Quest > 0 && Length(Difference(m_Player.m_Position, Camera)) < 13 && ClearSight(Camera, m_Player.m_Position))
 	{
@@ -601,11 +658,30 @@ void TutorialGame::Update(float dt, const GameInput& input)
 
 std::string TutorialGame::Objective() const
 {
+	if (m_FirstLevel)
+	{
+		return m_Xp >= 300 && m_SpentPoints > 0 ? "LEVEL 1 / Growth goal complete. Keep hunting freely." : "LEVEL 1 / Earn 300 XP and spend a stat point in Tab.";
+	}
 	return m_Quest == 0 ? "01 / Speak to the mechanic at the garage" : m_Quest == 1 ? "02 / Recover the black bag at the pump house" : m_Quest == 2 ? "03 / Decide what to do with the police evidence" : "TUTORIAL COMPLETE";
 }
 
 Vec2 TutorialGame::Target() const
 {
+	if (m_FirstLevel)
+	{
+		Vec2 target(16, 16);
+		float nearest = 10000;
+		for (const Actor& enemy : m_Enemies)
+		{
+			float distance = Length(Difference(enemy.m_Position, m_Player.m_Position));
+			if (enemy.m_Health > 0 && distance < nearest)
+			{
+				target = enemy.m_Position;
+				nearest = distance;
+			}
+		}
+		return target;
+	}
 	return m_Quest == 0 ? m_Residents[0].m_Position : Bag;
 }
 

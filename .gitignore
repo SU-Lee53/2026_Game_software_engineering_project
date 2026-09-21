@@ -1,4 +1,4 @@
-# Visual Studio user-specific files and caches
+﻿# Visual Studio user-specific files and caches
 .vs/
 *.suo
 *.user
@@ -49,3 +49,5 @@ Desktop.ini
 # AI generated markdown docs
 *.md
 !README.md
+# Generated primitive mesh cache
+Cache/

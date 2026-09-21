@@ -9,7 +9,9 @@
 
 Renderer::Renderer(int windowSizeX, int windowSizeY)
 {
+	LoadModels();
 	CreateMaterials();
+	m_EnvironmentShader = LoadPostShader("Environment.vs", "Environment.fs");
 	m_PostShader = LoadPostShader();
 	if (m_PostShader)
 	{
@@ -25,6 +27,7 @@ Renderer::~Renderer()
 	// freeglut may have already destroyed the GL context when its main loop returns.
 	if (wglGetCurrentContext())
 	{
+		glDeleteProgram(m_EnvironmentShader);
 		ReleaseTarget();
 		glDeleteTextures(MaterialCount, m_Materials);
 		if (m_PostShader)
@@ -100,9 +103,9 @@ void Renderer::CreateMaterials()
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
-GLuint Renderer::LoadPostShader()
+GLuint Renderer::LoadPostShader(const char* vertex, const char* fragment)
 {
-	const char* files[] = { "PostProcess.vs", "PostProcess.fs" };
+	const char* files[] = { vertex, fragment };
 	GLuint shaders[2] = {};
 	for (int i = 0; i < 2; ++i)
 	{
@@ -136,7 +139,7 @@ GLuint Renderer::LoadPostShader()
 		{
 			char log[2048] = {};
 			glGetShaderInfoLog(shaders[i], sizeof(log), nullptr, log);
-			std::cerr << files[i] << ": " << log << "\nPost processing disabled; direct rendering remains available.\n";
+			std::cerr << files[i] << ": " << log << "\nShader disabled; direct rendering remains available.\n";
 			glDeleteShader(shaders[0]);
 			if (i == 1)
 			{
@@ -157,7 +160,7 @@ GLuint Renderer::LoadPostShader()
 	{
 		char log[2048] = {};
 		glGetProgramInfoLog(program, sizeof(log), nullptr, log);
-		std::cerr << "PostProcess link failed: " << log << '\n';
+		std::cerr << "Shader link failed: " << log << '\n';
 		glDeleteProgram(program);
 		return 0;
 	}
@@ -234,4 +237,69 @@ void Renderer::PostProcess(float damage)
 	glUseProgram(0);
 	glBindTexture(GL_TEXTURE_2D, 0);
 	glEnable(GL_BLEND);
+}
+
+void Renderer::LoadModels()
+{
+	// Versioned, fixed-size primitive mesh cache, stored beside the executable.
+	// Boxes, actors, props, circles and ellipses share these normalized vertices.
+	wchar_t executable[MAX_PATH] = {};
+	GetModuleFileNameW(nullptr, executable, MAX_PATH);
+	std::wstring directory(executable);
+	directory = directory.substr(0, directory.find_last_of(L"\\/") + 1) + L"Cache";
+	CreateDirectoryW(directory.c_str(), nullptr);
+	std::wstring path = directory + L"/primitives-v1.bin";
+	const unsigned int signature = 0x53474d31;
+	const unsigned int count = 159;
+	m_ModelVertices.resize(count);
+	unsigned int header = 0;
+	unsigned int storedHash = 0;
+	std::ifstream input(path.c_str(), std::ios::binary);
+	input.read(reinterpret_cast<char*>(&header), sizeof(header));
+	input.read(reinterpret_cast<char*>(&storedHash), sizeof(storedHash));
+	input.read(reinterpret_cast<char*>(m_ModelVertices.data()), count * sizeof(float));
+	auto checksum = [&]()
+	{
+		unsigned int hash = 2166136261u;
+		const unsigned char* bytes = reinterpret_cast<const unsigned char*>(m_ModelVertices.data());
+		for (size_t i = 0; i < count * sizeof(float); ++i)
+		{
+			hash = (hash ^ bytes[i]) * 16777619u;
+		}
+		return hash;
+	};
+	bool valid = input && header == signature && storedHash == checksum();
+	for (float value : m_ModelVertices)
+	{
+		valid = valid && std::isfinite(value) && std::abs(value) <= 1.001f;
+	}
+	if (valid)
+	{
+		std::cout << "Primitive models loaded from cache.\n";
+		return;
+	}
+	input.close();
+	const float box[] = {
+		-0.5f,-0.5f,0, 0.5f,-0.5f,0, 0.5f,-0.5f,1, -0.5f,-0.5f,1,
+		0.5f,0.5f,0, -0.5f,0.5f,0, -0.5f,0.5f,1, 0.5f,0.5f,1,
+		-0.5f,0.5f,0, -0.5f,-0.5f,0, -0.5f,-0.5f,1, -0.5f,0.5f,1,
+		0.5f,-0.5f,0, 0.5f,0.5f,0, 0.5f,0.5f,1, 0.5f,-0.5f,1,
+		-0.5f,-0.5f,1, 0.5f,-0.5f,1, 0.5f,0.5f,1, -0.5f,0.5f,1
+	};
+	std::copy(box, box + 60, m_ModelVertices.begin());
+	for (int i = 0; i <= 32; ++i)
+	{
+		m_ModelVertices[60 + i * 3] = std::cos(i * 3.14159265f / 16);
+		m_ModelVertices[61 + i * 3] = std::sin(i * 3.14159265f / 16);
+		m_ModelVertices[62 + i * 3] = 0;
+	}
+	storedHash = checksum();
+	std::ofstream output(path.c_str(), std::ios::binary | std::ios::trunc);
+	output.write(reinterpret_cast<const char*>(&signature), sizeof(signature));
+	output.write(reinterpret_cast<const char*>(&storedHash), sizeof(storedHash));
+	output.write(reinterpret_cast<const char*>(m_ModelVertices.data()), count * sizeof(float));
+	if (!output)
+	{
+		std::cerr << "Cannot write model cache; using generated models in memory.\n";
+	}
 }

@@ -16,7 +16,10 @@ public:
 private:
 	enum Material { Grass, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
 	void CreateMaterials();
-	GLuint LoadPostShader();
+	GLuint LoadPostShader(const char* vertex = "PostProcess.vs", const char* fragment = "PostProcess.fs");
+	void LoadModels();
+	std::vector<float> m_ModelVertices;
+	GLuint m_EnvironmentShader = 0;
 	void ReleaseTarget();
 	void PostProcess(float damage);
 	void UseMaterial(int material);

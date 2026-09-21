@@ -6,6 +6,19 @@ void Renderer::Terrain(const TutorialGame& game)
 {
 	UseMaterial(Grass);
 	Ground(180, 140, TutorialGame::WorldWidth, TutorialGame::WorldHeight, 0.36f, 0.4f, 0.3f, 1, 0);
+	if (game.m_FirstLevel)
+	{
+		UseMaterial(Concrete);
+		Ground(16, 16, 10, 10, 0.45f, 0.4f, 0.3f, 1, 0.03f);
+		for (const Obstacle& obstacle : game.m_Obstacles)
+		{
+			if (obstacle.m_Style == 2 && Visible(obstacle, game.m_Player.m_Position))
+			{
+				Reservoir(obstacle, game.m_Elapsed);
+			}
+		}
+		return;
+	}
 	// Soil and grass use the same fine-grain atlas with distinct material tints.
 	for (int i = 0; i < 55; ++i)
 	{
@@ -58,57 +71,45 @@ void Renderer::Terrain(const TutorialGame& game)
 
 void Renderer::Reservoir(const Obstacle& lake, float time)
 {
-	float left = lake.m_Position.x - lake.m_Size.x / 2;
-	float front = lake.m_Position.y - lake.m_Size.y / 2;
 	UseMaterial(Concrete);
-	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x + 7, lake.m_Size.y + 7, 0.42f, 0.45f, 0.41f, 1, 0.05f);
-	UseMaterial(Water);
-	// A tessellated surface varies tint, UVs and reflected sky highlights together.
-	const int columns = 65;
-	const int rows = 32;
-	float dx = lake.m_Size.x / columns;
-	float dy = lake.m_Size.y / rows;
-	for (int row = 0; row < rows; ++row)
-	{
-		glBegin(GL_TRIANGLE_STRIP);
-		for (int column = 0; column <= columns; ++column)
-		{
-			for (int edge = 0; edge < 2; ++edge)
-			{
-				float x = left + column * dx;
-				float y = front + (row + edge) * dy;
-				float wave = std::sin(x * 0.8f + y * 0.3f + time * 1.4f);
-				float ripple = std::sin(y * 1.7f - time * 1.8f + std::sin(x * 0.25f));
-				float shore = float((column < 3 || column > columns - 3 || row < 2 || row > rows - 3) ? 1 : 0);
-				float glint = std::pow((wave + 1) * 0.5f, 18) * 0.15f;
-				glColor3f(0.095f + shore * 0.07f + glint, 0.25f + shore * 0.1f + glint, 0.3f + shore * 0.1f + glint);
-				glTexCoord2f(x * 0.13f + time * 0.015f + ripple * 0.025f, y * 0.13f - time * 0.009f);
-				glVertex3f(x, y, 0.16f + wave * 0.025f + ripple * 0.02f);
-			}
-		}
-		glEnd();
-	}
+	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x + 1, lake.m_Size.y + 1, 0.42f, 0.45f, 0.41f, 1, 0.05f);
 	UseMaterial(-1);
-	// Reeds and riprap make the reservoir bank read as built shoreline.
-	for (int i = 0; i < 65; ++i)
+	glUseProgram(m_EnvironmentShader);
+	if (m_EnvironmentShader)
 	{
-		float x = left + 1 + i * 1.95f;
-		float y = front - 0.8f;
-		glColor3f(0.49f, 0.46f, 0.27f);
-		glBegin(GL_LINES);
-		for (int stem = 0; stem < 3; ++stem)
-		{
-			glVertex3f(x + stem * 0.22f, y, 0.1f);
-			glVertex3f(x + stem * 0.22f + std::sin(time + i) * 0.15f, y + 0.2f, 0.9f + (i % 4) * 0.23f);
-		}
-		glEnd();
+		glUniform1f(glGetUniformLocation(m_EnvironmentShader, "u_Time"), time);
+		glUniform1i(glGetUniformLocation(m_EnvironmentShader, "u_Fire"), 0);
 	}
+	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x, lake.m_Size.y, 0.1f, 0.28f, 0.36f, 1, 0.16f);
+	glUseProgram(0);
 }
 
 void Renderer::Effects(const TutorialGame& game)
 {
 	UseMaterial(-1);
 	glDepthMask(GL_FALSE);
+	if (game.m_FirstLevel)
+	{
+		Box(16, 16, 1.2f, 1.2f, 0.4f, 0.3f, 0.2f, 0.1f);
+		glUseProgram(m_EnvironmentShader);
+		if (m_EnvironmentShader)
+		{
+			glUniform1f(glGetUniformLocation(m_EnvironmentShader, "u_Time"), game.m_Elapsed);
+			glUniform1i(glGetUniformLocation(m_EnvironmentShader, "u_Fire"), 1);
+		}
+		glColor4f(1, 0.5f, 0.1f, 0.7f);
+		glBegin(GL_QUADS);
+		glTexCoord2f(0, 0);
+		glVertex3f(15, 17, 0.4f);
+		glTexCoord2f(1, 0);
+		glVertex3f(17, 15, 0.4f);
+		glTexCoord2f(1, 1);
+		glVertex3f(17, 15, 4);
+		glTexCoord2f(0, 1);
+		glVertex3f(15, 17, 4);
+		glEnd();
+		glUseProgram(0);
+	}
 	for (const CombatEffect& effect : game.m_Effects)
 	{
 		float progress = effect.m_Age / effect.m_Lifetime;
@@ -163,7 +164,7 @@ void Renderer::Effects(const TutorialGame& game)
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	for (const Obstacle& obstacle : game.m_Obstacles)
 	{
-		if (obstacle.m_Style == 2 && Visible(obstacle, game.m_Player.m_Position))
+		if (!game.m_FirstLevel && obstacle.m_Style == 2 && Visible(obstacle, game.m_Player.m_Position))
 		{
 			for (int i = 0; i < 7; ++i)
 			{

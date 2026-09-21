@@ -49,47 +49,20 @@ void Renderer::Ground(float x, float y, float width, float depth, float r, float
 
 void Renderer::Box(float x, float y, float width, float depth, float height, float r, float g, float b, float alpha)
 {
-	float left = x - width / 2;
-	float right = x + width / 2;
-	float front = y - depth / 2;
-	float back = y + depth / 2;
 	glBegin(GL_QUADS);
-	glColor4f(r * 0.72f, g * 0.76f, b * 0.8f, alpha);
-	glTexCoord2f(0, 0);
-	glVertex3f(left, front, 0);
-	glTexCoord2f(width / 5, 0);
-	glVertex3f(right, front, 0);
-	glTexCoord2f(width / 5, height / 5);
-	glVertex3f(right, front, height);
-	glTexCoord2f(0, height / 5);
-	glVertex3f(left, front, height);
-	glTexCoord2f(0, 0);
-	glVertex3f(right, back, 0);
-	glTexCoord2f(width / 5, 0);
-	glVertex3f(left, back, 0);
-	glTexCoord2f(width / 5, height / 5);
-	glVertex3f(left, back, height);
-	glTexCoord2f(0, height / 5);
-	glVertex3f(right, back, height);
-	glColor4f(r * 0.88f, g * 0.9f, b * 0.94f, alpha);
-	glTexCoord2f(0, 0);
-	glVertex3f(left, back, 0);
-	glTexCoord2f(depth / 5, 0);
-	glVertex3f(left, front, 0);
-	glTexCoord2f(depth / 5, height / 5);
-	glVertex3f(left, front, height);
-	glTexCoord2f(0, height / 5);
-	glVertex3f(left, back, height);
-	glTexCoord2f(0, 0);
-	glVertex3f(right, front, 0);
-	glTexCoord2f(depth / 5, 0);
-	glVertex3f(right, back, 0);
-	glTexCoord2f(depth / 5, height / 5);
-	glVertex3f(right, back, height);
-	glTexCoord2f(0, height / 5);
-	glVertex3f(right, front, height);
+	for (int i = 0; i < 20; ++i)
+	{
+		int face = i / 4;
+		float shade = face < 2 ? 0.76f : face < 4 ? 0.9f : 1.0f;
+		glColor4f(r * shade, g * shade, b * shade, alpha);
+		float px = m_ModelVertices[i * 3];
+		float py = m_ModelVertices[i * 3 + 1];
+		float pz = m_ModelVertices[i * 3 + 2];
+		float u = face < 2 ? (px + 0.5f) * width / 5 : (py + 0.5f) * depth / 5;
+		glTexCoord2f(face == 4 ? (x + px * width) / 6 : u, face == 4 ? (y + py * depth) / 6 : pz * height / 5);
+		glVertex3f(x + px * width, y + py * depth, pz * height);
+	}
 	glEnd();
-	Ground(x, y, width, depth, r, g, b, alpha, height);
 }
 
 void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha)
@@ -101,8 +74,7 @@ void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, f
 	glColor4f(r, g, b, 0);
 	for (int i = 0; i <= 32; ++i)
 	{
-		float angle = i * Pi / 16;
-		glVertex3f(x + std::cos(angle) * rx, y + std::sin(angle) * ry, z);
+		glVertex3f(x + m_ModelVertices[60 + i * 3] * rx, y + m_ModelVertices[61 + i * 3] * ry, z);
 	}
 	glEnd();
 }
@@ -207,9 +179,9 @@ void Renderer::Prop(const Obstacle& obstacle, float alpha)
 			glVertex3f(x, y, z + 2.7f);
 			for (int i = 0; i <= 8; ++i)
 			{
-				float angle = i * Pi / 4;
+
 				glColor4f(0.26f + (i % 3) * 0.04f, 0.34f + (i % 2) * 0.06f, 0.22f, alpha);
-				glVertex3f(x + std::cos(angle) * radius, y + std::sin(angle) * radius, z);
+				glVertex3f(x + m_ModelVertices[60 + i * 12] * radius, y + m_ModelVertices[61 + i * 12] * radius, z);
 			}
 			glEnd();
 		}
@@ -386,22 +358,33 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 		}
 	}
 	UseMaterial(-1);
-	Vec2 camera = TutorialGame::CameraPosition();
-	Box(camera.x, camera.y, 0.5f, 0.5f, 5, 0.5f, 0.56f, 0.59f);
-	Ground(camera.x, camera.y, 1.5f, 1, game.m_Camera ? 0.2f : 1, game.m_Camera ? 0.8f : 0.12f, 0.16f, 1, 5.2f);
-	if (game.m_Quest < 2)
+	if (!game.m_FirstLevel)
 	{
-		Vec2 bag = TutorialGame::BagPosition();
-		Box(bag.x, bag.y, 1.8f, 1.1f, 0.8f, 0.07f, 0.09f, 0.12f);
-		Ground(bag.x, bag.y, 0.15f, 1.12f, 0.85f, 0.66f, 0.31f, 1, 0.82f);
+		Vec2 camera = TutorialGame::CameraPosition();
+		Box(camera.x, camera.y, 0.5f, 0.5f, 5, 0.5f, 0.56f, 0.59f);
+		Ground(camera.x, camera.y, 1.5f, 1, game.m_Camera ? 0.2f : 1, game.m_Camera ? 0.8f : 0.12f, 0.16f, 1, 5.2f);
+		if (game.m_Quest < 2)
+		{
+			Vec2 bag = TutorialGame::BagPosition();
+			Box(bag.x, bag.y, 1.8f, 1.1f, 0.8f, 0.07f, 0.09f, 0.12f);
+			Ground(bag.x, bag.y, 0.15f, 1.12f, 0.85f, 0.66f, 0.31f, 1, 0.82f);
+		}
 	}
+	for (const Loot& item : game.m_Loot)
+	{
+		bool medicine = item.m_Kind == LootKind::Medicine;
+		bool crystal = item.m_Kind == LootKind::Crystal;
+		Ellipse(item.m_Position.x, item.m_Position.y, 0.2f, 2, 2, crystal ? 0.3f : 1, medicine ? 0.3f : 0.8f, crystal ? 1 : 0.2f, 0.7f);
+		Box(item.m_Position.x, item.m_Position.y, 0.8f, 0.8f, 0.9f, crystal ? 0.3f : 1, medicine ? 0.2f : 0.8f, crystal ? 1 : 0.2f);
+	}
+
 	for (size_t i = 0; i < game.m_Residents.size(); ++i)
 	{
 		Person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f);
 	}
 	for (const Actor& enemy : game.m_Enemies)
 	{
-		Person(enemy, enemy.m_Surrender ? 0.7f : 0.55f, enemy.m_Surrender ? 0.62f : 0.26f, 0.22f, 1);
+		Person(enemy, enemy.m_Surrender ? 0.7f : 0.55f, enemy.m_Surrender ? 0.62f : 0.26f, 0.22f, game.m_FirstLevel ? 2 : 1);
 		if (enemy.m_Health > 0)
 		{
 			glColor3f(1, 0.73f, 0.35f);

@@ -45,14 +45,14 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
 	Panel(12, 12, float(m_WindowSizeX - 24), 106);
-	Text(26, 34, "SINHANG OUTSKIRTS / THE RESERVOIR BAG", 0.95f, 0.72f, 0.36f);
+	Text(26, 34, game.m_FirstLevel ? "SINHANG / LEVEL 1 - HUNTING GROUNDS" : "SINHANG OUTSKIRTS / THE RESERVOIR BAG", 0.95f, 0.72f, 0.36f);
 	Text(26, 58, game.Objective());
 	std::ostringstream status;
-	status << "HP " << game.m_Player.m_Health << "   " << (game.m_Weapon == 1 ? "PISTOL" : game.m_Weapon == 2 ? "BATON" : "FISTS")
+	status << "HP " << game.m_Player.m_Health << "/" << game.MaxHealth() << "   " << (game.m_Weapon == 1 ? "PISTOL" : game.m_Weapon == 2 ? "BATON" : "FISTS")
 		<< "   Ammo " << game.m_Ammo << "/" << game.m_Reserve << "   Medkits " << game.m_Heals
-		<< "   Lv " << game.m_Level << " XP " << game.m_Xp << "   " << int(game.m_Elapsed) / 60 << ":" << (int(game.m_Elapsed) % 60 < 10 ? "0" : "") << int(game.m_Elapsed) % 60;
+		<< "   Lv " << game.m_Level << " XP " << game.m_Xp << "/" << game.NextLevelXp() << "   " << int(game.m_Elapsed) / 60 << ":" << (int(game.m_Elapsed) % 60 < 10 ? "0" : "") << int(game.m_Elapsed) % 60;
 	Text(26, 82, status.str());
-	Text(26, 104, game.m_Reload > 0 ? "RELOADING..." : aiming ? "PRECISION AIM / movement slowed" : "Tab: journal   Esc: pause", 0.5f, 0.75f, 0.78f);
+	Text(26, 104, game.m_Reload > 0 ? "RELOADING..." : aiming ? "PRECISION AIM / movement slowed" : game.m_FirstLevel ? "Tab: stats (" + std::to_string(game.m_Points) + " points)   Esc: pause" : "Tab: journal   Esc: pause", 0.5f, 0.75f, 0.78f);
 	Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
 	Text(26, float(m_WindowSizeY - 90), game.Interaction(), 1, 0.8f, 0.4f);
 	Text(26, float(m_WindowSizeY - 62), game.m_Message);
@@ -76,11 +76,11 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 				<< "\nMedicine: " << (game.m_Medicine == 2 ? "delivered" : "not delivered") << "   Camera: " << (game.m_Camera == 1 ? "disabled quietly" : game.m_Camera == 2 ? "destroyed" : "active")
 				<< "\nRecovered: pistol, ammunition" << (game.m_ReportedEvidence ? "" : ", police evidence drive");
 			Text(44, 272, result.str());
-			Text(44, 384, "Enter: play again");
+			Text(44, 384, "Enter: enter Level 1");
 		}
 		else if (game.m_Paused)
 		{
-			Text(44, 171, "PAUSED / Esc: resume");
+			Text(44, 171, "PAUSED / Esc: resume   N: new Level 1 run   T: restart tutorial");
 			Text(44, 210, "WASD: move   Shift: run   Space: dodge\nE: interact   LMB: attack   RMB: precise aim\n1: fists   2: pistol   3: baton   F: nonlethal subdue\nR: reload   Q: heal   Tab: journal and skills");
 		}
 		else if (game.m_Choice)
@@ -92,6 +92,24 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		{
 			Text(44, 178, game.m_Dialogue);
 			Text(44, 285, "E / Enter: continue");
+		}
+		else if (game.m_FirstLevel)
+		{
+			Text(44, 171, "LEVEL 1 / CHARACTER STATS - Tab: close", 1, 0.78f, 0.4f);
+			std::ostringstream stats;
+			stats << "Level " << game.m_Level << "   Total XP " << game.m_Xp << "   Next level at " << game.NextLevelXp()
+				<< "\nUnspent points: " << game.m_Points << "   Allocated: " << game.m_SpentPoints
+				<< "\n1 Shooting " << game.m_Skills[0] << "   Pistol damage: " << 28 + game.m_Skills[0] * 4 + game.DamageBonus()
+				<< "   Reload: " << 1.5f / (1 + game.m_Skills[0] * 0.15f) << "s"
+				<< "\n2 Strength " << game.m_Skills[1] << "   Baton damage: " << 32 + game.m_Skills[1] * 5 + game.DamageBonus()
+				<< "   Incoming hit: " << (std::max)(2, 12 - game.m_Skills[1])
+				<< "\n3 Vitality " << game.m_Skills[2] << "   Max HP: " << game.MaxHealth() << " (+15 per point)"
+				<< "\n4 Agility " << game.m_Skills[3] << "   Movement: " << 100 + game.m_Skills[3] * 4 << "%"
+				<< "\nEach level: +10 max HP, +2 damage, +1 stat point. Level cap: 50."
+				<< "\nWave " << game.m_Wave << "   Defeated " << game.m_Defeated << "   Map seed " << game.m_MapSeed
+				<< "\nLoot: red = medkit, gold = ammo, blue = XP crystal. E: collect."
+				<< "\n" << game.Objective();
+			Text(44, 210, stats.str());
 		}
 		else
 		{

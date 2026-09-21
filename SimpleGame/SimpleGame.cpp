@@ -90,10 +90,11 @@ void Entry(int state)
 
 int main(int argc, char** argv)
 {
+	g_Game.StartLevel();
 	glutInit(&argc, argv);
 	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowSize(1280, 800);
-	glutCreateWindow("Sinhang / The Reservoir Bag - Tutorial Prototype");
+	glutCreateWindow("Sinhang / Level 1 - Hunting Grounds");
 	glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
 	if (glewInit() != GLEW_OK || !GLEW_VERSION_3_0)
 	{

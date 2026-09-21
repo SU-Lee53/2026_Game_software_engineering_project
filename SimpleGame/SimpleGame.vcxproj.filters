@@ -56,6 +56,7 @@
     <ClCompile Include="TutorialWorld.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="FirstLevel.cpp" />
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -67,6 +68,8 @@
     <None Include="Shaders\PostProcess.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
+    <None Include="Shaders\Environment.vs" />
+    <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>

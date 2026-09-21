@@ -47,6 +47,14 @@ struct Actor
 	const char* m_Name = "";
 };
 
+enum class LootKind { Medicine, Ammunition, Crystal };
+
+struct Loot
+{
+	Vec2 m_Position;
+	LootKind m_Kind;
+};
+
 struct GameInput
 {
 	bool m_Keys[256] = {};
@@ -65,6 +73,16 @@ public:
 	static Vec2 CameraPosition() { return Vec2(240, 160); }
 	static Vec2 BagPosition() { return Vec2(290, 222); }
 	void Reset();
+	void StartLevel();
+	int MaxHealth() const;
+	int NextLevelXp() const;
+	int DamageBonus() const;
+	bool m_FirstLevel = false;
+	unsigned int m_MapSeed = 0;
+	int m_Wave = 1;
+	int m_SpentPoints = 0;
+	float m_WaveDelay = 0;
+	std::vector<Loot> m_Loot;
 	void Update(float dt, const GameInput& input);
 	void Press(unsigned char key);
 	std::string Objective() const;
@@ -111,6 +129,9 @@ public:
 	std::string m_Dialogue;
 
 private:
+	void UpdateLevel(float dt);
+	void CollectLoot();
+	void SpawnWave();
 	void BuildWorld();
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
 	void Move(Actor& actor, Vec2 delta);
