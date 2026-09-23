@@ -1,50 +1,44 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
-#include "Dependencies/freeglut.h"
 #include <algorithm>
 #include <sstream>
+#include <iomanip>
 
 void Renderer::Text(float x, float y, const std::string& text, float r, float g, float b)
 {
-	glColor3f(r, g, b);
-	float cursor = x;
+	Tint(r, g, b);
+	std::string line;
 	float row = y;
 	for (unsigned char character : text)
 	{
-		if (character == '\n' || cursor > m_WindowSizeX - 28)
+		if (character == '\n' || x + line.size() * 8 > m_WindowSizeX - 28)
 		{
+			DrawLabel(x, row, 0, line);
 			row += 21;
-			cursor = x;
+			line.clear();
 		}
 		if (character != '\n')
 		{
-			glRasterPos2f(cursor, row);
-			glutBitmapCharacter(GLUT_BITMAP_8_BY_13, character);
-			cursor += 8;
+			line += character;
 		}
 	}
+	DrawLabel(x, row, 0, line);
 }
 
 void Renderer::Panel(float x, float y, float width, float height)
 {
-	glColor4f(0.035f, 0.055f, 0.075f, 0.94f);
-	glBegin(GL_QUADS);
-	glVertex2f(x, y);
-	glVertex2f(x + width, y);
-	glVertex2f(x + width, y + height);
-	glVertex2f(x, y + height);
-	glEnd();
+	Tint(0.035f, 0.055f, 0.075f, 0.94f);
+	BeginMesh(Primitive::Quads);
+	Vertex(x, y);
+	Vertex(x + width, y);
+	Vertex(x + width, y + height);
+	Vertex(x, y + height);
+	SubmitMesh();
 }
 
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
-	glDisable(GL_DEPTH_TEST);
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho(0, m_WindowSizeX, m_WindowSizeY, 0, -1, 1);
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	Panel(12, 12, float(m_WindowSizeX - 24), 106);
+	Panel(12, 12, float(m_WindowSizeX - 24), 130);
 	Text(26, 34, game.m_FirstLevel ? "SINHANG / LEVEL 1 - HUNTING GROUNDS" : "SINHANG OUTSKIRTS / THE RESERVOIR BAG", 0.95f, 0.72f, 0.36f);
 	Text(26, 58, game.Objective());
 	std::ostringstream status;
@@ -53,6 +47,27 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		<< "   Lv " << game.m_Level << " XP " << game.m_Xp << "/" << game.NextLevelXp() << "   " << int(game.m_Elapsed) / 60 << ":" << (int(game.m_Elapsed) % 60 < 10 ? "0" : "") << int(game.m_Elapsed) % 60;
 	Text(26, 82, status.str());
 	Text(26, 104, game.m_Reload > 0 ? "RELOADING..." : aiming ? "PRECISION AIM / movement slowed" : game.m_FirstLevel ? "Tab: stats (" + std::to_string(game.m_Points) + " points)   Esc: pause" : "Tab: journal   Esc: pause", 0.5f, 0.75f, 0.78f);
+	std::ostringstream performance;
+	performance << "FPS: ";
+	if (m_Fps > 0)
+	{
+		performance << std::fixed << std::setprecision(1) << m_Fps;
+	}
+	else
+	{
+		performance << "--";
+	}
+	performance << "   Draw calls/frame (prev): ";
+	if (m_HasFrame)
+	{
+		performance << m_LastDrawCalls + m_LastTextDrawCalls
+			<< "   Geometry: " << m_LastDrawCalls << "   Text: " << m_LastTextDrawCalls;
+	}
+	else
+	{
+		performance << "--";
+	}
+	Text(26, 128, performance.str(), 0.65f, 0.9f, 0.65f);
 	Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
 	Text(26, float(m_WindowSizeY - 90), game.Interaction(), 1, 0.8f, 0.4f);
 	Text(26, float(m_WindowSizeY - 62), game.m_Message);
@@ -131,35 +146,35 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	{
 		return;
 	}
-	glDisable(GL_TEXTURE_2D);
+	UseMaterial(-1);
 	glDisable(GL_DEPTH_TEST);
 	float gap = (aiming ? 4.0f : 8.0f) + game.m_Player.m_Cooldown * 10;
-	glLineWidth(2);
-	glColor4f(game.m_HitMarker > 0 ? 1 : 0.8f, game.m_HitMarker > 0 ? 0.5f : 0.95f, game.m_HitMarker > 0 ? 0.3f : 1, 0.95f);
-	glBegin(GL_LINES);
-	glVertex2f(x - gap - 6, float(y));
-	glVertex2f(x - gap, float(y));
-	glVertex2f(x + gap, float(y));
-	glVertex2f(x + gap + 6, float(y));
-	glVertex2f(float(x), y - gap - 6);
-	glVertex2f(float(x), y - gap);
-	glVertex2f(float(x), y + gap);
-	glVertex2f(float(x), y + gap + 6);
+	StrokeWidth(2);
+	Tint(game.m_HitMarker > 0 ? 1 : 0.8f, game.m_HitMarker > 0 ? 0.5f : 0.95f, game.m_HitMarker > 0 ? 0.3f : 1, 0.95f);
+	BeginMesh(Primitive::Lines);
+	Vertex(x - gap - 6, float(y));
+	Vertex(x - gap, float(y));
+	Vertex(x + gap, float(y));
+	Vertex(x + gap + 6, float(y));
+	Vertex(float(x), y - gap - 6);
+	Vertex(float(x), y - gap);
+	Vertex(float(x), y + gap);
+	Vertex(float(x), y + gap + 6);
 	if (game.m_HitMarker > 0)
 	{
 		for (int side = -1; side <= 1; side += 2)
 		{
-			glVertex2f(float(x + side * 3), float(y + 3));
-			glVertex2f(float(x + side * 7), float(y + 7));
-			glVertex2f(float(x + side * 3), float(y - 3));
-			glVertex2f(float(x + side * 7), float(y - 7));
+			Vertex(float(x + side * 3), float(y + 3));
+			Vertex(float(x + side * 7), float(y + 7));
+			Vertex(float(x + side * 3), float(y - 3));
+			Vertex(float(x + side * 7), float(y - 7));
 		}
 	}
-	glEnd();
-	glPointSize(3);
-	glBegin(GL_POINTS);
-	glVertex2f(float(x), float(y));
-	glEnd();
-	glPointSize(1);
-	glLineWidth(1);
+	SubmitMesh();
+	PointSize(3);
+	BeginMesh(Primitive::Points);
+	Vertex(float(x), float(y));
+	SubmitMesh();
+	PointSize(1);
+	StrokeWidth(1);
 }

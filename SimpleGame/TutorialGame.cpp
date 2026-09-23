@@ -18,8 +18,6 @@ namespace
 		float length = Length(v);
 		return length > 0.001f ? Vec2(v.x / length, v.y / length) : Vec2(0, -1);
 	}
-	const Vec2 Camera = TutorialGame::CameraPosition();
-	const Vec2 Bag = TutorialGame::BagPosition();
 }
 
 TutorialGame::TutorialGame()
@@ -29,6 +27,25 @@ TutorialGame::TutorialGame()
 
 void TutorialGame::Reset()
 {
+	m_WorldRoot = Actor();
+	m_WorldRoot.m_Name = "World";
+	m_TerrainActor = Actor();
+	m_TerrainActor.m_Name = "Terrain";
+	m_OverlayRoot = Actor();
+	m_OverlayRoot.m_Name = "Overlay";
+	m_HudActor = Actor();
+	m_HudActor.m_Name = "HUD";
+	m_CrosshairActor = Actor();
+	m_CrosshairActor.m_Name = "Crosshair";
+	m_CameraActor = Actor();
+	m_CameraActor.m_Name = "Security camera";
+	m_CameraActor.m_Position = CameraPosition();
+	m_BagActor = Actor();
+	m_BagActor.m_Name = "Evidence bag";
+	m_BagActor.m_Position = BagPosition();
+	m_CampfireActor = Actor();
+	m_CampfireActor.m_Name = "Campfire";
+	m_CampfireActor.m_Position = Vec2(16, 16);
 	m_FirstLevel = false;
 	m_Loot.clear();
 	BuildWorld();
@@ -77,7 +94,7 @@ bool TutorialGame::ClearSight(Vec2 start, Vec2 end) const
 	return true;
 }
 
-void TutorialGame::Move(Actor& actor, Vec2 delta)
+void TutorialGame::Move(Character& actor, Vec2 delta)
 {
 	Vec2 previous = actor.m_Position;
 	Vec2 next(actor.m_Position.x + delta.x, actor.m_Position.y);
@@ -135,11 +152,11 @@ std::string TutorialGame::Interaction() const
 	{
 		return "E: collect nearby loot   Tab: stats (1-4)   Q: medkit";
 	}
-	if (Length(Difference(m_Player.m_Position, Camera)) < 5 && !m_Camera)
+	if (Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 5 && !m_Camera)
 	{
 		return "E: inspect camera control box (Investigation 1) / shoot to destroy";
 	}
-	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, Bag)) < 4)
+	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, m_BagActor.m_Position)) < 4)
 	{
 		return "E: recover the black bag";
 	}
@@ -154,14 +171,14 @@ void TutorialGame::Interact()
 		CollectLoot();
 		return;
 	}
-	if (!m_Camera && Length(Difference(m_Player.m_Position, Camera)) < 5)
+	if (!m_Camera && Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 5)
 	{
 		m_Camera = 1;
 		Reward(60 + (m_Skills[2] - 1) * 10);
 		m_Dialogue = "Camera disabled. Its last report classified a scarecrow as a fugitive.";
 		return;
 	}
-	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, Bag)) < 4)
+	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, m_BagActor.m_Position)) < 4)
 	{
 		m_Quest = 2;
 		m_Reserve += 12;
@@ -262,7 +279,7 @@ void TutorialGame::Attack(bool nonlethal)
 	float nearest = wallDistance;
 	for (int i = 0; i < static_cast<int>(m_Enemies.size()); ++i)
 	{
-		Actor& enemy = m_Enemies[i];
+		Character& enemy = m_Enemies[i];
 		Vec2 delta = Difference(enemy.m_Position, m_Player.m_Position);
 		float along = delta.x * direction.x + delta.y * direction.y;
 		float across = std::abs(delta.x * direction.y - delta.y * direction.x);
@@ -273,7 +290,7 @@ void TutorialGame::Attack(bool nonlethal)
 			nearest = pistol ? along : Length(delta);
 		}
 	}
-	Vec2 cameraDelta = Difference(Camera, m_Player.m_Position);
+	Vec2 cameraDelta = Difference(m_CameraActor.m_Position, m_Player.m_Position);
 	float cameraAlong = cameraDelta.x * direction.x + cameraDelta.y * direction.y;
 	if (pistol && !m_Camera && cameraAlong > 0 && cameraAlong < nearest && std::abs(cameraDelta.x * direction.y - cameraDelta.y * direction.x) < 2)
 	{
@@ -292,7 +309,7 @@ void TutorialGame::Attack(bool nonlethal)
 	}
 	if (hit >= 0)
 	{
-		Actor& enemy = m_Enemies[hit];
+		Character& enemy = m_Enemies[hit];
 		bool surrendered = enemy.m_Surrender;
 		enemy.m_HitFlash = 0.2f;
 		m_HitMarker = 0.2f;
@@ -352,7 +369,7 @@ void TutorialGame::Respawn()
 		m_Player.m_Cooldown = 0;
 		m_Reload = m_Dodge = m_DodgeCooldown = m_Noise = 0;
 		m_Effects.clear();
-		for (Actor& enemy : m_Enemies)
+		for (Character& enemy : m_Enemies)
 		{
 			enemy.m_Position = enemy.m_Home;
 			enemy.m_Alert = false;
@@ -503,12 +520,12 @@ void TutorialGame::Update(float dt, const GameInput& input)
 	m_HitMarker = (std::max)(0.0f, m_HitMarker - dt);
 	m_Player.m_Moving = 0;
 	m_Player.m_HitFlash = (std::max)(0.0f, m_Player.m_HitFlash - dt);
-	for (Actor& actor : m_Enemies)
+	for (Character& actor : m_Enemies)
 	{
 		actor.m_Moving = 0;
 		actor.m_HitFlash = (std::max)(0.0f, actor.m_HitFlash - dt);
 	}
-	for (Actor& actor : m_Residents)
+	for (Character& actor : m_Residents)
 	{
 		actor.m_Moving = 0;
 	}
@@ -559,7 +576,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 		UpdateLevel(dt);
 		return;
 	}
-	if (!m_Camera && m_Quest > 0 && Length(Difference(m_Player.m_Position, Camera)) < 13 && ClearSight(Camera, m_Player.m_Position))
+	if (!m_Camera && m_Quest > 0 && Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 13 && ClearSight(m_CameraActor.m_Position, m_Player.m_Position))
 	{
 		if (!m_Checkpoint)
 		{
@@ -569,11 +586,11 @@ void TutorialGame::Update(float dt, const GameInput& input)
 		m_Message = "Camera spotted you. The patrol is alerted. E at the control box disables surveillance.";
 	}
 	int alive = 0;
-	for (const Actor& enemy : m_Enemies)
+	for (const Character& enemy : m_Enemies)
 	{
 		alive += enemy.m_Health > 0 ? 1 : 0;
 	}
-	for (Actor& enemy : m_Enemies)
+	for (Character& enemy : m_Enemies)
 	{
 		if (enemy.m_Health <= 0)
 		{
@@ -627,7 +644,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 	}
 	for (int i = 0; i < static_cast<int>(m_Residents.size()); ++i)
 	{
-		Actor& resident = m_Residents[i];
+		Character& resident = m_Residents[i];
 		Vec2 away = Difference(resident.m_Position, m_Player.m_Position);
 		float distance = Length(away);
 		bool scared = distance < 16 && (m_Weapon == 1 || m_Noise > 0);
@@ -671,7 +688,7 @@ Vec2 TutorialGame::Target() const
 	{
 		Vec2 target(16, 16);
 		float nearest = 10000;
-		for (const Actor& enemy : m_Enemies)
+		for (const Character& enemy : m_Enemies)
 		{
 			float distance = Length(Difference(enemy.m_Position, m_Player.m_Position));
 			if (enemy.m_Health > 0 && distance < nearest)
@@ -682,7 +699,7 @@ Vec2 TutorialGame::Target() const
 		}
 		return target;
 	}
-	return m_Quest == 0 ? m_Residents[0].m_Position : Bag;
+	return m_Quest == 0 ? m_Residents[0].m_Position : m_BagActor.m_Position;
 }
 
 void TutorialGame::AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime)
@@ -693,7 +710,7 @@ void TutorialGame::AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifeti
 	}
 	CombatEffect effect;
 	effect.m_Kind = kind;
-	effect.m_Start = start;
+	effect.m_Position = start;
 	effect.m_End = end;
 	effect.m_Lifetime = lifetime;
 	m_Effects.push_back(effect);

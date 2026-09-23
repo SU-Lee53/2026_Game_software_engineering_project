@@ -92,16 +92,39 @@ int main(int argc, char** argv)
 {
 	g_Game.StartLevel();
 	glutInit(&argc, argv);
+	glutInitContextVersion(3, 3);
+	glutInitContextProfile(GLUT_CORE_PROFILE);
 	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowSize(1280, 800);
 	glutCreateWindow("Sinhang / Level 1 - Hunting Grounds");
 	glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
-	if (glewInit() != GLEW_OK || !GLEW_VERSION_3_0)
+	glewExperimental = GL_TRUE;
+	if (glewInit() != GLEW_OK || !GLEW_VERSION_3_3)
 	{
-		std::cerr << "OpenGL 3.0 compatibility support is required.\n";
+		std::cerr << "OpenGL 3.3 core support is required.\n";
+		glutDestroyWindow(glutGetWindow());
+		return 1;
+	}
+	// Some GLEW releases probe legacy extension state during initialization.
+	while (glGetError() != GL_NO_ERROR)
+	{
+	}
+	GLint profile = 0;
+	glGetIntegerv(GL_CONTEXT_PROFILE_MASK, &profile);
+	if ((profile & GL_CONTEXT_CORE_PROFILE_BIT) == 0)
+	{
+		std::cerr << "An OpenGL core profile context is required.\n";
+		glutDestroyWindow(glutGetWindow());
 		return 1;
 	}
 	g_Renderer = new Renderer(1280, 800);
+	if (!g_Renderer->IsInitialized())
+	{
+		std::cerr << "OpenGL 3.3 renderer initialization failed. See shader/resource errors above.\n";
+		delete g_Renderer;
+		glutDestroyWindow(glutGetWindow());
+		return 1;
+	}
 	glutIgnoreKeyRepeat(1);
 	glutDisplayFunc(RenderScene);
 	glutReshapeFunc(Resize);

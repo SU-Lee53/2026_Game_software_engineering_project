@@ -1,9 +1,9 @@
-﻿#version 130
+﻿#version 330 core
 uniform float u_Time;
 uniform int u_Fire;
 in vec2 v_Uv;
 in vec3 v_Position;
-out vec4 FragColor;
+layout(location = 0) out vec4 FragColor;
 void main()
 {
 	if (u_Fire == 1)

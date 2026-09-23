@@ -4,7 +4,7 @@
 
 void TutorialGame::BuildWorld()
 {
-	m_Player = Actor();
+	m_Player = Character();
 	m_Player.m_Position = Vec2(196, 30);
 	m_Residents.clear();
 	m_Enemies.clear();
@@ -43,7 +43,7 @@ void TutorialGame::BuildWorld()
 	const char* names[] = { "Mechanic", "Shopkeeper", "Fisherman", "Village representative", "Resident", "Courier", "Worker", "Walker", "Smoker", "Customer", "Angler", "Farmer" };
 	for (int i = 0; i < 24; ++i)
 	{
-		Actor actor;
+		Character actor;
 		actor.m_Position = positions[i];
 		actor.m_Home = positions[i];
 		actor.m_Name = names[i < 12 ? i : 4 + (i % 8)];
@@ -51,7 +51,7 @@ void TutorialGame::BuildWorld()
 	}
 	for (int i = 0; i < 3; ++i)
 	{
-		Actor enemy;
+		Character enemy;
 		enemy.m_Position = Vec2(264.0f + i * 13, 228.0f + (i % 2) * 5);
 		enemy.m_Home = enemy.m_Position;
 		enemy.m_Health = 75;
@@ -74,7 +74,7 @@ void TutorialGame::BuildWorld()
 			continue;
 		}
 		bool nearActor = false;
-		for (const Actor& actor : m_Residents)
+		for (const Character& actor : m_Residents)
 		{
 			float dx = x - actor.m_Home.x;
 			float dy = y - actor.m_Home.y;

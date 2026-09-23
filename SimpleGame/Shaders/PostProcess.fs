@@ -1,22 +1,23 @@
-﻿#version 120
+﻿#version 330 core
 uniform sampler2D u_Scene;
 uniform vec2 u_Texel;
 uniform float u_Damage;
-varying vec2 v_UV;
+in vec2 v_UV;
+layout(location = 0) out vec4 FragColor;
 
 vec3 Bright(vec2 uv)
 {
-	vec3 color = texture2D(u_Scene, uv).rgb;
+	vec3 color = texture(u_Scene, uv).rgb;
 	return max(color - vec3(0.68), vec3(0.0));
 }
 
 void main()
 {
-	vec3 center = texture2D(u_Scene, v_UV).rgb;
-	vec3 north = texture2D(u_Scene, v_UV + vec2(0.0, u_Texel.y)).rgb;
-	vec3 south = texture2D(u_Scene, v_UV - vec2(0.0, u_Texel.y)).rgb;
-	vec3 east = texture2D(u_Scene, v_UV + vec2(u_Texel.x, 0.0)).rgb;
-	vec3 west = texture2D(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
+	vec3 center = texture(u_Scene, v_UV).rgb;
+	vec3 north = texture(u_Scene, v_UV + vec2(0.0, u_Texel.y)).rgb;
+	vec3 south = texture(u_Scene, v_UV - vec2(0.0, u_Texel.y)).rgb;
+	vec3 east = texture(u_Scene, v_UV + vec2(u_Texel.x, 0.0)).rgb;
+	vec3 west = texture(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
 	float edge = length(north - south) + length(east - west);
 	vec3 color = mix(center, (center * 4.0 + north + south + east + west) / 8.0, smoothstep(0.2, 0.9, edge) * 0.7);
 	vec3 bloom = Bright(v_UV) * 0.2;
@@ -34,5 +35,5 @@ void main()
 	float edgeShade = smoothstep(0.3, 1.55, dot(position, position));
 	color *= 1.0 - edgeShade * 0.2;
 	color = mix(color, vec3(0.65, 0.06, 0.035), edgeShade * u_Damage * 0.48);
-	gl_FragColor = vec4(color, 1.0);
+	FragColor = vec4(color, 1.0);
 }

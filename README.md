@@ -16,19 +16,28 @@ Completing the tutorial and pressing Enter also starts a fresh Level 1 run.
 - Death returns the player to camp, retaining XP, stats and collected items.
 - Gameplay progress is session-only. Mesh caching is independent of map generation.
 
-Each randomized map has at most one isolated rectangular obstacle per 24-unit cell.
-Maximum size is 8, center jitter is at most 2, and actor radius is 0.65.
-The minimum gap between expanded obstacles is 24 - 4 - 8 - 1.3 = 10.7 units.
-Obstacles never meet the outer boundary. All walkable areas are consequently connected;
-solid building interiors and water are intentionally excluded from walkable terrain.
-Spawn positions use grid intersections outside these expanded footprints.
+Randomized 24-unit blocks contain buildings, groves and storage yards with street
+furniture. Block obstacles stay inside an 18-unit inset, leaving connected lanes
+through the spawn intersections. The arrival plaza remains open around supplies.
 
 Normalized box and circle vertices (also used for ellipses and tree crowns) are cached
 beside the executable at Cache/primitives-v1.bin. A valid version/checksum loads the
 mesh without regenerating its vertices. Missing/corrupt caches regenerate; write errors
 are reported to the console and leave an in-memory fallback. Water ripples and campfire
 motion use Shaders/Environment.vs and Environment.fs. Shader failure logs an error and
-falls back to static rendering. Project builds copy shaders beside the executable.
+stops initialization; there is no fixed-function fallback. Project builds copy shaders beside the executable.
+
+Rendering requires an OpenGL 3.3 core context. All shaders use GLSL 330 core.
+RendererPipeline.cpp triangulates geometry into a streaming VAO/VBO, uploads
+explicit MVP matrices, and submits all passes through glDrawArrays. Lines and
+points expand into screen-width triangles. Windows GDI creates the ASCII font
+atlas once; HUD and world labels render as textured triangle batches per line.
+The existing scene graph retains visibility culling, clipping and pass order.
+
+The HUD shows a 0.5-second average FPS and the previous completed frame's actual
+glDrawArrays count, split into geometry (including post-processing) and text.
+The total includes the statistics HUD itself. Text now counts per submitted line,
+not per character. These are application draw calls, not GPU driver batch counts.
 
 Manual verification (builds and screen checks are performed by the user):
 
@@ -42,5 +51,8 @@ Manual verification (builds and screen checks are performed by the user):
 8. Restart the application and confirm the cache-load message; remove or damage the cache
    while the game is closed and confirm regeneration on next launch.
 9. Use Esc/N for a fresh map and Esc/T to exercise the original tutorial.
+
+10. Check the FPS/draw-call HUD during movement, pause, combat and window resizing.
+11. Check text, translucent roofs, shadows, water/fire, and post-processing in both levels.
 
 The agent did not build or run the game or inspect rendered screens.

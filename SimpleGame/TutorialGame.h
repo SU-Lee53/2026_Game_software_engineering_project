@@ -2,38 +2,33 @@
 
 #include <string>
 #include <vector>
+#include "Actor.h"
 
-struct Vec2
+struct Obstacle : Actor
 {
-	float x = 0;
-	float y = 0;
-	Vec2() = default;
-	Vec2(float px, float py) : x(px), y(py) {}
-};
-
-struct Obstacle
-{
-	Vec2 m_Position;
+	Obstacle(Vec2 position, Vec2 size, float height, int style, const char* name)
+		: m_Size(size), m_Height(height), m_Style(style)
+	{
+		m_Position = position;
+		m_Name = name;
+	}
 	Vec2 m_Size;
 	float m_Height;
 	int m_Style;
-	const char* m_Name;
 };
 
 enum class EffectKind { Shot, Swing, Impact, Hit };
 
-struct CombatEffect
+struct CombatEffect : Actor
 {
 	EffectKind m_Kind;
-	Vec2 m_Start;
 	Vec2 m_End;
 	float m_Age = 0;
 	float m_Lifetime = 0.35f;
 };
 
-struct Actor
+struct Character : Actor
 {
-	Vec2 m_Position;
 	Vec2 m_Home;
 	Vec2 m_Facing = Vec2(0, -1);
 	int m_Health = 100;
@@ -44,14 +39,16 @@ struct Actor
 	bool m_Alert = false;
 	bool m_Surrender = false;
 	bool m_Reported = false;
-	const char* m_Name = "";
 };
 
 enum class LootKind { Medicine, Ammunition, Crystal };
 
-struct Loot
+struct Loot : Actor
 {
-	Vec2 m_Position;
+	Loot(Vec2 position, LootKind kind) : m_Kind(kind)
+	{
+		m_Position = position;
+	}
 	LootKind m_Kind;
 };
 
@@ -91,9 +88,18 @@ public:
 	bool ClearSight(Vec2 start, Vec2 end) const;
 	Vec2 Target() const;
 
-	Actor m_Player;
-	std::vector<Actor> m_Residents;
-	std::vector<Actor> m_Enemies;
+	// Persistent render controls; frame graphs copy these roots and their children.
+	Actor m_WorldRoot;
+	Actor m_TerrainActor;
+	Actor m_OverlayRoot;
+	Actor m_HudActor;
+	Actor m_CrosshairActor;
+	Actor m_CameraActor;
+	Actor m_BagActor;
+	Actor m_CampfireActor;
+	Character m_Player;
+	std::vector<Character> m_Residents;
+	std::vector<Character> m_Enemies;
 	std::vector<Obstacle> m_Obstacles;
 	std::vector<CombatEffect> m_Effects;
 	float m_HitMarker = 0;
@@ -134,7 +140,7 @@ private:
 	void SpawnWave();
 	void BuildWorld();
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
-	void Move(Actor& actor, Vec2 delta);
+	void Move(Character& actor, Vec2 delta);
 	void Interact();
 	void Attack(bool nonlethal);
 	void Reward(int xp);
@@ -143,8 +149,8 @@ private:
 	int NearestResident() const;
 	GameInput m_Input;
 	Vec2 m_SavedPosition;
-	std::vector<Actor> m_SavedEnemies;
-	std::vector<Actor> m_SavedResidents;
+	std::vector<Character> m_SavedEnemies;
+	std::vector<Character> m_SavedResidents;
 	int m_SavedMedicine = 0;
 	int m_SavedCamera = 0;
 	int m_SavedDefeated = 0;

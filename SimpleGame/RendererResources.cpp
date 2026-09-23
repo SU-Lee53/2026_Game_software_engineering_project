@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
+#define NOMINMAX
+#include <windows.h>
 #include "Renderer.h"
-#include "Dependencies/freeglut.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -9,10 +10,12 @@
 
 Renderer::Renderer(int windowSizeX, int windowSizeY)
 {
+	CreatePipeline();
 	LoadModels();
 	CreateMaterials();
-	m_EnvironmentShader = LoadPostShader("Environment.vs", "Environment.fs");
-	m_PostShader = LoadPostShader();
+	m_EnvironmentShader = LoadShader("Environment.vs", "Environment.fs");
+	m_EnvironmentMvpUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Mvp") : -1;
+	m_PostShader = LoadShader("PostProcess.vs", "PostProcess.fs");
 	if (m_PostShader)
 	{
 		m_SceneUniform = glGetUniformLocation(m_PostShader, "u_Scene");
@@ -27,6 +30,10 @@ Renderer::~Renderer()
 	// freeglut may have already destroyed the GL context when its main loop returns.
 	if (wglGetCurrentContext())
 	{
+		glDeleteBuffers(1, &m_VertexBuffer);
+		glDeleteVertexArrays(1, &m_VertexArray);
+		glDeleteTextures(1, &m_FontTexture);
+		glDeleteProgram(m_SurfaceShader);
 		glDeleteProgram(m_EnvironmentShader);
 		ReleaseTarget();
 		glDeleteTextures(MaterialCount, m_Materials);
@@ -39,7 +46,8 @@ Renderer::~Renderer()
 
 bool Renderer::IsInitialized() const
 {
-	return m_Materials[0] != 0;
+	return m_Materials[0] != 0 && m_VertexArray != 0 && m_VertexBuffer != 0
+		&& m_SurfaceShader != 0 && m_EnvironmentShader != 0 && m_PostShader != 0 && m_FontTexture != 0;
 }
 
 void Renderer::CreateMaterials()
@@ -103,7 +111,7 @@ void Renderer::CreateMaterials()
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
-GLuint Renderer::LoadPostShader(const char* vertex, const char* fragment)
+GLuint Renderer::LoadShader(const char* vertex, const char* fragment)
 {
 	const char* files[] = { vertex, fragment };
 	GLuint shaders[2] = {};
@@ -139,7 +147,7 @@ GLuint Renderer::LoadPostShader(const char* vertex, const char* fragment)
 		{
 			char log[2048] = {};
 			glGetShaderInfoLog(shaders[i], sizeof(log), nullptr, log);
-			std::cerr << files[i] << ": " << log << "\nShader disabled; direct rendering remains available.\n";
+			std::cerr << files[i] << ": " << log << "\nShader program creation failed.\n";
 			glDeleteShader(shaders[0]);
 			if (i == 1)
 			{
@@ -218,24 +226,23 @@ void Renderer::PostProcess(float damage)
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glDisable(GL_DEPTH_TEST);
 	glDisable(GL_BLEND);
-	glUseProgram(m_PostShader);
-	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, m_SceneTexture);
+	UseShader(m_PostShader);
+	m_Texture = m_SceneTexture;
 	glUniform1i(m_SceneUniform, 0);
 	glUniform2f(m_TexelUniform, 1.0f / m_WindowSizeX, 1.0f / m_WindowSizeY);
 	glUniform1f(m_DamageUniform, (std::min)(1.0f, damage / 0.3f));
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0);
-	glVertex2f(-1, -1);
-	glTexCoord2f(1, 0);
-	glVertex2f(1, -1);
-	glTexCoord2f(1, 1);
-	glVertex2f(1, 1);
-	glTexCoord2f(0, 1);
-	glVertex2f(-1, 1);
-	glEnd();
-	glUseProgram(0);
-	glBindTexture(GL_TEXTURE_2D, 0);
+	BeginMesh(Primitive::Quads);
+	Uv(0, 0);
+	Vertex(-1, -1);
+	Uv(1, 0);
+	Vertex(1, -1);
+	Uv(1, 1);
+	Vertex(1, 1);
+	Uv(0, 1);
+	Vertex(-1, 1);
+	SubmitMesh();
+	UseShader(0);
+	UseMaterial(-1);
 	glEnable(GL_BLEND);
 }
 
