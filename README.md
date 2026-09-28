@@ -28,8 +28,10 @@ motion use Shaders/Environment.vs and Environment.fs. Shader failure logs an err
 stops initialization; there is no fixed-function fallback. Project builds copy shaders beside the executable.
 
 Rendering requires an OpenGL 3.3 core context. All shaders use GLSL 330 core.
-RendererPipeline.cpp triangulates geometry into a streaming VAO/VBO, uploads
-explicit MVP matrices, and submits all passes through glDrawArrays. Lines and
+RendererPipeline.cpp triangulates changing geometry into a streaming VAO/VBO,
+orphaning its buffer once per frame and appending each draw with `glBufferSubData`,
+while terrain batches use a static VBO rebuilt only when the level changes.
+It uploads explicit MVP matrices and submits all passes through glDrawArrays. Lines and
 points expand into screen-width triangles. Windows GDI creates the ASCII font
 atlas once; HUD and world labels render as textured triangle batches per line.
 The existing scene graph retains visibility culling, clipping and pass order.
@@ -38,6 +40,37 @@ The HUD shows a 0.5-second average FPS and the previous completed frame's actual
 glDrawArrays count, split into geometry (including post-processing) and text.
 The total includes the statistics HUD itself. Text now counts per submitted line,
 not per character. These are application draw calls, not GPU driver batch counts.
+
+## Performance profile log
+
+The console prints one JSON object per line about once per second. Standard output
+contains only profile JSON; startup diagnostics and errors use standard error.
+Run from `SimpleGame/` and redirect output to retain a session, for example:
+
+```powershell
+..\x64\Release\SimpleGame.exe > profile.jsonl
+```
+
+Each line has `schema: "simplegame.profile.v1"`, `window_index`, `uptime_s`,
+`window_s`, `frames`, `fps`,
+`cpu_ms`, `gpu_ms`, `gauges`, and `counters`. Timing entries contain `avg`, `p95`,
+`max`, and `samples`; all times are milliseconds. CPU draw sections include scene
+building, collection, world submission, post submission, overlay, cleanup and
+other work. GPU timers report world, post and overlay execution after asynchronous
+queries complete, so their sample counts can lag the frame count. `frame.interval`
+includes event-loop pacing, and `frame.swap`
+can include presentation waiting. Counters report totals in that window, while
+gauges report sampled values such as draw calls and visible scene entries.
+`profile.write` reports the previous window's JSON serialization and console cost.
+`render.mesh_build`, `render.stream_submit`, `render.text_build`, and `render.hud`
+are nested measurements, so they should not be added to the top-level draw sections.
+The first window can include startup work; use later windows for steady-state FPS.
+
+To profile another section, include `ProfileLog.h` and place
+`ProfileLog::Scope scope("subsystem.operation");` at its start. Use
+`ProfileLog::Get().Count("subsystem.event", amount)` for event totals and
+`Gauge` for sampled sizes. Keep metric names stable so JSONL sessions can be
+compared by scripts or AI tools.
 
 Manual verification (builds and screen checks are performed by the user):
 

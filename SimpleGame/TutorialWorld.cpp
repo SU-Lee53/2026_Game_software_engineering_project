@@ -94,4 +94,5 @@ void TutorialGame::BuildWorld()
 	{
 		m_Obstacles.push_back({ Vec2(84.0f + i * 19, 199), Vec2(3, 1), 1.4f, 6, "" });
 	}
+	RebuildObstacleIndex();
 }

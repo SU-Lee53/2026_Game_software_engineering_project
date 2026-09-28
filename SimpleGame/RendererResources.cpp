@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include "Renderer.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -15,6 +16,8 @@ Renderer::Renderer(int windowSizeX, int windowSizeY)
 	CreateMaterials();
 	m_EnvironmentShader = LoadShader("Environment.vs", "Environment.fs");
 	m_EnvironmentMvpUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Mvp") : -1;
+	m_EnvironmentTimeUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Time") : -1;
+	m_EnvironmentFireUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Fire") : -1;
 	m_PostShader = LoadShader("PostProcess.vs", "PostProcess.fs");
 	if (m_PostShader)
 	{
@@ -23,6 +26,7 @@ Renderer::Renderer(int windowSizeX, int windowSizeY)
 		m_DamageUniform = glGetUniformLocation(m_PostShader, "u_Damage");
 	}
 	Resize(windowSizeX, windowSizeY);
+	glGenQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
 }
 
 Renderer::~Renderer()
@@ -32,6 +36,9 @@ Renderer::~Renderer()
 	{
 		glDeleteBuffers(1, &m_VertexBuffer);
 		glDeleteVertexArrays(1, &m_VertexArray);
+		glDeleteBuffers(1, &m_StaticVertexBuffer);
+		glDeleteVertexArrays(1, &m_StaticVertexArray);
+		glDeleteQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
 		glDeleteTextures(1, &m_FontTexture);
 		glDeleteProgram(m_SurfaceShader);
 		glDeleteProgram(m_EnvironmentShader);
@@ -47,7 +54,51 @@ Renderer::~Renderer()
 bool Renderer::IsInitialized() const
 {
 	return m_Materials[0] != 0 && m_VertexArray != 0 && m_VertexBuffer != 0
+		&& m_StaticVertexArray != 0 && m_StaticVertexBuffer != 0
 		&& m_SurfaceShader != 0 && m_EnvironmentShader != 0 && m_PostShader != 0 && m_FontTexture != 0;
+}
+
+void Renderer::PollGpuTimers()
+{
+	ProfileLog::Scope profile("gpu.query_poll");
+	const char* names[GpuSectionCount] = { "render.world", "render.post", "render.overlay" };
+	for (int section = 0; section < GpuSectionCount; ++section)
+	{
+		for (int slot = 0; slot < GpuQuerySlots; ++slot)
+		{
+			if (!m_GpuPending[section][slot])
+			{
+				continue;
+			}
+			GLint available = GL_FALSE;
+			glGetQueryObjectiv(m_GpuQueries[section][slot], GL_QUERY_RESULT_AVAILABLE, &available);
+			if (available)
+			{
+				GLuint64 nanoseconds = 0;
+				glGetQueryObjectui64v(m_GpuQueries[section][slot], GL_QUERY_RESULT, &nanoseconds);
+				ProfileLog::Get().Gpu(names[section], static_cast<double>(nanoseconds) / 1000000.0);
+				m_GpuPending[section][slot] = false;
+			}
+		}
+	}
+}
+
+bool Renderer::BeginGpuTimer(GpuSection section)
+{
+	int slot = m_GpuFrame % GpuQuerySlots;
+	if (!m_GpuQueries[section][slot] || m_GpuPending[section][slot])
+	{
+		ProfileLog::Get().Count("gpu.query_skipped");
+		return false;
+	}
+	glBeginQuery(GL_TIME_ELAPSED, m_GpuQueries[section][slot]);
+	return true;
+}
+
+void Renderer::EndGpuTimer(GpuSection section)
+{
+	glEndQuery(GL_TIME_ELAPSED);
+	m_GpuPending[section][m_GpuFrame % GpuQuerySlots] = true;
 }
 
 void Renderer::CreateMaterials()
@@ -190,6 +241,7 @@ void Renderer::Resize(int width, int height)
 	m_WindowSizeX = (std::max)(width, 1);
 	m_WindowSizeY = (std::max)(height, 1);
 	m_Scale = (std::max)(4.0f, m_WindowSizeY / 82.0f);
+	m_BuiltGame = nullptr;
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
 	ReleaseTarget();
 	if (!m_PostShader)
@@ -219,6 +271,7 @@ void Renderer::Resize(int width, int height)
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glBindTexture(GL_TEXTURE_2D, 0);
 	glBindRenderbuffer(GL_RENDERBUFFER, 0);
+	m_BoundTexture = 0;
 }
 
 void Renderer::PostProcess(float damage)
@@ -282,7 +335,7 @@ void Renderer::LoadModels()
 	}
 	if (valid)
 	{
-		std::cout << "Primitive models loaded from cache.\n";
+		std::cerr << "Primitive models loaded from cache.\n";
 		return;
 	}
 	input.close();

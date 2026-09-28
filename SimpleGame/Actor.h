@@ -57,6 +57,8 @@ public:
 	// Local XY rectangle; projected to an axis-aligned screen scissor.
 	bool m_ClipChildren = false;
 	SceneRect m_Clip;
+	// The bounds must contain descendants when early subtree culling is enabled.
+	bool m_CullChildren = false;
 	ScenePass m_Pass = ScenePass::Opaque;
 	std::function<void()> m_Draw;
 

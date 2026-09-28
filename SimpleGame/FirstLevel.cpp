@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "TutorialGame.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -28,6 +29,7 @@ void TutorialGame::StartLevel()
 	m_Residents.clear();
 	m_Enemies.clear();
 	m_Obstacles.clear();
+	m_ObstacleIndexReady = false;
 	m_Player = Character();
 	m_Player.m_Position = Vec2(16, 16);
 	m_Player.m_Home = m_Player.m_Position;
@@ -100,6 +102,8 @@ void TutorialGame::StartLevel()
 	{
 		m_Obstacles.push_back({ Vec2(24.0f + i * 24, 268), Vec2(1.2f, 1.2f), 7.0f + i % 4, 3, "" });
 	}
+	RebuildObstacleIndex();
+	++m_WorldVersion;
 	m_Loot.push_back({ Vec2(20, 16), LootKind::Crystal });
 	m_Loot.push_back({ Vec2(16, 21), LootKind::Medicine });
 	SpawnWave();
@@ -172,6 +176,7 @@ void TutorialGame::CollectLoot()
 
 void TutorialGame::UpdateLevel(float dt)
 {
+	ProfileLog::Scope profile("game.enemy_ai");
 	int alive = 0;
 	for (Character& enemy : m_Enemies)
 	{

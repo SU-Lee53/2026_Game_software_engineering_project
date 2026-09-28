@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <sstream>
 #include <iomanip>
@@ -38,6 +39,7 @@ void Renderer::Panel(float x, float y, float width, float height)
 
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
+	ProfileLog::Scope profile("render.hud");
 	Panel(12, 12, float(m_WindowSizeX - 24), 130);
 	Text(26, 34, game.m_FirstLevel ? "SINHANG / LEVEL 1 - HUNTING GROUNDS" : "SINHANG OUTSKIRTS / THE RESERVOIR BAG", 0.95f, 0.72f, 0.36f);
 	Text(26, 58, game.Objective());

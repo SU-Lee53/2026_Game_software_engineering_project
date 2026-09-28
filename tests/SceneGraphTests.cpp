@@ -108,6 +108,21 @@ namespace
 		Require(scene.Collect(view).size() == 1);
 	}
 
+	void SceneGraphSkipsOffscreenGroupsBeforePreparingChildren()
+	{
+		SceneGraph scene;
+		Actor group;
+		group.m_CullChildren = true;
+		group.m_Bounds = SceneRect(200, 200, 220, 220);
+		Actor& stored = scene.Root().AddChild(group);
+		stored.AddChild(Drawable(Vec2(10, 10)));
+		Require(scene.Collect(ScreenView()).empty());
+		Require(scene.EarlyCulledCount() == 1);
+		Require(scene.PreparedCount() == 1);
+		stored.m_Bounds = SceneRect(0, 0, 30, 30);
+		Require(scene.Collect(ScreenView()).size() == 1);
+	}
+
 	void ActorCopiesAndRemovesOwnedChildren()
 	{
 		Actor original;
@@ -132,6 +147,7 @@ int main()
 	SceneGraphIncludesChildrenOutsideParentBounds();
 	SceneGraphSortsTransparentActorsAcrossBranches();
 	SceneGraphUsesHeightWhenCulling();
+	SceneGraphSkipsOffscreenGroupsBeforePreparingChildren();
 	ActorCopiesAndRemovesOwnedChildren();
-	std::cout << "6 scene graph behavior checks passed.\n";
+	std::cout << "7 scene graph behavior checks passed.\n";
 }

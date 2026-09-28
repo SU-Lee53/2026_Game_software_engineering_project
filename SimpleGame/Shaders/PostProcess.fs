@@ -20,11 +20,11 @@ void main()
 	vec3 west = texture(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
 	float edge = length(north - south) + length(east - west);
 	vec3 color = mix(center, (center * 4.0 + north + south + east + west) / 8.0, smoothstep(0.2, 0.9, edge) * 0.7);
-	vec3 bloom = Bright(v_UV) * 0.2;
-	for (int i = 1; i <= 3; ++i)
+	vec3 bloom = max(center - vec3(0.68), vec3(0.0)) * 0.2;
+	for (int i = 1; i <= 2; ++i)
 	{
 		vec2 offset = u_Texel * float(i) * 2.5;
-		bloom += (Bright(v_UV + offset) + Bright(v_UV - offset) + Bright(v_UV + vec2(offset.x, -offset.y)) + Bright(v_UV + vec2(-offset.x, offset.y))) * 0.066;
+		bloom += (Bright(v_UV + offset) + Bright(v_UV - offset) + Bright(v_UV + vec2(offset.x, -offset.y)) + Bright(v_UV + vec2(-offset.x, offset.y))) * 0.099;
 	}
 	color += bloom * 0.65;
 	color = pow(max(color, vec3(0.0)), vec3(0.91));

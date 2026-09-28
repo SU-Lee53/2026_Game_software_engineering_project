@@ -1,7 +1,9 @@
 ﻿#include "stdafx.h"
 #include "TutorialGame.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace
 {
@@ -18,6 +20,41 @@ namespace
 		float length = Length(v);
 		return length > 0.001f ? Vec2(v.x / length, v.y / length) : Vec2(0, -1);
 	}
+	bool SegmentHitsObstacle(Vec2 start, Vec2 delta, const Obstacle& obstacle)
+	{
+		float nearTime = 0;
+		float farTime = 1;
+		const float minimum[2] = {
+			obstacle.m_Position.x - obstacle.m_Size.x * 0.5f,
+			obstacle.m_Position.y - obstacle.m_Size.y * 0.5f
+		};
+		const float maximum[2] = {
+			obstacle.m_Position.x + obstacle.m_Size.x * 0.5f,
+			obstacle.m_Position.y + obstacle.m_Size.y * 0.5f
+		};
+		const float origin[2] = { start.x, start.y };
+		const float direction[2] = { delta.x, delta.y };
+		for (int axis = 0; axis < 2; ++axis)
+		{
+			if (std::abs(direction[axis]) < 0.000001f)
+			{
+				if (origin[axis] < minimum[axis] || origin[axis] > maximum[axis])
+				{
+					return false;
+				}
+				continue;
+			}
+			float first = (minimum[axis] - origin[axis]) / direction[axis];
+			float second = (maximum[axis] - origin[axis]) / direction[axis];
+			nearTime = (std::max)(nearTime, (std::min)(first, second));
+			farTime = (std::min)(farTime, (std::max)(first, second));
+			if (nearTime > farTime)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
 }
 
 TutorialGame::TutorialGame()
@@ -27,6 +64,7 @@ TutorialGame::TutorialGame()
 
 void TutorialGame::Reset()
 {
+	m_ObstacleIndexReady = false;
 	m_WorldRoot = Actor();
 	m_WorldRoot.m_Name = "World";
 	m_TerrainActor = Actor();
@@ -49,6 +87,7 @@ void TutorialGame::Reset()
 	m_FirstLevel = false;
 	m_Loot.clear();
 	BuildWorld();
+	++m_WorldVersion;
 	m_Effects.clear();
 	m_HitMarker = 0;
 	m_Quest = m_Medicine = m_Camera = m_Weapon = m_Ammo = m_Reserve = 0;
@@ -63,39 +102,201 @@ void TutorialGame::Reset()
 	m_Message = "WASD: move. Follow the gold marker to the garage.";
 }
 
+void TutorialGame::RebuildObstacleIndex()
+{
+	ProfileLog::Scope profile("collision.index_build");
+	for (auto& cell : m_ObstacleGrid)
+	{
+		cell.clear();
+	}
+	for (size_t i = 0; i < m_Obstacles.size(); ++i)
+	{
+		const Obstacle& obstacle = m_Obstacles[i];
+		int left = (std::max)(0, (std::min)(ObstacleGridWidth - 1,
+			static_cast<int>(std::floor((obstacle.m_Position.x - obstacle.m_Size.x * 0.5f) / ObstacleCellSize))));
+		int right = (std::max)(0, (std::min)(ObstacleGridWidth - 1,
+			static_cast<int>(std::floor((obstacle.m_Position.x + obstacle.m_Size.x * 0.5f) / ObstacleCellSize))));
+		int bottom = (std::max)(0, (std::min)(ObstacleGridHeight - 1,
+			static_cast<int>(std::floor((obstacle.m_Position.y - obstacle.m_Size.y * 0.5f) / ObstacleCellSize))));
+		int top = (std::max)(0, (std::min)(ObstacleGridHeight - 1,
+			static_cast<int>(std::floor((obstacle.m_Position.y + obstacle.m_Size.y * 0.5f) / ObstacleCellSize))));
+		for (int y = bottom; y <= top; ++y)
+		{
+			for (int x = left; x <= right; ++x)
+			{
+				m_ObstacleGrid[y * ObstacleGridWidth + x].push_back(static_cast<unsigned int>(i));
+			}
+		}
+	}
+	m_QueryStamps.assign(m_Obstacles.size(), 0);
+	m_QuerySerial = 0;
+	m_ObstacleIndexReady = true;
+	ProfileLog::Get().Gauge("collision.indexed_obstacles", static_cast<double>(m_Obstacles.size()));
+}
+
 bool TutorialGame::IsBlocked(Vec2 point, float radius) const
 {
+	ProfileLog::Scope profile("collision.point_query");
+	ProfileLog::Get().Count("collision.point_queries");
 	if (point.x < 3 + radius || point.x > WorldWidth - 3 - radius || point.y < 3 + radius || point.y > WorldHeight - 3 - radius)
 	{
 		return true;
 	}
-	for (const Obstacle& obstacle : m_Obstacles)
+	unsigned int checks = 0;
+	auto overlaps = [&](const Obstacle& obstacle)
 	{
-		if (std::abs(point.x - obstacle.m_Position.x) < obstacle.m_Size.x * 0.5f + radius &&
-			std::abs(point.y - obstacle.m_Position.y) < obstacle.m_Size.y * 0.5f + radius)
+		++checks;
+		return std::abs(point.x - obstacle.m_Position.x) < obstacle.m_Size.x * 0.5f + radius &&
+			std::abs(point.y - obstacle.m_Position.y) < obstacle.m_Size.y * 0.5f + radius;
+	};
+	if (m_ObstacleIndexReady)
+	{
+		int left = (std::max)(0, (std::min)(ObstacleGridWidth - 1, int((point.x - radius) / ObstacleCellSize)));
+		int right = (std::max)(0, (std::min)(ObstacleGridWidth - 1, int((point.x + radius) / ObstacleCellSize)));
+		int bottom = (std::max)(0, (std::min)(ObstacleGridHeight - 1, int((point.y - radius) / ObstacleCellSize)));
+		int top = (std::max)(0, (std::min)(ObstacleGridHeight - 1, int((point.y + radius) / ObstacleCellSize)));
+		for (int y = bottom; y <= top; ++y)
 		{
-			return true;
+			for (int x = left; x <= right; ++x)
+			{
+				for (unsigned int index : m_ObstacleGrid[y * ObstacleGridWidth + x])
+				{
+					if (overlaps(m_Obstacles[index]))
+					{
+						ProfileLog::Get().Count("collision.point_candidates", checks);
+						return true;
+					}
+				}
+			}
 		}
 	}
+	else
+	{
+		for (const Obstacle& obstacle : m_Obstacles)
+		{
+			if (overlaps(obstacle))
+			{
+				ProfileLog::Get().Count("collision.point_candidates", checks);
+				return true;
+			}
+		}
+	}
+	ProfileLog::Get().Count("collision.point_candidates", checks);
 	return false;
 }
 
 bool TutorialGame::ClearSight(Vec2 start, Vec2 end) const
 {
+	ProfileLog::Scope profile("collision.line_of_sight");
+	ProfileLog::Get().Count("collision.sight_queries");
 	Vec2 delta = Difference(end, start);
-	int steps = static_cast<int>(Length(delta) * 3) + 1;
-	for (int i = 1; i < steps; ++i)
+	if (start.x < 3 || start.x > WorldWidth - 3 || start.y < 3 || start.y > WorldHeight - 3 ||
+		end.x < 3 || end.x > WorldWidth - 3 || end.y < 3 || end.y > WorldHeight - 3)
 	{
-		if (IsBlocked(Vec2(start.x + delta.x * i / steps, start.y + delta.y * i / steps), 0))
+		return false;
+	}
+	unsigned int checks = 0;
+	unsigned int cells = 0;
+	auto hits = [&](unsigned int index)
+	{
+		++checks;
+		return SegmentHitsObstacle(start, delta, m_Obstacles[index]);
+	};
+	if (!m_ObstacleIndexReady)
+	{
+		for (size_t index = 0; index < m_Obstacles.size(); ++index)
+		{
+			if (hits(static_cast<unsigned int>(index)))
+			{
+				ProfileLog::Get().Count("collision.sight_candidates", checks);
+				return false;
+			}
+		}
+		ProfileLog::Get().Count("collision.sight_candidates", checks);
+		return true;
+	}
+	if (++m_QuerySerial == 0)
+	{
+		std::fill(m_QueryStamps.begin(), m_QueryStamps.end(), 0);
+		m_QuerySerial = 1;
+	}
+	auto visit = [&](int x, int y)
+	{
+		if (x < 0 || x >= ObstacleGridWidth || y < 0 || y >= ObstacleGridHeight)
 		{
 			return false;
 		}
+		++cells;
+		for (unsigned int index : m_ObstacleGrid[y * ObstacleGridWidth + x])
+		{
+			if (m_QueryStamps[index] == m_QuerySerial)
+			{
+				continue;
+			}
+			m_QueryStamps[index] = m_QuerySerial;
+			if (hits(index))
+			{
+				return true;
+			}
+		}
+		return false;
+	};
+	int x = int(start.x / ObstacleCellSize);
+	int y = int(start.y / ObstacleCellSize);
+	int endX = int(end.x / ObstacleCellSize);
+	int endY = int(end.y / ObstacleCellSize);
+	int stepX = delta.x > 0 ? 1 : delta.x < 0 ? -1 : 0;
+	int stepY = delta.y > 0 ? 1 : delta.y < 0 ? -1 : 0;
+	float infinity = (std::numeric_limits<float>::infinity)();
+	float nextX = stepX > 0 ? float((x + 1) * ObstacleCellSize) : float(x * ObstacleCellSize);
+	float nextY = stepY > 0 ? float((y + 1) * ObstacleCellSize) : float(y * ObstacleCellSize);
+	float crossX = stepX ? (nextX - start.x) / delta.x : infinity;
+	float crossY = stepY ? (nextY - start.y) / delta.y : infinity;
+	float advanceX = stepX ? ObstacleCellSize / std::abs(delta.x) : infinity;
+	float advanceY = stepY ? ObstacleCellSize / std::abs(delta.y) : infinity;
+	bool blocked = false;
+	for (;;)
+	{
+		if (visit(x, y))
+		{
+			blocked = true;
+			break;
+		}
+		if (x == endX && y == endY)
+		{
+			break;
+		}
+		if (crossX < crossY)
+		{
+			x += stepX;
+			crossX += advanceX;
+		}
+		else if (crossY < crossX)
+		{
+			y += stepY;
+			crossY += advanceY;
+		}
+		else
+		{
+			blocked = visit(x + stepX, y) || visit(x, y + stepY);
+			if (blocked)
+			{
+				break;
+			}
+			x += stepX;
+			y += stepY;
+			crossX += advanceX;
+			crossY += advanceY;
+		}
 	}
-	return true;
+	ProfileLog::Get().Count("collision.sight_cells", cells);
+	ProfileLog::Get().Count("collision.sight_candidates", checks);
+	return !blocked;
 }
 
 void TutorialGame::Move(Character& actor, Vec2 delta)
 {
+	ProfileLog::Scope profile("game.move");
 	Vec2 previous = actor.m_Position;
 	Vec2 next(actor.m_Position.x + delta.x, actor.m_Position.y);
 	if (!IsBlocked(next))
@@ -132,6 +333,7 @@ void TutorialGame::Reward(int xp)
 
 int TutorialGame::NearestResident() const
 {
+	ProfileLog::Scope profile("game.nearest_resident");
 	int nearest = -1;
 	float distance = 5;
 	for (int i = 0; i < static_cast<int>(m_Residents.size()); ++i)
@@ -247,6 +449,7 @@ void TutorialGame::Interact()
 
 void TutorialGame::Attack(bool nonlethal)
 {
+	ProfileLog::Scope profile("game.attack");
 	if (m_Player.m_Cooldown > 0 || m_Reload > 0)
 	{
 		return;
@@ -576,6 +779,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 		UpdateLevel(dt);
 		return;
 	}
+	ProfileLog::Scope tutorialAi("game.tutorial_ai");
 	if (!m_Camera && m_Quest > 0 && Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 13 && ClearSight(m_CameraActor.m_Position, m_Player.m_Position))
 	{
 		if (!m_Checkpoint)

@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "Actor.h"
+#include <array>
 #include <vector>
 
 struct SceneView
@@ -29,7 +30,9 @@ public:
 	void Clear();
 	const std::vector<SceneEntry>& Collect(const SceneView& view);
 	size_t VisitedCount() const;
+	size_t PreparedCount() const;
 	size_t CulledCount() const;
+	size_t EarlyCulledCount() const;
 
 private:
 	struct PreparedNode
@@ -45,6 +48,9 @@ private:
 	SceneView m_View;
 	std::vector<PreparedNode> m_Prepared;
 	std::vector<SceneEntry> m_Entries;
+	static const size_t PassCount = static_cast<size_t>(ScenePass::Overlay) + 1;
+	std::array<std::vector<SceneEntry>, PassCount> m_Passes;
 	size_t m_Visited = 0;
 	size_t m_Culled = 0;
+	size_t m_EarlyCulled = 0;
 };

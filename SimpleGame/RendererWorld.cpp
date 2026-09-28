@@ -114,8 +114,8 @@ void Renderer::Reservoir(const Obstacle& lake, float time)
 	UseShader(m_EnvironmentShader);
 	if (m_EnvironmentShader)
 	{
-		glUniform1f(glGetUniformLocation(m_EnvironmentShader, "u_Time"), time);
-		glUniform1i(glGetUniformLocation(m_EnvironmentShader, "u_Fire"), 0);
+		glUniform1f(m_EnvironmentTimeUniform, time);
+		glUniform1i(m_EnvironmentFireUniform, 0);
 	}
 	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x, lake.m_Size.y, 0.1f, 0.28f, 0.36f, 1, 0.16f);
 	UseShader(0);
@@ -128,8 +128,8 @@ void Renderer::Campfire(Vec2 position, float time)
 	UseShader(m_EnvironmentShader);
 	if (m_EnvironmentShader)
 	{
-		glUniform1f(glGetUniformLocation(m_EnvironmentShader, "u_Time"), time);
-		glUniform1i(glGetUniformLocation(m_EnvironmentShader, "u_Fire"), 1);
+		glUniform1f(m_EnvironmentTimeUniform, time);
+		glUniform1i(m_EnvironmentFireUniform, 1);
 	}
 	Tint(1, 0.5f, 0.1f, 0.7f);
 	BeginMesh(Primitive::Quads);

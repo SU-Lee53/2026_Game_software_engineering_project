@@ -2,6 +2,8 @@
 
 #include <string>
 #include <vector>
+#include <array>
+#include <cstdint>
 #include "Actor.h"
 
 struct Obstacle : Actor
@@ -76,6 +78,7 @@ public:
 	int DamageBonus() const;
 	bool m_FirstLevel = false;
 	unsigned int m_MapSeed = 0;
+	unsigned int m_WorldVersion = 0;
 	int m_Wave = 1;
 	int m_SpentPoints = 0;
 	float m_WaveDelay = 0;
@@ -139,6 +142,7 @@ private:
 	void CollectLoot();
 	void SpawnWave();
 	void BuildWorld();
+	void RebuildObstacleIndex();
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
 	void Move(Character& actor, Vec2 delta);
 	void Interact();
@@ -148,6 +152,13 @@ private:
 	void Respawn();
 	int NearestResident() const;
 	GameInput m_Input;
+	static const int ObstacleGridWidth = 10;
+	static const int ObstacleGridHeight = 8;
+	static const int ObstacleCellSize = 40;
+	std::array<std::vector<unsigned int>, ObstacleGridWidth * ObstacleGridHeight> m_ObstacleGrid;
+	mutable std::vector<std::uint32_t> m_QueryStamps;
+	mutable std::uint32_t m_QuerySerial = 0;
+	bool m_ObstacleIndexReady = false;
 	Vec2 m_SavedPosition;
 	std::vector<Character> m_SavedEnemies;
 	std::vector<Character> m_SavedResidents;

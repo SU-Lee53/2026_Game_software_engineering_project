@@ -62,7 +62,8 @@ bool Actor::RemoveChild(const Actor& child)
 Actor::Actor(const Actor& other)
 	: m_Position(other.m_Position), m_Elevation(other.m_Elevation), m_Name(other.m_Name),
 	m_Visible(other.m_Visible), m_Bounds(other.m_Bounds), m_MinHeight(other.m_MinHeight),
-	m_MaxHeight(other.m_MaxHeight), m_ClipChildren(other.m_ClipChildren), m_Clip(other.m_Clip),
+	m_MaxHeight(other.m_MaxHeight), m_ClipChildren(other.m_ClipChildren),
+	m_Clip(other.m_Clip), m_CullChildren(other.m_CullChildren),
 	m_Pass(other.m_Pass), m_Draw(other.m_Draw)
 {
 	for (const auto& child : other.m_Children)

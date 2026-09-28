@@ -2,7 +2,7 @@
 
 These tests do not create a window or use OpenGL. They cover inherited position,
 visibility, nested clipping, children outside parent bounds, transparent ordering,
-height-aware culling, and independent hierarchy copies/removal.
+height-aware culling, early group culling, and independent hierarchy copies/removal.
 
 Run manually in a Visual Studio 2022 Developer PowerShell from the repository root:
 

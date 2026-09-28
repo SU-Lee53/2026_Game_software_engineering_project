@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
 
@@ -73,6 +74,7 @@ void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, f
 
 void Renderer::Shadow(float x, float y, float width, float depth, float height)
 {
+	ProfileLog::Get().Count("render.shadow_objects");
 	UseMaterial(-1);
 	glDepthMask(GL_FALSE);
 	// Layered projected silhouettes give the overcast sun a soft penumbra.
@@ -101,6 +103,7 @@ void Renderer::Shadow(float x, float y, float width, float depth, float height)
 
 void Renderer::Building(const Obstacle& obstacle, float alpha)
 {
+	ProfileLog::Get().Count("render.building_objects");
 	float x = obstacle.m_Position.x;
 	float y = obstacle.m_Position.y;
 	float width = obstacle.m_Size.x;
@@ -150,6 +153,7 @@ void Renderer::Building(const Obstacle& obstacle, float alpha)
 
 void Renderer::Prop(const Obstacle& obstacle, float alpha)
 {
+	ProfileLog::Get().Count("render.prop_objects");
 	float x = obstacle.m_Position.x;
 	float y = obstacle.m_Position.y;
 	float height = obstacle.m_Height;
@@ -245,6 +249,7 @@ void Renderer::Prop(const Obstacle& obstacle, float alpha)
 
 void Renderer::Person(const Character& actor, float r, float g, float b, int weapon)
 {
+	ProfileLog::Get().Count("render.character_objects");
 	UseMaterial(-1);
 	if (actor.m_HitFlash > 0)
 	{
@@ -317,6 +322,8 @@ bool Renderer::OccludesPlayer(const Obstacle& obstacle, Vec2 player) const
 void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouseY)
 {
 	auto now = std::chrono::steady_clock::now();
+	PollGpuTimers();
+	m_FrameTimings = FrameTimings();
 	if (!m_HasFrame)
 	{
 		m_FpsStart = now;
@@ -335,6 +342,8 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	}
 	m_DrawCalls = 0;
 	m_TextDrawCalls = 0;
+	m_StreamUsedBytes = 0;
+	glActiveTexture(GL_TEXTURE0);
 	glBindFramebuffer(GL_FRAMEBUFFER, m_PostReady ? m_Framebuffer : 0);
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
 	glClearColor(0.19f, 0.24f, 0.27f, 1);
@@ -349,7 +358,9 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	Rotate(-57.5f, 1, 0, 0);
 	Rotate(45, 0, 0, 1);
 	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
+	auto sectionStart = std::chrono::steady_clock::now();
 	BuildScene(game);
+	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SceneView view;
 	view.m_Center = game.m_Player.m_Position;
 	view.m_Scale = m_Scale;
@@ -360,8 +371,16 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	UseMaterial(-1);
 	if (m_PostReady)
 	{
+		sectionStart = std::chrono::steady_clock::now();
+		bool gpuTiming = BeginGpuTimer(GpuPost);
 		PostProcess(game.m_Player.m_HitFlash);
+		if (gpuTiming)
+		{
+			EndGpuTimer(GpuPost);
+		}
+		m_FrameTimings.postProcessMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	}
+	sectionStart = std::chrono::steady_clock::now();
 	glDisable(GL_DEPTH_TEST);
 	SetProjection(0, m_WindowSizeX, m_WindowSizeY, 0, -1, 1);
 	ResetTransform();
@@ -382,12 +401,22 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 		});
 	view.m_ScreenSpace = true;
 	RenderScene(m_Overlay, view);
+	m_FrameTimings.overlayMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	// Snapshot after all passes, including the HUD and crosshair. Display this
 	// completed frame next time so the statistics also include their own text.
 	m_LastDrawCalls = m_DrawCalls;
 	m_LastTextDrawCalls = m_TextDrawCalls;
 	m_HasFrame = true;
-	// Frame callbacks borrow the game only for this synchronous draw.
-	m_Scene.Clear();
+	// Dynamic callbacks borrow the game only for this synchronous draw.
+	sectionStart = std::chrono::steady_clock::now();
+	for (Actor* cell : m_DynamicCells)
+	{
+		if (cell)
+		{
+			cell->ClearChildren();
+		}
+	}
 	m_Overlay.Clear();
+	m_FrameTimings.cleanupMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+	++m_GpuFrame;
 }

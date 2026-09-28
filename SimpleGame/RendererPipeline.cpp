@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include "Renderer.h"
+#include "ProfileLog.h"
 #include <cmath>
 #include <cstddef>
 #include <iostream>
@@ -106,6 +107,16 @@ void Renderer::CreatePipeline()
 	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), reinterpret_cast<void*>(offsetof(MeshVertex, u)));
 	glEnableVertexAttribArray(2);
 	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), reinterpret_cast<void*>(offsetof(MeshVertex, r)));
+	glGenVertexArrays(1, &m_StaticVertexArray);
+	glGenBuffers(1, &m_StaticVertexBuffer);
+	glBindVertexArray(m_StaticVertexArray);
+	glBindBuffer(GL_ARRAY_BUFFER, m_StaticVertexBuffer);
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), reinterpret_cast<void*>(offsetof(MeshVertex, x)));
+	glEnableVertexAttribArray(1);
+	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), reinterpret_cast<void*>(offsetof(MeshVertex, u)));
+	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), reinterpret_cast<void*>(offsetof(MeshVertex, r)));
 	glBindVertexArray(0);
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	m_Mesh.reserve(128);
@@ -184,8 +195,37 @@ void Renderer::CreateFontAtlas()
 
 void Renderer::UseShader(GLuint program)
 {
-	m_ActiveShader = program ? program : m_SurfaceShader;
-	glUseProgram(m_ActiveShader);
+	GLuint desired = program ? program : m_SurfaceShader;
+	if (m_ActiveShader != desired)
+	{
+		m_ActiveShader = desired;
+		glUseProgram(desired);
+		ProfileLog::Get().Count("render.shader_switches");
+	}
+}
+
+void Renderer::BindCurrentTexture()
+{
+	if (m_BoundTexture != m_Texture)
+	{
+		glBindTexture(GL_TEXTURE_2D, m_Texture);
+		m_BoundTexture = m_Texture;
+		ProfileLog::Get().Count("render.texture_binds");
+	}
+}
+
+void Renderer::BindVertexStream(GLuint vertexArray, GLuint vertexBuffer)
+{
+	if (m_BoundVertexArray != vertexArray)
+	{
+		glBindVertexArray(vertexArray);
+		m_BoundVertexArray = vertexArray;
+	}
+	if (m_BoundArrayBuffer != vertexBuffer)
+	{
+		glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
+		m_BoundArrayBuffer = vertexBuffer;
+	}
 }
 
 void Renderer::BeginMesh(Primitive primitive)
@@ -222,6 +262,7 @@ void Renderer::SubmitVertices(const std::vector<MeshVertex>& vertices, const Mat
 	{
 		return;
 	}
+	auto sectionStart = std::chrono::steady_clock::now();
 	if (m_ActiveShader == m_SurfaceShader)
 	{
 		glUniformMatrix4fv(m_SurfaceMvpUniform, 1, GL_FALSE, transform.data());
@@ -233,13 +274,29 @@ void Renderer::SubmitVertices(const std::vector<MeshVertex>& vertices, const Mat
 	{
 		glUniformMatrix4fv(m_EnvironmentMvpUniform, 1, GL_FALSE, transform.data());
 	}
-	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, m_Texture);
-	glBindVertexArray(m_VertexArray);
-	glBindBuffer(GL_ARRAY_BUFFER, m_VertexBuffer);
-	// Orphan the stream storage so in-flight draws retain their own vertex data.
-	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(MeshVertex), vertices.data(), GL_STREAM_DRAW);
-	glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
+	BindCurrentTexture();
+	BindVertexStream(m_VertexArray, m_VertexBuffer);
+	// Orphan once per frame, then append meshes without replacing in-flight data.
+	size_t bytes = vertices.size() * sizeof(MeshVertex);
+	if (m_StreamUsedBytes == 0 || m_StreamUsedBytes + bytes > m_StreamCapacityBytes)
+	{
+		if (m_StreamCapacityBytes == 0)
+		{
+			m_StreamCapacityBytes = 4 * 1024 * 1024;
+		}
+		while (bytes > m_StreamCapacityBytes)
+		{
+			m_StreamCapacityBytes *= 2;
+		}
+		glBufferData(GL_ARRAY_BUFFER, m_StreamCapacityBytes, nullptr, GL_STREAM_DRAW);
+		m_StreamUsedBytes = 0;
+		ProfileLog::Get().Count("render.stream_orphans");
+	}
+	glBufferSubData(GL_ARRAY_BUFFER, m_StreamUsedBytes, bytes, vertices.data());
+	glDrawArrays(GL_TRIANGLES, static_cast<GLint>(m_StreamUsedBytes / sizeof(MeshVertex)), static_cast<GLsizei>(vertices.size()));
+	m_StreamUsedBytes += bytes;
+	ProfileLog::Get().Count("render.stream_upload_bytes", bytes);
+	ProfileLog::Get().Count("render.vertices", vertices.size());
 	if (text)
 	{
 		++m_TextDrawCalls;
@@ -248,10 +305,12 @@ void Renderer::SubmitVertices(const std::vector<MeshVertex>& vertices, const Mat
 	{
 		++m_DrawCalls;
 	}
+	m_FrameTimings.streamSubmitMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 }
 
 void Renderer::SubmitMesh()
 {
+	auto sectionStart = std::chrono::steady_clock::now();
 	m_Triangles.clear();
 	Matrix transform = Multiply(m_Projection, m_Transform);
 	auto triangle = [&](size_t a, size_t b, size_t c)
@@ -350,6 +409,7 @@ void Renderer::SubmitMesh()
 		}
 		transform = Identity();
 	}
+	m_FrameTimings.meshBuildMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SubmitVertices(m_Triangles, transform);
 }
 
@@ -359,6 +419,7 @@ void Renderer::DrawLabel(float x, float y, float z, const std::string& text)
 	{
 		return;
 	}
+	auto sectionStart = std::chrono::steady_clock::now();
 	Matrix transform = Multiply(m_Projection, m_Transform);
 	float sx = transform[0] * x + transform[4] * y + transform[8] * z + transform[12];
 	float sy = transform[1] * x + transform[5] * y + transform[9] * z + transform[13];
@@ -401,6 +462,7 @@ void Renderer::DrawLabel(float x, float y, float z, const std::string& text)
 	GLuint texture = m_Texture;
 	UseShader(m_SurfaceShader);
 	m_Texture = m_FontTexture;
+	m_FrameTimings.textBuildMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SubmitVertices(m_Triangles, Identity(), true);
 	m_Texture = texture;
 	UseShader(shader);

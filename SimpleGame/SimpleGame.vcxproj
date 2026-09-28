@@ -157,6 +157,7 @@
   <ItemGroup>
     <ClInclude Include="Actor.h" />
     <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="ProfileLog.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="TutorialGame.h" />
     <ClInclude Include="stdafx.h" />

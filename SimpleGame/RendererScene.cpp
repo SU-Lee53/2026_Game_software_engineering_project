@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
 
@@ -39,84 +40,223 @@ Actor& Renderer::AddPart(Actor& parent, const Actor& source, SceneRect bounds, f
 
 void Renderer::QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha, float z)
 {
-	Actor actor;
-	actor.m_Name = "Ground";
-	actor.m_Position = Vec2(x, y);
-	AddDrawable(*m_TerrainRoot, actor, SceneRect(-width / 2, -depth / 2, width / 2, depth / 2), z,
-		ScenePass::Terrain, [=]()
+	int cell = width > 40 || depth > 40 ? CellColumns * CellRows :
+		(std::max)(0, (std::min)(CellRows - 1, int(y / 40))) * CellColumns +
+		(std::max)(0, (std::min)(CellColumns - 1, int(x / 40)));
+	int layer = static_cast<int>(std::round(z * 1000));
+	auto entry = m_TerrainBatchLookup.emplace(std::make_tuple(layer, cell, material), m_TerrainBatches.size());
+	if (entry.second)
 	{
-		UseMaterial(material);
-		Ground(x, y, width, depth, r, g, b, alpha, z);
-	});
+		m_TerrainBatches.emplace_back();
+	}
+	size_t index = entry.first->second;
+	TerrainBatch& batch = m_TerrainBatches[index];
+	batch.m_Material = material;
+	float left = x - width * 0.5f;
+	float right = x + width * 0.5f;
+	float front = y - depth * 0.5f;
+	float back = y + depth * 0.5f;
+	batch.m_Bounds.Include(SceneRect(left, front, right, back));
+	MeshVertex a = { left, front, z, left / 6, front / 6, r, g, b, alpha };
+	MeshVertex bVertex = { right, front, z, right / 6, front / 6, r, g, b, alpha };
+	MeshVertex c = { right, back, z, right / 6, back / 6, r, g, b, alpha };
+	MeshVertex d = { left, back, z, left / 6, back / 6, r, g, b, alpha };
+	batch.m_Vertices.insert(batch.m_Vertices.end(), { a, bVertex, c, a, c, d });
+}
+
+void Renderer::UploadTerrainBatches()
+{
+	ProfileLog::Scope profile("render.terrain_upload");
+	std::vector<MeshVertex> vertices;
+	for (const auto& entry : m_TerrainBatchLookup)
+	{
+		size_t index = entry.second;
+		TerrainBatch& batch = m_TerrainBatches[index];
+		if (batch.m_Vertices.empty())
+		{
+			continue;
+		}
+		batch.m_First = static_cast<GLint>(vertices.size());
+		batch.m_Count = static_cast<GLsizei>(batch.m_Vertices.size());
+		vertices.insert(vertices.end(), batch.m_Vertices.begin(), batch.m_Vertices.end());
+		std::vector<MeshVertex>().swap(batch.m_Vertices);
+		Actor actor;
+		actor.m_Name = "Terrain batch";
+		actor.m_Bounds = batch.m_Bounds;
+		actor.m_MinHeight = -4;
+		actor.m_MaxHeight = 1;
+		actor.m_Pass = ScenePass::Terrain;
+		actor.m_Draw = [this, index]() { SubmitTerrainBatch(m_TerrainBatches[index]); };
+		m_TerrainRoot->AddChild(std::move(actor));
+		ProfileLog::Get().Count("render.terrain_batches");
+	}
+	BindVertexStream(m_StaticVertexArray, m_StaticVertexBuffer);
+	glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(MeshVertex), vertices.data(), GL_STATIC_DRAW);
+	ProfileLog::Get().Count("render.static_upload_bytes", vertices.size() * sizeof(MeshVertex));
+	for (const TerrainEllipse& ellipse : m_TerrainEllipses)
+	{
+		Actor actor;
+		actor.m_Name = "Ground decoration";
+		actor.m_Position = Vec2(ellipse.x, ellipse.y);
+		AddDrawable(*m_TerrainRoot, actor, SceneRect(-ellipse.rx, -ellipse.ry, ellipse.rx, ellipse.ry), ellipse.z,
+			ScenePass::Terrain, [this, ellipse]()
+		{
+			Ellipse(ellipse.x, ellipse.y, ellipse.z, ellipse.rx, ellipse.ry,
+				ellipse.r, ellipse.g, ellipse.b, ellipse.alpha);
+		});
+	}
+	m_TerrainEllipses.clear();
+}
+
+void Renderer::SubmitTerrainBatch(const TerrainBatch& batch)
+{
+	ProfileLog::Get().Count("render.static_batch_draws");
+	UseShader(m_SurfaceShader);
+	UseMaterial(batch.m_Material);
+	Matrix transform = Multiply(m_Projection, m_Transform);
+	glUniformMatrix4fv(m_SurfaceMvpUniform, 1, GL_FALSE, transform.data());
+	glUniform1i(m_TextureUniform, 0);
+	glUniform1i(m_TexturedUniform, m_Texture != 0);
+	glUniform1i(m_FontUniform, 0);
+	BindCurrentTexture();
+	BindVertexStream(m_StaticVertexArray, m_StaticVertexBuffer);
+	glDrawArrays(GL_TRIANGLES, batch.m_First, batch.m_Count);
+	ProfileLog::Get().Count("render.vertices", batch.m_Count);
+	++m_DrawCalls;
 }
 
 void Renderer::QueueEllipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha)
 {
-	Actor actor;
-	actor.m_Name = "Ground decoration";
-	actor.m_Position = Vec2(x, y);
-	AddDrawable(*m_TerrainRoot, actor, SceneRect(-rx, -ry, rx, ry), z, ScenePass::Terrain,
-		[=]() { Ellipse(x, y, z, rx, ry, r, g, b, alpha); });
+	m_TerrainEllipses.push_back({ x, y, z, rx, ry, r, g, b, alpha });
 }
 
 void Renderer::RenderScene(SceneGraph& scene, const SceneView& view)
 {
+	auto sectionStart = std::chrono::steady_clock::now();
 	const std::vector<SceneEntry>& entries = scene.Collect(view);
-	glEnable(GL_SCISSOR_TEST);
+	if (&scene == &m_Scene)
+	{
+		m_FrameTimings.collectMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+		m_FrameTimings.worldEntries = entries.size();
+		ProfileLog::Get().Gauge("scene.prepared_nodes", static_cast<double>(scene.PreparedCount()));
+		ProfileLog::Get().Gauge("scene.visited_nodes", static_cast<double>(scene.VisitedCount()));
+		ProfileLog::Get().Gauge("scene.culled_nodes", static_cast<double>(scene.CulledCount()));
+		ProfileLog::Get().Gauge("scene.early_culled_groups", static_cast<double>(scene.EarlyCulledCount()));
+	}
+	sectionStart = std::chrono::steady_clock::now();
+	GpuSection gpuSection = &scene == &m_Scene ? GpuWorld : GpuOverlay;
+	bool gpuTiming = BeginGpuTimer(gpuSection);
+	bool scissorEnabled = false;
+	bool depthWrite = true;
+	int currentLeft = -1;
+	int currentBottom = -1;
+	int currentWidth = -1;
+	int currentHeight = -1;
+	unsigned int scissorChanges = 0;
+	unsigned int depthChanges = 0;
 	for (const SceneEntry& entry : entries)
 	{
 		int left = (std::max)(0, static_cast<int>(std::floor(entry.m_Clip.m_Left)));
 		int bottom = (std::max)(0, static_cast<int>(std::floor(entry.m_Clip.m_Bottom)));
 		int right = (std::min)(view.m_Width, static_cast<int>(std::ceil(entry.m_Clip.m_Right)));
 		int top = (std::min)(view.m_Height, static_cast<int>(std::ceil(entry.m_Clip.m_Top)));
-		glScissor(left, bottom, (std::max)(0, right - left), (std::max)(0, top - bottom));
+		int width = (std::max)(0, right - left);
+		int height = (std::max)(0, top - bottom);
+		bool clipped = left != 0 || bottom != 0 || width != view.m_Width || height != view.m_Height;
+		if (clipped && !scissorEnabled)
+		{
+			glEnable(GL_SCISSOR_TEST);
+			scissorEnabled = true;
+		}
+		else if (!clipped && scissorEnabled)
+		{
+			glDisable(GL_SCISSOR_TEST);
+			scissorEnabled = false;
+		}
+		if (clipped && (left != currentLeft || bottom != currentBottom || width != currentWidth || height != currentHeight))
+		{
+			glScissor(left, bottom, width, height);
+			currentLeft = left;
+			currentBottom = bottom;
+			currentWidth = width;
+			currentHeight = height;
+			++scissorChanges;
+		}
 		ScenePass pass = entry.m_Actor->m_Pass;
-		glDepthMask(pass == ScenePass::Transparent || pass == ScenePass::Effect || pass == ScenePass::Overlay ? GL_FALSE : GL_TRUE);
+		bool desiredDepthWrite = pass != ScenePass::Transparent && pass != ScenePass::Effect && pass != ScenePass::Overlay;
+		if (depthWrite != desiredDepthWrite)
+		{
+			glDepthMask(desiredDepthWrite ? GL_TRUE : GL_FALSE);
+			depthWrite = desiredDepthWrite;
+			++depthChanges;
+		}
 		PushTransform();
 		Translate(entry.m_Position.x, entry.m_Position.y, entry.m_Elevation);
 		entry.m_Actor->m_Draw();
 		PopTransform();
 	}
-	glDisable(GL_SCISSOR_TEST);
+	if (scissorEnabled)
+	{
+		glDisable(GL_SCISSOR_TEST);
+	}
 	glDepthMask(GL_TRUE);
+	if (gpuTiming)
+	{
+		EndGpuTimer(gpuSection);
+	}
+	ProfileLog::Get().Count("render.scissor_changes", scissorChanges);
+	ProfileLog::Get().Count("render.depth_mask_changes", depthChanges);
+	if (&scene == &m_Scene)
+	{
+		m_FrameTimings.worldDrawMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+	}
 }
 
-void Renderer::BuildScene(const TutorialGame& game)
+void Renderer::BuildStaticScene(const TutorialGame& game)
 {
+	ProfileLog::Scope profile("render.static_scene_build");
 	m_Scene.Clear();
 	m_Scene.Root() = game.m_WorldRoot;
 	Actor group;
 	m_TerrainRoot = &m_Scene.Root().AddChild(game.m_TerrainActor);
+	m_TerrainBatches.clear();
+	m_TerrainBatchLookup.clear();
+	m_TerrainEllipses.clear();
 	Terrain(game);
+	UploadTerrainBatches();
 	m_TerrainRoot = nullptr;
-	group.m_Name = "World";
+	group.m_Name = "Static world";
 	Actor& world = m_Scene.Root().AddChild(group);
-	// Spatial groups allow collection to skip entire off-screen regions.
-	Actor* cells[8][10] = {};
-	for (int y = 0; y < 8; ++y)
+	group.m_Name = "Dynamic world";
+	Actor& dynamicWorld = m_Scene.Root().AddChild(group);
+	for (int y = 0; y < CellRows; ++y)
 	{
-		for (int x = 0; x < 10; ++x)
+		for (int x = 0; x < CellColumns; ++x)
 		{
-			group.m_Name = "World cell " + std::to_string(x) + "," + std::to_string(y);
-			cells[y][x] = &world.AddChild(group);
+			Actor cell;
+			cell.m_Name = "World cell " + std::to_string(x) + "," + std::to_string(y);
+			cell.m_CullChildren = true;
+			cell.m_MinHeight = -4;
+			cell.m_MaxHeight = 30;
+			m_StaticCells[y * CellColumns + x] = &world.AddChild(cell);
+			m_DynamicCells[y * CellColumns + x] = &dynamicWorld.AddChild(std::move(cell));
 		}
 	}
 	auto cellFor = [&](Vec2 position) -> Actor&
 	{
-		int x = (std::max)(0, (std::min)(9, int(position.x / 40)));
-		int y = (std::max)(0, (std::min)(7, int(position.y / 40)));
-		return *cells[y][x];
+		int x = (std::max)(0, (std::min)(CellColumns - 1, int(position.x / 40)));
+		int y = (std::max)(0, (std::min)(CellRows - 1, int(position.y / 40)));
+		return *m_StaticCells[y * CellColumns + x];
 	};
-	if (m_Opacity.size() != game.m_Obstacles.size() || game.m_Elapsed < m_LastSceneTime)
-	{
-		m_Opacity.assign(game.m_Obstacles.size(), 1);
-	}
-	float fadeStep = (std::min)(0.1f, (std::max)(0.0f, game.m_Elapsed - m_LastSceneTime)) * 4;
+	m_Opacity.assign(game.m_Obstacles.size(), 1);
+	m_ObstacleBodies.clear();
+	m_ObstacleBodies.reserve(game.m_Obstacles.size());
 	m_LastSceneTime = game.m_Elapsed;
 	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
 	{
 		const Obstacle& obstacle = game.m_Obstacles[i];
-		Actor& object = cellFor(obstacle.m_Position).AddChild(obstacle);
+		Actor& cell = cellFor(obstacle.m_Position);
+		Actor& object = cell.AddChild(obstacle);
 		// Include foliage, roof overhangs, signs and projected shadows.
 		float rx = (std::max)(4.0f, obstacle.m_Size.x * 0.65f + 2);
 		float ry = (std::max)(4.0f, obstacle.m_Size.y * 0.65f + 2);
@@ -125,13 +265,15 @@ void Renderer::BuildScene(const TutorialGame& game)
 		ry += labelExtent;
 		float height = (std::max)(8.0f, obstacle.m_Height + 5);
 		SceneRect bounds(-rx, -ry, rx + obstacle.m_Height, ry + obstacle.m_Height);
-		float target = OccludesPlayer(obstacle, game.m_Player.m_Position) ? 0.23f : 1;
-		m_Opacity[i] += (std::max)(-fadeStep, (std::min)(fadeStep, target - m_Opacity[i]));
-		float alpha = m_Opacity[i];
+		float extentX = (std::max)(rx + height, obstacle.m_Style == 2 || obstacle.m_Style == 5 ? 70.0f : 0.0f);
+		float extentY = (std::max)(ry + height, obstacle.m_Style == 2 || obstacle.m_Style == 5 ? 40.0f : 0.0f);
+		cell.m_Bounds.Include(SceneRect(obstacle.m_Position.x - extentX, obstacle.m_Position.y - extentY,
+			obstacle.m_Position.x + extentX, obstacle.m_Position.y + extentY));
 		if (obstacle.m_Style == 2)
 		{
 			AddPart(object, obstacle, bounds, height, ScenePass::Terrain,
 				[this, &obstacle, &game]() { Reservoir(obstacle, game.m_Elapsed); });
+			m_ObstacleBodies.push_back(nullptr);
 		}
 		else
 		{
@@ -139,9 +281,10 @@ void Renderer::BuildScene(const TutorialGame& game)
 			{
 				Shadow(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, obstacle.m_Height);
 			});
-			AddPart(object, obstacle, bounds, height, alpha < 0.995f ? ScenePass::Transparent : ScenePass::Opaque,
-				[this, &obstacle, alpha]()
+			Actor& body = AddPart(object, obstacle, bounds, height, ScenePass::Opaque,
+				[this, &obstacle, i]()
 			{
+				float alpha = m_Opacity[i];
 				if (obstacle.m_Style < 2)
 				{
 					Building(obstacle, alpha);
@@ -151,6 +294,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 					Prop(obstacle, alpha);
 				}
 			});
+			m_ObstacleBodies.push_back(&body);
 		}
 		if (!game.m_FirstLevel && (obstacle.m_Style == 5 || (obstacle.m_Style < 2 && obstacle.m_Height > 4)))
 		{
@@ -176,6 +320,45 @@ void Renderer::BuildScene(const TutorialGame& game)
 				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_FirstLevel, game.m_Elapsed); });
 		}
 	}
+	m_BuiltGame = &game;
+	m_BuiltWorldVersion = game.m_WorldVersion;
+}
+
+void Renderer::BuildScene(const TutorialGame& game)
+{
+	if (m_BuiltGame != &game || m_BuiltWorldVersion != game.m_WorldVersion)
+	{
+		BuildStaticScene(game);
+	}
+	ProfileLog::Scope profile("render.dynamic_scene_build");
+	if (game.m_Elapsed < m_LastSceneTime)
+	{
+		m_Opacity.assign(game.m_Obstacles.size(), 1);
+	}
+	float fadeStep = (std::min)(0.1f, (std::max)(0.0f, game.m_Elapsed - m_LastSceneTime)) * 4;
+	m_LastSceneTime = game.m_Elapsed;
+	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
+	{
+		float target = OccludesPlayer(game.m_Obstacles[i], game.m_Player.m_Position) ? 0.23f : 1;
+		m_Opacity[i] += (std::max)(-fadeStep, (std::min)(fadeStep, target - m_Opacity[i]));
+		if (m_ObstacleBodies[i])
+		{
+			m_ObstacleBodies[i]->m_Pass = m_Opacity[i] < 0.995f ? ScenePass::Transparent : ScenePass::Opaque;
+		}
+	}
+	for (Actor* cell : m_DynamicCells)
+	{
+		cell->ClearChildren();
+		cell->m_Bounds = SceneRect();
+	}
+	auto cellFor = [&](Vec2 position) -> Actor&
+	{
+		int x = (std::max)(0, (std::min)(CellColumns - 1, int(position.x / 40)));
+		int y = (std::max)(0, (std::min)(CellRows - 1, int(position.y / 40)));
+		Actor& cell = *m_DynamicCells[y * CellColumns + x];
+		cell.m_Bounds.Include(SceneRect(position.x - 50, position.y - 50, position.x + 50, position.y + 50));
+		return cell;
+	};
 	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
