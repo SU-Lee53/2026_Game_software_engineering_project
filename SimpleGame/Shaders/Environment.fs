@@ -12,7 +12,7 @@ void main()
 		float width = (1.0 - v_Uv.y) * 0.45;
 		float edge = abs(v_Uv.x - 0.5 + sway);
 		float body = 1.0 - smoothstep(width * 0.5, width + 0.03, edge);
-		float flicker = 0.8 + 0.2 * sin(u_Time * 13.0 + v_Uv.y * 19.0);
+		float flicker = 0.8 + 0.1 * sin(u_Time * 13.0 + v_Uv.y * 19.0);
 		FragColor = vec4(1.0, 0.25 + 0.65 * (1.0 - v_Uv.y), 0.08, body * flicker * (1.0 - v_Uv.y));
 	}
 	else
