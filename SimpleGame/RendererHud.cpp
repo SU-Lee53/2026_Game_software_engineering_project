@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "StoryGame.h"
 #include "ProfileLog.h"
 #include <algorithm>
 #include <sstream>
@@ -40,6 +41,82 @@ void Renderer::Panel(float x, float y, float width, float height)
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
 	ProfileLog::Scope profile("render.hud");
+	if (game.IsStoryMode())
+	{
+		const StoryGame& story = static_cast<const StoryGame&>(game);
+		Panel(12, 12, float(m_WindowSizeX - 24), 130);
+		Text(26, 34, "SINHANG / LIVING CITY", 0.95f, 0.72f, 0.36f);
+		Text(26, 58, story.Objective());
+		std::ostringstream status;
+		status << "HP " << story.m_Player.m_Health << "/" << story.MaxHealth() << "   "
+			<< (story.m_Weapon == 1 ? "PISTOL" : story.m_Weapon == 2 ? "BATON" : "FISTS")
+			<< "   Ammo " << story.m_Ammo << "/" << story.m_Reserve << "   Medkits " << story.m_Heals;
+		Text(26, 82, status.str());
+		Text(26, 104, story.TimeAndRelations(), 0.5f, 0.75f, 0.78f);
+		std::ostringstream performance;
+		performance << "FPS: ";
+		if (m_Fps > 0)
+		{
+			performance << std::fixed << std::setprecision(1) << m_Fps;
+		}
+		else
+		{
+			performance << "--";
+		}
+		performance << "   Draw calls/frame (prev): ";
+		if (m_HasFrame)
+		{
+			performance << m_LastDrawCalls + m_LastTextDrawCalls;
+		}
+		else
+		{
+			performance << "--";
+		}
+		Text(26, 128, performance.str(), 0.65f, 0.9f, 0.65f);
+		Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
+		Text(26, float(m_WindowSizeY - 90), story.Interaction(), 1, 0.8f, 0.4f);
+		Text(26, float(m_WindowSizeY - 62), story.m_Message);
+		if (!story.World().PlayerHasEvidence())
+		{
+			Vec2 target = story.Target();
+			Vec2 delta(target.x - story.m_Player.m_Position.x, target.y - story.m_Player.m_Position.y);
+			float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * m_Scale;
+			float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * m_Scale;
+			sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
+			sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
+			Text(sx, sy, "v LAST LEAD", 1, 0.8f, 0.3f);
+		}
+		if (story.m_Journal || story.m_Paused || story.m_Choice || story.m_Finished || !story.m_Dialogue.empty())
+		{
+			Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
+			if (story.m_Finished)
+			{
+				Text(44, 171, "INJURED", 1, 0.78f, 0.4f);
+				Text(44, 209, "Enter: return to village after treatment. Ten game minutes will pass.");
+			}
+			else if (story.m_Paused)
+			{
+				Text(44, 171, "PAUSED / Esc: resume   S: save   L: load   N: new world", 1, 0.78f, 0.4f);
+				Text(44, 210, "WASD: move   Shift: run   Space: dodge\nE: interact   C: contacts   Tab: journal\nLMB: attack   RMB: precise aim   F: nonlethal/restrain\n1: fists   2: pistol   3: baton   R: reload   Q: heal");
+			}
+			else if (story.m_Choice)
+			{
+				Text(44, 171, story.m_Dialogue, 1, 0.78f, 0.4f);
+				Text(44, 255, story.OptionText());
+			}
+			else if (!story.m_Dialogue.empty())
+			{
+				Text(44, 178, story.m_Dialogue);
+				Text(44, 330, "E / Enter: continue");
+			}
+			else
+			{
+				Text(44, 171, "JOURNAL / Tab: close", 1, 0.78f, 0.4f);
+				Text(44, 205, story.JournalText());
+			}
+		}
+		return;
+	}
 	Panel(12, 12, float(m_WindowSizeX - 24), 130);
 	Text(26, 34, game.m_FirstLevel ? "SINHANG / LEVEL 1 - HUNTING GROUNDS" : "SINHANG OUTSKIRTS / THE RESERVOIR BAG", 0.95f, 0.72f, 0.36f);
 	Text(26, 58, game.Objective());

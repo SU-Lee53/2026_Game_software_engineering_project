@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "StoryGame.h"
 #include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
@@ -359,7 +360,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 		cell.m_Bounds.Include(SceneRect(position.x - 50, position.y - 50, position.x + 50, position.y + 50));
 		return cell;
 	};
-	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label)
+	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
 		float labelExtent = 100.0f / m_Scale;
@@ -368,26 +369,35 @@ void Renderer::BuildScene(const TutorialGame& game)
 		{
 			Shadow(character.m_Position.x, character.m_Position.y, 1, 0.8f, 2.9f);
 		});
-		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label]()
+		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label, idleLabel]()
 		{
 			Person(character, r, g, b, weapon);
 			if (label && character.m_Health > 0)
 			{
 				Tint(1, 0.73f, 0.35f);
-				const char* text = character.m_Surrender ? "F: SUBDUE" : character.m_Alert ? "!" : "PATROL";
+				const char* text = character.m_Surrender ? "F: SUBDUE" : character.m_Alert ? "!" : idleLabel;
 				DrawLabel(character.m_Position.x, character.m_Position.y, 4, text);
 			}
 		});
 	};
 	for (size_t i = 0; i < game.m_Residents.size(); ++i)
 	{
-		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f, 0, false);
+		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f, 0, false, "");
 	}
-	for (const Character& enemy : game.m_Enemies)
+	for (size_t index = 0; index < game.m_Enemies.size(); ++index)
 	{
-		person(enemy, enemy.m_Surrender ? 0.7f : 0.55f, enemy.m_Surrender ? 0.62f : 0.26f, 0.22f, game.m_FirstLevel ? 2 : 1, true);
+		const Character& enemy = game.m_Enemies[index];
+		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().Find(100 + int(index)) : nullptr;
+		bool organization = npc && npc->m_Faction == StoryFaction::Organization;
+		bool smugglers = npc && npc->m_Faction == StoryFaction::Smugglers;
+		float red = enemy.m_Surrender ? 0.7f : smugglers ? 0.72f : organization ? 0.45f : 0.55f;
+		float green = enemy.m_Surrender ? 0.62f : smugglers ? 0.51f : organization ? 0.27f : 0.26f;
+		float blue = smugglers ? 0.17f : organization ? 0.45f : 0.22f;
+		const char* label = npc && npc->m_Role == StoryRole::GangCollector ? "COLLECTOR" :
+			npc && npc->m_Role == StoryRole::GangLookout ? "LOOKOUT" : smugglers ? "WAREHOUSE" : "SECURITY";
+		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : 1, true, label);
 	}
-	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false);
+	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "");
 	for (const Loot& item : game.m_Loot)
 	{
 		Actor& object = cellFor(item.m_Position).AddChild(item);
@@ -427,7 +437,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 			Ground(position.x, position.y, 1.5f, 1, game.m_Camera ? 0.2f : 1, game.m_Camera ? 0.8f : 0.12f, 0.16f, 1, 5.2f);
 		});
 		Actor bag = game.m_BagActor;
-		bag.m_Visible = bag.m_Visible && game.m_Quest < 2;
+		bag.m_Visible = bag.m_Visible && (game.IsStoryMode() || game.m_Quest < 2);
 		AddDrawable(cellFor(bag.m_Position), bag, SceneRect(-1, -1, 1, 1), 1, ScenePass::Opaque, [this, &game]()
 		{
 			Vec2 position = game.m_BagActor.m_Position;

@@ -67,6 +67,7 @@ class TutorialGame
 {
 public:
 	TutorialGame();
+	virtual ~TutorialGame() = default;
 	static constexpr float WorldWidth = 360;
 	static constexpr float WorldHeight = 280;
 	static Vec2 CameraPosition() { return Vec2(240, 160); }
@@ -83,13 +84,14 @@ public:
 	int m_SpentPoints = 0;
 	float m_WaveDelay = 0;
 	std::vector<Loot> m_Loot;
-	void Update(float dt, const GameInput& input);
-	void Press(unsigned char key);
-	std::string Objective() const;
-	std::string Interaction() const;
+	virtual void Update(float dt, const GameInput& input);
+	virtual void Press(unsigned char key);
+	virtual std::string Objective() const;
+	virtual std::string Interaction() const;
+	virtual bool IsStoryMode() const { return false; }
 	bool IsBlocked(Vec2 point, float radius = 0.65f) const;
 	bool ClearSight(Vec2 start, Vec2 end) const;
-	Vec2 Target() const;
+	virtual Vec2 Target() const;
 
 	// Persistent render controls; frame graphs copy these roots and their children.
 	Actor m_WorldRoot;
@@ -143,8 +145,12 @@ private:
 	void SpawnWave();
 	void BuildWorld();
 	void RebuildObstacleIndex();
+
+protected:
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
 	void Move(Character& actor, Vec2 delta);
+
+private:
 	void Interact();
 	void Attack(bool nonlethal);
 	void Reward(int xp);

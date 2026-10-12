@@ -1,91 +1,97 @@
-﻿# Level 1 hunting prototype
+﻿# Sinhang / Living City
 
-The application starts in Level 1. Esc, then T restarts the original tutorial;
-Esc, then N starts a fresh randomized Level 1 run and resets progress.
-Completing the tutorial and pressing Enter also starts a fresh Level 1 run.
+The executable starts the story game in Sinhang's outskirts at 08:00. It is an
+ongoing world rather than a tutorial or a sequence of completed stages. Residents
+and field groups have jobs, knowledge, routes and schedules. Time advances
+while the player explores. The evidence bag can be moved by the mechanic,
+recovered by security, or taken by the player. Conversations, violence, witness
+reports and phone calls change relationships and later events.
 
-- WASD moves, Shift runs, Space dodges, LMB attacks, RMB aims.
-- 1/2/3 selects fists/pistol/baton. R reloads, Q uses a medkit.
-- E collects loot within 4 world units when no obstacle blocks it.
-- Tab pauses play and opens stats; 1-4 spends a point on the displayed stat.
-- Defeats give 40 XP, medkits/ammo give 10 XP, crystals give 30 XP.
-- Cumulative level thresholds are 100, 300, 600, 1000, ...; character cap is 50.
-- Each level gives 10 max HP, 2 damage and one stat point.
-- The stage goal is 300 XP plus one allocated point. Hunting continues afterward.
-- Eight enemies spawn per wave, with an eight-second break after all are defeated.
-- Death returns the player to camp, retaining XP, stats and collected items.
-- Gameplay progress is session-only. Mesh caching is independent of map generation.
+The currently playable district is the outskirts village and reservoir. The dock
+ledger, internal affairs review and redevelopment announcement are simulated as
+offscreen events; their districts are not yet explorable. The old hunting code
+remains in the repository as rendering and collision infrastructure, but it is
+not the application's starting game.
 
-Randomized 24-unit blocks contain buildings, groves and storage yards with street
-furniture. Block obstacles stay inside an 18-unit inset, leaving connected lanes
-through the spawn intersections. The arrival plaza remains open around supplies.
+## Build and run
 
-Normalized box and circle vertices (also used for ellipses and tree crowns) are cached
-beside the executable at Cache/primitives-v1.bin. A valid version/checksum loads the
-mesh without regenerating its vertices. Missing/corrupt caches regenerate; write errors
-are reported to the console and leave an in-memory fallback. Water ripples and campfire
-motion use Shaders/Environment.vs and Environment.fs. Shader failure logs an error and
-stops initialization; there is no fixed-function fallback. Project builds copy shaders beside the executable.
-
-Rendering requires an OpenGL 3.3 core context. All shaders use GLSL 330 core.
-RendererPipeline.cpp triangulates changing geometry into a streaming VAO/VBO,
-orphaning its buffer once per frame and appending each draw with `glBufferSubData`,
-while terrain batches use a static VBO rebuilt only when the level changes.
-It uploads explicit MVP matrices and submits all passes through glDrawArrays. Lines and
-points expand into screen-width triangles. Windows GDI creates the ASCII font
-atlas once; HUD and world labels render as textured triangle batches per line.
-The existing scene graph retains visibility culling, clipping and pass order.
-
-The HUD shows a 0.5-second average FPS and the previous completed frame's actual
-glDrawArrays count, split into geometry (including post-processing) and text.
-The total includes the statistics HUD itself. Text now counts per submitted line,
-not per character. These are application draw calls, not GPU driver batch counts.
-
-## Performance profile log
-
-The console prints one JSON object per line about once per second. Standard output
-contains only profile JSON; startup diagnostics and errors use standard error.
-Run from `SimpleGame/` and redirect output to retain a session, for example:
+Use a Visual Studio 2022 Developer PowerShell:
 
 ```powershell
-..\x64\Release\SimpleGame.exe > profile.jsonl
+msbuild SimpleGame.sln /p:Configuration=Debug /p:Platform=x64
+msbuild SimpleGame.sln /p:Configuration=Release /p:Platform=x64
+cd SimpleGame
+..\x64\Debug\SimpleGame.exe
 ```
 
-Each line has `schema: "simplegame.profile.v1"`, `window_index`, `uptime_s`,
-`window_s`, `frames`, `fps`,
-`cpu_ms`, `gpu_ms`, `gauges`, and `counters`. Timing entries contain `avg`, `p95`,
-`max`, and `samples`; all times are milliseconds. CPU draw sections include scene
-building, collection, world submission, post submission, overlay, cleanup and
-other work. GPU timers report world, post and overlay execution after asynchronous
-queries complete, so their sample counts can lag the frame count. `frame.interval`
-includes event-loop pacing, and `frame.swap`
-can include presentation waiting. Counters report totals in that window, while
-gauges report sampled values such as draw calls and visible scene entries.
-`profile.write` reports the previous window's JSON serialization and console cost.
-`render.mesh_build`, `render.stream_submit`, `render.text_build`, and `render.hud`
-are nested measurements, so they should not be added to the top-level draw sections.
-The first window can include startup work; use later windows for steady-state FPS.
+Run from `SimpleGame/` because shader and save paths are relative to that folder.
+Rendering requires an OpenGL 3.3 core context. Startup shader and resource errors
+are printed to standard error. The renderer writes performance JSON to standard
+output about once per second.
 
-To profile another section, include `ProfileLog.h` and place
-`ProfileLog::Scope scope("subsystem.operation");` at its start. Use
-`ProfileLog::Get().Count("subsystem.event", amount)` for event totals and
-`Gauge` for sampled sizes. Keep metric names stable so JSONL sessions can be
-compared by scripts or AI tools.
+## Play
 
-Manual verification (builds and screen checks are performed by the user):
+- WASD moves, Shift runs, Space dodges, LMB attacks, RMB aims.
+- E interacts or talks; number keys select a dialogue response.
+- C opens contacts. Tab opens the journal with recent world events.
+- 1/2/3 selects fists/pistol/baton. F uses a nonlethal strike or restrains a
+  surrendering guard. R reloads, Q uses a medkit.
+- Esc pauses; S saves, L loads and N starts a new world while paused.
 
-1. Build Debug and Release x64; launch and check shader/cache console messages.
-2. Walk around obstacles and water, reach all enemies, and collect the starting crystal.
-3. Try each weapon, reload, dodge an attack, take damage and consume a medkit.
-4. Reach 100 XP, spend each stat in separate runs, and check the displayed/effective values.
-5. Reach 300 XP and allocate a point; confirm completion text and continued hunting.
-6. Clear a wave, collect drops, and confirm the next wave after eight seconds.
-7. Die and confirm camp respawn with retained progress; pause and check input is suspended.
-8. Restart the application and confirm the cache-load message; remove or damage the cache
-   while the game is closed and confirm regeneration on next launch.
-9. Use Esc/N for a fresh map and Esc/T to exercise the original tutorial.
+The save file is `SimpleGame/story-world.sav` when running from `SimpleGame/`.
+It includes the world clock, NPC positions and state, bag custody, knowledge,
+relationships, recent events and player equipment. Generated saves are ignored
+by Git.
 
-10. Check the FPS/draw-call HUD during movement, pause, combat and window resizing.
-11. Check text, translucent roofs, shadows, water/fire, and post-processing in both levels.
+## Implementation
 
-The agent did not build or run the game or inspect rendered screens.
+`StoryGame` is the active game loop and player interaction layer. `StoryWorld`
+owns the simulation state. It advances NPC routines, guard perception and combat,
+bag competition, conversations, faction relationships and offscreen events.
+NPCs navigate a collision-based grid with road preference and optional camera
+avoidance. `TutorialGame` currently supplies the existing village map, collision
+queries, actors and combat effects; its tutorial progression and hunting waves
+are not called by the active loop. `RendererHud` shows the story journal and
+dialogue choices.
+
+Eighteen residents have authored names, jobs, daily visit points, caution,
+courage, loyalty and individual conversation leads. Other residents continue
+their ordinary routines. Nine field combatants belong to security, the local
+organization or warehouse smugglers. They patrol their own areas, notice weapons
+and trespass, search a last known position, fire, retreat when badly wounded and
+call nearby members of their own faction for support. A reported driver can be
+caught only if the collector physically reaches him. Save format version 4
+includes these additional people and states; older story saves are not compatible.
+
+The five Korean design documents in the repository describe the larger world,
+NPCs and field enemies. The current code implements a playable starting district
+and a subset of those plans. Additional city districts, characters, schedules,
+quests and art are still to be built.
+
+The headless world checks can be built separately with
+`msbuild tests\StoryWorldTests.vcxproj /p:Configuration=Debug /p:Platform=x64`
+and run from `%TEMP%\SimpleGameStoryWorldTests\Debug\StoryWorldTests.exe`.
+
+## Manual verification
+
+Per `AGENTS.md`, the user performs builds and screen checks.
+
+1. Build Debug and Release x64; launch from `SimpleGame/` and check shader and
+   resource messages.
+2. Confirm the village starts at 08:00 without a tutorial or Level 1 transition.
+3. Ask the mechanic about the bag; wait until security receives its lead and
+   observe the chief travel to the pump house. Repeat with an early warning.
+4. Walk around buildings and water while NPCs travel. Check that they follow
+   open paths and that sight lines and gunshots affect guard behavior.
+5. Take the bag before security in one run; allow security to take it in another.
+   Recover it by speaking to internal affairs and then the chief.
+6. Deliver medicine, speak to the driver and send the drive to different contacts.
+   Check the journal and relationships after each choice.
+7. Fight, flee, restrain a surrendering guard and return after injury. Verify the
+   clock and NPC state keep advancing.
+8. Visit the motel, road and warehouse; watch each faction patrol. Provoke one
+   combatant, then verify nearby allies respond to its support call. Injure an
+   enforcer and check that it retreats toward its faction post.
+9. Save and load in different situations; confirm NPC positions, bag custody,
+   events, player equipment and relationships persist.
+10. Check rendering and FPS during movement, conversation, combat and resizing.

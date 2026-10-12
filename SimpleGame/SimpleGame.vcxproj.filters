@@ -30,6 +30,12 @@
     <ClInclude Include="TutorialGame.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+	<ClInclude Include="StoryWorld.h">
+		<Filter>헤더 파일</Filter>
+	</ClInclude>
+	<ClInclude Include="StoryGame.h">
+		<Filter>헤더 파일</Filter>
+	</ClInclude>
     <ClInclude Include="Actor.h" />
     <ClInclude Include="SceneGraph.h" />
     <ClInclude Include="ProfileLog.h">
@@ -49,6 +55,12 @@
     <ClCompile Include="TutorialGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+	<ClCompile Include="StoryWorld.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
+	<ClCompile Include="StoryGame.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
     <ClCompile Include="RendererResources.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>

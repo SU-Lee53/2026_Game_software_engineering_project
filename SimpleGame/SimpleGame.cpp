@@ -7,7 +7,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include "Dependencies/glew.h"
 #include "Dependencies/freeglut.h"
 #include "Renderer.h"
-#include "TutorialGame.h"
+#include "StoryGame.h"
 #include "ProfileLog.h"
 #include <algorithm>
 #include <cctype>
@@ -15,7 +15,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include <iostream>
 
 Renderer* g_Renderer = nullptr;
-TutorialGame g_Game;
+StoryGame g_Game;
 GameInput g_Input;
 int g_MouseX = 640;
 int g_MouseY = 360;
@@ -54,9 +54,10 @@ void RenderScene()
 		- timings.worldDrawMs - timings.postProcessMs - timings.overlayMs - timings.cleanupMs));
 	profile.Gauge("render.visible_entries", static_cast<double>(timings.worldEntries));
 	profile.Gauge("render.draw_calls", g_Renderer->LastDrawCalls());
-	profile.Gauge("game.first_level", g_Game.m_FirstLevel ? 1.0 : 0.0);
-	profile.Gauge("game.wave", g_Game.m_Wave);
-	profile.Gauge("game.map_seed", static_cast<double>(g_Game.m_MapSeed));
+	profile.Gauge("game.world_minute", g_Game.World().MinutesOfDay());
+	profile.Gauge("game.karma", g_Game.World().Karma());
+	profile.Gauge("game.security", g_Game.World().Security());
+	profile.Gauge("game.bag_holder", static_cast<double>(static_cast<int>(g_Game.World().Bag())));
 	profile.Gauge("game.world_version", g_Game.m_WorldVersion);
 	profile.Gauge("render.width_px", g_Renderer->WindowWidth());
 	profile.Gauge("render.height_px", g_Renderer->WindowHeight());
@@ -133,13 +134,12 @@ void Entry(int state)
 
 int main(int argc, char** argv)
 {
-	g_Game.StartLevel();
 	glutInit(&argc, argv);
 	glutInitContextVersion(3, 3);
 	glutInitContextProfile(GLUT_CORE_PROFILE);
 	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowSize(1280, 800);
-	glutCreateWindow("Sinhang / Level 1 - Hunting Grounds");
+	glutCreateWindow("Sinhang / Living City");
 	glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK || !GLEW_VERSION_3_3)

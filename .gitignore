@@ -35,6 +35,7 @@ ipch/
 # Generated executables and logs
 *.exe
 *.log
+*.sav
 
 # Test and analysis output
 TestResults/
