@@ -8,6 +8,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include "Dependencies/freeglut.h"
 #include "Renderer.h"
 #include "StoryGame.h"
+#include "WorldMonitor.h"
 #include "ProfileLog.h"
 #include <algorithm>
 #include <cctype>
@@ -16,6 +17,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 
 Renderer* g_Renderer = nullptr;
 StoryGame g_Game;
+WorldMonitor g_Monitor;
 GameInput g_Input;
 int g_MouseX = 640;
 int g_MouseY = 360;
@@ -79,6 +81,7 @@ void Tick(int)
 		ProfileLog::Scope update("game.update");
 		g_Game.Update(dt, g_Input);
 	}
+	g_Monitor.Tick(g_Game);
 	ProfileLog::Get().Count("game.update_calls");
 	glutPostRedisplay();
 	glutTimerFunc(16, Tick, 0);
@@ -168,6 +171,7 @@ int main(int argc, char** argv)
 		glutDestroyWindow(glutGetWindow());
 		return 1;
 	}
+	g_Monitor.Start();
 	glutIgnoreKeyRepeat(1);
 	glutDisplayFunc(RenderScene);
 	glutReshapeFunc(Resize);
@@ -179,6 +183,7 @@ int main(int argc, char** argv)
 	glutEntryFunc(Entry);
 	glutTimerFunc(16, Tick, 0);
 	glutMainLoop();
+	g_Monitor.Stop();
 	delete g_Renderer;
 	return 0;
 }

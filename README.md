@@ -43,6 +43,15 @@ It includes the world clock, NPC positions and state, bag custody, knowledge,
 relationships, recent events and player equipment. Generated saves are ignored
 by Git.
 
+## Local world monitor
+
+Run `python monitoring/server.py` from the repository root and open
+<http://127.0.0.1:8765/>. After rebuilding the game, its live NPC and field combatant
+states are sent as JSON once per second. The HTML dashboard shows per-person
+status, village summaries, active/total counts and stale connections. Multiple
+world IDs are supported without committing to a future world-transfer protocol.
+See [the monitor guide](monitoring/README.md) for setup, schema and integration boundaries.
+
 ## Implementation
 
 `StoryGame` is the active game loop and player interaction layer. `StoryWorld`
