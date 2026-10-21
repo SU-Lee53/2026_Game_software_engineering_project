@@ -8,6 +8,8 @@ import argparse
 import copy
 import json
 import math
+import os
+import sys
 import re
 import threading
 import time
@@ -249,6 +251,7 @@ class SnapshotStore:
 		self._monotonic = monotonic_clock or clock or time.monotonic
 		self._lock = threading.Lock()
 		self._worlds = {}
+		self._last_activity = self._monotonic()
 
 	def accept(self, value):
 		snapshot = validate_snapshot(value)
@@ -279,7 +282,12 @@ class SnapshotStore:
 				"received_monotonic": now,
 				"retired_sessions": retired_sessions,
 			}
+			self._last_activity = now
 		return {"accepted": True, "world_id": world_id, "session_id": snapshot["session_id"], "sequence": snapshot["sequence"], "received_at_ms": received_at_ms}
+
+	def idle_seconds(self):
+		with self._lock:
+			return max(0, self._monotonic() - self._last_activity)
 
 	def state(self):
 		with self._lock:
@@ -429,12 +437,28 @@ def create_server(port=8765, store=None):
 	return server
 
 
+def serve_until_idle(server, idle_timeout):
+	"""Only accepted game snapshots extend lifetime; browser polls do not."""
+	if not math.isfinite(idle_timeout) or idle_timeout <= 0:
+		raise ValueError("idle_timeout must be finite and positive")
+	server.timeout = min(0.5, idle_timeout)
+	while server.snapshot_store.idle_seconds() < idle_timeout:
+		server.handle_request()
+
+
 def main():
+	# Windows CREATE_NO_WINDOW may leave standard streams unset.
+	for name in ("stdout", "stderr"):
+		if getattr(sys, name) is None:
+			setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument("--port", type=int, default=8765, help="Local HTTP port (default: 8765)")
+	parser.add_argument("--idle-timeout", type=float, default=0, help="Exit after this many seconds without game snapshots (0: manual server)")
 	args = parser.parse_args()
 	if not 1 <= args.port <= 65535:
 		parser.error("--port must be between 1 and 65535")
+	if not math.isfinite(args.idle_timeout) or args.idle_timeout < 0:
+		parser.error("--idle-timeout must be finite and nonnegative")
 	try:
 		server = create_server(args.port)
 	except OSError as error:
@@ -442,7 +466,10 @@ def main():
 	print("Monitoring dashboard: http://127.0.0.1:" + str(args.port) + "/", flush=True)
 	print("State is kept in memory. Press Ctrl+C to stop.", flush=True)
 	try:
-		server.serve_forever()
+		if args.idle_timeout:
+			serve_until_idle(server, args.idle_timeout)
+		else:
+			server.serve_forever()
 	except KeyboardInterrupt:
 		pass
 	finally:

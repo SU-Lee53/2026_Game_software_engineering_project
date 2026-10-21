@@ -45,9 +45,11 @@ by Git.
 
 ## Local world monitor
 
-Run `python monitoring/server.py` from the repository root and open
-<http://127.0.0.1:8765/>. After rebuilding the game, its live NPC and field combatant
-states are sent as JSON once per second. The HTML dashboard shows per-person
+After rebuilding, the game automatically starts a hidden local monitor server
+when needed. Open <http://127.0.0.1:8765/>. Python 3.10+ must be installed.
+The automatic server exits about 10 seconds after the last game stops sending.
+A manually started `python monitoring/server.py` server remains open until stopped.
+Live NPC and field combatant states are sent as JSON once per second. The HTML dashboard shows per-person
 status, village summaries, active/total counts and stale connections. Multiple
 world IDs are supported without committing to a future world-transfer protocol.
 See [the monitor guide](monitoring/README.md) for setup, schema and integration boundaries.

@@ -255,6 +255,114 @@ namespace
 		return std::isfinite(value) ? value : 0.0f;
 	}
 
+	std::wstring ParentDirectory(const std::wstring& path)
+	{
+		size_t slash = path.find_last_of(L"\\/");
+		return slash == std::wstring::npos ? std::wstring() : path.substr(0, slash);
+	}
+
+	bool IsFile(const std::wstring& path)
+	{
+		DWORD attributes = GetFileAttributesW(path.c_str());
+		return attributes != INVALID_FILE_ATTRIBUTES && !(attributes & FILE_ATTRIBUTE_DIRECTORY);
+	}
+
+	std::wstring ServerScript()
+	{
+		wchar_t buffer[32768] = {};
+		DWORD length = GetModuleFileNameW(nullptr, buffer, DWORD(sizeof(buffer) / sizeof(buffer[0])));
+		if (length && length < sizeof(buffer) / sizeof(buffer[0]))
+		{
+			std::wstring directory = ParentDirectory(std::wstring(buffer, length));
+			for (int level = 0; level < 3 && !directory.empty(); ++level)
+			{
+				std::wstring script = directory + L"\\monitoring\\server.py";
+				if (IsFile(script))
+				{
+					return script;
+				}
+				directory = ParentDirectory(directory);
+			}
+		}
+		length = GetCurrentDirectoryW(DWORD(sizeof(buffer) / sizeof(buffer[0])), buffer);
+		if (length && length < sizeof(buffer) / sizeof(buffer[0]))
+		{
+			std::wstring directory(buffer, length);
+			for (int level = 0; level < 2 && !directory.empty(); ++level)
+			{
+				std::wstring script = directory + L"\\monitoring\\server.py";
+				if (IsFile(script))
+				{
+					return script;
+				}
+				directory = ParentDirectory(directory);
+			}
+		}
+		return std::wstring();
+	}
+
+	std::wstring FindPython(const wchar_t* name)
+	{
+		wchar_t buffer[32768] = {};
+		DWORD length = SearchPathW(nullptr, name, nullptr, DWORD(sizeof(buffer) / sizeof(buffer[0])), buffer, nullptr);
+		if (!length || length >= sizeof(buffer) / sizeof(buffer[0]))
+		{
+			return std::wstring();
+		}
+		std::wstring result(buffer, length);
+		// Avoid opening the Store installation alias as a background helper.
+		if (result.find(L"\\WindowsApps\\") != std::wstring::npos)
+		{
+			return std::wstring();
+		}
+		return result;
+	}
+
+	bool StartReceiver(unsigned short port)
+	{
+		std::wstring script = ServerScript();
+		if (script.empty())
+		{
+			std::fprintf(stderr, "[Monitor] Cannot find monitoring/server.py; rebuild to copy the monitor assets.\n");
+			return false;
+		}
+		bool valid = true;
+		std::wstring configured = Environment(L"SIMPLEGAME_MONITOR_PYTHON", &valid);
+		if (!valid || (!configured.empty() && !IsFile(configured)))
+		{
+			std::fprintf(stderr, "[Monitor] SIMPLEGAME_MONITOR_PYTHON must be a Python executable path.\n");
+			return false;
+		}
+		for (int attempt = 0; attempt < (configured.empty() ? 2 : 1); ++attempt)
+		{
+			std::wstring executable = configured.empty() ? FindPython(attempt == 0 ? L"python.exe" : L"py.exe") : configured;
+			if (executable.empty())
+			{
+				continue;
+			}
+			std::wstring command = L"\"" + executable + L"\"";
+			if (configured.empty() && attempt == 1)
+			{
+				command += L" -3";
+			}
+			command += L" -B \"" + script + L"\" --port " + std::to_wstring(port) + L" --idle-timeout 10";
+			STARTUPINFOW startup = {};
+			startup.cb = sizeof(startup);
+			PROCESS_INFORMATION process = {};
+			std::wstring directory = ParentDirectory(script);
+			if (CreateProcessW(executable.c_str(), &command[0], nullptr, nullptr, FALSE, CREATE_NO_WINDOW,
+				nullptr, directory.c_str(), &startup, &process))
+			{
+				CloseHandle(process.hThread);
+				CloseHandle(process.hProcess);
+				std::fprintf(stderr, "[Monitor] Starting local receiver; it exits after 10 seconds without game data.\n");
+				return true;
+			}
+		}
+		std::fprintf(stderr, "[Monitor] Cannot start Python. Install Python 3.10+ or set SIMPLEGAME_MONITOR_PYTHON.\n");
+		return false;
+	}
+
 	bool PostSnapshot(unsigned short port, std::string& body, DWORD& error, DWORD& status)
 	{
 		InternetHandle session(WinHttpOpen(L"SimpleGameMonitor/1", WINHTTP_ACCESS_TYPE_NO_PROXY,
@@ -534,6 +642,8 @@ void WorldMonitor::Run()
 {
 	bool previousSuccess = false;
 	bool hasResult = false;
+	bool autoStart = Environment(L"SIMPLEGAME_MONITOR_AUTOSTART") != L"0";
+	auto nextStart = std::chrono::steady_clock::time_point();
 	for (;;)
 	{
 		std::string snapshot;
@@ -549,6 +659,18 @@ void WorldMonitor::Run()
 		DWORD error = 0;
 		DWORD status = 0;
 		bool success = PostSnapshot(m_Port, snapshot, error, status);
+		if (!success && autoStart && error == ERROR_WINHTTP_CANNOT_CONNECT && std::chrono::steady_clock::now() >= nextStart)
+		{
+			{
+				std::lock_guard<std::mutex> lock(m_Mutex);
+				if (m_StopRequested)
+				{
+					return;
+				}
+			}
+			StartReceiver(m_Port);
+			nextStart = std::chrono::steady_clock::now() + std::chrono::seconds(30);
+		}
 		if (!hasResult || success != previousSuccess)
 		{
 			if (success)

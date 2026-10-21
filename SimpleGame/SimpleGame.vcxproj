@@ -207,4 +207,11 @@
     <MakeDir Directories="$(OutDir)Shaders" />
     <Copy SourceFiles="@(TutorialShader)" DestinationFolder="$(OutDir)Shaders" SkipUnchangedFiles="true" />
   </Target>
+  <Target Name="CopyMonitorAssets" AfterTargets="Build">
+    <ItemGroup>
+      <MonitorAsset Include="$(ProjectDir)..\monitoring\server.py;$(ProjectDir)..\monitoring\index.html;$(ProjectDir)..\monitoring\app.js;$(ProjectDir)..\monitoring\styles.css" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)monitoring" />
+    <Copy SourceFiles="@(MonitorAsset)" DestinationFolder="$(OutDir)monitoring" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

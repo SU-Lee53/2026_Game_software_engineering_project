@@ -4,9 +4,13 @@ import copy
 import http.client
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 import socket
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -59,6 +63,17 @@ class SnapshotStoreTests(unittest.TestCase):
 		with self.assertRaises(monitor.SnapshotError) as caught:
 			self.store.accept(value)
 		self.assertEqual(caught.exception.status, status)
+
+	def test_only_accepted_snapshots_extend_managed_lifetime(self):
+		self.clock.now += 3
+		self.assertEqual(self.store.idle_seconds(), 3)
+		self.store.accept(make_snapshot())
+		self.clock.now += 4
+		self.store.state()
+		self.assert_rejected(make_snapshot(), 409)
+		self.assertEqual(self.store.idle_seconds(), 4)
+		self.store.accept(make_snapshot(world_id="second-world"))
+		self.assertEqual(self.store.idle_seconds(), 0)
 
 	def test_counts_include_inactive_entities_and_derive_active(self):
 		entities = [
@@ -389,6 +404,92 @@ class HttpReceiverTests(unittest.TestCase):
 				connection.sendall(request.encode("ascii"))
 				response = connection.recv(65536)
 				self.assertIn(b"HTTP/1.1 408", response.split(b"\r\n", 1)[0])
+
+
+class ManagedLifetimeTests(unittest.TestCase):
+	def start_receiver(self, idle_timeout):
+		server = monitor.create_server(port=0)
+		finished = threading.Event()
+		def run():
+			try:
+				monitor.serve_until_idle(server, idle_timeout)
+			finally:
+				server.server_close()
+				finished.set()
+		thread = threading.Thread(target=run, daemon=True)
+		thread.start()
+		self.addCleanup(thread.join, 3)
+		return server, thread, finished
+
+	def request(self, server, method="GET", body=None):
+		connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=1)
+		try:
+			connection.request(method, "/api/state" if method == "GET" else "/api/snapshots", body=body, headers={"Content-Type": "application/json"})
+			response = connection.getresponse()
+			response.read()
+			return response.status
+		finally:
+			connection.close()
+
+	def test_idle_receiver_exits_even_while_browser_polls(self):
+		with patch.object(monitor.MonitoringHandler, "log_message", lambda *args: None):
+			server, thread, finished = self.start_receiver(0.3)
+			deadline = time.monotonic() + 2
+			while not finished.is_set() and time.monotonic() < deadline:
+				try:
+					self.assertEqual(self.request(server), 200)
+				except (OSError, http.client.HTTPException):
+					break
+				time.sleep(0.03)
+			self.assertTrue(finished.wait(1), "Browser polling must not keep a managed server running")
+			thread.join(1)
+			with self.assertRaises(OSError):
+				self.request(server)
+
+	def test_remaining_game_keeps_receiver_alive_then_last_game_exit_closes_it(self):
+		with patch.object(monitor.MonitoringHandler, "log_message", lambda *args: None):
+			server, thread, finished = self.start_receiver(0.5)
+			self.assertEqual(self.request(server, "POST", json.dumps(make_snapshot(world_id="game-a"))), 200)
+			for sequence in range(8):
+				self.assertEqual(self.request(server, "POST", json.dumps(make_snapshot(world_id="game-b", sequence=sequence))), 200)
+				time.sleep(0.1)
+			self.assertFalse(finished.is_set(), "The remaining game must keep the server alive")
+			self.assertTrue(finished.wait(2), "The server must exit after the final game stops sending")
+			thread.join(1)
+
+	def test_hidden_server_without_console_serves_and_exits(self):
+		with socket.socket() as reservation:
+			reservation.bind(("127.0.0.1", 0))
+			port = reservation.getsockname()[1]
+		program = "import sys,runpy; sys.stdout=None; sys.stderr=None; sys.argv=" + repr([str(SERVER_PATH), "--port", str(port), "--idle-timeout", "0.8"]) + "; runpy.run_path(sys.argv[0], run_name='__main__')"
+		process = subprocess.Popen([sys.executable, "-B", "-c", program], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+		try:
+			ready = False
+			deadline = time.monotonic() + 4
+			while time.monotonic() < deadline and process.poll() is None:
+				connection = http.client.HTTPConnection("127.0.0.1", port, timeout=0.2)
+				try:
+					connection.request("GET", "/api/state")
+					response = connection.getresponse()
+					ready = response.status == 200
+					response.read()
+					if ready:
+						break
+				except (OSError, http.client.HTTPException):
+					time.sleep(0.03)
+				finally:
+					connection.close()
+			self.assertTrue(ready, "Hidden server must respond without stdout/stderr")
+			self.assertEqual(process.wait(timeout=3), 0)
+		finally:
+			if process.poll() is None:
+				process.terminate()
+				process.wait(timeout=3)
+
+	def test_idle_timeout_rejects_nonpositive_and_nonfinite_values(self):
+		for timeout in (0, -1, float("nan"), float("inf")):
+			with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+				monitor.serve_until_idle(None, timeout)
 
 
 if __name__ == "__main__":
