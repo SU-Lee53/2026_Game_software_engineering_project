@@ -4,14 +4,14 @@ This program is free software under the What The Hell License.
 This program is distributed WITHOUT ANY WARRANTY.
 */
 #include "stdafx.h"
-#include "Dependencies/glew.h"
-#include "Dependencies/freeglut.h"
 #include "Renderer.h"
 #include "StoryGame.h"
 #include "WorldMonitor.h"
 #include "ProfileLog.h"
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
 #include <algorithm>
-#include <cctype>
+#include <array>
 #include <chrono>
 #include <iostream>
 
@@ -19,15 +19,24 @@ Renderer* g_Renderer = nullptr;
 StoryGame g_Game;
 WorldMonitor g_Monitor;
 GameInput g_Input;
+std::array<unsigned char, GLFW_KEY_LAST + 1> g_ActiveKeys = {};
+double g_CursorX = 640;
+double g_CursorY = 360;
 int g_MouseX = 640;
 int g_MouseY = 360;
+int g_FramebufferWidth = 0;
+int g_FramebufferHeight = 0;
 auto g_LastTick = std::chrono::steady_clock::now();
 ProfileLog::Clock::time_point g_LastFrameStart;
 
-void RenderScene()
+void RenderScene(GLFWwindow* window)
 {
 	bool modal = g_Game.m_Journal || g_Game.m_Paused || g_Game.m_Choice || g_Game.m_Finished || !g_Game.m_Dialogue.empty();
-	glutSetCursor(modal ? GLUT_CURSOR_INHERIT : GLUT_CURSOR_NONE);
+	int cursorMode = modal ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_HIDDEN;
+	if (glfwGetInputMode(window, GLFW_CURSOR) != cursorMode)
+	{
+		glfwSetInputMode(window, GLFW_CURSOR, cursorMode);
+	}
 	ProfileLog& profile = ProfileLog::Get();
 	ProfileLog::Clock::time_point drawStart = ProfileLog::Clock::now();
 	if (g_LastFrameStart != ProfileLog::Clock::time_point())
@@ -37,7 +46,7 @@ void RenderScene()
 	g_LastFrameStart = drawStart;
 	g_Renderer->Draw(g_Game, g_Input.m_Aim, g_MouseX, g_MouseY);
 	ProfileLog::Clock::time_point swapStart = ProfileLog::Clock::now();
-	glutSwapBuffers();
+	glfwSwapBuffers(window);
 	ProfileLog::Clock::time_point frameEnd = ProfileLog::Clock::now();
 	const Renderer::FrameTimings& timings = g_Renderer->LastFrameTimings();
 	double drawMs = ProfileLog::Milliseconds(drawStart, swapStart);
@@ -70,85 +79,201 @@ void RenderScene()
 	profile.EndFrame();
 }
 
-void Tick(int)
+void Tick(GLFWwindow* window)
 {
 	auto now = std::chrono::steady_clock::now();
 	float dt = (std::min)(0.05f, std::chrono::duration<float>(now - g_LastTick).count());
 	g_LastTick = now;
 	g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
-	g_Input.m_Run = (GetAsyncKeyState(VK_LSHIFT) & 0x8000) != 0;
+	g_Input.m_Run = glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
 	{
 		ProfileLog::Scope update("game.update");
 		g_Game.Update(dt, g_Input);
 	}
 	g_Monitor.Tick(g_Game);
 	ProfileLog::Get().Count("game.update_calls");
-	glutPostRedisplay();
-	glutTimerFunc(16, Tick, 0);
 }
 
-void MouseInput(int button, int state, int x, int y)
+void MouseInput(GLFWwindow* window, int button, int action, int)
 {
-	g_MouseX = x;
-	g_MouseY = y;
-	if (button == GLUT_LEFT_BUTTON)
+	glfwGetCursorPos(window, &g_CursorX, &g_CursorY);
+	if (button == GLFW_MOUSE_BUTTON_LEFT)
 	{
-		g_Input.m_Fire = state == GLUT_DOWN;
+		g_Input.m_Fire = action == GLFW_PRESS;
 	}
-	if (button == GLUT_RIGHT_BUTTON)
+	if (button == GLFW_MOUSE_BUTTON_RIGHT)
 	{
-		g_Input.m_Aim = state == GLUT_DOWN;
+		g_Input.m_Aim = action == GLFW_PRESS;
 	}
 }
 
-void MouseMove(int x, int y)
+void MouseMove(GLFWwindow*, double x, double y)
 {
-	g_MouseX = x;
-	g_MouseY = y;
+	g_CursorX = x;
+	g_CursorY = y;
 }
 
-void KeyInput(unsigned char key, int, int)
+unsigned char GameKey(int key)
 {
-	key = static_cast<unsigned char>(std::tolower(key));
-	if (!g_Input.m_Keys[key])
+	switch (key)
 	{
-		g_Game.Press(key);
+	case GLFW_KEY_ESCAPE: return 27;
+	case GLFW_KEY_TAB: return '\t';
+	case GLFW_KEY_ENTER:
+	case GLFW_KEY_KP_ENTER: return '\r';
+	case GLFW_KEY_SPACE: return ' ';
 	}
-	g_Input.m_Keys[key] = true;
-}
 
-void KeyRelease(unsigned char key, int, int)
-{
-	g_Input.m_Keys[static_cast<unsigned char>(std::tolower(key))] = false;
-}
-
-void Resize(int width, int height)
-{
-	g_Renderer->Resize(width, height);
-}
-
-void Entry(int state)
-{
-	if (state == GLUT_LEFT)
+	// The numbered shortcuts also work on layouts with symbols on the number row.
+	if (key >= GLFW_KEY_0 && key <= GLFW_KEY_9)
 	{
-		g_Input = GameInput();
+		return static_cast<unsigned char>('0' + key - GLFW_KEY_0);
+	}
+	if (key >= GLFW_KEY_KP_0 && key <= GLFW_KEY_KP_9)
+	{
+		return static_cast<unsigned char>('0' + key - GLFW_KEY_KP_0);
+	}
+
+	// Use the active layout for the printable shortcuts such as WASD.
+	const char* name = glfwGetKeyName(key, 0);
+	if (!name || !name[0] || name[1])
+	{
+		return 0;
+	}
+	unsigned char character = static_cast<unsigned char>(name[0]);
+	if (character >= 'A' && character <= 'Z')
+	{
+		return static_cast<unsigned char>(character - 'A' + 'a');
+	}
+	return character;
+}
+
+void KeyInput(GLFWwindow*, int key, int, int action, int)
+{
+	if (key < 0 || key > GLFW_KEY_LAST || action == GLFW_REPEAT)
+	{
+		return;
+	}
+	unsigned char& activeKey = g_ActiveKeys[key];
+	if (action == GLFW_PRESS)
+	{
+		activeKey = GameKey(key);
+		if (activeKey && !g_Input.m_Keys[activeKey])
+		{
+			g_Game.Press(activeKey);
+			g_Input.m_Keys[activeKey] = true;
+		}
+	}
+	else if (activeKey)
+	{
+		unsigned char releasedKey = activeKey;
+		activeKey = 0;
+		g_Input.m_Keys[releasedKey] =
+			std::find(g_ActiveKeys.begin(), g_ActiveKeys.end(), releasedKey) != g_ActiveKeys.end();
 	}
 }
 
-int main(int argc, char** argv)
+void FramebufferSize(GLFWwindow*, int width, int height)
 {
-	glutInit(&argc, argv);
-	glutInitContextVersion(3, 3);
-	glutInitContextProfile(GLUT_CORE_PROFILE);
-	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
-	glutInitWindowSize(1280, 800);
-	glutCreateWindow("Sinhang / Living City");
-	glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+	g_FramebufferWidth = width;
+	g_FramebufferHeight = height;
+}
+
+void ClearInput()
+{
+	g_Input = GameInput();
+	g_ActiveKeys.fill(0);
+}
+
+void CursorEnter(GLFWwindow*, int entered)
+{
+	if (!entered)
+	{
+		ClearInput();
+	}
+}
+
+void WindowFocus(GLFWwindow*, int focused)
+{
+	if (!focused)
+	{
+		ClearInput();
+	}
+}
+
+void UpdateViewportAndPointer(GLFWwindow* window)
+{
+	if (g_FramebufferWidth <= 0 || g_FramebufferHeight <= 0)
+	{
+		return;
+	}
+	if (g_FramebufferWidth != g_Renderer->WindowWidth() || g_FramebufferHeight != g_Renderer->WindowHeight())
+	{
+		g_Renderer->Resize(g_FramebufferWidth, g_FramebufferHeight);
+	}
+	int windowWidth = 0;
+	int windowHeight = 0;
+	glfwGetWindowSize(window, &windowWidth, &windowHeight);
+	if (windowWidth > 0 && windowHeight > 0)
+	{
+		g_MouseX = static_cast<int>(g_CursorX * g_FramebufferWidth / windowWidth);
+		g_MouseY = static_cast<int>(g_CursorY * g_FramebufferHeight / windowHeight);
+	}
+}
+
+void RunGame(GLFWwindow* window)
+{
+	glfwSetFramebufferSizeCallback(window, FramebufferSize);
+	glfwSetKeyCallback(window, KeyInput);
+	glfwSetMouseButtonCallback(window, MouseInput);
+	glfwSetCursorPosCallback(window, MouseMove);
+	glfwSetCursorEnterCallback(window, CursorEnter);
+	glfwSetWindowFocusCallback(window, WindowFocus);
+	if (glfwGetWindowAttrib(window, GLFW_HOVERED))
+	{
+		glfwGetCursorPos(window, &g_CursorX, &g_CursorY);
+	}
+
+	g_Monitor.Start();
+	const auto tickInterval = std::chrono::milliseconds(16);
+	auto nextTick = std::chrono::steady_clock::now() + tickInterval;
+	UpdateViewportAndPointer(window);
+	RenderScene(window);
+	while (!glfwWindowShouldClose(window))
+	{
+		const auto now = std::chrono::steady_clock::now();
+		if (now < nextTick)
+		{
+			// The Win32 event wait truncates to milliseconds. Round up to avoid polling near the deadline.
+			const auto wait = std::chrono::duration_cast<std::chrono::milliseconds>(nextTick - now)
+				+ std::chrono::milliseconds(1);
+			glfwWaitEventsTimeout(std::chrono::duration<double>(wait).count());
+			continue;
+		}
+
+		glfwPollEvents();
+		if (glfwWindowShouldClose(window))
+		{
+			break;
+		}
+		UpdateViewportAndPointer(window);
+		Tick(window);
+		nextTick = std::chrono::steady_clock::now() + tickInterval;
+		if (g_FramebufferWidth > 0 && g_FramebufferHeight > 0 && !glfwGetWindowAttrib(window, GLFW_ICONIFIED))
+		{
+			RenderScene(window);
+		}
+	}
+	g_Monitor.Stop();
+}
+
+int StartGame(GLFWwindow* window)
+{
+	glfwMakeContextCurrent(window);
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK || !GLEW_VERSION_3_3)
 	{
 		std::cerr << "OpenGL 3.3 core support is required.\n";
-		glutDestroyWindow(glutGetWindow());
 		return 1;
 	}
 	// Some GLEW releases probe legacy extension state during initialization.
@@ -160,30 +285,50 @@ int main(int argc, char** argv)
 	if ((profile & GL_CONTEXT_CORE_PROFILE_BIT) == 0)
 	{
 		std::cerr << "An OpenGL core profile context is required.\n";
-		glutDestroyWindow(glutGetWindow());
 		return 1;
 	}
-	g_Renderer = new Renderer(1280, 800);
-	if (!g_Renderer->IsInitialized())
+
+	glfwGetFramebufferSize(window, &g_FramebufferWidth, &g_FramebufferHeight);
+	Renderer renderer(g_FramebufferWidth, g_FramebufferHeight);
+	if (!renderer.IsInitialized())
 	{
 		std::cerr << "OpenGL 3.3 renderer initialization failed. See shader/resource errors above.\n";
-		delete g_Renderer;
-		glutDestroyWindow(glutGetWindow());
 		return 1;
 	}
-	g_Monitor.Start();
-	glutIgnoreKeyRepeat(1);
-	glutDisplayFunc(RenderScene);
-	glutReshapeFunc(Resize);
-	glutKeyboardFunc(KeyInput);
-	glutKeyboardUpFunc(KeyRelease);
-	glutMouseFunc(MouseInput);
-	glutMotionFunc(MouseMove);
-	glutPassiveMotionFunc(MouseMove);
-	glutEntryFunc(Entry);
-	glutTimerFunc(16, Tick, 0);
-	glutMainLoop();
-	g_Monitor.Stop();
-	delete g_Renderer;
+
+	g_Renderer = &renderer;
+	RunGame(window);
+	g_Renderer = nullptr;
 	return 0;
+}
+
+void LogGlfwError(int code, const char* description)
+{
+	std::cerr << "GLFW error " << code << ": " << description << '\n';
+}
+
+int main()
+{
+	glfwSetErrorCallback(LogGlfwError);
+	if (!glfwInit())
+	{
+		return 1;
+	}
+
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+	glfwWindowHint(GLFW_ALPHA_BITS, 0);
+	glfwWindowHint(GLFW_DEPTH_BITS, 24);
+	glfwWindowHint(GLFW_STENCIL_BITS, 0);
+	GLFWwindow* window = glfwCreateWindow(1280, 800, "Sinhang / Living City", nullptr, nullptr);
+	int result = 1;
+	if (window)
+	{
+		// StartGame destroys the renderer while this window's context is current.
+		result = StartGame(window);
+		glfwDestroyWindow(window);
+	}
+	glfwTerminate();
+	return result;
 }

@@ -31,23 +31,19 @@ Renderer::Renderer(int windowSizeX, int windowSizeY)
 
 Renderer::~Renderer()
 {
-	// freeglut may have already destroyed the GL context when its main loop returns.
-	if (wglGetCurrentContext())
+	glDeleteBuffers(1, &m_VertexBuffer);
+	glDeleteVertexArrays(1, &m_VertexArray);
+	glDeleteBuffers(1, &m_StaticVertexBuffer);
+	glDeleteVertexArrays(1, &m_StaticVertexArray);
+	glDeleteQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
+	glDeleteTextures(1, &m_FontTexture);
+	glDeleteProgram(m_SurfaceShader);
+	glDeleteProgram(m_EnvironmentShader);
+	ReleaseTarget();
+	glDeleteTextures(MaterialCount, m_Materials);
+	if (m_PostShader)
 	{
-		glDeleteBuffers(1, &m_VertexBuffer);
-		glDeleteVertexArrays(1, &m_VertexArray);
-		glDeleteBuffers(1, &m_StaticVertexBuffer);
-		glDeleteVertexArrays(1, &m_StaticVertexArray);
-		glDeleteQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
-		glDeleteTextures(1, &m_FontTexture);
-		glDeleteProgram(m_SurfaceShader);
-		glDeleteProgram(m_EnvironmentShader);
-		ReleaseTarget();
-		glDeleteTextures(MaterialCount, m_Materials);
-		if (m_PostShader)
-		{
-			glDeleteProgram(m_PostShader);
-		}
+		glDeleteProgram(m_PostShader);
 	}
 }
 

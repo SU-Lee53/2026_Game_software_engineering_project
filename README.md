@@ -15,7 +15,9 @@ not the application's starting game.
 
 ## Build and run
 
-Use a Visual Studio 2022 Developer PowerShell:
+Install Visual Studio 2022's **Desktop development with C++** workload with the
+v143 toolset and Windows SDK. Run these commands from the repository root in a
+Developer PowerShell:
 
 ```powershell
 msbuild SimpleGame.sln /p:Configuration=Debug /p:Platform=x64
@@ -24,10 +26,24 @@ cd SimpleGame
 ..\x64\Debug\SimpleGame.exe
 ```
 
-Run from `SimpleGame/` because shader and save paths are relative to that folder.
+The Windows solution supports Debug and Release on x64 and x86. The build
+compiles the vendored GLFW and GLEW sources with the game and links the MSVC
+runtime statically. A clean build needs no network access or separate GLFW,
+GLEW, or MSVC runtime DLL. Windows and an OpenGL 3.3-capable graphics driver
+provide the system libraries.
+
+The build copies shaders and `licenses/` next to the executable. Distribute
+those folders with the executable, and include `monitoring/` if using the
+optional world monitor. Save files are relative to the working directory. The
+HUD uses Windows GDI's Consolas glyphs in the existing OpenGL texture atlas.
+
 Rendering requires an OpenGL 3.3 core context. Startup shader and resource errors
 are printed to standard error. The renderer writes performance JSON to standard
 output about once per second.
+
+The vendored sources and licenses are under `SimpleGame/Dependencies/`.
+Versions are [GLFW 3.5.1](https://github.com/glfw/glfw/releases/tag/3.5.1)
+and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 
 ## Play
 

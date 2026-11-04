@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Dependencies/glew.h"
+#include <GL/glew.h>
 #include "TutorialGame.h"
 #include "SceneGraph.h"
 #include <chrono>

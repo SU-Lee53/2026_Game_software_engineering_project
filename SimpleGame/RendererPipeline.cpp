@@ -7,6 +7,17 @@
 #include <cstddef>
 #include <iostream>
 
+namespace
+{
+	constexpr int FontFirstGlyph = 32;
+	constexpr int FontLastGlyph = 126;
+	constexpr int FontColumns = 16;
+	constexpr int FontCellSize = 16;
+	constexpr int FontAdvance = 8;
+	constexpr int FontAtlasWidth = FontColumns * FontCellSize;
+	constexpr int FontAtlasHeight = (FontLastGlyph / FontColumns + 1) * FontCellSize;
+}
+
 Renderer::Matrix Renderer::Identity()
 {
 	return { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
@@ -126,20 +137,18 @@ void Renderer::CreatePipeline()
 
 void Renderer::CreateFontAtlas()
 {
-	// GDI rasterizes ASCII once on the CPU. Rendering uses only textured triangles.
-	const int width = 256;
-	const int height = 128;
+	// GDI rasterizes the HUD font once. Drawing uses the OpenGL core texture pipeline.
 	HDC dc = CreateCompatibleDC(nullptr);
 	BITMAPINFO info = {};
 	info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-	info.bmiHeader.biWidth = width;
-	info.bmiHeader.biHeight = -height;
+	info.bmiHeader.biWidth = FontAtlasWidth;
+	info.bmiHeader.biHeight = -FontAtlasHeight;
 	info.bmiHeader.biPlanes = 1;
 	info.bmiHeader.biBitCount = 32;
 	info.bmiHeader.biCompression = BI_RGB;
 	void* pixels = nullptr;
 	HBITMAP bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &pixels, nullptr, 0);
-	HFONT font = CreateFontW(-13, 8, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
+	HFONT font = CreateFontW(-13, FontAdvance, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
 		OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, FIXED_PITCH | FF_MODERN, L"Consolas");
 	if (!dc || !bitmap || !font || !pixels)
 	{
@@ -160,21 +169,21 @@ void Renderer::CreateFontAtlas()
 	}
 	HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
 	HGDIOBJ oldFont = SelectObject(dc, font);
-	PatBlt(dc, 0, 0, width, height, BLACKNESS);
+	PatBlt(dc, 0, 0, FontAtlasWidth, FontAtlasHeight, BLACKNESS);
 	SetBkMode(dc, TRANSPARENT);
 	SetTextColor(dc, RGB(255, 255, 255));
 	TEXTMETRICW metrics = {};
 	GetTextMetricsW(dc, &metrics);
 	m_FontAscent = metrics.tmAscent;
-	for (int code = 32; code < 127; ++code)
+	for (int code = FontFirstGlyph; code <= FontLastGlyph; ++code)
 	{
 		wchar_t character = static_cast<wchar_t>(code);
-		TextOutW(dc, code % 16 * 16, code / 16 * 16, &character, 1);
+		TextOutW(dc, code % FontColumns * FontCellSize, code / FontColumns * FontCellSize, &character, 1);
 	}
 	GdiFlush();
-	std::vector<unsigned char> coverage(width * height);
+	std::vector<unsigned char> coverage(FontAtlasWidth * FontAtlasHeight);
 	const unsigned char* source = static_cast<unsigned char*>(pixels);
-	for (int i = 0; i < width * height; ++i)
+	for (int i = 0; i < FontAtlasWidth * FontAtlasHeight; ++i)
 	{
 		coverage[i] = source[i * 4];
 	}
@@ -185,7 +194,7 @@ void Renderer::CreateFontAtlas()
 	DeleteDC(dc);
 	glGenTextures(1, &m_FontTexture);
 	glBindTexture(GL_TEXTURE_2D, m_FontTexture);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, width, height, 0, GL_RED, GL_UNSIGNED_BYTE, coverage.data());
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, FontAtlasWidth, FontAtlasHeight, 0, GL_RED, GL_UNSIGNED_BYTE, coverage.data());
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -436,27 +445,27 @@ void Renderer::DrawLabel(float x, float y, float z, const std::string& text)
 	m_Triangles.clear();
 	for (unsigned char character : text)
 	{
-		unsigned int code = character >= 32 && character < 127 ? character : '?';
+		unsigned int code = character >= FontFirstGlyph && character <= FontLastGlyph ? character : '?';
 		if (code != ' ')
 		{
 			MeshVertex a = m_Vertex;
 			a.x = sx;
 			a.y = sy + m_FontAscent * pixelY;
 			a.z = depth;
-			a.u = float(code % 16 * 16) / 256;
-			a.v = float(code / 16 * 16) / 128;
+			a.u = float(code % FontColumns * FontCellSize) / FontAtlasWidth;
+			a.v = float(code / FontColumns * FontCellSize) / FontAtlasHeight;
 			MeshVertex b = a;
-			b.x += 8 * pixelX;
-			b.u += 8.0f / 256;
+			b.x += FontAdvance * pixelX;
+			b.u += float(FontAdvance) / FontAtlasWidth;
 			MeshVertex c = b;
-			c.y -= 16 * pixelY;
-			c.v += 16.0f / 128;
+			c.y -= FontCellSize * pixelY;
+			c.v += float(FontCellSize) / FontAtlasHeight;
 			MeshVertex d = c;
 			d.x = a.x;
 			d.u = a.u;
 			m_Triangles.insert(m_Triangles.end(), { a, b, c, a, c, d });
 		}
-		sx += 8 * pixelX;
+		sx += FontAdvance * pixelX;
 	}
 	GLuint shader = m_ActiveShader;
 	GLuint texture = m_Texture;
