@@ -30,6 +30,7 @@ public:
 	~Renderer();
 	bool IsInitialized() const;
 	void Resize(int width, int height);
+	void ZoomCamera(double steps);
 	void Draw(const TutorialGame& game, bool aiming, int mouseX, int mouseY);
 	Vec2 ScreenToWorld(int x, int y, Vec2 center) const;
 	const FrameTimings& LastFrameTimings() const { return m_FrameTimings; }
@@ -193,7 +194,11 @@ private:
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;
-	float m_Scale = 9;
+	float BaseCameraScale() const;
+	float CameraScale() const;
+	static constexpr float MinimumZoom = 0.75f;
+	static constexpr float MaximumZoom = 1.8f;
+	float m_CameraZoom = 1.3f;
 	GLuint m_Materials[MaterialCount] = {};
 	GLuint m_Framebuffer = 0;
 	GLuint m_SceneTexture = 0;

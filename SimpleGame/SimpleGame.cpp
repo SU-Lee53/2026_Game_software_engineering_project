@@ -113,6 +113,11 @@ void MouseMove(GLFWwindow*, double x, double y)
 	g_CursorY = y;
 }
 
+void MouseScroll(GLFWwindow*, double, double y)
+{
+	g_Renderer->ZoomCamera(y);
+}
+
 unsigned char GameKey(int key)
 {
 	switch (key)
@@ -227,6 +232,7 @@ void RunGame(GLFWwindow* window)
 	glfwSetKeyCallback(window, KeyInput);
 	glfwSetMouseButtonCallback(window, MouseInput);
 	glfwSetCursorPosCallback(window, MouseMove);
+	glfwSetScrollCallback(window, MouseScroll);
 	glfwSetCursorEnterCallback(window, CursorEnter);
 	glfwSetWindowFocusCallback(window, WindowFocus);
 	if (glfwGetWindowAttrib(window, GLFW_HOVERED))

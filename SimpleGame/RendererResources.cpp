@@ -236,7 +236,6 @@ void Renderer::Resize(int width, int height)
 {
 	m_WindowSizeX = (std::max)(width, 1);
 	m_WindowSizeY = (std::max)(height, 1);
-	m_Scale = (std::max)(4.0f, m_WindowSizeY / 82.0f);
 	m_BuiltGame = nullptr;
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
 	ReleaseTarget();

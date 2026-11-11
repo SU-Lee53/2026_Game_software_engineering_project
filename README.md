@@ -51,6 +51,7 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 ## Play
 
 - WASD moves, Shift runs, Space dodges, LMB attacks, RMB aims.
+- Scroll the mouse wheel up to zoom in or down to zoom out.
 - E interacts or talks; number keys select a dialogue response.
 - C opens contacts. Tab opens the journal with recent world events.
 - 1/2/3 selects fists/pistol/baton. F uses a nonlethal strike or restrains a

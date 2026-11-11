@@ -20,6 +20,7 @@ void Renderer::Panel(float x, float y, float width, float height)
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
 	ProfileLog::Scope profile("render.hud");
+	float scale = CameraScale();
 	if (game.IsStoryMode())
 	{
 		const StoryGame& story = static_cast<const StoryGame&>(game);
@@ -59,8 +60,8 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		{
 			Vec2 target = story.Target();
 			Vec2 delta(target.x - story.m_Player.m_Position.x, target.y - story.m_Player.m_Position.y);
-			float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * m_Scale;
-			float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * m_Scale;
+			float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * scale;
+			float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * scale;
 			sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
 			sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
 			Text(sx, sy, "▼ 마지막 단서", 1, 0.8f, 0.3f);
@@ -76,7 +77,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 			else if (story.m_Paused)
 			{
 				Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-				Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   Tab: 일지\n왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준   F: 비살상 제압·구속\n1: 맨손   2: 권총   3: 진압봉   R: 재장전   Q: 치료");
+				Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   Tab: 일지\n왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준   F: 비살상 제압·구속\n1: 맨손   2: 권총   3: 진압봉   R: 재장전   Q: 치료\n마우스 휠: 화면 확대·축소");
 			}
 			else if (story.m_Choice)
 			{
@@ -131,8 +132,8 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	Text(26, float(m_WindowSizeY - 62), game.m_Message);
 	Vec2 target = game.Target();
 	Vec2 delta(target.x - game.m_Player.m_Position.x, target.y - game.m_Player.m_Position.y);
-	float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * m_Scale;
-	float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * m_Scale;
+	float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * scale;
+	float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * scale;
 	sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
 	sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
 	Text(sx, sy, "▼ 목표", 1, 0.8f, 0.3f);
@@ -154,7 +155,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		else if (game.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   N: 레벨 1 시작   T: 튜토리얼 재시작");
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\n1: 맨손   2: 권총   3: 진압봉   F: 비살상 제압\nR: 재장전   Q: 치료   Tab: 일지와 기술");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\n1: 맨손   2: 권총   3: 진압봉   F: 비살상 제압\nR: 재장전   Q: 치료   Tab: 일지와 기술\n마우스 휠: 화면 확대·축소");
 		}
 		else if (game.m_Choice)
 		{

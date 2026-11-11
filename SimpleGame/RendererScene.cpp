@@ -253,6 +253,8 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	m_Opacity.assign(game.m_Obstacles.size(), 1);
 	m_ObstacleBodies.clear();
 	m_ObstacleBodies.reserve(game.m_Obstacles.size());
+	// Static bounds must contain fixed-size labels at the widest zoom.
+	float minimumScale = BaseCameraScale() * MinimumZoom;
 	m_LastSceneTime = game.m_Elapsed;
 	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
 	{
@@ -262,7 +264,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		// Include foliage, roof overhangs, signs and projected shadows.
 		float rx = (std::max)(4.0f, obstacle.m_Size.x * 0.65f + 2);
 		float ry = (std::max)(4.0f, obstacle.m_Size.y * 0.65f + 2);
-		float labelExtent = m_TextFont.Measure(KoreanLabel(obstacle.m_Name)) / m_Scale;
+		float labelExtent = m_TextFont.Measure(KoreanLabel(obstacle.m_Name)) / minimumScale;
 		rx += labelExtent;
 		ry += labelExtent;
 		float height = (std::max)(8.0f, obstacle.m_Height + 5);
@@ -364,7 +366,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
-		float labelExtent = 100.0f / m_Scale;
+		float labelExtent = 100.0f / CameraScale();
 		SceneRect bounds(-5 - labelExtent, -5 - labelExtent, 10 + labelExtent, 6 + labelExtent);
 		AddPart(object, character, bounds, 6, ScenePass::Shadow, [this, &character]()
 		{

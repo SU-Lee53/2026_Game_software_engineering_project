@@ -10,10 +10,31 @@ namespace
 	const float Pi = 3.14159265f;
 }
 
+float Renderer::BaseCameraScale() const
+{
+	return (std::max)(4.0f, m_WindowSizeY / 82.0f);
+}
+
+float Renderer::CameraScale() const
+{
+	return BaseCameraScale() * m_CameraZoom;
+}
+
+void Renderer::ZoomCamera(double steps)
+{
+	if (!std::isfinite(steps))
+	{
+		return;
+	}
+	double zoom = m_CameraZoom * std::pow(1.1, steps);
+	m_CameraZoom = static_cast<float>((std::max)(double(MinimumZoom), (std::min)(double(MaximumZoom), zoom)));
+}
+
 Vec2 Renderer::ScreenToWorld(int x, int y, Vec2 center) const
 {
-	float horizontal = (x - m_WindowSizeX * 0.5f) / m_Scale;
-	float vertical = (m_WindowSizeY * 0.5f - y) / (m_Scale * 0.5373f);
+	float scale = CameraScale();
+	float horizontal = (x - m_WindowSizeX * 0.5f) / scale;
+	float vertical = (m_WindowSizeY * 0.5f - y) / (scale * 0.5373f);
 	return Vec2(center.x + (horizontal + vertical) * 0.7071068f, center.y + (vertical - horizontal) * 0.7071068f);
 }
 
@@ -354,7 +375,10 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	SetProjection(-m_WindowSizeX / (2 * m_Scale), m_WindowSizeX / (2 * m_Scale), -m_WindowSizeY / (2 * m_Scale), m_WindowSizeY / (2 * m_Scale), -800, 800);
+	float scale = CameraScale();
+	float halfWidth = m_WindowSizeX / (2 * scale);
+	float halfHeight = m_WindowSizeY / (2 * scale);
+	SetProjection(-halfWidth, halfWidth, -halfHeight, halfHeight, -800, 800);
 	ResetTransform();
 	Rotate(-57.5f, 1, 0, 0);
 	Rotate(45, 0, 0, 1);
@@ -364,7 +388,7 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SceneView view;
 	view.m_Center = game.m_Player.m_Position;
-	view.m_Scale = m_Scale;
+	view.m_Scale = scale;
 	view.m_Width = m_WindowSizeX;
 	view.m_Height = m_WindowSizeY;
 	RenderScene(m_Scene, view);
