@@ -21,6 +21,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>Level4</WarningLevel>
       <ExceptionHandling>Sync</ExceptionHandling>
@@ -30,6 +31,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="StoryWorldTests.cpp" />
+    <ClCompile Include="..\SimpleGame\KoreanText.cpp" />
     <ClCompile Include="..\SimpleGame\StoryWorld.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

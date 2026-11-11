@@ -107,7 +107,7 @@ void TutorialGame::StartLevel()
 	m_Loot.push_back({ Vec2(20, 16), LootKind::Crystal });
 	m_Loot.push_back({ Vec2(16, 21), LootKind::Medicine });
 	SpawnWave();
-	m_Message = "Hunt, collect loot with E, then allocate stats with Tab. WASD / Shift / Space.";
+	m_Message = "적을 사냥하고 E로 전리품을 주운 뒤 Tab에서 능력치를 올리세요. 이동 WASD / 달리기 Shift / 회피 Space.";
 }
 
 void TutorialGame::SpawnWave()
@@ -141,7 +141,7 @@ void TutorialGame::SpawnWave()
 		enemy.m_Name = "Raider";
 		m_Enemies.push_back(enemy);
 	}
-	m_Message = "New hunting wave. Gold marker points to the nearest enemy.";
+	m_Message = "새 웨이브가 시작됐습니다. 금색 표식이 가장 가까운 적을 가리킵니다.";
 }
 
 void TutorialGame::CollectLoot()
@@ -158,16 +158,16 @@ void TutorialGame::CollectLoot()
 		if (item->m_Kind == LootKind::Medicine)
 		{
 			m_Heals = (std::min)(99, m_Heals + 1);
-			m_Message = "Medkit acquired (+10 XP). Q: restore 45 HP.";
+			m_Message = "구급약 획득 (경험치 +10). Q: 체력 45 회복.";
 		}
 		else if (item->m_Kind == LootKind::Ammunition)
 		{
 			m_Reserve = (std::min)(999, m_Reserve + 18);
-			m_Message = "18 rounds acquired (+10 XP). R: reload.";
+			m_Message = "탄약 18발 획득 (경험치 +10). R: 재장전.";
 		}
 		else
 		{
-			m_Message = "Experience crystal acquired (+30 XP). Tab: allocate stats.";
+			m_Message = "경험치 결정 획득 (경험치 +30). Tab: 능력치 배분.";
 		}
 		Reward(item->m_Kind == LootKind::Crystal ? 30 : 10);
 		item = m_Loot.erase(item);
@@ -214,7 +214,7 @@ void TutorialGame::UpdateLevel(float dt)
 	if (alive == 0)
 	{
 		m_WaveDelay += dt;
-		m_Message = "Wave cleared. Collect loot; another wave arrives in 8 seconds.";
+		m_Message = "웨이브를 막아냈습니다. 전리품을 주우세요. 8초 뒤 다음 웨이브가 시작됩니다.";
 		if (m_WaveDelay >= 8)
 		{
 			m_WaveDelay = 0;

@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "KoreanText.h"
 #include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
@@ -148,7 +149,7 @@ void Renderer::Building(const Obstacle& obstacle, float alpha)
 	Box(x - width * 0.3f, y - depth / 2 - 0.12f, 1.8f, 0.2f, 2.9f, 0.32f, 0.26f, 0.2f, alpha);
 	UseMaterial(-1);
 	Tint(0.93f, 0.8f, 0.53f, alpha);
-	DrawLabel(x - width * 0.35f, y - depth / 2 - 0.15f, height - 1, obstacle.m_Name);
+	DrawLabel(x - width * 0.35f, y - depth / 2 - 0.15f, height - 1, KoreanLabel(obstacle.m_Name));
 }
 
 void Renderer::Prop(const Obstacle& obstacle, float alpha)

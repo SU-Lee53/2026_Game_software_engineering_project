@@ -321,7 +321,7 @@ int main()
 	glfwWindowHint(GLFW_ALPHA_BITS, 0);
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_STENCIL_BITS, 0);
-	GLFWwindow* window = glfwCreateWindow(1280, 800, "Sinhang / Living City", nullptr, nullptr);
+	GLFWwindow* window = glfwCreateWindow(1280, 800, "신항 / 살아 있는 도시", nullptr, nullptr);
 	int result = 1;
 	if (window)
 	{

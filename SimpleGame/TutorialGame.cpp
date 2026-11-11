@@ -99,7 +99,7 @@ void TutorialGame::Reset()
 	m_Paused = m_Journal = m_Choice = m_Finished = m_ReportedEvidence = m_Checkpoint = false;
 	m_Reload = m_Dodge = m_DodgeCooldown = m_Noise = m_Elapsed = m_TraceTime = 0;
 	m_Dialogue.clear();
-	m_Message = "WASD: move. Follow the gold marker to the garage.";
+	m_Message = "WASD로 이동합니다. 금색 표식을 따라 정비소로 가세요.";
 }
 
 void TutorialGame::RebuildObstacleIndex()
@@ -352,18 +352,18 @@ std::string TutorialGame::Interaction() const
 {
 	if (m_FirstLevel)
 	{
-		return "E: collect nearby loot   Tab: stats (1-4)   Q: medkit";
+		return "E: 전리품 줍기   Tab: 능력치 (1~4)   Q: 구급약";
 	}
 	if (Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 5 && !m_Camera)
 	{
-		return "E: inspect camera control box (Investigation 1) / shoot to destroy";
+		return "E: 카메라 제어함 조사 (수사 1) / 총으로 파괴 가능";
 	}
 	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, m_BagActor.m_Position)) < 4)
 	{
-		return "E: recover the black bag";
+		return "E: 검은 가방 회수";
 	}
 	int resident = NearestResident();
-	return resident >= 0 ? std::string("E: talk to ") + m_Residents[resident].m_Name : "";
+	return resident >= 0 ? std::string("E: 대화 — ") + m_Residents[resident].m_Name : "";
 }
 
 void TutorialGame::Interact()
@@ -377,7 +377,7 @@ void TutorialGame::Interact()
 	{
 		m_Camera = 1;
 		Reward(60 + (m_Skills[2] - 1) * 10);
-		m_Dialogue = "Camera disabled. Its last report classified a scarecrow as a fugitive.";
+		m_Dialogue = "카메라를 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
 		return;
 	}
 	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, m_BagActor.m_Position)) < 4)
@@ -385,7 +385,7 @@ void TutorialGame::Interact()
 		m_Quest = 2;
 		m_Reserve += 12;
 		m_Choice = true;
-		m_Message = "Bag recovered: pistol and police evidence drive. Choose 1 or 2.";
+		m_Message = "가방에서 권총과 경찰 증거 드라이브를 찾았습니다. 1 또는 2를 선택하세요.";
 		return;
 	}
 	int resident = NearestResident();
@@ -401,12 +401,12 @@ void TutorialGame::Interact()
 			m_Ammo = 6;
 			m_Reserve = 24;
 			Reward(20);
-			m_Dialogue = "Recover the black bag at the pump house. Pistol issued: press 2. Keep it holstered here.";
-			m_Message = "Main road: camera. West alley: villagers and a quiet approach. E: interact.";
+			m_Dialogue = "펌프장에 있는 검은 가방을 가져와. 권총은 2를 눌러 꺼내. 여기선 넣어 두고.";
+			m_Message = "큰길에는 카메라가 있습니다. 서쪽 골목에는 주민이 있고 눈에 띄지 않게 접근할 수 있습니다. E: 상호작용.";
 		}
 		else
 		{
-			m_Dialogue = "The pump house is northeast, past the camera. The bag is outside the south wall.";
+			m_Dialogue = "펌프장은 카메라를 지나 북동쪽이야. 가방은 남쪽 담장 밖에 있어.";
 		}
 	}
 	else if (resident == 1)
@@ -414,11 +414,11 @@ void TutorialGame::Interact()
 		if (m_Medicine == 0)
 		{
 			m_Medicine = 1;
-			m_Dialogue = "Please take this medicine to the fisherman at the reservoir. It is in your journal (Tab).";
+			m_Dialogue = "이 약을 저수지에 있는 어부에게 전해 주세요. 일지(Tab)에서 확인할 수 있어요.";
 		}
 		else
 		{
-			m_Dialogue = m_Medicine == 2 ? "Thank you. At least the delivery service still works." : "The fisherman waits beside the fishing post, northwest of the hall.";
+			m_Dialogue = m_Medicine == 2 ? "고마워요. 그래도 배달은 아직 되는군요." : "어부는 마을회관 북서쪽 낚시터에서 기다리고 있어요.";
 		}
 	}
 	else if (resident == 2)
@@ -429,20 +429,20 @@ void TutorialGame::Interact()
 			m_Heals += 2;
 			m_ResidentsRep += 2 + m_Skills[3];
 			Reward(50);
-			m_Dialogue = "Medicine delivered. Take two first-aid kits. Follow the reservoir's east bank behind the guards.";
+			m_Dialogue = "약을 받았으니 구급약 두 개 챙겨 가요. 저수지 동쪽 둑을 따라가면 경비 뒤로 돌아갈 수 있어요.";
 		}
 		else
 		{
-			m_Dialogue = "The bank leads to the back of the pump house. Stay west of the camera, then head east.";
+			m_Dialogue = "둑길로 가면 펌프장 뒤편이 나와요. 카메라 서쪽으로 돌아 동쪽으로 가세요.";
 		}
 	}
 	else if (resident == 3)
 	{
-		m_Dialogue = "That camera reports residents every day. E at its control box disables it quietly; bullets draw attention.";
+		m_Dialogue = "저 카메라는 매일 주민을 감시해요. 제어함에서 E를 누르면 조용히 끌 수 있어요. 총을 쏘면 들켜요.";
 	}
 	else
 	{
-		const char* lines[] = { "A black van passed toward the pump house. No plates, naturally.", "The western alley avoids corporate surveillance.", "The city calls empty homes an investment opportunity.", "Three security men at the reservoir. They do not look like anglers." };
+		const char* lines[] = { "검은 승합차가 펌프장 쪽으로 갔어요. 당연히 번호판은 없었고요.", "서쪽 골목으로 가면 회사 감시를 피할 수 있어요.", "시에서는 빈집을 투자 기회라고 부르더군요.", "저수지에 경비가 셋 있어요. 낚시하러 온 사람들 같진 않던데요." };
 		m_Dialogue = lines[(resident - 4) % 4];
 	}
 }
@@ -457,7 +457,7 @@ void TutorialGame::Attack(bool nonlethal)
 	bool pistol = m_Weapon == 1 && !nonlethal;
 	if (pistol && m_Ammo == 0)
 	{
-		m_Message = "Empty magazine. R: reload / 1: fists / F: subdue.";
+		m_Message = "탄창이 비었습니다. R: 재장전 / 1: 맨손 / F: 제압.";
 		return;
 	}
 	m_Player.m_Cooldown = pistol ? 0.42f : 0.65f;
@@ -500,7 +500,7 @@ void TutorialGame::Attack(bool nonlethal)
 		m_Camera = 2;
 		m_CorporateAlert += 2;
 		Reward(25);
-		m_Message = "Camera destroyed. Corporate alert +2. Nearby guards heard the shot.";
+		m_Message = "카메라가 파괴됐습니다. 기업 경계도 +2. 주변 경비가 총성을 들었습니다.";
 		nearest = cameraAlong;
 		hit = -1;
 	}
@@ -533,7 +533,7 @@ void TutorialGame::Attack(bool nonlethal)
 				m_Organization += nonlethal ? 0 : 1;
 				m_ResidentsRep += nonlethal ? 1 : -2;
 			}
-			m_Message = nonlethal ? "Guard subdued. Nonlethal reward granted." : "Guard down.";
+			m_Message = nonlethal ? "경비를 제압했습니다. 비살상 보상을 받았습니다." : "경비가 쓰러졌습니다.";
 		}
 	}
 }
@@ -560,7 +560,7 @@ void TutorialGame::SaveCheckpoint()
 	m_SavedOrganization = m_Organization;
 	m_SavedResidentsRep = m_ResidentsRep;
 	m_SavedAlert = m_CorporateAlert;
-	m_Message = "Checkpoint saved. LMB: attack, RMB: precise aim, R: reload, F: subdue, Q: heal.";
+	m_Message = "체크포인트 저장. 왼쪽 클릭: 공격, 오른쪽 클릭: 정밀 조준, R: 재장전, F: 제압, Q: 치료.";
 }
 
 void TutorialGame::Respawn()
@@ -577,7 +577,7 @@ void TutorialGame::Respawn()
 			enemy.m_Position = enemy.m_Home;
 			enemy.m_Alert = false;
 		}
-		m_Message = "Returned to camp. Experience and collected items retained.";
+		m_Message = "야영지로 돌아왔습니다. 경험치와 획득한 물품은 유지됩니다.";
 		return;
 	}
 	if (!m_Checkpoint)
@@ -610,7 +610,7 @@ void TutorialGame::Respawn()
 	m_CorporateAlert = m_SavedAlert;
 	m_Defeated = m_SavedDefeated;
 	m_Reload = m_Noise = m_Dodge = m_DodgeCooldown = 0;
-	m_Message = "Checkpoint restored. Use cover or approach from the reservoir bank.";
+	m_Message = "체크포인트에서 다시 시작합니다. 엄폐하거나 저수지 둑으로 접근하세요.";
 }
 
 void TutorialGame::Press(unsigned char key)
@@ -650,7 +650,7 @@ void TutorialGame::Press(unsigned char key)
 			m_Finished = true;
 			m_Choice = false;
 			m_Quest = 3;
-			m_Message = m_ReportedEvidence ? "Handler: Good. You never saw that police serial number." : "Handler: Just a pistol? Fine. Keep the receipt. (Evidence retained.)";
+			m_Message = m_ReportedEvidence ? "연락책: 좋아. 그 경찰 일련번호는 못 본 거야." : "연락책: 권총뿐이라고? 좋아. 영수증은 네가 갖고 있어. (증거 보관)";
 		}
 		return;
 	}
@@ -787,7 +787,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 			SaveCheckpoint();
 		}
 		m_Enemies[0].m_Alert = true;
-		m_Message = "Camera spotted you. The patrol is alerted. E at the control box disables surveillance.";
+		m_Message = "카메라에 발각돼 순찰대가 경계합니다. 제어함에서 E를 눌러 감시를 끌 수 있습니다.";
 	}
 	int alive = 0;
 	for (const Character& enemy : m_Enemies)
@@ -803,7 +803,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 		if (alive == 1 && enemy.m_Health <= 35)
 		{
 			enemy.m_Surrender = true;
-			m_Message = "Last guard surrenders. Approach and press F to subdue without killing.";
+			m_Message = "마지막 경비가 항복했습니다. 가까이서 F를 눌러 비살상 제압하세요.";
 			continue;
 		}
 		Vec2 delta = Difference(m_Player.m_Position, enemy.m_Position);
@@ -881,9 +881,9 @@ std::string TutorialGame::Objective() const
 {
 	if (m_FirstLevel)
 	{
-		return m_Xp >= 300 && m_SpentPoints > 0 ? "LEVEL 1 / Growth goal complete. Keep hunting freely." : "LEVEL 1 / Earn 300 XP and spend a stat point in Tab.";
+		return m_Xp >= 300 && m_SpentPoints > 0 ? "레벨 1 / 성장 목표 달성. 자유롭게 사냥을 계속할 수 있습니다." : "레벨 1 / 경험치 300을 얻고 Tab에서 능력치 포인트를 사용하세요.";
 	}
-	return m_Quest == 0 ? "01 / Speak to the mechanic at the garage" : m_Quest == 1 ? "02 / Recover the black bag at the pump house" : m_Quest == 2 ? "03 / Decide what to do with the police evidence" : "TUTORIAL COMPLETE";
+	return m_Quest == 0 ? "01 / 정비소의 정비공과 대화" : m_Quest == 1 ? "02 / 펌프장의 검은 가방 회수" : m_Quest == 2 ? "03 / 경찰 증거 처리 방법 결정" : "튜토리얼 완료";
 }
 
 Vec2 TutorialGame::Target() const

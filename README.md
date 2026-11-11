@@ -32,10 +32,13 @@ runtime statically. A clean build needs no network access or separate GLFW,
 GLEW, or MSVC runtime DLL. Windows and an OpenGL 3.3-capable graphics driver
 provide the system libraries.
 
-The build copies shaders and `licenses/` next to the executable. Distribute
-those folders with the executable, and include `monitoring/` if using the
-optional world monitor. Save files are relative to the working directory. The
-HUD uses Windows GDI's Consolas glyphs in the existing OpenGL texture atlas.
+The build copies shaders, `Fonts/` and `licenses/` next to the executable.
+Distribute those folders with the executable, and include `monitoring/` if using
+the optional world monitor. Save files are relative to the working directory.
+The game uses [Noto Sans KR Regular](https://github.com/notofonts/noto-cjk/tree/Sans2.004/Sans/SubsetOTF/KR)
+for Korean HUD text, dialogue and world labels. [stb_truetype](https://github.com/nothings/stb/blob/31c1ad37456438565541f4919958214b6e762fb4/stb_truetype.h)
+rasterizes glyphs into OpenGL texture atlases. The font's OFL license ships in the
+Fonts folder.
 
 Rendering requires an OpenGL 3.3 core context. Startup shader and resource errors
 are printed to standard error. The renderer writes performance JSON to standard

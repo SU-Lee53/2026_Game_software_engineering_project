@@ -1,22 +1,8 @@
 ﻿#include "stdafx.h"
-#define NOMINMAX
-#include <windows.h>
 #include "Renderer.h"
 #include "ProfileLog.h"
 #include <cmath>
 #include <cstddef>
-#include <iostream>
-
-namespace
-{
-	constexpr int FontFirstGlyph = 32;
-	constexpr int FontLastGlyph = 126;
-	constexpr int FontColumns = 16;
-	constexpr int FontCellSize = 16;
-	constexpr int FontAdvance = 8;
-	constexpr int FontAtlasWidth = FontColumns * FontCellSize;
-	constexpr int FontAtlasHeight = (FontLastGlyph / FontColumns + 1) * FontCellSize;
-}
 
 Renderer::Matrix Renderer::Identity()
 {
@@ -132,74 +118,6 @@ void Renderer::CreatePipeline()
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	m_Mesh.reserve(128);
 	m_Triangles.reserve(256);
-	CreateFontAtlas();
-}
-
-void Renderer::CreateFontAtlas()
-{
-	// GDI rasterizes the HUD font once. Drawing uses the OpenGL core texture pipeline.
-	HDC dc = CreateCompatibleDC(nullptr);
-	BITMAPINFO info = {};
-	info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-	info.bmiHeader.biWidth = FontAtlasWidth;
-	info.bmiHeader.biHeight = -FontAtlasHeight;
-	info.bmiHeader.biPlanes = 1;
-	info.bmiHeader.biBitCount = 32;
-	info.bmiHeader.biCompression = BI_RGB;
-	void* pixels = nullptr;
-	HBITMAP bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &pixels, nullptr, 0);
-	HFONT font = CreateFontW(-13, FontAdvance, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,
-		OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, FIXED_PITCH | FF_MODERN, L"Consolas");
-	if (!dc || !bitmap || !font || !pixels)
-	{
-		std::cerr << "Cannot create the font atlas.\n";
-		if (font)
-		{
-			DeleteObject(font);
-		}
-		if (bitmap)
-		{
-			DeleteObject(bitmap);
-		}
-		if (dc)
-		{
-			DeleteDC(dc);
-		}
-		return;
-	}
-	HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
-	HGDIOBJ oldFont = SelectObject(dc, font);
-	PatBlt(dc, 0, 0, FontAtlasWidth, FontAtlasHeight, BLACKNESS);
-	SetBkMode(dc, TRANSPARENT);
-	SetTextColor(dc, RGB(255, 255, 255));
-	TEXTMETRICW metrics = {};
-	GetTextMetricsW(dc, &metrics);
-	m_FontAscent = metrics.tmAscent;
-	for (int code = FontFirstGlyph; code <= FontLastGlyph; ++code)
-	{
-		wchar_t character = static_cast<wchar_t>(code);
-		TextOutW(dc, code % FontColumns * FontCellSize, code / FontColumns * FontCellSize, &character, 1);
-	}
-	GdiFlush();
-	std::vector<unsigned char> coverage(FontAtlasWidth * FontAtlasHeight);
-	const unsigned char* source = static_cast<unsigned char*>(pixels);
-	for (int i = 0; i < FontAtlasWidth * FontAtlasHeight; ++i)
-	{
-		coverage[i] = source[i * 4];
-	}
-	SelectObject(dc, oldFont);
-	SelectObject(dc, oldBitmap);
-	DeleteObject(font);
-	DeleteObject(bitmap);
-	DeleteDC(dc);
-	glGenTextures(1, &m_FontTexture);
-	glBindTexture(GL_TEXTURE_2D, m_FontTexture);
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, FontAtlasWidth, FontAtlasHeight, 0, GL_RED, GL_UNSIGNED_BYTE, coverage.data());
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void Renderer::UseShader(GLuint program)
@@ -420,59 +338,4 @@ void Renderer::SubmitMesh()
 	}
 	m_FrameTimings.meshBuildMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SubmitVertices(m_Triangles, transform);
-}
-
-void Renderer::DrawLabel(float x, float y, float z, const std::string& text)
-{
-	if (text.empty())
-	{
-		return;
-	}
-	auto sectionStart = std::chrono::steady_clock::now();
-	Matrix transform = Multiply(m_Projection, m_Transform);
-	float sx = transform[0] * x + transform[4] * y + transform[8] * z + transform[12];
-	float sy = transform[1] * x + transform[5] * y + transform[9] * z + transform[13];
-	float depth = transform[2] * x + transform[6] * y + transform[10] * z + transform[14];
-	if (depth < -1 || depth > 1)
-	{
-		return;
-	}
-	// Snap the baseline to pixels to keep the small atlas font legible.
-	sx = (std::round((sx + 1) * m_WindowSizeX * 0.5f) * 2 / m_WindowSizeX) - 1;
-	sy = (std::round((sy + 1) * m_WindowSizeY * 0.5f) * 2 / m_WindowSizeY) - 1;
-	float pixelX = 2.0f / m_WindowSizeX;
-	float pixelY = 2.0f / m_WindowSizeY;
-	m_Triangles.clear();
-	for (unsigned char character : text)
-	{
-		unsigned int code = character >= FontFirstGlyph && character <= FontLastGlyph ? character : '?';
-		if (code != ' ')
-		{
-			MeshVertex a = m_Vertex;
-			a.x = sx;
-			a.y = sy + m_FontAscent * pixelY;
-			a.z = depth;
-			a.u = float(code % FontColumns * FontCellSize) / FontAtlasWidth;
-			a.v = float(code / FontColumns * FontCellSize) / FontAtlasHeight;
-			MeshVertex b = a;
-			b.x += FontAdvance * pixelX;
-			b.u += float(FontAdvance) / FontAtlasWidth;
-			MeshVertex c = b;
-			c.y -= FontCellSize * pixelY;
-			c.v += float(FontCellSize) / FontAtlasHeight;
-			MeshVertex d = c;
-			d.x = a.x;
-			d.u = a.u;
-			m_Triangles.insert(m_Triangles.end(), { a, b, c, a, c, d });
-		}
-		sx += FontAdvance * pixelX;
-	}
-	GLuint shader = m_ActiveShader;
-	GLuint texture = m_Texture;
-	UseShader(m_SurfaceShader);
-	m_Texture = m_FontTexture;
-	m_FrameTimings.textBuildMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
-	SubmitVertices(m_Triangles, Identity(), true);
-	m_Texture = texture;
-	UseShader(shader);
 }

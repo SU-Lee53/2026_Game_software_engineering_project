@@ -53,45 +53,45 @@ namespace
 	const ResidentProfile* Profile(int index)
 	{
 		static const ResidentProfile profiles[25] = {
-			{ "Jang Seongho / mechanic", Vec2(236, 89), 7 * 60, 19 * 60, 80, 45, 65, 'b',
-				"I repair vehicles. The last driver asked me to keep a bag out of sight.", "Security vehicles have been circling the pump station.", "Ask where the bag was left", "I last saw it at the pump house." },
-			{ "Moon Gayeong / shopkeeper", Vec2(188, 92), 7 * 60, 20 * 60, 65, 45, 75, 'n',
-				"The shop keeps the village supplied, even when invoices arrive late.", "People are asking for medicine before they ask for food.", "Ask who needs help", "The fisherman needs his medicine." },
-			{ "Ko Jaepil / fisherman", Vec2(188, 193), 5 * 60, 15 * 60, 70, 55, 60, 'c',
-				"I check the reservoir before the road gets busy.", "The camera watches the road, not the water.", "Ask about the camera", "The control box is beside the southern road." },
-			{ "Bae Jeonghui / representative", Vec2(236, 89), 8 * 60, 21 * 60, 65, 75, 90, 'r',
-				"I collect notices and names before the company changes its story.", "The residents disagree about leaving, but no one agreed to be watched.", "Ask for a reporter", "Yun Seojin checks documents before she prints them." },
-			{ "Kim Daeho / courier", Vec2(290, 222), 6 * 60, 17 * 60, 75, 35, 45, 'b',
-				"I take parcels between the garage and the reservoir.", "A driver left a dark bag near the pump house.", "Ask about the parcel route", "I saw a bag by the pump house, then stayed away." },
-			{ "Yoon Aeri / clinic aide", Vec2(236, 98), 7 * 60, 19 * 60, 85, 65, 80, 'n',
-				"I deliver dressings and keep a list of patients.", "A fight near the houses would fill the clinic before sunset.", "Ask who needs care", "The fisherman is waiting for medicine from the shop." },
-			{ "Im Haneul / dock worker", Vec2(188, 92), 8 * 60, 16 * 60, 50, 70, 70, 'l',
-				"I came from the docks to compare a cargo receipt.", "The warehouse count does not match the truck manifest.", "Ask about the cargo ledger", "A dock worker is copying the disputed ledger today." },
-			{ "Seo Minji / volunteer", Vec2(188, 92), 8 * 60, 18 * 60, 65, 75, 85, 'd',
-				"I organize rides for people who cannot leave on foot.", "Someone at the motel keeps checking the southbound bus.", "Ask about the driver", "A nervous driver is staying near the old motel." },
-			{ "Park Sunwoo / cafe worker", Vec2(188, 92), 6 * 60, 22 * 60, 45, 40, 60, 'r',
-				"The cafe hears more than the council chamber.", "A reporter asked whether the camera reports were reliable.", "Ask for the reporter's contact", "Yun Seojin left a number for anyone with documents." },
-			{ "Choi Jin / taxi driver", Vec2(196, 31), 5 * 60, 19 * 60, 70, 55, 45, 'd',
-				"I drive the stop, the clinic and the old motel.", "A passenger paid cash and avoided the main road.", "Ask about the passenger", "He got out near the motel and watched the southern exit." },
-			{ "Lim Sora / fishing hand", Vec2(160, 202), 5 * 60, 14 * 60, 60, 60, 55, 's',
-				"I mend nets and watch the western bank.", "The guards change places, but never leave the pump house alone.", "Ask about patrols", "One guard stays by the gate while another walks the bank." },
-			{ "Nam Hyeok / produce seller", Vec2(188, 92), 6 * 60, 15 * 60, 40, 50, 75, 'n',
-				"I bring vegetables from the farms every morning.", "The meeting at the hall may decide whether my route survives.", "Ask about the meeting", "Bae Jeonghui is collecting each household's position." },
-			{ "Go Eunmi / motel keeper", Vec2(196, 31), 7 * 60, 23 * 60, 80, 50, 55, 'd',
-				"I run the motel. Guests pay for a room, not an interrogation.", "One guest has not slept and keeps a bag packed.", "Ask about the nervous guest", "He calls himself Minseok. I will not give you his room." },
-			{ "Joo Hyeon / teacher", Vec2(188, 92), 8 * 60, 17 * 60, 65, 65, 85, 'c',
-				"I teach in the temporary classroom.", "The camera marked a scarecrow as a person last week.", "Ask for the false report", "Bae Jeonghui kept a copy of the camera complaint." },
-			{ "Baek Jisoo / radio technician", Vec2(240, 160), 9 * 60, 19 * 60, 60, 55, 55, 'c',
-				"I fix radios when the signal reaches this valley.", "A powered camera still needs a working uplink.", "Ask about the uplink", "The roadside control box can be disabled without a shot." },
-			{ "Cho Daeyong / surveyor", Vec2(298, 132), 8 * 60, 18 * 60, 55, 35, 90, 's',
-				"I mark plots for the redevelopment contractor.", "The company wants the pump station clear before its announcement.", "Ask who sent security", "The recovery order came from the company, not the village." },
+			{ "장성호 / 정비공", Vec2(236, 89), 7 * 60, 19 * 60, 80, 45, 65, 'b',
+				"차를 고치는 일을 해. 마지막으로 온 운전사가 가방 하나를 숨겨 달라더군.", "경비 차량들이 펌프장 주변을 맴돌고 있어.", "가방을 어디에 뒀는지 묻기", "마지막으로 본 건 펌프장이야." },
+			{ "문가영 / 상점 주인", Vec2(188, 92), 7 * 60, 20 * 60, 65, 45, 75, 'n',
+				"청구서가 늦게 와도 가게에선 마을에 필요한 물건을 댑니다.", "요즘은 먹을 것보다 약을 먼저 찾더라고요.", "누가 도움이 필요한지 묻기", "어부에게 약이 필요해요." },
+			{ "고재필 / 어부", Vec2(188, 193), 5 * 60, 15 * 60, 70, 55, 60, 'c',
+				"길이 붐비기 전에 저수지를 둘러봐요.", "카메라가 보는 건 물가가 아니라 도로예요.", "카메라에 관해 묻기", "제어함은 남쪽 도로 옆에 있어요." },
+			{ "배정희 / 마을 대표", Vec2(236, 89), 8 * 60, 21 * 60, 65, 75, 90, 'r',
+				"회사가 말을 바꾸기 전에 공지문과 관련자 이름을 모으고 있어요.", "이주를 두고 의견이 갈리지만, 감시에 동의한 주민은 없어요.", "기자를 소개해 달라고 하기", "윤서진 기자는 자료부터 확인하고 기사를 써요." },
+			{ "김대호 / 배달원", Vec2(290, 222), 6 * 60, 17 * 60, 75, 35, 45, 'b',
+				"정비소에서 저수지까지 소포를 배달해요.", "운전사 한 명이 펌프장 근처에 어두운색 가방을 놓고 갔어요.", "배달 경로에 관해 묻기", "펌프장 옆에서 가방을 봤어요. 이후론 가까이 안 갔고요." },
+			{ "윤애리 / 진료소 보조원", Vec2(236, 98), 7 * 60, 19 * 60, 85, 65, 80, 'n',
+				"붕대를 배달하고 환자 명단을 관리해요.", "주택가에서 싸움이라도 나면 해 지기 전에 진료소가 꽉 찰 거예요.", "누가 치료가 필요한지 묻기", "어부가 가게에서 보낼 약을 기다리고 있어요." },
+			{ "임하늘 / 부두 노동자", Vec2(188, 92), 8 * 60, 16 * 60, 50, 70, 70, 'l',
+				"화물 인수증을 대조하러 부두에서 왔어요.", "창고 물량이 트럭 적재 목록과 안 맞아요.", "화물 장부에 관해 묻기", "오늘 부두 직원 한 명이 문제의 장부를 복사하고 있어요." },
+			{ "서민지 / 자원봉사자", Vec2(188, 92), 8 * 60, 18 * 60, 65, 75, 85, 'd',
+				"걸어서 떠나기 어려운 분들께 차편을 구해 드려요.", "모텔에 있는 누군가가 남쪽행 버스를 계속 확인하더라고요.", "운전사에 관해 묻기", "불안해 보이는 운전사가 오래된 모텔 근처에 묵고 있어요." },
+			{ "박선우 / 카페 직원", Vec2(188, 92), 6 * 60, 22 * 60, 45, 40, 60, 'r',
+				"카페에서 오가는 얘기가 시의회보다 많죠.", "기자가 카메라 기록을 믿을 만한지 묻더군요.", "기자의 연락처 묻기", "윤서진 기자가 자료 가진 사람은 연락하라고 번호를 남겼어요." },
+			{ "최진 / 택시 기사", Vec2(196, 31), 5 * 60, 19 * 60, 70, 55, 45, 'd',
+				"정류장이랑 진료소, 오래된 모텔을 오가며 택시를 몰아요.", "어떤 손님이 현금을 내고 큰길은 피해 달라더군요.", "손님에 관해 묻기", "모텔 근처에서 내려 남쪽 출구를 지켜보더라고요." },
+			{ "임소라 / 어업 보조원", Vec2(160, 202), 5 * 60, 14 * 60, 60, 60, 55, 's',
+				"그물을 손보고 서쪽 둑을 살펴요.", "경비들이 교대해도 펌프장을 비워 두진 않아요.", "순찰에 관해 묻기", "한 명은 정문에 남고 다른 한 명은 둑을 돌아요." },
+			{ "남혁 / 채소 상인", Vec2(188, 92), 6 * 60, 15 * 60, 40, 50, 75, 'n',
+				"매일 아침 농가에서 채소를 가져와요.", "회관 회의 결과에 따라 납품을 계속할 수 있을지 정해질지도 몰라요.", "회의에 관해 묻기", "배정희 대표가 집집마다 의견을 받고 있어요." },
+			{ "고은미 / 모텔 주인", Vec2(196, 31), 7 * 60, 23 * 60, 80, 50, 55, 'd',
+				"모텔을 운영해요. 손님은 방값을 내는 거지 심문을 받으러 오는 게 아니잖아요.", "손님 한 분이 잠도 못 자고 짐을 계속 싸 둬요.", "불안해하는 손님에 관해 묻기", "민석이라고 하더군요. 방 번호는 알려 드릴 수 없어요." },
+			{ "주현 / 교사", Vec2(188, 92), 8 * 60, 17 * 60, 65, 65, 85, 'c',
+				"임시 교실에서 학생들을 가르쳐요.", "지난주엔 카메라가 허수아비를 사람으로 기록했어요.", "잘못된 기록에 관해 묻기", "배정희 대표가 카메라 민원 사본을 보관하고 있어요." },
+			{ "백지수 / 무전기 기술자", Vec2(240, 160), 9 * 60, 19 * 60, 60, 55, 55, 'c',
+				"이 골짜기까지 신호가 닿는 무전기를 수리해요.", "카메라에 전원이 들어와도 통신이 돼야 영상을 보내죠.", "카메라 통신에 관해 묻기", "길가 제어함은 총을 쏘지 않고도 끌 수 있어요." },
+			{ "조대용 / 측량기사", Vec2(298, 132), 8 * 60, 18 * 60, 55, 35, 90, 's',
+				"재개발 시공사에서 맡긴 부지 측량을 합니다.", "회사는 재개발 발표 전에 펌프장을 비우려 해요.", "누가 경비를 보냈는지 묻기", "회수 명령은 회사에서 내렸어요. 마을 쪽은 아니고요." },
 			{},
 			{},
-			{ "Kang Jieun / parts customer", Vec2(202, 54), 8 * 60, 16 * 60, 50, 45, 50, 's',
-				"I need a replacement part from Seongho's shop.", "Security asked about the reservoir before breakfast.", "Ask what she heard", "They mentioned the pump house, but I never saw the bag." },
+			{ "강지은 / 부품 손님", Vec2(202, 54), 8 * 60, 16 * 60, 50, 45, 50, 's',
+				"성호 씨 정비소에서 교체 부품을 받아야 해요.", "아침밥 먹기 전에 경비가 저수지 얘기를 물었어요.", "무슨 말을 들었는지 묻기", "펌프장 얘기는 했지만 가방은 못 봤어요." },
 			{}, {}, {}, {}, {},
-			{ "Oh Minseok / driver", Vec2(196, 31), 0, 24 * 60, 95, 25, 85, 'd',
-				"I drove the vehicle. I did not choose its cargo.", "Someone from the organization is looking for me.", "Ask about the vehicle", "The car went past the police storehouse and the docks." }
+			{ "오민석 / 운전사", Vec2(196, 31), 0, 24 * 60, 95, 25, 85, 'd',
+				"난 운전만 했어요. 무슨 짐을 실을지는 내가 정하지 않았다고요.", "조직에서 누군가 날 찾고 있어요.", "차량에 관해 묻기", "차는 경찰 창고와 부두를 지나갔어요." }
 		};
 		return index >= 0 && index < 25 && profiles[index].m_Name ? &profiles[index] : nullptr;
 	}
@@ -1127,53 +1127,53 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 	switch (npc->m_Role)
 	{
 	case StoryRole::Mechanic:
-		options = { { '1', "Ask about the bag" }, { '2', "Warn him about the search" },
-			{ '3', m_GunIssued ? "Ask what he knows now" : "Ask to borrow a pistol" }, { '4', "Leave" } };
+		options = { { '1', "가방에 관해 묻기" }, { '2', "수색에 관해 경고하기" },
+			{ '3', m_GunIssued ? "새로 알아낸 것이 있는지 묻기" : "권총을 빌려 달라고 하기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::Representative:
-		options = { { '1', "Ask about the camera" }, { '2', "Discuss the security team" },
-			{ '3', "Ask for a reporter contact" }, { '4', "Leave" } };
+		options = { { '1', "카메라에 관해 묻기" }, { '2', "경비대에 관해 묻기" },
+			{ '3', "기자의 연락처 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::Debtor:
-		options = { { '1', "Ask about the missing vehicle" }, { '2', "Offer a way out" },
-			{ '3', "Tell the organization where he is" }, { '4', "Leave" } };
+		options = { { '1', "사라진 차량에 관해 묻기" }, { '2', "탈출 경로 제안하기" },
+			{ '3', "조직에 운전사의 위치 알리기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::Shopkeeper:
-		options = { { '1', "Ask about a medicine delivery" }, { '2', "Ask for local news" }, { '4', "Leave" } };
+		options = { { '1', "약 배달에 관해 묻기" }, { '2', "동네 소식 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::Fisherman:
-		options = { { '1', "Ask for a quiet route" }, { '2', "Deliver the medicine" }, { '4', "Leave" } };
+		options = { { '1', "눈에 띄지 않는 길 묻기" }, { '2', "약 전달하기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::SecurityChief:
-		options = { { '1', "Ask who ordered the search" }, { '2', "Offer to withdraw" },
-			{ '3', m_Bag == BagHolder::Security ? "Ask to take the bag" : "Show the evidence bag" }, { '4', "Leave" } };
+		options = { { '1', "누가 수색을 지시했는지 묻기" }, { '2', "물러나겠다고 하기" },
+			{ '3', m_Bag == BagHolder::Security ? "가방을 넘겨 달라고 하기" : "증거 가방 보여주기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::GateGuard:
 	case StoryRole::PumpGuard:
 	case StoryRole::TrailGuard:
 	case StoryRole::RovingGuard:
-		options = { { '1', "Explain your presence" }, { '2', "Ask about the patrol" }, { '4', "Leave" } };
+		options = { { '1', "여기 온 이유 설명하기" }, { '2', "순찰에 관해 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::GangCollector:
-		options = { { '1', "Ask about the missing driver" }, { '2', "Discuss your standing" },
-			{ '3', "Ask what the organization wants" }, { '4', "Leave" } };
+		options = { { '1', "사라진 운전사에 관해 묻기" }, { '2', "조직 내 평판에 관해 묻기" },
+			{ '3', "조직이 원하는 것 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::GangLookout:
-		options = { { '1', "Ask what he watches" }, { '2', "Ask about the south road" },
-			{ '3', "Ask for a warning" }, { '4', "Leave" } };
+		options = { { '1', "무엇을 감시하는지 묻기" }, { '2', "남쪽 도로에 관해 묻기" },
+			{ '3', "위험하면 알려 달라고 하기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::WarehouseEnforcer:
 	case StoryRole::WarehouseRunner:
-		options = { { '1', "Ask about the warehouse" }, { '2', "Offer to leave" },
-			{ '3', "Ask about the cargo" }, { '4', "Leave" } };
+		options = { { '1', "창고에 관해 묻기" }, { '2', "떠나겠다고 하기" },
+			{ '3', "화물에 관해 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	default:
 		{
 			const ResidentProfile* profile = Profile(npc->m_VisualIndex);
-			options = profile ? std::vector<StoryDialogueOption>{ { '1', "Ask about their work" },
-				{ '2', "Ask what they have heard" }, { '3', profile->m_LeadLabel }, { '4', "Leave" } } :
-				std::vector<StoryDialogueOption>{ { '1', "Ask what happened today" },
-				{ '2', "Ask about the reservoir" }, { '4', "Leave" } };
+			options = profile ? std::vector<StoryDialogueOption>{ { '1', "하는 일에 관해 묻기" },
+				{ '2', "들은 소문 묻기" }, { '3', profile->m_LeadLabel }, { '4', "대화 끝내기" } } :
+				std::vector<StoryDialogueOption>{ { '1', "오늘 무슨 일이 있었는지 묻기" },
+				{ '2', "저수지에 관해 묻기" }, { '4', "대화 끝내기" } };
 		}
 		break;
 	}
@@ -1185,43 +1185,43 @@ std::string StoryWorld::Greeting(int npcId) const
 	const StoryNpc* npc = Find(npcId);
 	if (!npc)
 	{
-		return "No one is here.";
+		return "아무도 없습니다.";
 	}
 	if (npc->m_Alert == StoryAlert::Surrendered)
 	{
-		return "Do not shoot. I am putting my weapon down.";
+		return "쏘지 마. 무기 내려놓을게.";
 	}
 	if (!npc->m_Guard && m_Residents < -15)
 	{
-		return "People saw what happened. Give me a reason to speak with you.";
+		return "사람들이 무슨 일이 있었는지 다 봤어요. 내가 왜 당신과 얘기해야 하죠?";
 	}
 	switch (npc->m_Role)
 	{
 	case StoryRole::Mechanic:
-		return m_Bag == BagHolder::PumpHouse ? "That bag is becoming a problem for this shop." : "The bag is gone. Tell me what you know.";
+		return m_Bag == BagHolder::PumpHouse ? "그 가방 때문에 정비소가 곤란해지고 있어." : "가방이 사라졌어. 아는 거 있으면 말해 봐.";
 	case StoryRole::Representative:
-		return "People here have homes. The city calls them development sites.";
+		return "여긴 사람들이 사는 곳이에요. 시에서는 개발 부지라고 부르지만요.";
 	case StoryRole::Debtor:
-		return "If the organization sent you, keep your voice down.";
+		return "조직에서 보냈으면 목소리 좀 낮춰요.";
 	case StoryRole::SecurityChief:
-		return "This is a controlled search. What are you doing here?";
+		return "통제 구역을 수색 중입니다. 여기 무슨 일입니까?";
 	case StoryRole::GateGuard:
 	case StoryRole::PumpGuard:
 	case StoryRole::TrailGuard:
 	case StoryRole::RovingGuard:
-		return "Stop there. State your business.";
+		return "거기 멈추세요. 용건이 뭡니까?";
 	case StoryRole::GangCollector:
-		return "The organization sent me to settle a debt. Do not make this loud.";
+		return "조직에서 빚 정리하라고 보냈어. 소란 피우지 마.";
 	case StoryRole::GangLookout:
-		return "I watch the road. I also remember who asks too many questions.";
+		return "도로를 지켜봐. 질문이 너무 많은 얼굴도 기억하고.";
 	case StoryRole::WarehouseEnforcer:
 	case StoryRole::WarehouseRunner:
-		return "This warehouse is occupied. Talk from the public road.";
+		return "이 창고는 사용 중입니다. 할 말이 있으면 도로에서 하세요.";
 	default:
 		{
 			const ResidentProfile* profile = Profile(npc->m_VisualIndex);
-			return profile && profile->m_Caution > 70 ? "I am working. Keep your questions brief." :
-				profile ? "I can tell you what I actually saw." : "What do you need?";
+			return profile && profile->m_Caution > 70 ? "일하는 중이에요. 질문은 짧게 해 주세요." :
+				profile ? "직접 본 건 말해 줄 수 있어요." : "무슨 일이세요?";
 		}
 	}
 }
@@ -1232,11 +1232,11 @@ std::string StoryWorld::Choose(int npcId, char option)
 	if (!npc || npc->m_Health <= 0 || npc->m_Detained || npc->m_Departed || npc->m_Alert == StoryAlert::Hostile ||
 		npc->m_Alert == StoryAlert::CallingSupport || npc->m_Alert == StoryAlert::Retreating)
 	{
-		return "The conversation is no longer possible.";
+		return "더 이상 대화할 수 없습니다.";
 	}
 	if (option == '4')
 	{
-		return "You end the conversation.";
+		return "대화를 끝냈습니다.";
 	}
 	switch (npc->m_Role)
 	{
@@ -1248,9 +1248,9 @@ std::string StoryWorld::Choose(int npcId, char option)
 			{
 				m_PlayerKnowsMove = true;
 			}
-			return m_Bag == BagHolder::PumpHouse ? "I last saw it by the pump house, south wall. That was before the guards arrived." :
-				m_Bag == BagHolder::Hidden ? "I moved it toward the village hall. I did not want it at the reservoir." :
-				"I no longer have it. Find out who came through the pump house.";
+			return m_Bag == BagHolder::PumpHouse ? "펌프장 남쪽 담장에서 마지막으로 봤어. 경비가 오기 전 얘기지만." :
+				m_Bag == BagHolder::Hidden ? "마을회관 쪽으로 옮겼어. 저수지에 두기엔 불안해서." :
+				"이젠 나한테 없어. 누가 펌프장에 들렀는지 알아봐.";
 		}
 		if (option == '2')
 		{
@@ -1261,7 +1261,7 @@ std::string StoryWorld::Choose(int npcId, char option)
 				m_Residents += 2;
 				Log("The mechanic was warned about the security search.");
 			}
-			return "Then I cannot leave the bag out there. I will move it if I can reach it.";
+			return "그럼 가방을 거기 둘 수는 없겠군. 손에 닿으면 옮겨 놓을게.";
 		}
 		if (option == '3')
 		{
@@ -1269,47 +1269,47 @@ std::string StoryWorld::Choose(int npcId, char option)
 			{
 				if (m_Residents < -15 || npc->m_Trust < -5)
 				{
-					return "You threatened people here. I cannot hand you a gun.";
+					return "여기 사람들을 위협했잖아. 총을 내줄 수는 없어.";
 				}
 				m_GunIssued = true;
-				return "Take my spare pistol. Please keep it holstered near the houses.";
+				return "여분 권총을 가져가. 집 근처에선 꺼내지 말고.";
 			}
-			return "A driver left the bag. He looked like he had not slept in days.";
+			return "어떤 운전사가 가방을 놓고 갔어. 며칠은 못 잔 얼굴이더군.";
 		}
 		break;
 	case StoryRole::Representative:
 		if (option == '1')
 		{
-			return "That camera reports residents as suspects. The control box is beside the road.";
+			return "저 카메라는 주민들을 용의자로 보고해요. 제어함은 도로 옆에 있어요.";
 		}
 		if (option == '2')
 		{
 			m_MechanicWarned = true;
-			return "They have been circling the pump house. I will tell the mechanic to be careful.";
+			return "그 사람들이 펌프장 주변을 돌고 있어요. 정비공한테 조심하라고 할게요.";
 		}
 		if (option == '3')
 		{
 			m_ReporterContact = true;
-			return "The reporter is Yun Seojin. Give her a document, not just a rumor. Her number is in your phone.";
+			return "윤서진 기자예요. 소문만 전하지 말고 자료를 건네세요. 전화기에 번호를 넣어 뒀어요.";
 		}
 		break;
 	case StoryRole::Debtor:
 		if (option == '1')
 		{
-			return "The car went past the police storehouse and the docks. I drove it. I did not load it.";
+			return "차는 경찰 창고랑 부두를 지나갔어요. 운전은 내가 했지만 짐은 내가 싣지 않았어요.";
 		}
 		if (option == '2')
 		{
 			if (npc->m_Trust >= 8 && npc->m_Task == StoryTask::Flee)
 			{
-				return "The southern route is still my plan. Stop drawing attention to me.";
+				return "난 여전히 남쪽으로 갈 생각이에요. 더는 나한테 이목을 끌지 말아요.";
 			}
 			npc->m_Task = StoryTask::Flee;
 			SetDestination(*npc, Vec2(196, 31), StoryTask::Flee, true);
 			npc->m_Trust += 8;
 			m_Organization -= 25;
 			Log("The player helped the driver evade the organization.");
-			return "I will take the southern stop. Do not tell the organization where I went.";
+			return "남쪽 정류장으로 갈게요. 조직에 내가 어디 갔는지 말하지 마요.";
 		}
 		if (option == '3')
 		{
@@ -1321,24 +1321,24 @@ std::string StoryWorld::Choose(int npcId, char option)
 			}
 			SetDestination(*npc, Vec2(196, 31), StoryTask::Flee, true);
 			Log("The driver's location was given to the organization.");
-			return "You gave them my location? I have to leave before their people arrive.";
+			return "내 위치를 넘겼어요? 조직원이 오기 전에 떠나야 해요.";
 		}
 		break;
 	case StoryRole::Shopkeeper:
 		if (option == '1')
 		{
 			m_MedicineStarted = true;
-			return "Please take this medicine to the fisherman near the reservoir.";
+			return "저수지 근처에 있는 어부에게 이 약 좀 전해 주세요.";
 		}
 		if (option == '2')
 		{
-			return "A driver has been sleeping in the old motel. Security passed twice this morning.";
+			return "오래된 모텔에 운전사 한 명이 묵고 있어요. 오늘 아침 경비가 두 번이나 지나갔고요.";
 		}
 		break;
 	case StoryRole::Fisherman:
 		if (option == '1')
 		{
-			return "The western bank connects to the back of the pump house. Keep clear of the water.";
+			return "서쪽 둑이 펌프장 뒤로 이어져요. 물가에서 떨어져서 가세요.";
 		}
 		if (option == '2')
 		{
@@ -1348,20 +1348,20 @@ std::string StoryWorld::Choose(int npcId, char option)
 				m_Residents += 5;
 				m_Karma += 2;
 				Log("Medicine reached the fisherman.");
-				return "Thank you. Tell the shopkeeper I got it. Take these first-aid supplies.";
+				return "고마워요. 가게 주인한테 약 받았다고 전해 주세요. 이 구급약은 가져가세요.";
 			}
-			return "I am waiting for medicine from the shop.";
+			return "가게에서 보내 줄 약을 기다리고 있어요.";
 		}
 		break;
 	case StoryRole::SecurityChief:
 		if (option == '1')
 		{
-			return "The company ordered a recovery. They did not tell me why the item matters.";
+			return "회사가 물건을 회수하라고 지시했습니다. 중요한 이유는 알려 주지 않았고요.";
 		}
 		if (option == '2')
 		{
 			npc->m_Affinity += 2;
-			return "Leave the restricted area and my team will hold fire.";
+			return "통제 구역을 벗어나면 우리 팀은 사격하지 않겠습니다.";
 		}
 		if (option == '3')
 		{
@@ -1370,20 +1370,20 @@ std::string StoryWorld::Choose(int npcId, char option)
 				m_Bag = BagHolder::Player;
 				m_PlayerKnowsBag = true;
 				Log("The security chief released the bag after a formal challenge.");
-				return "You have enough official backing. I will record this handover.";
+				return "공식 권한이 확인됐습니다. 인계 사실을 기록하겠습니다.";
 			}
 			if (m_Bag == BagHolder::Security)
 			{
-				return "Show me authority from internal affairs, or the bag stays with my team.";
+				return "감찰팀 권한을 증명해 주세요. 그전까지는 우리가 가방을 보관합니다.";
 			}
 			if (m_Bag == BagHolder::Player)
 			{
 				m_Bag = BagHolder::Security;
 				m_Security += 10;
 				Log("The player handed the evidence bag to security.");
-				return "I will log the handover. You should leave before my employer asks more questions.";
+				return "인계 사실을 기록하겠습니다. 회사에서 더 캐묻기 전에 떠나시죠.";
 			}
-			return "I have not seen you with the bag. Do not claim what you cannot show.";
+			return "당신이 가방을 가지고 있는 걸 못 봤습니다. 보여줄 수 있을 때 얘기하시죠.";
 		}
 		break;
 	case StoryRole::GateGuard:
@@ -1394,68 +1394,68 @@ std::string StoryWorld::Choose(int npcId, char option)
 		{
 			npc->m_SuspicionTime = 0;
 			npc->m_Alert = StoryAlert::Routine;
-			return "Stay on the public path. The pump house is restricted.";
+			return "통행로를 벗어나지 마세요. 펌프장은 출입 금지입니다.";
 		}
 		if (option == '2')
 		{
-			return "We are checking the pump station and the road camera. That is all I can say.";
+			return "펌프장과 도로변 카메라를 확인 중입니다. 여기까지만 말씀드리죠.";
 		}
 		break;
 	case StoryRole::GangCollector:
 		if (option == '1')
 		{
-			return m_DebtorCaptured ? "We have the driver. His car is still missing." :
-				m_DebtorSafe ? "He left before I reached him. Somebody helped." :
-				"Minseok owes the organization a vehicle and an explanation.";
+			return m_DebtorCaptured ? "운전사는 잡았어. 차는 아직 못 찾았고." :
+				m_DebtorSafe ? "내가 도착하기 전에 떠났어. 누가 도와줬더군." :
+				"민석은 조직에 차를 돌려주고 자초지종을 설명해야 해.";
 		}
 		if (option == '2')
 		{
 			if (m_Organization < 0)
 			{
-				return "Your recent choices cost the organization. Words will not erase that.";
+				return "최근 네 행동 때문에 조직이 손해를 봤어. 말로 해결될 일은 아니야.";
 			}
 			npc->m_Trust = (std::max)(npc->m_Trust, 2);
-			return "Keep business away from the families here and we can talk.";
+			return "여기 사는 가족들을 일에 끌어들이지 않으면 얘기해 보지.";
 		}
 		if (option == '3')
 		{
-			return "Find the missing vehicle. Do not start a gunfight at the motel.";
+			return "없어진 차를 찾아. 모텔에서 총질은 하지 말고.";
 		}
 		break;
 	case StoryRole::GangLookout:
 		if (option == '1')
 		{
-			return "The cafe road, the southbound stop and anyone following the driver.";
+			return "카페 앞 도로랑 남쪽행 정류장, 그리고 운전사를 미행하는 사람들을 보고 있어.";
 		}
 		if (option == '2')
 		{
-			return "The southern road is open, but the security camera sees its junction.";
+			return "남쪽 도로는 열려 있어. 다만 교차로는 경비 카메라에 잡혀.";
 		}
 		if (option == '3')
 		{
 			if (m_Organization < 0)
 			{
-				return "I do not warn people who work against us.";
+				return "우리한테 등 돌린 사람까지 챙겨 주진 않아.";
 			}
 			m_PlayerKnowsDriver = true;
-			return "The driver keeps checking the motel and the southbound stop.";
+			return "운전사가 모텔이랑 남쪽행 정류장을 계속 살피고 있어.";
 		}
 		break;
 	case StoryRole::WarehouseEnforcer:
 	case StoryRole::WarehouseRunner:
 		if (option == '1')
 		{
-			return "Private cargo. I guard the loading side, not the owner's books.";
+			return "민간 화물입니다. 제 일은 하역장을 지키는 거지 주인 장부를 보는 게 아닙니다.";
 		}
 		if (option == '2')
 		{
 			npc->m_SuspicionTime = 0;
 			npc->m_Alert = StoryAlert::Routine;
-			return "Then leave the loading yard now. The public road is west.";
+			return "그럼 지금 하역장을 나가세요. 일반 도로는 서쪽에 있습니다.";
 		}
 		if (option == '3')
 		{
-			return "The boxes arrived with different numbers from the manifest. Ask a dock worker.";
+			return "도착한 상자 번호가 적재 목록과 달랐습니다. 부두 직원한테 물어보세요.";
 		}
 		break;
 	default:
@@ -1475,7 +1475,7 @@ std::string StoryWorld::Choose(int npcId, char option)
 				{
 					if (m_Residents < -15 && npc->m_Caution >= 70)
 					{
-						return "People here were hurt. I will not give you another person's business.";
+						return "여기 사람들이 다쳤어요. 다른 사람 일까지 당신한테 알려 주지는 않겠어요.";
 					}
 					if (npc->m_Trust < 2)
 					{
@@ -1512,25 +1512,25 @@ std::string StoryWorld::Choose(int npcId, char option)
 		}
 		if (option == '1')
 		{
-			return "I heard a vehicle went toward the reservoir. I did not see who drove it.";
+			return "차 한 대가 저수지로 갔다는 얘기는 들었어요. 누가 몰았는지는 못 봤고요.";
 		}
 		if (option == '2')
 		{
-			return "The road is watched. The western alley is quieter but takes longer.";
+			return "도로는 감시 중이에요. 서쪽 골목은 눈에 덜 띄지만 시간이 더 걸려요.";
 		}
 		break;
 	}
-	return "There is nothing more to say about that.";
+	return "그 얘기는 더 할 말이 없어요.";
 }
 
 std::vector<StoryDialogueOption> StoryWorld::PhoneOptions() const
 {
-	std::vector<StoryDialogueOption> options = { { '1', "Call organization handler" }, { '2', "Contact internal affairs" } };
+	std::vector<StoryDialogueOption> options = { { '1', "조직 연락책에게 전화" }, { '2', "경찰 감찰팀에 연락" } };
 	if (m_ReporterContact)
 	{
-		options.push_back({ '3', "Contact reporter Yun Seojin" });
+		options.push_back({ '3', "윤서진 기자에게 연락" });
 	}
-	options.push_back({ '4', "Put away phone" });
+	options.push_back({ '4', "전화기 넣기" });
 	return options;
 }
 
@@ -1538,62 +1538,62 @@ std::string StoryWorld::Phone(char option)
 {
 	if (option == '4')
 	{
-		return "You put away the phone.";
+		return "전화기를 넣었습니다.";
 	}
 	if (option == '2' && m_Bag == BagHolder::Security && m_PlayerKnowsBag && m_Police <= -20)
 	{
 		m_Police += 20;
 		Log("Internal affairs requested the security team's evidence custody record.");
-		return "Inspector: Ask the chief for the bag. I have requested the custody record.";
+		return "감찰관: 경비대장에게 가방을 달라고 하세요. 증거 보관 기록은 제가 요청해 뒀습니다.";
 	}
 	if (m_Bag != BagHolder::Player)
 	{
-		return "You can call, but you have no evidence drive to send. No one acts on a claim alone.";
+		return "전화는 할 수 있지만 보낼 증거 드라이브가 없습니다. 말만으로 움직일 사람은 없습니다.";
 	}
 	if (option == '1' && !m_OrganizationHasCopy)
 	{
 		m_OrganizationHasCopy = true;
 		m_Organization += 10;
 		Log("The organization received a copy of the police evidence.");
-		return "Handler: Good. We have a copy. Others will start looking for the original.";
+		return "연락책: 좋아. 사본은 받았어. 이제 다른 놈들이 원본을 찾기 시작하겠군.";
 	}
 	if (option == '2' && !m_PoliceHasCopy)
 	{
 		m_PoliceHasCopy = true;
 		m_Police += 12;
 		Log("Internal affairs received a copy of the police evidence.");
-		return "Inspector: I will compare this with the seizure records. Keep the original safe.";
+		return "감찰관: 압수 기록과 대조해 보겠습니다. 원본은 잘 보관하세요.";
 	}
 	if (option == '3' && m_ReporterContact && !m_ReporterHasCopy)
 	{
 		m_ReporterHasCopy = true;
 		m_Residents += 5;
 		Log("A reporter received a copy of the police evidence.");
-		return "Reporter: I need another source before publishing. Do not promise me an ending.";
+		return "기자: 기사를 내기 전에 다른 취재원이 필요해요. 결말은 아직 장담하지 마세요.";
 	}
-	return "That contact already has what you can send.";
+	return "그 연락처에는 보낼 수 있는 자료를 이미 전달했습니다.";
 }
 
 std::string StoryWorld::Lead() const
 {
 	if (m_Bag == BagHolder::Player)
 	{
-		return "Evidence in hand. C: contact a faction, or speak to people here.";
+		return "증거를 확보했습니다. C로 세력에 연락하거나 주변 사람과 대화하세요.";
 	}
 	if (m_Bag == BagHolder::Security)
 	{
-		return "Security has the bag. Ask its chief or investigate the empty station.";
+		return "경비대가 가방을 가지고 있습니다. 경비대장에게 묻거나 빈 펌프장을 조사하세요.";
 	}
 	if (m_Bag == BagHolder::Mechanic)
 	{
-		return "The mechanic has moved the bag. Find him before the search team does.";
+		return "정비공이 가방을 옮겼습니다. 수색대보다 먼저 정비공을 찾으세요.";
 	}
 	if (m_PlayerKnowsBag)
 	{
-		return m_Bag == BagHolder::Hidden && m_PlayerKnowsMove ? "The bag moved toward the village hall." :
-			"Last confirmed lead: the pump house by the reservoir.";
+		return m_Bag == BagHolder::Hidden && m_PlayerKnowsMove ? "가방이 마을회관 쪽으로 옮겨졌습니다." :
+			"마지막으로 확인된 단서: 저수지 옆 펌프장.";
 	}
-	return "Ask around: the mechanic knows about a bag; a driver is hiding nearby.";
+	return "주변에 물어보세요. 정비공이 가방에 대해 알고 있고, 운전사 한 명이 근처에 숨어 있습니다.";
 }
 
 bool StoryWorld::Save(std::ostream& output) const

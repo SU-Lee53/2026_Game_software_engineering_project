@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "KoreanText.h"
 #include "StoryGame.h"
 #include "ProfileLog.h"
 #include <algorithm>
@@ -261,7 +262,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		// Include foliage, roof overhangs, signs and projected shadows.
 		float rx = (std::max)(4.0f, obstacle.m_Size.x * 0.65f + 2);
 		float ry = (std::max)(4.0f, obstacle.m_Size.y * 0.65f + 2);
-		float labelExtent = float(obstacle.m_Name.size() * 8) / m_Scale;
+		float labelExtent = m_TextFont.Measure(KoreanLabel(obstacle.m_Name)) / m_Scale;
 		rx += labelExtent;
 		ry += labelExtent;
 		float height = (std::max)(8.0f, obstacle.m_Height + 5);
@@ -375,7 +376,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 			if (label && character.m_Health > 0)
 			{
 				Tint(1, 0.73f, 0.35f);
-				const char* text = character.m_Surrender ? "F: SUBDUE" : character.m_Alert ? "!" : idleLabel;
+				std::string text = character.m_Surrender ? "F: 제압" : character.m_Alert ? "!" : KoreanLabel(idleLabel);
 				DrawLabel(character.m_Position.x, character.m_Position.y, 4, text);
 			}
 		});
@@ -393,8 +394,8 @@ void Renderer::BuildScene(const TutorialGame& game)
 		float red = enemy.m_Surrender ? 0.7f : smugglers ? 0.72f : organization ? 0.45f : 0.55f;
 		float green = enemy.m_Surrender ? 0.62f : smugglers ? 0.51f : organization ? 0.27f : 0.26f;
 		float blue = smugglers ? 0.17f : organization ? 0.45f : 0.22f;
-		const char* label = npc && npc->m_Role == StoryRole::GangCollector ? "COLLECTOR" :
-			npc && npc->m_Role == StoryRole::GangLookout ? "LOOKOUT" : smugglers ? "WAREHOUSE" : "SECURITY";
+		const char* label = npc && npc->m_Role == StoryRole::GangCollector ? "수금원" :
+			npc && npc->m_Role == StoryRole::GangLookout ? "망보기" : smugglers ? "창고" : "경비";
 		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : 1, true, label);
 	}
 	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "");

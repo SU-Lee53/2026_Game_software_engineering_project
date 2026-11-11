@@ -40,7 +40,7 @@ void TutorialGame::BuildWorld()
 		{90,78}, {86,124}, {90,173}, {150,94}, {180,138}, {218,88},
 		{246,76}, {282,90}, {296,130}, {230,143}, {196,166}, {188,193}
 	};
-	const char* names[] = { "Mechanic", "Shopkeeper", "Fisherman", "Village representative", "Resident", "Courier", "Worker", "Walker", "Smoker", "Customer", "Angler", "Farmer" };
+	const char* names[] = { "정비공", "상점 주인", "어부", "마을 대표", "주민", "배달원", "노동자", "행인", "흡연자", "손님", "낚시꾼", "농부" };
 	for (int i = 0; i < 24; ++i)
 	{
 		Character actor;
@@ -55,7 +55,7 @@ void TutorialGame::BuildWorld()
 		enemy.m_Position = Vec2(264.0f + i * 13, 228.0f + (i % 2) * 5);
 		enemy.m_Home = enemy.m_Position;
 		enemy.m_Health = 75;
-		enemy.m_Name = "Security";
+		enemy.m_Name = "경비";
 		m_Enemies.push_back(enemy);
 	}
 	// Deterministic dressing; leave roads and the complete quest corridor unobstructed.

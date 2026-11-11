@@ -3,6 +3,7 @@
 #include <GL/glew.h>
 #include "TutorialGame.h"
 #include "SceneGraph.h"
+#include "TextFont.h"
 #include <chrono>
 #include <array>
 #include <map>
@@ -54,7 +55,7 @@ private:
 	static Matrix Identity();
 	static Matrix Multiply(const Matrix& left, const Matrix& right);
 	void CreatePipeline();
-	void CreateFontAtlas();
+	void LoadTextFont();
 	void BeginMesh(Primitive primitive);
 	void Vertex(float x, float y, float z = 0);
 	void Uv(float u, float v);
@@ -62,6 +63,7 @@ private:
 	void SubmitMesh();
 	void SubmitVertices(const std::vector<MeshVertex>& vertices, const Matrix& transform, bool text = false);
 	void DrawLabel(float x, float y, float z, const std::string& text);
+	void DrawLabel(float x, float y, float z, const std::string& text, float maxWidth);
 	void UseShader(GLuint program);
 	void BindCurrentTexture();
 	void BindVertexStream(GLuint vertexArray, GLuint vertexBuffer);
@@ -94,8 +96,8 @@ private:
 	GLuint m_ActiveShader = 0;
 	GLuint m_Texture = 0;
 	GLuint m_BoundTexture = 0;
-	GLuint m_FontTexture = 0;
-	int m_FontAscent = 12;
+	TextFont m_TextFont;
+	std::vector<TextFont::Placement> m_TextPlacements;
 	GLint m_SurfaceMvpUniform = -1;
 	GLint m_EnvironmentMvpUniform = -1;
 	GLint m_EnvironmentTimeUniform = -1;

@@ -132,7 +132,7 @@ namespace
 		world.AddResident(1, Vec2(204, 54), StoryRole::Resident);
 		world.HitPerson(false, 1, 20, false, Vec2(200, 54));
 		assert(world.Residents() <= -20);
-		assert(world.Choose(1, '3') == "You threatened people here. I cannot hand you a gun.");
+		assert(world.Choose(1, '3') == "여기 사람들을 위협했잖아. 총을 내줄 수는 없어.");
 		assert(!world.GunIssued());
 	}
 

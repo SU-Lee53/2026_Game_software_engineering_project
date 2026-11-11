@@ -12,6 +12,7 @@
 Renderer::Renderer(int windowSizeX, int windowSizeY)
 {
 	CreatePipeline();
+	LoadTextFont();
 	LoadModels();
 	CreateMaterials();
 	m_EnvironmentShader = LoadShader("Environment.vs", "Environment.fs");
@@ -36,7 +37,6 @@ Renderer::~Renderer()
 	glDeleteBuffers(1, &m_StaticVertexBuffer);
 	glDeleteVertexArrays(1, &m_StaticVertexArray);
 	glDeleteQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
-	glDeleteTextures(1, &m_FontTexture);
 	glDeleteProgram(m_SurfaceShader);
 	glDeleteProgram(m_EnvironmentShader);
 	ReleaseTarget();
@@ -51,7 +51,7 @@ bool Renderer::IsInitialized() const
 {
 	return m_Materials[0] != 0 && m_VertexArray != 0 && m_VertexBuffer != 0
 		&& m_StaticVertexArray != 0 && m_StaticVertexBuffer != 0
-		&& m_SurfaceShader != 0 && m_EnvironmentShader != 0 && m_PostShader != 0 && m_FontTexture != 0;
+		&& m_SurfaceShader != 0 && m_EnvironmentShader != 0 && m_PostShader != 0 && m_TextFont.IsLoaded();
 }
 
 void Renderer::PollGpuTimers()

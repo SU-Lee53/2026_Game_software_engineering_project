@@ -44,6 +44,8 @@
     <ClInclude Include="WorldMonitor.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="KoreanText.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="TextFont.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -83,6 +85,9 @@
     <ClCompile Include="Actor.cpp" />
     <ClCompile Include="SceneGraph.cpp" />
     <ClCompile Include="RendererScene.cpp" />
+    <ClCompile Include="KoreanText.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="TextFont.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="RendererText.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="RendererPipeline.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -97,6 +102,8 @@
     <None Include="Shaders\PostProcess.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
+    <None Include="Fonts\NotoSansKR-Regular.otf"><Filter>리소스 파일</Filter></None>
+    <None Include="Fonts\OFL.txt"><Filter>리소스 파일</Filter></None>
     <None Include="Shaders\Environment.vs" />
     <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs">
