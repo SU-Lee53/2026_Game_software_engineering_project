@@ -4,6 +4,8 @@ This program is free software under the What The Hell License.
 This program is distributed WITHOUT ANY WARRANTY.
 */
 #include "stdafx.h"
+#define NOMINMAX
+#include <windows.h>
 #include "Renderer.h"
 #include "StoryGame.h"
 #include "WorldMonitor.h"
@@ -14,6 +16,7 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include <array>
 #include <chrono>
 #include <iostream>
+#include <memory>
 
 Renderer* g_Renderer = nullptr;
 StoryGame g_Game;
@@ -79,9 +82,8 @@ void RenderScene(GLFWwindow* window)
 	profile.EndFrame();
 }
 
-void Tick(GLFWwindow* window)
+void Tick(GLFWwindow* window, std::chrono::steady_clock::time_point now)
 {
-	auto now = std::chrono::steady_clock::now();
 	float dt = (std::min)(0.05f, std::chrono::duration<float>(now - g_LastTick).count());
 	g_LastTick = now;
 	g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
@@ -226,6 +228,41 @@ void UpdateViewportAndPointer(GLFWwindow* window)
 	}
 }
 
+namespace
+{
+	using TickClock = std::chrono::steady_clock;
+
+	bool WaitForTickTimer(HANDLE timer, TickClock::time_point deadline)
+	{
+		if (!timer)
+		{
+			return false;
+		}
+
+		using TimerInterval = std::chrono::duration<LONGLONG, std::ratio<1, 10000000>>;
+		auto remaining = deadline - TickClock::now();
+		if (remaining <= TickClock::duration::zero())
+		{
+			return true;
+		}
+
+		LARGE_INTEGER dueTime = {};
+		dueTime.QuadPart = -(std::max)(1LL, std::chrono::duration_cast<TimerInterval>(remaining).count());
+		if (!SetWaitableTimer(timer, &dueTime, 0, nullptr, nullptr, FALSE))
+		{
+			return false;
+		}
+
+		// Window messages must wake the loop even when the tick is not due.
+		DWORD result = MsgWaitForMultipleObjectsEx(1, &timer, INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+		if (result == WAIT_OBJECT_0 + 1)
+		{
+			glfwPollEvents();
+		}
+		return result == WAIT_OBJECT_0 || result == WAIT_OBJECT_0 + 1;
+	}
+}
+
 void RunGame(GLFWwindow* window)
 {
 	glfwSetFramebufferSizeCallback(window, FramebufferSize);
@@ -241,19 +278,30 @@ void RunGame(GLFWwindow* window)
 	}
 
 	g_Monitor.Start();
+	std::unique_ptr<void, decltype(&CloseHandle)> tickTimer(
+		CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
+			TIMER_MODIFY_STATE | SYNCHRONIZE), CloseHandle);
 	const auto tickInterval = std::chrono::milliseconds(16);
-	auto nextTick = std::chrono::steady_clock::now() + tickInterval;
 	UpdateViewportAndPointer(window);
 	RenderScene(window);
+	g_LastTick = TickClock::now();
+	auto nextTick = g_LastTick + tickInterval;
 	while (!glfwWindowShouldClose(window))
 	{
-		const auto now = std::chrono::steady_clock::now();
-		if (now < nextTick)
+		if (TickClock::now() < nextTick)
 		{
-			// The Win32 event wait truncates to milliseconds. Round up to avoid polling near the deadline.
-			const auto wait = std::chrono::duration_cast<std::chrono::milliseconds>(nextTick - now)
-				+ std::chrono::milliseconds(1);
-			glfwWaitEventsTimeout(std::chrono::duration<double>(wait).count());
+			if (!WaitForTickTimer(tickTimer.get(), nextTick))
+			{
+				tickTimer.reset();
+				const auto remaining = nextTick - TickClock::now();
+				if (remaining > TickClock::duration::zero())
+				{
+					// GLFW's Win32 timeout is truncated to whole milliseconds.
+					const auto wait = std::chrono::duration_cast<std::chrono::milliseconds>(remaining)
+						+ std::chrono::milliseconds(1);
+					glfwWaitEventsTimeout(std::chrono::duration<double>(wait).count());
+				}
+			}
 			continue;
 		}
 
@@ -263,8 +311,11 @@ void RunGame(GLFWwindow* window)
 			break;
 		}
 		UpdateViewportAndPointer(window);
-		Tick(window);
-		nextTick = std::chrono::steady_clock::now() + tickInterval;
+		const auto tickStart = TickClock::now();
+		ProfileLog::Get().Cpu("frame.tick_late", ProfileLog::Milliseconds(nextTick, tickStart));
+		// Schedule from the start of this tick so update time is part of the 16 ms interval.
+		nextTick = tickStart + tickInterval;
+		Tick(window, tickStart);
 		if (g_FramebufferWidth > 0 && g_FramebufferHeight > 0 && !glfwGetWindowAttrib(window, GLFW_ICONIFIED))
 		{
 			RenderScene(window);
