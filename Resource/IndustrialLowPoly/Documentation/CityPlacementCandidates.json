@@ -1,0 +1,1871 @@
+﻿{
+  "layout_snapshot": {
+    "file": "Resource/City/city-layout.json",
+    "sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+    "building_count": 505,
+    "street_count": 274,
+    "note": "Advisory candidates only. No city layout, runtime pack or game code was changed."
+  },
+  "additional_order_snapshot_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+  "assets": [
+    {
+      "id": "C_CentralExchange",
+      "position": [
+        682,
+        418,
+        0
+      ],
+      "yaw": 180,
+      "replaces": "V_Market_MarketHall",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "order landmark anchor",
+        "note": "Proposed by the order. Replace the current landmark and recheck the exact entrance, plaza and quest path during integration."
+      }
+    },
+    {
+      "id": "C_Exchange_ClockTower",
+      "position": [
+        682,
+        415,
+        8
+      ],
+      "yaw": 180,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "optional embedded module",
+        "parent_asset": "C_CentralExchange",
+        "local_position": [
+          0,
+          3,
+          8
+        ],
+        "duplicate_warning": "Already included in the full exchange prefab; do not place both versions."
+      }
+    },
+    {
+      "id": "C_MixedUse_Corner_A",
+      "position": [
+        768.82338,
+        393.44154,
+        0
+      ],
+      "yaw": 201.80141,
+      "replaces": "V_Market_Apartments",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 209,
+        "existing_label": "APARTMENTS",
+        "district": 2,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_MixedUse_Corner_B",
+      "position": [
+        508.88295,
+        414.33333,
+        0
+      ],
+      "yaw": 270.0,
+      "replaces": "V_Market_Apartments",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 212,
+        "existing_label": "APARTMENTS",
+        "district": 2,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_MixedUse_Shop_A",
+      "position": [
+        607.84673,
+        400.09968,
+        0
+      ],
+      "yaw": 11.30993,
+      "replaces": "V_Market_Apartments",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 208,
+        "existing_label": "APARTMENTS",
+        "district": 2,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_MixedUse_Shop_B",
+      "position": [
+        439.49406,
+        260.7361,
+        0
+      ],
+      "yaw": 155.55606,
+      "replaces": "V_Market_Pharmacy",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 3,
+        "existing_label": "PHARMACY",
+        "district": 0,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_Market_Office_A",
+      "position": [
+        804.82256,
+        409.77693,
+        0
+      ],
+      "yaw": 201.80141,
+      "replaces": "V_Market_Apartments",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 210,
+        "existing_label": "APARTMENTS",
+        "district": 2,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_Market_Office_B",
+      "position": [
+        552.7702,
+        414.33333,
+        0
+      ],
+      "yaw": 90.0,
+      "replaces": "V_Market_Apartments",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 215,
+        "existing_label": "APARTMENTS",
+        "district": 2,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_Ironworks_Foundry",
+      "position": [
+        242,
+        638,
+        0
+      ],
+      "yaw": 0,
+      "replaces": "V_Ironworks_Foundry",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "order landmark anchor",
+        "note": "Proposed by the order. Replace the current landmark and recheck the exact entrance, plaza and quest path during integration."
+      }
+    },
+    {
+      "id": "C_Ironworks_Stack",
+      "position": [
+        222,
+        632,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "mode": "two independent instances",
+        "positions": [
+          [
+            222,
+            632,
+            0
+          ],
+          [
+            222,
+            646,
+            0
+          ]
+        ],
+        "quantity": 2,
+        "note": "Updated order coordinates; do not merge stack collision with the factory."
+      }
+    },
+    {
+      "id": "C_Harbor_QuayCrane",
+      "position": [
+        1298,
+        242,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "order landmark anchor",
+        "note": "Proposed by the order. Replace the current landmark and recheck the exact entrance, plaza and quest path during integration."
+      }
+    },
+    {
+      "id": "C_Highland_CivicSchool",
+      "position": [
+        1078,
+        726,
+        0
+      ],
+      "yaw": 0,
+      "replaces": "V_Highland_School",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "order landmark anchor",
+        "note": "Proposed by the order. Replace the current landmark and recheck the exact entrance, plaza and quest path during integration."
+      }
+    },
+    {
+      "id": "C_Sinhang_GardenPavilion",
+      "position": [
+        32,
+        238,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "order landmark anchor",
+        "note": "Proposed by the order. Replace the current landmark and recheck the exact entrance, plaza and quest path during integration."
+      }
+    },
+    {
+      "id": "C_WorkshopResidence_A",
+      "position": [
+        396.88295,
+        524.33333,
+        0
+      ],
+      "yaw": 270.0,
+      "replaces": "V_Ironworks_WorkersHousing",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 118,
+        "existing_label": "WORKERS HOUSING",
+        "district": 1,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_WorkshopResidence_B",
+      "position": [
+        396.0,
+        596.66839,
+        0
+      ],
+      "yaw": 180.0,
+      "replaces": "V_Ironworks_WorkersHousing",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 69,
+        "existing_label": "WORKERS HOUSING",
+        "district": 1,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_ConvertedWarehouse_A",
+      "position": [
+        950.68429,
+        308.6736,
+        0
+      ],
+      "yaw": 213.69007,
+      "replaces": "V_Harbor_DockHousing",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 300,
+        "existing_label": "DOCK HOUSING",
+        "district": 3,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_ConvertedWarehouse_B",
+      "position": [
+        962.7702,
+        281.6,
+        0
+      ],
+      "yaw": 90.0,
+      "replaces": "V_Harbor_DockHousing",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 409,
+        "existing_label": "DOCK HOUSING",
+        "district": 3,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_BusStop_A",
+      "position": [
+        691.72,
+        466.4,
+        0
+      ],
+      "yaw": 90.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_BusStop_B",
+      "position": [
+        1138.17892,
+        249.92688,
+        0
+      ],
+      "yaw": 109.98311,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "Dock approach",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_BusStop_C",
+      "position": [
+        1124.0,
+        715.245,
+        0
+      ],
+      "yaw": -0.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_StreetSign_A",
+      "position": [
+        715.235,
+        466.4,
+        0
+      ],
+      "yaw": -90.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_StreetSign_B",
+      "position": [
+        1141.71161,
+        243.24059,
+        0
+      ],
+      "yaw": 109.98311,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "Dock approach",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_StreetSign_C",
+      "position": [
+        1124.0,
+        692.765,
+        0
+      ],
+      "yaw": 180.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_CrossingSignal_A",
+      "position": [
+        715.54,
+        426.8,
+        0
+      ],
+      "yaw": -90.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_CrossingSignal_B",
+      "position": [
+        1167.52169,
+        285.23916,
+        0
+      ],
+      "yaw": -116.56505,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_CrossingSignal_C",
+      "position": [
+        1112.0,
+        692.46,
+        0
+      ],
+      "yaw": 180.0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "street-side candidate",
+        "street": "District avenue",
+        "clearance": "keeps a 3-unit strip outside the carriageway; check stops, signals and pathfinding logic in integration"
+      }
+    },
+    {
+      "id": "C_QuayEdge_4m",
+      "position": [
+        1349.4,
+        242,
+        -1.46
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_QuayEdge_4m_Corner",
+      "position": [
+        1348,
+        350,
+        -1.46
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_Railing_4m",
+      "position": [
+        1349,
+        242,
+        0
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_Railing_4m_Corner",
+      "position": [
+        1347.97,
+        350,
+        0
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_Promenade_4x4",
+      "position": [
+        1347,
+        242,
+        -0.18
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_Promenade_4x4_Corner",
+      "position": [
+        1347,
+        350,
+        -0.18
+      ],
+      "yaw": 90,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "waterfront alignment example",
+        "note": "All proposed XY envelopes stay on the inner side of x=1350. Align deck height and the existing water datum during integration; the local sample water height is not a command to change terrain.",
+        "coast_x": 1350,
+        "placement_applied": false
+      }
+    },
+    {
+      "id": "C_RowHouse_A",
+      "position": [
+        246.7612,
+        414.33333,
+        0
+      ],
+      "yaw": 90.0,
+      "replaces": "V_Sinhang_Housing",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 33,
+        "existing_label": "HOUSING",
+        "district": 0,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_RowHouse_B",
+      "position": [
+        1043.16585,
+        766.86412,
+        0
+      ],
+      "yaw": 195.75112,
+      "replaces": "V_Highland_Bakery",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 430,
+        "existing_label": "BAKERY",
+        "district": 4,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_RowHouse_C",
+      "position": [
+        306.0,
+        498.4995,
+        0
+      ],
+      "yaw": 0.0,
+      "replaces": "V_Ironworks_RepairYard",
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "replace existing building lot",
+        "existing_building_index": 140,
+        "existing_label": "REPAIR YARD",
+        "district": 1,
+        "clearance": "Model bounds clear current building footprints, reserved quest/network footprints and road width plus 3 world units in this layout snapshot. Runtime/nav verification remains separate."
+      }
+    },
+    {
+      "id": "C_MarketStall_A",
+      "position": [
+        673.5,
+        453.5,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "market plaza edge candidate",
+        "near": "Exchange Square",
+        "note": "Unplaced advisory coordinate; preserves current road/sidewalk strip and avoids visible props and NPC duty points in this snapshot."
+      }
+    },
+    {
+      "id": "C_MarketStall_B",
+      "position": [
+        673.5,
+        450.44,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "market plaza edge candidate",
+        "near": "Exchange Square",
+        "note": "Unplaced advisory coordinate; preserves current road/sidewalk strip and avoids visible props and NPC duty points in this snapshot."
+      }
+    },
+    {
+      "id": "C_ServiceYard_Dressing_A",
+      "position": [
+        105.0,
+        815.16667,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "service courtyard corner",
+        "near": "Service courtyard district 1",
+        "note": "Unplaced advisory coordinate; preserves current road/sidewalk strip and avoids visible props and NPC duty points in this snapshot."
+      }
+    },
+    {
+      "id": "C_ServiceYard_Dressing_B",
+      "position": [
+        1056.5,
+        187.0,
+        0
+      ],
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "service courtyard corner",
+        "near": "Service courtyard district 3",
+        "note": "Unplaced advisory coordinate; preserves current road/sidewalk strip and avoids visible props and NPC duty points in this snapshot."
+      }
+    },
+    {
+      "id": "C_ServiceYard_Dressing_C",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "mode": "market/service-yard integration staging",
+        "note": "No safe automatic dressing coordinate; preserve current public paths and NPC work points."
+      }
+    },
+    {
+      "id": "C_Curb_Straight_2m",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Curve_R4_22p5",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Curve_R8_15",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Corner_45",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Corner_90",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Diagonal_2m",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_TJunction_Left",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_TJunction_Right",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Driveway_2m",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Transition_Left",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_Transition_Right",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_Curb_EndCap",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "road-edge socket module",
+        "reference": "Documentation/CityStreetModuleConnections.json",
+        "note": "Follow actual street capsule edges; align successive sockets, not an axis-aligned road bounding box. Determine the ground and side on the final road path."
+      }
+    },
+    {
+      "id": "C_ServiceWorkbench_A",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_ServiceWorkbench_B",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_ToolChest",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_Toolbox_Closed",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_Toolbox_Open",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_RepairTools_Set",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_Service_MeterBox",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_Service_DistributionPanel",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "service-work accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 12,
+            "point": [
+              229.0,
+              711.16667
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 13,
+            "point": [
+              627.9078,
+              771.8325
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 14,
+            "point": [
+              356.0,
+              527.83333
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 15,
+            "point": [
+              160.63333,
+              488.0
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 12,
+            "point": [
+              1044.16802,
+              53.38959
+            ],
+            "kind": "existing work interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 13,
+            "point": [
+              1327.5,
+              52.875
+            ],
+            "kind": "existing work interaction, not prop origin"
+          }
+        ],
+        "note": "Align workbench actor marker or mount cabinet to a building side. Use local work-surface and mount heights. Existing actor coordinates are not approved prop origins."
+      }
+    },
+    {
+      "id": "C_HandCart_A",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "supply-yard dressing or carried accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 16,
+            "point": [
+              412.0,
+              685.5
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 17,
+            "point": [
+              348.0,
+              814.16667
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 18,
+            "point": [
+              167.63333,
+              744.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 19,
+            "point": [
+              324.07143,
+              609.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 16,
+            "point": [
+              703.79697,
+              78.92252
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 17,
+            "point": [
+              830.98912,
+              112.69922
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          }
+        ],
+        "note": "Existing actor coordinates are reference markers only. Offset the prop by its grip/actor marker; never place a solid at the occupied actor location. Check road and quest clearance."
+      }
+    },
+    {
+      "id": "C_HandCart_B",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "supply-yard dressing or carried accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 16,
+            "point": [
+              412.0,
+              685.5
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 17,
+            "point": [
+              348.0,
+              814.16667
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 18,
+            "point": [
+              167.63333,
+              744.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 19,
+            "point": [
+              324.07143,
+              609.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 16,
+            "point": [
+              703.79697,
+              78.92252
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 17,
+            "point": [
+              830.98912,
+              112.69922
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          }
+        ],
+        "note": "Existing actor coordinates are reference markers only. Offset the prop by its grip/actor marker; never place a solid at the occupied actor location. Check road and quest clearance."
+      }
+    },
+    {
+      "id": "C_Cargo_HandPalletJack",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "supply-yard dressing or carried accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 16,
+            "point": [
+              412.0,
+              685.5
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 17,
+            "point": [
+              348.0,
+              814.16667
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 18,
+            "point": [
+              167.63333,
+              744.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 19,
+            "point": [
+              324.07143,
+              609.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 16,
+            "point": [
+              703.79697,
+              78.92252
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 17,
+            "point": [
+              830.98912,
+              112.69922
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          }
+        ],
+        "note": "Existing actor coordinates are reference markers only. Offset the prop by its grip/actor marker; never place a solid at the occupied actor location. Check road and quest clearance."
+      }
+    },
+    {
+      "id": "C_Unloading_PalletStack",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "supply-yard dressing or carried accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 16,
+            "point": [
+              412.0,
+              685.5
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 17,
+            "point": [
+              348.0,
+              814.16667
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 18,
+            "point": [
+              167.63333,
+              744.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 19,
+            "point": [
+              324.07143,
+              609.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 16,
+            "point": [
+              703.79697,
+              78.92252
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 17,
+            "point": [
+              830.98912,
+              112.69922
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          }
+        ],
+        "note": "Existing actor coordinates are reference markers only. Offset the prop by its grip/actor marker; never place a solid at the occupied actor location. Check road and quest clearance."
+      }
+    },
+    {
+      "id": "C_Unloading_SackPile",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "supply-yard dressing or carried accessory",
+        "reference_interactions": [
+          {
+            "district": 1,
+            "slot": 16,
+            "point": [
+              412.0,
+              685.5
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 17,
+            "point": [
+              348.0,
+              814.16667
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 18,
+            "point": [
+              167.63333,
+              744.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 1,
+            "slot": 19,
+            "point": [
+              324.07143,
+              609.0
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 16,
+            "point": [
+              703.79697,
+              78.92252
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          },
+          {
+            "district": 3,
+            "slot": 17,
+            "point": [
+              830.98912,
+              112.69922
+            ],
+            "kind": "existing supply interaction, not prop origin"
+          }
+        ],
+        "note": "Existing actor coordinates are reference markers only. Offset the prop by its grip/actor marker; never place a solid at the occupied actor location. Check road and quest clearance."
+      }
+    },
+    {
+      "id": "C_PedestrianGuide_A",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "street or park frontage accessory",
+        "district_candidates": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "note": "Outside the 3-unit walking strip, door approaches and duty points. Choose final position after sidewalk binding."
+      }
+    },
+    {
+      "id": "C_PedestrianGuide_B",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "street or park frontage accessory",
+        "district_candidates": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "note": "Outside the 3-unit walking strip, door approaches and duty points. Choose final position after sidewalk binding."
+      }
+    },
+    {
+      "id": "C_BikeRack_A",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "street or park frontage accessory",
+        "district_candidates": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "note": "Outside the 3-unit walking strip, door approaches and duty points. Choose final position after sidewalk binding."
+      }
+    },
+    {
+      "id": "C_BikeRack_B",
+      "position": null,
+      "yaw": 0,
+      "replaces": null,
+      "placement": {
+        "applied": false,
+        "layout_sha256": "9603256861a5de3cbc711d4196d5881f1eaa9a89a956546be4432dae4a2f9e0a",
+        "world_transform_assigned": false,
+        "mode": "street or park frontage accessory",
+        "district_candidates": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "note": "Outside the 3-unit walking strip, door approaches and duty points. Choose final position after sidewalk binding."
+      }
+    }
+  ]
+}

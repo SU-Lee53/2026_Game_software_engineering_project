@@ -236,7 +236,14 @@
     <MakeDir Directories="$(OutDir)monitoring" />
     <Copy SourceFiles="@(MonitorAsset)" DestinationFolder="$(OutDir)monitoring" SkipUnchangedFiles="true" />
   </Target>
-  <Target Name="CopyGameResources" AfterTargets="Build">
+  <PropertyGroup>
+    <GamePackDir>$(MSBuildThisFileDirectory)..\Resource\Runtime\</GamePackDir>
+  </PropertyGroup>
+  <Target Name="RestoreGameResourcePack" Inputs="$(GamePackDir)game-assets.zip" Outputs="$(GamePackDir)game-assets.sgr">
+    <Unzip SourceFiles="$(GamePackDir)game-assets.zip" DestinationFolder="$(GamePackDir)" SkipUnchangedFiles="false" />
+    <Touch Files="$(GamePackDir)game-assets.sgr" />
+  </Target>
+  <Target Name="CopyGameResources" AfterTargets="Build" DependsOnTargets="RestoreGameResourcePack">
     <Error Condition="!Exists('$(ProjectDir)..\Resource\Runtime\game-assets.sgr')" Text="Prepared Resource pack is missing. Run python tools/prepare_resources.py from the repository root." />
     <ItemGroup>
       <GameResource Include="$(ProjectDir)..\Resource\Runtime\game-assets.sgr;$(ProjectDir)..\Resource\Runtime\manifest.json" />

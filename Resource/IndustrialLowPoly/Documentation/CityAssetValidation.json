@@ -1,0 +1,1943 @@
+﻿{
+  "status": "pass",
+  "scope": "numeric asset validation only; no game build, launch or screen analysis",
+  "errors": [],
+  "files": [
+    {
+      "id": "C_CentralExchange",
+      "lod": 0,
+      "file": "Exports/City/C_CentralExchange.glb",
+      "result": "pass",
+      "triangles": 846,
+      "envelope": [
+        21.700000762939453,
+        20.399999618530273,
+        27.0
+      ],
+      "bytes": 185560,
+      "sha256": "1f2420b89879e0c0d37fbe49720c89acdb707989de9028bfbb00aa93b3a7e3bd"
+    },
+    {
+      "id": "C_CentralExchange",
+      "lod": 1,
+      "file": "Exports/City/C_CentralExchange_LOD1.glb",
+      "result": "pass",
+      "triangles": 574,
+      "envelope": [
+        21.700000762939453,
+        20.399999618530273,
+        27.0
+      ],
+      "bytes": 167536,
+      "sha256": "05465e863f649a061a325d509784e02253e5013266d697c483e1c2fc4edeba79"
+    },
+    {
+      "id": "C_Exchange_ClockTower",
+      "lod": 0,
+      "file": "Exports/City/C_Exchange_ClockTower.glb",
+      "result": "pass",
+      "triangles": 270,
+      "envelope": [
+        4.800000190734863,
+        4.800000190734863,
+        19.0
+      ],
+      "bytes": 75132,
+      "sha256": "d542eba3f9f15d78196e82bfe93a2a0c9e9c23dbf886a1b9f1bcd0be92750dd2"
+    },
+    {
+      "id": "C_Exchange_ClockTower",
+      "lod": 1,
+      "file": "Exports/City/C_Exchange_ClockTower_LOD1.glb",
+      "result": "pass",
+      "triangles": 142,
+      "envelope": [
+        4.800000190734863,
+        4.800000190734863,
+        19.0
+      ],
+      "bytes": 67192,
+      "sha256": "1fb1b1adfd6849f4ba5cff6a5e9b802a9d9fe580b5d56e7c86364a392737224e"
+    },
+    {
+      "id": "C_MixedUse_Corner_A",
+      "lod": 0,
+      "file": "Exports/City/C_MixedUse_Corner_A.glb",
+      "result": "pass",
+      "triangles": 716,
+      "envelope": [
+        19.799999237060547,
+        20.079999923706055,
+        16.524999618530273
+      ],
+      "bytes": 155548,
+      "sha256": "352713e70fc6316d1c7accb82c4b392adb351892e757aa88851e19ff7a5392fc"
+    },
+    {
+      "id": "C_MixedUse_Corner_A",
+      "lod": 1,
+      "file": "Exports/City/C_MixedUse_Corner_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 440,
+      "envelope": [
+        19.799999237060547,
+        19.81999969482422,
+        16.190000534057617
+      ],
+      "bytes": 135496,
+      "sha256": "1a2f064996cf7c2f24144828f9fa67bb8acc63fe8724ebb4734aba5ad28f6429"
+    },
+    {
+      "id": "C_MixedUse_Corner_B",
+      "lod": 0,
+      "file": "Exports/City/C_MixedUse_Corner_B.glb",
+      "result": "pass",
+      "triangles": 588,
+      "envelope": [
+        19.799999237060547,
+        20.079999923706055,
+        13.524999618530273
+      ],
+      "bytes": 133280,
+      "sha256": "1849e5ed566f2b0f6055c9ce77ef7b981d89fb5ac66f1c56719caaab875db67d"
+    },
+    {
+      "id": "C_MixedUse_Corner_B",
+      "lod": 1,
+      "file": "Exports/City/C_MixedUse_Corner_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 372,
+      "envelope": [
+        19.799999237060547,
+        19.81999969482422,
+        13.1899995803833
+      ],
+      "bytes": 117196,
+      "sha256": "7c9cbd8b517501bdc88894a89bb65fd8155e160a83fde4967d16f2bbcf2d2111"
+    },
+    {
+      "id": "C_MixedUse_Shop_A",
+      "lod": 0,
+      "file": "Exports/City/C_MixedUse_Shop_A.glb",
+      "result": "pass",
+      "triangles": 564,
+      "envelope": [
+        19.200000762939453,
+        17.479999542236328,
+        13.524999618530273
+      ],
+      "bytes": 144968,
+      "sha256": "c40142120941296f586b618b9069b2d6d93e61f6a24c2873d0a733aa16aaad5b"
+    },
+    {
+      "id": "C_MixedUse_Shop_A",
+      "lod": 1,
+      "file": "Exports/City/C_MixedUse_Shop_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 312,
+      "envelope": [
+        19.200000762939453,
+        17.219999313354492,
+        13.1899995803833
+      ],
+      "bytes": 126596,
+      "sha256": "9e52c0d4951970bc63e6c6b475fef6b4f1ba703d1fcfb553bc96e446bddf7943"
+    },
+    {
+      "id": "C_MixedUse_Shop_B",
+      "lod": 0,
+      "file": "Exports/City/C_MixedUse_Shop_B.glb",
+      "result": "pass",
+      "triangles": 398,
+      "envelope": [
+        17.0,
+        18.479999542236328,
+        10.524999618530273
+      ],
+      "bytes": 119992,
+      "sha256": "332275555f851bee793d5205f74a2085a6271996291ab1624758d6220b1d0a89"
+    },
+    {
+      "id": "C_MixedUse_Shop_B",
+      "lod": 1,
+      "file": "Exports/City/C_MixedUse_Shop_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 242,
+      "envelope": [
+        17.0,
+        18.219999313354492,
+        10.1899995803833
+      ],
+      "bytes": 108140,
+      "sha256": "35657de6c51e0fad310230e32258e312bdc67638f847efcdf38336c2781b4bcc"
+    },
+    {
+      "id": "C_Market_Office_A",
+      "lod": 0,
+      "file": "Exports/City/C_Market_Office_A.glb",
+      "result": "pass",
+      "triangles": 820,
+      "envelope": [
+        20.200000762939453,
+        18.459999084472656,
+        19.649999618530273
+      ],
+      "bytes": 162920,
+      "sha256": "6c85b6f791e53589ff1c1f48496ba5f406b3020874e993c408f024dc6c045597"
+    },
+    {
+      "id": "C_Market_Office_A",
+      "lod": 1,
+      "file": "Exports/City/C_Market_Office_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 424,
+      "envelope": [
+        20.200000762939453,
+        18.219999313354492,
+        19.290000915527344
+      ],
+      "bytes": 134456,
+      "sha256": "c6121bf1e2913bda061b20f5d31129dc6cc9a0b0d297e4616876f76c0d76d7c9"
+    },
+    {
+      "id": "C_Market_Office_B",
+      "lod": 0,
+      "file": "Exports/City/C_Market_Office_B.glb",
+      "result": "pass",
+      "triangles": 1108,
+      "envelope": [
+        19.799999237060547,
+        20.059999465942383,
+        25.649999618530273
+      ],
+      "bytes": 168912,
+      "sha256": "0a01ce9d3b6a6524ef6bc6221fd718cf82ea16f4067ec3db2db12d7bba14b276"
+    },
+    {
+      "id": "C_Market_Office_B",
+      "lod": 1,
+      "file": "Exports/City/C_Market_Office_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 568,
+      "envelope": [
+        19.799999237060547,
+        19.81999969482422,
+        25.290000915527344
+      ],
+      "bytes": 130356,
+      "sha256": "95b5b25341d3e86768692f24e62c9bf15312598130cc998ebf0fa20687e0c29d"
+    },
+    {
+      "id": "C_Ironworks_Foundry",
+      "lod": 0,
+      "file": "Exports/City/C_Ironworks_Foundry.glb",
+      "result": "pass",
+      "triangles": 424,
+      "envelope": [
+        26.5,
+        20.0,
+        14.149999618530273
+      ],
+      "bytes": 160024,
+      "sha256": "aa937199daad79cc2c2550e4cdd830958e4b99d151c9a46ad937de5cb9e93e25"
+    },
+    {
+      "id": "C_Ironworks_Foundry",
+      "lod": 1,
+      "file": "Exports/City/C_Ironworks_Foundry_LOD1.glb",
+      "result": "pass",
+      "triangles": 108,
+      "envelope": [
+        26.5,
+        20.0,
+        14.149999618530273
+      ],
+      "bytes": 137452,
+      "sha256": "c149b660a8b289832d0a1801be66349be2b5b4303faa19fb5f190f27a85b655f"
+    },
+    {
+      "id": "C_Ironworks_Stack",
+      "lod": 0,
+      "file": "Exports/City/C_Ironworks_Stack.glb",
+      "result": "pass",
+      "triangles": 286,
+      "envelope": [
+        1.9600000381469727,
+        1.9600000381469727,
+        33.505001068115234
+      ],
+      "bytes": 60560,
+      "sha256": "e7667461ac964240802a197a669e6b8c8df4da602ee1e043096e887ef5096927"
+    },
+    {
+      "id": "C_Ironworks_Stack",
+      "lod": 1,
+      "file": "Exports/City/C_Ironworks_Stack_LOD1.glb",
+      "result": "pass",
+      "triangles": 74,
+      "envelope": [
+        1.9600000381469727,
+        1.9600000381469727,
+        33.505001068115234
+      ],
+      "bytes": 34396,
+      "sha256": "9701c0dd80de93daf1de4b3af00b707023ae674f5c0a84d3452582e8b8da4a4c"
+    },
+    {
+      "id": "C_Harbor_QuayCrane",
+      "lod": 0,
+      "file": "Exports/City/C_Harbor_QuayCrane.glb",
+      "result": "pass",
+      "triangles": 718,
+      "envelope": [
+        20.799999237060547,
+        23.600000381469727,
+        35.29999923706055
+      ],
+      "bytes": 134588,
+      "sha256": "fead3ae4c3173d6d931ebb970112d96bf1a82a33f8c893fe184dea17f095ce61"
+    },
+    {
+      "id": "C_Harbor_QuayCrane",
+      "lod": 1,
+      "file": "Exports/City/C_Harbor_QuayCrane_LOD1.glb",
+      "result": "pass",
+      "triangles": 326,
+      "envelope": [
+        20.799999237060547,
+        23.600000381469727,
+        35.29999923706055
+      ],
+      "bytes": 108264,
+      "sha256": "e624dc04687cefb1fdcb56452510e65a8bd12004a9996abd3a7c1697191b8aec"
+    },
+    {
+      "id": "C_Highland_CivicSchool",
+      "lod": 0,
+      "file": "Exports/City/C_Highland_CivicSchool.glb",
+      "result": "pass",
+      "triangles": 624,
+      "envelope": [
+        26.200000762939453,
+        21.700000762939453,
+        21.200000762939453
+      ],
+      "bytes": 158112,
+      "sha256": "69e8d1231912300f204786452a169b8a100dbb3935a768e87a01108b61595837"
+    },
+    {
+      "id": "C_Highland_CivicSchool",
+      "lod": 1,
+      "file": "Exports/City/C_Highland_CivicSchool_LOD1.glb",
+      "result": "pass",
+      "triangles": 368,
+      "envelope": [
+        26.200000762939453,
+        21.700000762939453,
+        21.200000762939453
+      ],
+      "bytes": 139956,
+      "sha256": "3d1d20ac790a616957ffcb3afc884e15562c4a56218b851c992286ed10021f8e"
+    },
+    {
+      "id": "C_Sinhang_GardenPavilion",
+      "lod": 0,
+      "file": "Exports/City/C_Sinhang_GardenPavilion.glb",
+      "result": "pass",
+      "triangles": 254,
+      "envelope": [
+        7.400000095367432,
+        7.400000095367432,
+        6.849999904632568
+      ],
+      "bytes": 75820,
+      "sha256": "6a98240fcd1e47ad2ccb76aaf3a39d84db0eb6eb73f5da2b3ab4baa1c31eb596"
+    },
+    {
+      "id": "C_Sinhang_GardenPavilion",
+      "lod": 1,
+      "file": "Exports/City/C_Sinhang_GardenPavilion_LOD1.glb",
+      "result": "pass",
+      "triangles": 254,
+      "envelope": [
+        7.400000095367432,
+        7.400000095367432,
+        6.849999904632568
+      ],
+      "bytes": 75824,
+      "sha256": "3b3dd3571916167b2b173ed69a95e0e40428dfee4ab754b5e6486c29d846bd39"
+    },
+    {
+      "id": "C_WorkshopResidence_A",
+      "lod": 0,
+      "file": "Exports/City/C_WorkshopResidence_A.glb",
+      "result": "pass",
+      "triangles": 404,
+      "envelope": [
+        17.799999237060547,
+        18.010000228881836,
+        11.899999618530273
+      ],
+      "bytes": 134472,
+      "sha256": "feb5d305e85b63bb84053070734fe9baefbdf9e28e2c1f021f2a22c5c8bde3eb"
+    },
+    {
+      "id": "C_WorkshopResidence_A",
+      "lod": 1,
+      "file": "Exports/City/C_WorkshopResidence_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 244,
+      "envelope": [
+        17.799999237060547,
+        17.81999969482422,
+        10.6899995803833
+      ],
+      "bytes": 121888,
+      "sha256": "8c9fcafb4aa1ca9bf910cda90ff18080bea64fce123395bd49bbb20eb449120e"
+    },
+    {
+      "id": "C_WorkshopResidence_B",
+      "lod": 0,
+      "file": "Exports/City/C_WorkshopResidence_B.glb",
+      "result": "pass",
+      "triangles": 388,
+      "envelope": [
+        19.299999237060547,
+        16.40999984741211,
+        11.899999618530273
+      ],
+      "bytes": 137404,
+      "sha256": "3db6a28fb5d860ee672597c4d1ff40fa62cfab76a8d832dad177e8fef3ad0a77"
+    },
+    {
+      "id": "C_WorkshopResidence_B",
+      "lod": 1,
+      "file": "Exports/City/C_WorkshopResidence_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 204,
+      "envelope": [
+        19.299999237060547,
+        16.299999237060547,
+        11.369999885559082
+      ],
+      "bytes": 109752,
+      "sha256": "3b0d19444ded334b3490fa83526dea738ff934445444c134eb9a83c2f2e245cc"
+    },
+    {
+      "id": "C_ConvertedWarehouse_A",
+      "lod": 0,
+      "file": "Exports/City/C_ConvertedWarehouse_A.glb",
+      "result": "pass",
+      "triangles": 442,
+      "envelope": [
+        20.200000762939453,
+        18.40999984741211,
+        11.899999618530273
+      ],
+      "bytes": 137080,
+      "sha256": "259c869e4bcacb202e9a04b197c8f5aa3262e6b33b6b1a2ada969e8fd05574c8"
+    },
+    {
+      "id": "C_ConvertedWarehouse_A",
+      "lod": 1,
+      "file": "Exports/City/C_ConvertedWarehouse_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 258,
+      "envelope": [
+        20.200000762939453,
+        18.219999313354492,
+        10.6899995803833
+      ],
+      "bytes": 122836,
+      "sha256": "69d1b161c2553e2dce9b8e93e1fa8c7ca3f4cadfea79b976aad7b98b2c0036f9"
+    },
+    {
+      "id": "C_ConvertedWarehouse_B",
+      "lod": 0,
+      "file": "Exports/City/C_ConvertedWarehouse_B.glb",
+      "result": "pass",
+      "triangles": 388,
+      "envelope": [
+        20.299999237060547,
+        18.40999984741211,
+        11.899999618530273
+      ],
+      "bytes": 138132,
+      "sha256": "02ac167aeca272b4ebcadfd2b7b5ad0e5af1b32c124fe6e5aa6d6c8465624ac8"
+    },
+    {
+      "id": "C_ConvertedWarehouse_B",
+      "lod": 1,
+      "file": "Exports/City/C_ConvertedWarehouse_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 204,
+      "envelope": [
+        20.299999237060547,
+        18.299999237060547,
+        11.369999885559082
+      ],
+      "bytes": 123872,
+      "sha256": "83ff049ab34050a7db3bf1b7e800b17d09b5afd26d2674fcda574cea06d0e286"
+    },
+    {
+      "id": "C_BusStop_A",
+      "lod": 0,
+      "file": "Exports/City/C_BusStop_A.glb",
+      "result": "pass",
+      "triangles": 98,
+      "envelope": [
+        5.400000095367432,
+        2.200000047683716,
+        3.0899999141693115
+      ],
+      "bytes": 112900,
+      "sha256": "9e421cc4f9822ae82f1884169a6daaa3628f6b6d0324908f77acc3cfe3c21101"
+    },
+    {
+      "id": "C_BusStop_A",
+      "lod": 1,
+      "file": "Exports/City/C_BusStop_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 98,
+      "envelope": [
+        5.400000095367432,
+        2.200000047683716,
+        3.0899999141693115
+      ],
+      "bytes": 112908,
+      "sha256": "306eab079502e7dc40c15372cddddaa4105f38a8e9ff4f5d3979fbd27d8e2803"
+    },
+    {
+      "id": "C_BusStop_B",
+      "lod": 0,
+      "file": "Exports/City/C_BusStop_B.glb",
+      "result": "pass",
+      "triangles": 98,
+      "envelope": [
+        4.599999904632568,
+        2.200000047683716,
+        3.0899999141693115
+      ],
+      "bytes": 131692,
+      "sha256": "cebd261dfb7355d9181663f98026a7dae81aea9ff264bfa803df619c8568e5dc"
+    },
+    {
+      "id": "C_BusStop_B",
+      "lod": 1,
+      "file": "Exports/City/C_BusStop_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 98,
+      "envelope": [
+        4.599999904632568,
+        2.200000047683716,
+        3.0899999141693115
+      ],
+      "bytes": 131700,
+      "sha256": "6e0ccc667eaee9b305f2917d9ce24410495ca51828e73beb2d403f003912cd12"
+    },
+    {
+      "id": "C_BusStop_C",
+      "lod": 0,
+      "file": "Exports/City/C_BusStop_C.glb",
+      "result": "pass",
+      "triangles": 46,
+      "envelope": [
+        0.699999988079071,
+        0.12999999523162842,
+        3.0999999046325684
+      ],
+      "bytes": 85540,
+      "sha256": "a8b8383816cc78d0a5e9de28280b693c6dd66ce35ecc578f29134f91c56bb63c"
+    },
+    {
+      "id": "C_BusStop_C",
+      "lod": 1,
+      "file": "Exports/City/C_BusStop_C_LOD1.glb",
+      "result": "pass",
+      "triangles": 46,
+      "envelope": [
+        0.699999988079071,
+        0.12999999523162842,
+        3.0999999046325684
+      ],
+      "bytes": 85544,
+      "sha256": "6c4b4ce4fea79631541f9cde2f36946833cf9623694ae5c898f0f405a2cc460c"
+    },
+    {
+      "id": "C_StreetSign_A",
+      "lod": 0,
+      "file": "Exports/City/C_StreetSign_A.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.3499999046325684,
+        0.10999999940395355,
+        3.3499999046325684
+      ],
+      "bytes": 84736,
+      "sha256": "7946a46986c9a0160ce24626e4a69abe69d04fa88864961231440773de1a7a06"
+    },
+    {
+      "id": "C_StreetSign_A",
+      "lod": 1,
+      "file": "Exports/City/C_StreetSign_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.3499999046325684,
+        0.10999999940395355,
+        3.3499999046325684
+      ],
+      "bytes": 84744,
+      "sha256": "1833fff6a94e6dce1f76cb2090a3ee5e018a11aa9047a5f542212d1aeb6487d5"
+    },
+    {
+      "id": "C_StreetSign_B",
+      "lod": 0,
+      "file": "Exports/City/C_StreetSign_B.glb",
+      "result": "pass",
+      "triangles": 38,
+      "envelope": [
+        2.5999999046325684,
+        0.12999999523162842,
+        2.5999999046325684
+      ],
+      "bytes": 85120,
+      "sha256": "87cf5257894442e9c1c923342d5cc94c7da2b45a34ff1bcf95ae96674af8c865"
+    },
+    {
+      "id": "C_StreetSign_B",
+      "lod": 1,
+      "file": "Exports/City/C_StreetSign_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 38,
+      "envelope": [
+        2.5999999046325684,
+        0.12999999523162842,
+        2.5999999046325684
+      ],
+      "bytes": 85128,
+      "sha256": "df4309dc3d7c4134ffd0895665d5095a50be3942721d3f3c2e15ad10e7224cd5"
+    },
+    {
+      "id": "C_StreetSign_C",
+      "lod": 0,
+      "file": "Exports/City/C_StreetSign_C.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.3499999046325684,
+        0.10999999940395355,
+        3.3499999046325684
+      ],
+      "bytes": 84736,
+      "sha256": "e98945737393feaff741c66ed2e01b5547e22cc67c2d9d0a2f30e929cd5d342b"
+    },
+    {
+      "id": "C_StreetSign_C",
+      "lod": 1,
+      "file": "Exports/City/C_StreetSign_C_LOD1.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.3499999046325684,
+        0.10999999940395355,
+        3.3499999046325684
+      ],
+      "bytes": 84744,
+      "sha256": "f7130c1cef8620cd4e9307df5a43b4443d9e7ec6c85e560656e188c7aa084910"
+    },
+    {
+      "id": "C_CrossingSignal_A",
+      "lod": 0,
+      "file": "Exports/City/C_CrossingSignal_A.glb",
+      "result": "pass",
+      "triangles": 92,
+      "envelope": [
+        0.3799999952316284,
+        0.7200000286102295,
+        3.1500000953674316
+      ],
+      "bytes": 23272,
+      "sha256": "3218af36d9fc350b8074ad75b9f3af29d643f2a32124e2a6ff917ae5b17621df"
+    },
+    {
+      "id": "C_CrossingSignal_A",
+      "lod": 1,
+      "file": "Exports/City/C_CrossingSignal_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 68,
+      "envelope": [
+        0.3799999952316284,
+        0.3499999940395355,
+        3.1500000953674316
+      ],
+      "bytes": 21592,
+      "sha256": "4896a67dbf92029db8566808fcf695a043df521dc9f55a123973f0aa003fbcf4"
+    },
+    {
+      "id": "C_CrossingSignal_B",
+      "lod": 0,
+      "file": "Exports/City/C_CrossingSignal_B.glb",
+      "result": "pass",
+      "triangles": 104,
+      "envelope": [
+        3.380000114440918,
+        0.7200000286102295,
+        4.699999809265137
+      ],
+      "bytes": 24100,
+      "sha256": "56dcd44651bb65fa0af02e3edbf285213b32b414d22e1647e99880532b356353"
+    },
+    {
+      "id": "C_CrossingSignal_B",
+      "lod": 1,
+      "file": "Exports/City/C_CrossingSignal_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 80,
+      "envelope": [
+        3.380000114440918,
+        0.3499999940395355,
+        4.699999809265137
+      ],
+      "bytes": 22424,
+      "sha256": "f97a40b14e81a37d35e81e6c41abcc9d737db432f2f690e0ee0e76195ae93247"
+    },
+    {
+      "id": "C_CrossingSignal_C",
+      "lod": 0,
+      "file": "Exports/City/C_CrossingSignal_C.glb",
+      "result": "pass",
+      "triangles": 92,
+      "envelope": [
+        0.3799999952316284,
+        0.7200000286102295,
+        3.1500000953674316
+      ],
+      "bytes": 23808,
+      "sha256": "60f5cfd9b61ad6656454db3df9c17a4451cc84697927f8e2bf647426b9fafe85"
+    },
+    {
+      "id": "C_CrossingSignal_C",
+      "lod": 1,
+      "file": "Exports/City/C_CrossingSignal_C_LOD1.glb",
+      "result": "pass",
+      "triangles": 68,
+      "envelope": [
+        0.3799999952316284,
+        0.3499999940395355,
+        3.1500000953674316
+      ],
+      "bytes": 22128,
+      "sha256": "540755247f85f8f960bd4f89e616ff17d937a3b508f19faa17104ec231f0b8ac"
+    },
+    {
+      "id": "C_QuayEdge_4m",
+      "lod": 0,
+      "file": "Exports/City/C_QuayEdge_4m.glb",
+      "result": "pass",
+      "triangles": 88,
+      "envelope": [
+        4.0,
+        1.2000000476837158,
+        1.8600000143051147
+      ],
+      "bytes": 28180,
+      "sha256": "8a23efe5d53a64c815850ecff3aeb69b6ca0e56e8e522935da8b705425c9ad5b"
+    },
+    {
+      "id": "C_QuayEdge_4m",
+      "lod": 1,
+      "file": "Exports/City/C_QuayEdge_4m_LOD1.glb",
+      "result": "pass",
+      "triangles": 88,
+      "envelope": [
+        4.0,
+        1.2000000476837158,
+        1.8600000143051147
+      ],
+      "bytes": 28184,
+      "sha256": "0fc53ba809711b2970bf228b8502cfa7e1fbe847853883da05cd5aaa8c71b7ba"
+    },
+    {
+      "id": "C_QuayEdge_4m_Corner",
+      "lod": 0,
+      "file": "Exports/City/C_QuayEdge_4m_Corner.glb",
+      "result": "pass",
+      "triangles": 112,
+      "envelope": [
+        4.0,
+        4.0,
+        1.8600000143051147
+      ],
+      "bytes": 29756,
+      "sha256": "5b37680eac4d0b5ecefc32237e30867a240373d7475a4a9bd7269f11ac374fe5"
+    },
+    {
+      "id": "C_QuayEdge_4m_Corner",
+      "lod": 1,
+      "file": "Exports/City/C_QuayEdge_4m_Corner_LOD1.glb",
+      "result": "pass",
+      "triangles": 112,
+      "envelope": [
+        4.0,
+        4.0,
+        1.8600000143051147
+      ],
+      "bytes": 29760,
+      "sha256": "121aced2dc8439c25961d815f2dc1b1726719e931454e1f1fcfd6526aa89ebf6"
+    },
+    {
+      "id": "C_Railing_4m",
+      "lod": 0,
+      "file": "Exports/City/C_Railing_4m.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        4.0,
+        0.05999999865889549,
+        1.149999976158142
+      ],
+      "bytes": 20068,
+      "sha256": "748e66c0b6036b36d5db7fc295304e0e80e23ebe9c6369ca54fdecf2e8f50766"
+    },
+    {
+      "id": "C_Railing_4m",
+      "lod": 1,
+      "file": "Exports/City/C_Railing_4m_LOD1.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        4.0,
+        0.05999999865889549,
+        1.149999976158142
+      ],
+      "bytes": 20072,
+      "sha256": "42b85f6ac8d582cec08afe4c5736202dfafaa2c55e6b81c048f4a1a61edaa09d"
+    },
+    {
+      "id": "C_Railing_4m_Corner",
+      "lod": 0,
+      "file": "Exports/City/C_Railing_4m_Corner.glb",
+      "result": "pass",
+      "triangles": 144,
+      "envelope": [
+        4.0,
+        4.0,
+        1.149999976158142
+      ],
+      "bytes": 25124,
+      "sha256": "98440b0cee551e65d9629d14b2289d04fa2a0bc739bfda20b686a0d9469a1716"
+    },
+    {
+      "id": "C_Railing_4m_Corner",
+      "lod": 1,
+      "file": "Exports/City/C_Railing_4m_Corner_LOD1.glb",
+      "result": "pass",
+      "triangles": 144,
+      "envelope": [
+        4.0,
+        4.0,
+        1.149999976158142
+      ],
+      "bytes": 25128,
+      "sha256": "278633d886ba254ad8c18e1be68861ef75d9e746856b370cb75528322fc7bd65"
+    },
+    {
+      "id": "C_Promenade_4x4",
+      "lod": 0,
+      "file": "Exports/City/C_Promenade_4x4.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.9800000190734863,
+        3.9800000190734863,
+        0.18000000715255737
+      ],
+      "bytes": 10876,
+      "sha256": "e420fb6d97dad6cf0363beb600c56ebe7076282a0fc2ed62116303374fb4470f"
+    },
+    {
+      "id": "C_Promenade_4x4",
+      "lod": 1,
+      "file": "Exports/City/C_Promenade_4x4_LOD1.glb",
+      "result": "pass",
+      "triangles": 48,
+      "envelope": [
+        3.9800000190734863,
+        3.9800000190734863,
+        0.18000000715255737
+      ],
+      "bytes": 10880,
+      "sha256": "776dc680e30281ef05f9cc703c5671a0ec940ead039d4c2ed48e19c5d3e228ec"
+    },
+    {
+      "id": "C_Promenade_4x4_Corner",
+      "lod": 0,
+      "file": "Exports/City/C_Promenade_4x4_Corner.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        4.0,
+        4.0,
+        0.18000000715255737
+      ],
+      "bytes": 8532,
+      "sha256": "f160b328f8ef847cf887bab6ff2597a59f47f1b2178d437a62d0e22bf45d432d"
+    },
+    {
+      "id": "C_Promenade_4x4_Corner",
+      "lod": 1,
+      "file": "Exports/City/C_Promenade_4x4_Corner_LOD1.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        4.0,
+        4.0,
+        0.18000000715255737
+      ],
+      "bytes": 8536,
+      "sha256": "e560d0fc1ce78817c2ee318fc726d9068797ecd2668983b5cea46c6231c196d6"
+    },
+    {
+      "id": "C_RowHouse_A",
+      "lod": 0,
+      "file": "Exports/City/C_RowHouse_A.glb",
+      "result": "pass",
+      "triangles": 140,
+      "envelope": [
+        7.099999904632568,
+        12.600000381469727,
+        7.420000076293945
+      ],
+      "bytes": 133576,
+      "sha256": "9ece5bde467d5a177055db7e012e787e1778244faa4a025bcf6a245ba7d8d169"
+    },
+    {
+      "id": "C_RowHouse_A",
+      "lod": 1,
+      "file": "Exports/City/C_RowHouse_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 92,
+      "envelope": [
+        7.099999904632568,
+        11.100000381469727,
+        7.420000076293945
+      ],
+      "bytes": 115416,
+      "sha256": "347ad87848f361d8be6237f8fafaf351179d38eca7d0c8dbe753cc27564ff271"
+    },
+    {
+      "id": "C_RowHouse_B",
+      "lod": 0,
+      "file": "Exports/City/C_RowHouse_B.glb",
+      "result": "pass",
+      "triangles": 254,
+      "envelope": [
+        8.0,
+        13.199999809265137,
+        10.149999618530273
+      ],
+      "bytes": 129796,
+      "sha256": "125d9126badc5fbc35be6ec63d6089855419cf6a77e9525c42b4c7645966b615"
+    },
+    {
+      "id": "C_RowHouse_B",
+      "lod": 1,
+      "file": "Exports/City/C_RowHouse_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 182,
+      "envelope": [
+        8.0,
+        11.619999885559082,
+        9.640000343322754
+      ],
+      "bytes": 103232,
+      "sha256": "d3b4cc7cc203ae2f5c01476a3f5b7e5a7eeed78ef99606e9384fe8619577cebc"
+    },
+    {
+      "id": "C_RowHouse_C",
+      "lod": 0,
+      "file": "Exports/City/C_RowHouse_C.glb",
+      "result": "pass",
+      "triangles": 200,
+      "envelope": [
+        9.100000381469727,
+        12.199999809265137,
+        10.319999694824219
+      ],
+      "bytes": 138536,
+      "sha256": "c816478bd6342802fb226089fd84aa59c024f407c6ec7c74e575c628e608fe58"
+    },
+    {
+      "id": "C_RowHouse_C",
+      "lod": 1,
+      "file": "Exports/City/C_RowHouse_C_LOD1.glb",
+      "result": "pass",
+      "triangles": 128,
+      "envelope": [
+        9.100000381469727,
+        10.699999809265137,
+        10.319999694824219
+      ],
+      "bytes": 118884,
+      "sha256": "3709662df5e1ad3ee5e5808bdd998487803f33dc8e46bb0a642329e6b313b640"
+    },
+    {
+      "id": "C_MarketStall_A",
+      "lod": 0,
+      "file": "Exports/City/C_MarketStall_A.glb",
+      "result": "pass",
+      "triangles": 340,
+      "envelope": [
+        4.0,
+        2.7300000190734863,
+        3.0
+      ],
+      "bytes": 115136,
+      "sha256": "78bfc5b97f67297f18f9a5b2f5079ca6f1481b687357f86742ef8b1e8909582b"
+    },
+    {
+      "id": "C_MarketStall_A",
+      "lod": 1,
+      "file": "Exports/City/C_MarketStall_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 76,
+      "envelope": [
+        4.0,
+        2.7300000190734863,
+        3.0
+      ],
+      "bytes": 98184,
+      "sha256": "90bad47b361a28d69ebd2b5c34143aeda231839750df7c3db1e0ab23d36f6863"
+    },
+    {
+      "id": "C_MarketStall_B",
+      "lod": 0,
+      "file": "Exports/City/C_MarketStall_B.glb",
+      "result": "pass",
+      "triangles": 244,
+      "envelope": [
+        4.0,
+        2.7300000190734863,
+        3.0
+      ],
+      "bytes": 124068,
+      "sha256": "c0ec5122381959dc2d5e4236ce4bbaeee288fd280d877b7446c0ce45a63abc41"
+    },
+    {
+      "id": "C_MarketStall_B",
+      "lod": 1,
+      "file": "Exports/City/C_MarketStall_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 76,
+      "envelope": [
+        4.0,
+        2.7300000190734863,
+        3.0
+      ],
+      "bytes": 88656,
+      "sha256": "b76311ad2db5b7a12a817fd4ee37907db44167af81ed6d70d3b4ad9bccc826ad"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_A",
+      "lod": 0,
+      "file": "Exports/City/C_ServiceYard_Dressing_A.glb",
+      "result": "pass",
+      "triangles": 144,
+      "envelope": [
+        5.300000190734863,
+        2.4939932823181152,
+        2.0199999809265137
+      ],
+      "bytes": 67392,
+      "sha256": "87cc8944401655031d5458129b533dbe344dbc92fbe74f82125026c349111ac4"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_A",
+      "lod": 1,
+      "file": "Exports/City/C_ServiceYard_Dressing_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 92,
+      "envelope": [
+        5.300000190734863,
+        2.4140639305114746,
+        2.0199999809265137
+      ],
+      "bytes": 64008,
+      "sha256": "af846d076006a044655fdb1009e00f21e266530d50abb84bbc17af1bc01f187b"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_B",
+      "lod": 0,
+      "file": "Exports/City/C_ServiceYard_Dressing_B.glb",
+      "result": "pass",
+      "triangles": 144,
+      "envelope": [
+        4.039999961853027,
+        2.119999885559082,
+        1.9199999570846558
+      ],
+      "bytes": 48276,
+      "sha256": "d6d8368a1cb3a29182c03e2bea691106b44a490656fc9ac5e35e09acb2053f65"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_B",
+      "lod": 1,
+      "file": "Exports/City/C_ServiceYard_Dressing_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        4.039999961853027,
+        2.119999885559082,
+        1.899999976158142
+      ],
+      "bytes": 29684,
+      "sha256": "ce654322d07bdda71ae4713d5c3b884f1caef4b45b3f631e659a9e60312f88cb"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_C",
+      "lod": 0,
+      "file": "Exports/City/C_ServiceYard_Dressing_C.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        4.800000190734863,
+        2.75,
+        2.200000047683716
+      ],
+      "bytes": 43876,
+      "sha256": "7c2b1f258ddc1ce99fa703e6000baee9eee1ebf5a992d3518e242aa6f016f0a2"
+    },
+    {
+      "id": "C_ServiceYard_Dressing_C",
+      "lod": 1,
+      "file": "Exports/City/C_ServiceYard_Dressing_C_LOD1.glb",
+      "result": "pass",
+      "triangles": 84,
+      "envelope": [
+        4.800000190734863,
+        2.75,
+        2.200000047683716
+      ],
+      "bytes": 39580,
+      "sha256": "7813e7efbad43954243c8b1e6c3e4812d3579e59668e7efe0d02963382106086"
+    },
+    {
+      "id": "C_Curb_Straight_2m",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Straight_2m.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        2.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 8548,
+      "sha256": "367bc7831f43a79d611b3269025b1fa31f893380ea9f5c3c6e8c2d651f0de4f4"
+    },
+    {
+      "id": "C_Curb_Straight_2m",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Straight_2m_LOD1.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        2.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 8552,
+      "sha256": "2f2b1898c7fe08133ad4808e099dae7529caac2398ef61c8cff45f20368ab4ec"
+    },
+    {
+      "id": "C_Curb_Curve_R4_22p5",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Curve_R4_22p5.glb",
+      "result": "pass",
+      "triangles": 46,
+      "envelope": [
+        1.5766557455062866,
+        0.5353474020957947,
+        0.1599999964237213
+      ],
+      "bytes": 10312,
+      "sha256": "30e1d86328014e12720f2f8534f587a1b90555e2ae7cc8f1a365fd499abcc2d2"
+    },
+    {
+      "id": "C_Curb_Curve_R4_22p5",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Curve_R4_22p5_LOD1.glb",
+      "result": "pass",
+      "triangles": 26,
+      "envelope": [
+        1.5766557455062866,
+        0.5353474020957947,
+        0.1599999964237213
+      ],
+      "bytes": 9172,
+      "sha256": "b072b5225cd94660763d6472e695bfb7e387a5added6ccdc869306589534d357"
+    },
+    {
+      "id": "C_Curb_Curve_R8_15",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Curve_R8_15.glb",
+      "result": "pass",
+      "triangles": 46,
+      "envelope": [
+        2.1016106605529785,
+        0.5085044503211975,
+        0.1599999964237213
+      ],
+      "bytes": 10300,
+      "sha256": "80b83824cdc2108b7333839ede499a2ea370b96736b510ccd83da718ca8d536f"
+    },
+    {
+      "id": "C_Curb_Curve_R8_15",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Curve_R8_15_LOD1.glb",
+      "result": "pass",
+      "triangles": 26,
+      "envelope": [
+        2.1016106605529785,
+        0.5085044503211975,
+        0.1599999964237213
+      ],
+      "bytes": 9160,
+      "sha256": "61c32ceb7d995af29d28782a24bca3d6e201d403bd15612721c5a11dc8fdfe24"
+    },
+    {
+      "id": "C_Curb_Corner_45",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Corner_45.glb",
+      "result": "pass",
+      "triangles": 46,
+      "envelope": [
+        0.7212489247322083,
+        0.4684567153453827,
+        0.1599999964237213
+      ],
+      "bytes": 10292,
+      "sha256": "100499184ae27a9ef0fa9fa64e86371b1215f84c84337ab7adcc6fbf2daf09d5"
+    },
+    {
+      "id": "C_Curb_Corner_45",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Corner_45_LOD1.glb",
+      "result": "pass",
+      "triangles": 26,
+      "envelope": [
+        0.7212489247322083,
+        0.4684567153453827,
+        0.1599999964237213
+      ],
+      "bytes": 9152,
+      "sha256": "49f22f82b92e89b4577b48ee1eaef591639fe53eaa2387c1d473e652038b8719"
+    },
+    {
+      "id": "C_Curb_Corner_90",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Corner_90.glb",
+      "result": "pass",
+      "triangles": 66,
+      "envelope": [
+        1.0199999809265137,
+        1.0199999809265137,
+        0.1599999964237213
+      ],
+      "bytes": 11440,
+      "sha256": "b68a735876ec592d0387bdce9e4f031471a37a4e7e523f49c16ee07f7ee486b9"
+    },
+    {
+      "id": "C_Curb_Corner_90",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Corner_90_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0199999809265137,
+        1.0199999809265137,
+        0.1599999964237213
+      ],
+      "bytes": 9724,
+      "sha256": "8c5ce946421a16c359c17984b716fca2afa78e859e94205410918d8c7be1c6d5"
+    },
+    {
+      "id": "C_Curb_Diagonal_2m",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Diagonal_2m.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        1.5839191675186157,
+        1.5839191675186157,
+        0.1599999964237213
+      ],
+      "bytes": 8580,
+      "sha256": "9c9f1b5110a83e64c9bbbc3dd06683f158e18a1cd6815cbd7063ef3c00cbf28a"
+    },
+    {
+      "id": "C_Curb_Diagonal_2m",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Diagonal_2m_LOD1.glb",
+      "result": "pass",
+      "triangles": 16,
+      "envelope": [
+        1.5839191675186157,
+        1.5839191675186157,
+        0.1599999964237213
+      ],
+      "bytes": 8584,
+      "sha256": "4bc1545e84f11128bdb8d25b043a6806b8bcdc3f2b32f3a521c82001eb359ecc"
+    },
+    {
+      "id": "C_Curb_TJunction_Left",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_TJunction_Left.glb",
+      "result": "pass",
+      "triangles": 66,
+      "envelope": [
+        1.3200000524520874,
+        1.3200000524520874,
+        0.1599999964237213
+      ],
+      "bytes": 11464,
+      "sha256": "a22ca277567560d1966c701871cf1827f5760caa255b6a3925ab4741dc7c6308"
+    },
+    {
+      "id": "C_Curb_TJunction_Left",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_TJunction_Left_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.3200000524520874,
+        1.3200000524520874,
+        0.1599999964237213
+      ],
+      "bytes": 9748,
+      "sha256": "37f2631e90b69dac97634d871dd1b33bdead63e1ae8a405f638096e2acafda43"
+    },
+    {
+      "id": "C_Curb_TJunction_Right",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_TJunction_Right.glb",
+      "result": "pass",
+      "triangles": 66,
+      "envelope": [
+        1.3200000524520874,
+        1.3200000524520874,
+        0.1599999964237213
+      ],
+      "bytes": 11468,
+      "sha256": "4c18f8746e87458fa92d3bf041fe760ab10e02a6684c0e5c9157463d3ccbc552"
+    },
+    {
+      "id": "C_Curb_TJunction_Right",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_TJunction_Right_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.3200000524520874,
+        1.3200000524520874,
+        0.1599999964237213
+      ],
+      "bytes": 9752,
+      "sha256": "36ea2817c81ede336446b33c9bec40a2be80e8478a7fb01ce279453a4051fa75"
+    },
+    {
+      "id": "C_Curb_Driveway_2m",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Driveway_2m.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        2.0,
+        0.23999999463558197,
+        0.054999999701976776
+      ],
+      "bytes": 9312,
+      "sha256": "00ce0f3d4ec34f08d726034a9b85e58343edc0c4bb719be675500de6fa7df271"
+    },
+    {
+      "id": "C_Curb_Driveway_2m",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Driveway_2m_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        2.0,
+        0.23999999463558197,
+        0.054999999701976776
+      ],
+      "bytes": 9320,
+      "sha256": "64448bd02107bde4f15d07058f109e57d4f5026a40345cdb79e1e826af6ccea7"
+    },
+    {
+      "id": "C_Curb_Transition_Left",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Transition_Left.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9592,
+      "sha256": "512efa6f8ab683a8d9d9268539d2b48a10b2bc484dae910e127db0d81aecc76a"
+    },
+    {
+      "id": "C_Curb_Transition_Left",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Transition_Left_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9596,
+      "sha256": "b4c5329f0b9ab55ef21c4f0104f4aa4d1e8d760365df0a1e4d633902a2e3098c"
+    },
+    {
+      "id": "C_Curb_Transition_Right",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_Transition_Right.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9596,
+      "sha256": "a91787fa6829144b55983299626535f04e39910ae8d19165d5d0ee77d5c0ad5c"
+    },
+    {
+      "id": "C_Curb_Transition_Right",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_Transition_Right_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9600,
+      "sha256": "e940a140f4e5d911034a4fbd3e5b61811480eb00c678065a237376573202c13a"
+    },
+    {
+      "id": "C_Curb_EndCap",
+      "lod": 0,
+      "file": "Exports/City/C_Curb_EndCap.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9544,
+      "sha256": "d9fb2658882e6cefa9d9b19bfbf2dbf8b723078cb0857785965705d8a3f3d0b7"
+    },
+    {
+      "id": "C_Curb_EndCap",
+      "lod": 1,
+      "file": "Exports/City/C_Curb_EndCap_LOD1.glb",
+      "result": "pass",
+      "triangles": 36,
+      "envelope": [
+        1.0,
+        0.23999999463558197,
+        0.1599999964237213
+      ],
+      "bytes": 9552,
+      "sha256": "59d52cd9a2add00ae804b99e977fc2f7ea73409e00a01b95b18ed4703ae75308"
+    },
+    {
+      "id": "C_ServiceWorkbench_A",
+      "lod": 0,
+      "file": "Exports/City/C_ServiceWorkbench_A.glb",
+      "result": "pass",
+      "triangles": 168,
+      "envelope": [
+        2.4000000953674316,
+        0.8700000047683716,
+        1.7599999904632568
+      ],
+      "bytes": 45852,
+      "sha256": "7ea891177edf7a0a1958fa41ef9ac5ecb8b12bb7748c06d81dbff953a1cd8d91"
+    },
+    {
+      "id": "C_ServiceWorkbench_A",
+      "lod": 1,
+      "file": "Exports/City/C_ServiceWorkbench_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 96,
+      "envelope": [
+        2.4000000953674316,
+        0.8700000047683716,
+        1.7599999904632568
+      ],
+      "bytes": 40816,
+      "sha256": "79a242508afb8c6b14ccc88797c2317de4141078e12494d34913eff3f6b8b580"
+    },
+    {
+      "id": "C_ServiceWorkbench_B",
+      "lod": 0,
+      "file": "Exports/City/C_ServiceWorkbench_B.glb",
+      "result": "pass",
+      "triangles": 84,
+      "envelope": [
+        1.7999999523162842,
+        0.75,
+        0.9900000095367432
+      ],
+      "bytes": 44580,
+      "sha256": "356e2f2145c3dbd0f0933e3ad935c47b8aeb477a18d4343e86e7051f1a10c651"
+    },
+    {
+      "id": "C_ServiceWorkbench_B",
+      "lod": 1,
+      "file": "Exports/City/C_ServiceWorkbench_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        1.7999999523162842,
+        0.75,
+        0.9900000095367432
+      ],
+      "bytes": 43744,
+      "sha256": "057b28e149775c91a0d06328ab6c85e98deff275cb1aab0ee51fee09cd14f0c5"
+    },
+    {
+      "id": "C_ToolChest",
+      "lod": 0,
+      "file": "Exports/City/C_ToolChest.glb",
+      "result": "pass",
+      "triangles": 232,
+      "envelope": [
+        0.9100000262260437,
+        0.6165000200271606,
+        1.090000033378601
+      ],
+      "bytes": 51148,
+      "sha256": "b0fd1d25a9f3aac78ea6d3d8b6073333bd70ddc18e987dacc197236eb2130a34"
+    },
+    {
+      "id": "C_ToolChest",
+      "lod": 1,
+      "file": "Exports/City/C_ToolChest_LOD1.glb",
+      "result": "pass",
+      "triangles": 168,
+      "envelope": [
+        0.9100000262260437,
+        0.6165000200271606,
+        1.090000033378601
+      ],
+      "bytes": 47692,
+      "sha256": "e92c87077a291da9bdf9cf0963c7159648aca5ba7418d509241a0f2fa37a3627"
+    },
+    {
+      "id": "C_Toolbox_Closed",
+      "lod": 0,
+      "file": "Exports/City/C_Toolbox_Closed.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        0.6349999904632568,
+        0.35499998927116394,
+        0.4124999940395355
+      ],
+      "bytes": 39784,
+      "sha256": "43be47db736f8947ed52a116d70087f24181e6c75ee7fb043ec55f5263f29d91"
+    },
+    {
+      "id": "C_Toolbox_Closed",
+      "lod": 1,
+      "file": "Exports/City/C_Toolbox_Closed_LOD1.glb",
+      "result": "pass",
+      "triangles": 72,
+      "envelope": [
+        0.6349999904632568,
+        0.35499998927116394,
+        0.4124999940395355
+      ],
+      "bytes": 39788,
+      "sha256": "18fcd6956d85f1d0b00ef7e0dbbb46466ce40e92d17e60db14ea87aae6f12671"
+    },
+    {
+      "id": "C_Toolbox_Open",
+      "lod": 0,
+      "file": "Exports/City/C_Toolbox_Open.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        0.6200000047683716,
+        0.39500001072883606,
+        0.5149999856948853
+      ],
+      "bytes": 68336,
+      "sha256": "f6398a1b66cb221ed43e444d08141532de9dfac33931a4835ba41267a2a19474"
+    },
+    {
+      "id": "C_Toolbox_Open",
+      "lod": 1,
+      "file": "Exports/City/C_Toolbox_Open_LOD1.glb",
+      "result": "pass",
+      "triangles": 96,
+      "envelope": [
+        0.6200000047683716,
+        0.39500001072883606,
+        0.5149999856948853
+      ],
+      "bytes": 42176,
+      "sha256": "7a2c12956ee2c9e6a4611751bddb24fc1e89f6ca11db0e00a3c342305be27634"
+    },
+    {
+      "id": "C_RepairTools_Set",
+      "lod": 0,
+      "file": "Exports/City/C_RepairTools_Set.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        0.6050000190734863,
+        0.6499999761581421,
+        0.10000000149011612
+      ],
+      "bytes": 50008,
+      "sha256": "d5f9ed4831aeb4f8f2c7bcc0097d671a2dd0ee175930f61649965176f439242d"
+    },
+    {
+      "id": "C_RepairTools_Set",
+      "lod": 1,
+      "file": "Exports/City/C_RepairTools_Set_LOD1.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        0.6050000190734863,
+        0.6499999761581421,
+        0.10000000149011612
+      ],
+      "bytes": 50012,
+      "sha256": "267ef03434cf0329cb12789889ac1150c5cce4c62930cd4a7ff8756b5eae186b"
+    },
+    {
+      "id": "C_Service_MeterBox",
+      "lod": 0,
+      "file": "Exports/City/C_Service_MeterBox.glb",
+      "result": "pass",
+      "triangles": 86,
+      "envelope": [
+        0.550000011920929,
+        0.3349999785423279,
+        0.699999988079071
+      ],
+      "bytes": 23396,
+      "sha256": "06f24c2e208bf0bf335ca9d1459cf3d0288d05e8136c1244583d19e87fcd6570"
+    },
+    {
+      "id": "C_Service_MeterBox",
+      "lod": 1,
+      "file": "Exports/City/C_Service_MeterBox_LOD1.glb",
+      "result": "pass",
+      "triangles": 82,
+      "envelope": [
+        0.550000011920929,
+        0.3349999785423279,
+        0.699999988079071
+      ],
+      "bytes": 23248,
+      "sha256": "fd5b135f0e85d0fd417f0225ffc4f8c6b4fe0fbfbff96b55558761f5723595c4"
+    },
+    {
+      "id": "C_Service_DistributionPanel",
+      "lod": 0,
+      "file": "Exports/City/C_Service_DistributionPanel.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        0.8199999928474426,
+        0.4169999957084656,
+        1.440000057220459
+      ],
+      "bytes": 28540,
+      "sha256": "d87bb9be86329779f65aaa856d802513b13ffdebca858ff390c0df1ae905da36"
+    },
+    {
+      "id": "C_Service_DistributionPanel",
+      "lod": 1,
+      "file": "Exports/City/C_Service_DistributionPanel_LOD1.glb",
+      "result": "pass",
+      "triangles": 132,
+      "envelope": [
+        0.8199999928474426,
+        0.4169999957084656,
+        1.440000057220459
+      ],
+      "bytes": 28544,
+      "sha256": "74558c092415259583af31d2839f99bb6b293b98f880931be934ca4c5da52cc1"
+    },
+    {
+      "id": "C_HandCart_A",
+      "lod": 0,
+      "file": "Exports/City/C_HandCart_A.glb",
+      "result": "pass",
+      "triangles": 276,
+      "envelope": [
+        0.7099999785423279,
+        0.8600000143051147,
+        1.2949999570846558
+      ],
+      "bytes": 35444,
+      "sha256": "ee88f97d524ccd7967a40f1ac41e6a53d98c7d1847408658570a1cdced8b3f5e"
+    },
+    {
+      "id": "C_HandCart_A",
+      "lod": 1,
+      "file": "Exports/City/C_HandCart_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 172,
+      "envelope": [
+        0.699999988079071,
+        0.8358845710754395,
+        1.2949999570846558
+      ],
+      "bytes": 28172,
+      "sha256": "105082a48ebe49ebdb67d4072ba42af329275ec6f6b657b27a0e2c6bee71c72d"
+    },
+    {
+      "id": "C_HandCart_B",
+      "lod": 0,
+      "file": "Exports/City/C_HandCart_B.glb",
+      "result": "pass",
+      "triangles": 360,
+      "envelope": [
+        0.8389999866485596,
+        1.3459808826446533,
+        1.1050000190734863
+      ],
+      "bytes": 41316,
+      "sha256": "eb98fe2cb5b7f17dc29474b5f18943dce2b700eb4fdec569e6ee0cc80b0c3526"
+    },
+    {
+      "id": "C_HandCart_B",
+      "lod": 1,
+      "file": "Exports/City/C_HandCart_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 152,
+      "envelope": [
+        0.8299999833106995,
+        1.335980772972107,
+        1.1050000190734863
+      ],
+      "bytes": 27720,
+      "sha256": "a20aa377ecb8758b5653069d5b2e3556ad02bb479e964e2cfc840b9d9f436748"
+    },
+    {
+      "id": "C_Cargo_HandPalletJack",
+      "lod": 0,
+      "file": "Exports/City/C_Cargo_HandPalletJack.glb",
+      "result": "pass",
+      "triangles": 292,
+      "envelope": [
+        0.6600000262260437,
+        1.8846410512924194,
+        1.0799999237060547
+      ],
+      "bytes": 38360,
+      "sha256": "8a3b5592d12e20d3c772c3fa9a6fa3c5d4d94a5059605533cda7c0237a27343d"
+    },
+    {
+      "id": "C_Cargo_HandPalletJack",
+      "lod": 1,
+      "file": "Exports/City/C_Cargo_HandPalletJack_LOD1.glb",
+      "result": "pass",
+      "triangles": 136,
+      "envelope": [
+        0.6600000262260437,
+        1.8846410512924194,
+        1.0799999237060547
+      ],
+      "bytes": 27784,
+      "sha256": "389fccf5de98bf9e41ba7a23abfad262ec5aabe61c45c58a2223b9166a4a5771"
+    },
+    {
+      "id": "C_Unloading_PalletStack",
+      "lod": 0,
+      "file": "Exports/City/C_Unloading_PalletStack.glb",
+      "result": "pass",
+      "triangles": 288,
+      "envelope": [
+        1.159999966621399,
+        1.0,
+        0.47999998927116394
+      ],
+      "bytes": 44768,
+      "sha256": "b4b2c07a22dbaa40bf20b78fc0028ca4535c72e3682b82a0db76347f553e99ee"
+    },
+    {
+      "id": "C_Unloading_PalletStack",
+      "lod": 1,
+      "file": "Exports/City/C_Unloading_PalletStack_LOD1.glb",
+      "result": "pass",
+      "triangles": 288,
+      "envelope": [
+        1.159999966621399,
+        1.0,
+        0.47999998927116394
+      ],
+      "bytes": 44776,
+      "sha256": "8ad2f22e9a87a02b05492ca17188031fde44cadbc1240e3d5632da2fa4e55506"
+    },
+    {
+      "id": "C_Unloading_SackPile",
+      "lod": 0,
+      "file": "Exports/City/C_Unloading_SackPile.glb",
+      "result": "pass",
+      "triangles": 296,
+      "envelope": [
+        1.159999966621399,
+        1.0,
+        0.8119999766349792
+      ],
+      "bytes": 45860,
+      "sha256": "e62740fd32db18effa8f25c116789375ffef7ae627754ced108dcf1a380112d8"
+    },
+    {
+      "id": "C_Unloading_SackPile",
+      "lod": 1,
+      "file": "Exports/City/C_Unloading_SackPile_LOD1.glb",
+      "result": "pass",
+      "triangles": 236,
+      "envelope": [
+        1.159999966621399,
+        1.0,
+        0.800000011920929
+      ],
+      "bytes": 40928,
+      "sha256": "1f60514730acae4fca004790cf222c7f64bc7ebbba2661c17f62aaadf5712589"
+    },
+    {
+      "id": "C_PedestrianGuide_A",
+      "lod": 0,
+      "file": "Exports/City/C_PedestrianGuide_A.glb",
+      "result": "pass",
+      "triangles": 86,
+      "envelope": [
+        0.800000011920929,
+        0.2004999965429306,
+        1.899999976158142
+      ],
+      "bytes": 89100,
+      "sha256": "1d1747b20f5adf121e13606072a3d1bc0b6fa507580f308940dfe582766bdfba"
+    },
+    {
+      "id": "C_PedestrianGuide_A",
+      "lod": 1,
+      "file": "Exports/City/C_PedestrianGuide_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 86,
+      "envelope": [
+        0.800000011920929,
+        0.2004999965429306,
+        1.899999976158142
+      ],
+      "bytes": 89104,
+      "sha256": "ef4dc5a070937448c076b68ab822f1aadce57e20a270128e99cae7fbeca6e7cf"
+    },
+    {
+      "id": "C_PedestrianGuide_B",
+      "lod": 0,
+      "file": "Exports/City/C_PedestrianGuide_B.glb",
+      "result": "pass",
+      "triangles": 40,
+      "envelope": [
+        1.7999999523162842,
+        0.1599999964237213,
+        2.0
+      ],
+      "bytes": 107972,
+      "sha256": "4ee28855e8118f57bdd353bf615e4a819e68815ff11935d1e3c58753e01db8cc"
+    },
+    {
+      "id": "C_PedestrianGuide_B",
+      "lod": 1,
+      "file": "Exports/City/C_PedestrianGuide_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 40,
+      "envelope": [
+        1.7999999523162842,
+        0.1599999964237213,
+        2.0
+      ],
+      "bytes": 107976,
+      "sha256": "c3c202f9c33afca1eb47276914435d1075bcacc21196899517e54e66f661b282"
+    },
+    {
+      "id": "C_BikeRack_A",
+      "lod": 0,
+      "file": "Exports/City/C_BikeRack_A.glb",
+      "result": "pass",
+      "triangles": 248,
+      "envelope": [
+        0.9300000071525574,
+        0.9399999976158142,
+        0.875
+      ],
+      "bytes": 31128,
+      "sha256": "8bd5ca81a054df3b9acdf1d0a503bc0efcc7e85d3edbbcf56456a0fdab3c2fa2"
+    },
+    {
+      "id": "C_BikeRack_A",
+      "lod": 1,
+      "file": "Exports/City/C_BikeRack_A_LOD1.glb",
+      "result": "pass",
+      "triangles": 168,
+      "envelope": [
+        0.9300000071525574,
+        0.9399999976158142,
+        0.875
+      ],
+      "bytes": 26816,
+      "sha256": "abf9760d9a03af96a903e44fe3c753e41cbdbe6defaf626206e09de2e4b55b6a"
+    },
+    {
+      "id": "C_BikeRack_B",
+      "lod": 0,
+      "file": "Exports/City/C_BikeRack_B.glb",
+      "result": "pass",
+      "triangles": 412,
+      "envelope": [
+        1.899999976158142,
+        0.9833012819290161,
+        0.7450000047683716
+      ],
+      "bytes": 41728,
+      "sha256": "fe1a19a20d58764ab580eed44ecc758d0467d72d3d93daedcae319bf32ce844a"
+    },
+    {
+      "id": "C_BikeRack_B",
+      "lod": 1,
+      "file": "Exports/City/C_BikeRack_B_LOD1.glb",
+      "result": "pass",
+      "triangles": 276,
+      "envelope": [
+        1.899999976158142,
+        0.9900000095367432,
+        0.7450000047683716
+      ],
+      "bytes": 34388,
+      "sha256": "1f3499cafb8b03fe5980df6a342e8650db4d7da6ecea4dd695f2352d71c02515"
+    }
+  ],
+  "asset_count": 69,
+  "glb_count": 138,
+  "max_lod0_triangles": 1108,
+  "max_lod1_triangles": 574
+}

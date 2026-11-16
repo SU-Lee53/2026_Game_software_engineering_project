@@ -1,0 +1,13 @@
+﻿{
+  "version": "0.2",
+  "date": "2026-10-21",
+  "changes": {
+    "dogs": "Rebuilt skull, muzzle, eyes, folded/upright ears, neck, legs, pasterns and paws; closed default jaw; natural dark/tan fur; collar and optional working harness. Existing 40 part IDs and AD_DOG_V1 rest skeleton retained.",
+    "buildings": "43 exact-label building prefabs across five districts, 25 two-metre wall modules, phone relay and checkpoint barrier mechanisms.",
+    "npcs": "82 new compatible parts, 20 assembled role/faction presets, 6 routine clips; original seven-head proportions and AD_HUMAN_V1 bind pose retained."
+  },
+  "previews": "Previews/Revision02",
+  "old_preview_document": "PreviewDocument is the v0.1 snapshot; its old dog pictures and catalog omit this revision. Use current Source, Exports and Documentation.",
+  "integration": "No game code changed by this asset revision.",
+  "previous_dog_backup": "Archive/Dogs_v01"
+}

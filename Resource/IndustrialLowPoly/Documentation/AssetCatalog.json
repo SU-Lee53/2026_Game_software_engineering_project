@@ -1,0 +1,7450 @@
+﻿[
+  {
+    "id": "C_CentralExchange",
+    "base_id": "C_CentralExchange",
+    "file": "Exports/City/C_CentralExchange.glb",
+    "meshes": 4,
+    "triangles": 846,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_CentralExchange_LOD1",
+    "base_id": "C_CentralExchange",
+    "file": "Exports/City/C_CentralExchange_LOD1.glb",
+    "meshes": 4,
+    "triangles": 574,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Exchange_ClockTower",
+    "base_id": "C_Exchange_ClockTower",
+    "file": "Exports/City/C_Exchange_ClockTower.glb",
+    "meshes": 1,
+    "triangles": 270,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Exchange_ClockTower_LOD1",
+    "base_id": "C_Exchange_ClockTower",
+    "file": "Exports/City/C_Exchange_ClockTower_LOD1.glb",
+    "meshes": 1,
+    "triangles": 142,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Corner_A",
+    "base_id": "C_MixedUse_Corner_A",
+    "file": "Exports/City/C_MixedUse_Corner_A.glb",
+    "meshes": 3,
+    "triangles": 716,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Corner_A_LOD1",
+    "base_id": "C_MixedUse_Corner_A",
+    "file": "Exports/City/C_MixedUse_Corner_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 440,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Corner_B",
+    "base_id": "C_MixedUse_Corner_B",
+    "file": "Exports/City/C_MixedUse_Corner_B.glb",
+    "meshes": 3,
+    "triangles": 588,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Corner_B_LOD1",
+    "base_id": "C_MixedUse_Corner_B",
+    "file": "Exports/City/C_MixedUse_Corner_B_LOD1.glb",
+    "meshes": 3,
+    "triangles": 372,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Shop_A",
+    "base_id": "C_MixedUse_Shop_A",
+    "file": "Exports/City/C_MixedUse_Shop_A.glb",
+    "meshes": 3,
+    "triangles": 564,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Shop_A_LOD1",
+    "base_id": "C_MixedUse_Shop_A",
+    "file": "Exports/City/C_MixedUse_Shop_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 312,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Shop_B",
+    "base_id": "C_MixedUse_Shop_B",
+    "file": "Exports/City/C_MixedUse_Shop_B.glb",
+    "meshes": 3,
+    "triangles": 398,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_MixedUse_Shop_B_LOD1",
+    "base_id": "C_MixedUse_Shop_B",
+    "file": "Exports/City/C_MixedUse_Shop_B_LOD1.glb",
+    "meshes": 3,
+    "triangles": 242,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Market_Office_A",
+    "base_id": "C_Market_Office_A",
+    "file": "Exports/City/C_Market_Office_A.glb",
+    "meshes": 3,
+    "triangles": 820,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Market_Office_A_LOD1",
+    "base_id": "C_Market_Office_A",
+    "file": "Exports/City/C_Market_Office_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 424,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Market_Office_B",
+    "base_id": "C_Market_Office_B",
+    "file": "Exports/City/C_Market_Office_B.glb",
+    "meshes": 3,
+    "triangles": 1108,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Market_Office_B_LOD1",
+    "base_id": "C_Market_Office_B",
+    "file": "Exports/City/C_Market_Office_B_LOD1.glb",
+    "meshes": 3,
+    "triangles": 568,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Ironworks_Foundry",
+    "base_id": "C_Ironworks_Foundry",
+    "file": "Exports/City/C_Ironworks_Foundry.glb",
+    "meshes": 4,
+    "triangles": 424,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Ironworks_Foundry_LOD1",
+    "base_id": "C_Ironworks_Foundry",
+    "file": "Exports/City/C_Ironworks_Foundry_LOD1.glb",
+    "meshes": 4,
+    "triangles": 108,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Ironworks_Stack",
+    "base_id": "C_Ironworks_Stack",
+    "file": "Exports/City/C_Ironworks_Stack.glb",
+    "meshes": 1,
+    "triangles": 286,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Ironworks_Stack_LOD1",
+    "base_id": "C_Ironworks_Stack",
+    "file": "Exports/City/C_Ironworks_Stack_LOD1.glb",
+    "meshes": 1,
+    "triangles": 74,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Harbor_QuayCrane",
+    "base_id": "C_Harbor_QuayCrane",
+    "file": "Exports/City/C_Harbor_QuayCrane.glb",
+    "meshes": 3,
+    "triangles": 718,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Harbor_QuayCrane_LOD1",
+    "base_id": "C_Harbor_QuayCrane",
+    "file": "Exports/City/C_Harbor_QuayCrane_LOD1.glb",
+    "meshes": 3,
+    "triangles": 326,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P0"
+  },
+  {
+    "id": "C_Highland_CivicSchool",
+    "base_id": "C_Highland_CivicSchool",
+    "file": "Exports/City/C_Highland_CivicSchool.glb",
+    "meshes": 3,
+    "triangles": 624,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Highland_CivicSchool_LOD1",
+    "base_id": "C_Highland_CivicSchool",
+    "file": "Exports/City/C_Highland_CivicSchool_LOD1.glb",
+    "meshes": 3,
+    "triangles": 368,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Sinhang_GardenPavilion",
+    "base_id": "C_Sinhang_GardenPavilion",
+    "file": "Exports/City/C_Sinhang_GardenPavilion.glb",
+    "meshes": 1,
+    "triangles": 254,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Sinhang_GardenPavilion_LOD1",
+    "base_id": "C_Sinhang_GardenPavilion",
+    "file": "Exports/City/C_Sinhang_GardenPavilion_LOD1.glb",
+    "meshes": 1,
+    "triangles": 254,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_WorkshopResidence_A",
+    "base_id": "C_WorkshopResidence_A",
+    "file": "Exports/City/C_WorkshopResidence_A.glb",
+    "meshes": 4,
+    "triangles": 404,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_WorkshopResidence_A_LOD1",
+    "base_id": "C_WorkshopResidence_A",
+    "file": "Exports/City/C_WorkshopResidence_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 244,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_WorkshopResidence_B",
+    "base_id": "C_WorkshopResidence_B",
+    "file": "Exports/City/C_WorkshopResidence_B.glb",
+    "meshes": 4,
+    "triangles": 388,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_WorkshopResidence_B_LOD1",
+    "base_id": "C_WorkshopResidence_B",
+    "file": "Exports/City/C_WorkshopResidence_B_LOD1.glb",
+    "meshes": 3,
+    "triangles": 204,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ConvertedWarehouse_A",
+    "base_id": "C_ConvertedWarehouse_A",
+    "file": "Exports/City/C_ConvertedWarehouse_A.glb",
+    "meshes": 4,
+    "triangles": 442,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ConvertedWarehouse_A_LOD1",
+    "base_id": "C_ConvertedWarehouse_A",
+    "file": "Exports/City/C_ConvertedWarehouse_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 258,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ConvertedWarehouse_B",
+    "base_id": "C_ConvertedWarehouse_B",
+    "file": "Exports/City/C_ConvertedWarehouse_B.glb",
+    "meshes": 4,
+    "triangles": 388,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ConvertedWarehouse_B_LOD1",
+    "base_id": "C_ConvertedWarehouse_B",
+    "file": "Exports/City/C_ConvertedWarehouse_B_LOD1.glb",
+    "meshes": 3,
+    "triangles": 204,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_A",
+    "base_id": "C_BusStop_A",
+    "file": "Exports/City/C_BusStop_A.glb",
+    "meshes": 1,
+    "triangles": 98,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_A_LOD1",
+    "base_id": "C_BusStop_A",
+    "file": "Exports/City/C_BusStop_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 98,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_B",
+    "base_id": "C_BusStop_B",
+    "file": "Exports/City/C_BusStop_B.glb",
+    "meshes": 1,
+    "triangles": 98,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_B_LOD1",
+    "base_id": "C_BusStop_B",
+    "file": "Exports/City/C_BusStop_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 98,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_C",
+    "base_id": "C_BusStop_C",
+    "file": "Exports/City/C_BusStop_C.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BusStop_C_LOD1",
+    "base_id": "C_BusStop_C",
+    "file": "Exports/City/C_BusStop_C_LOD1.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_A",
+    "base_id": "C_StreetSign_A",
+    "file": "Exports/City/C_StreetSign_A.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_A_LOD1",
+    "base_id": "C_StreetSign_A",
+    "file": "Exports/City/C_StreetSign_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_B",
+    "base_id": "C_StreetSign_B",
+    "file": "Exports/City/C_StreetSign_B.glb",
+    "meshes": 1,
+    "triangles": 38,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_B_LOD1",
+    "base_id": "C_StreetSign_B",
+    "file": "Exports/City/C_StreetSign_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 38,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_C",
+    "base_id": "C_StreetSign_C",
+    "file": "Exports/City/C_StreetSign_C.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_StreetSign_C_LOD1",
+    "base_id": "C_StreetSign_C",
+    "file": "Exports/City/C_StreetSign_C_LOD1.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_A",
+    "base_id": "C_CrossingSignal_A",
+    "file": "Exports/City/C_CrossingSignal_A.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_A_LOD1",
+    "base_id": "C_CrossingSignal_A",
+    "file": "Exports/City/C_CrossingSignal_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 68,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_B",
+    "base_id": "C_CrossingSignal_B",
+    "file": "Exports/City/C_CrossingSignal_B.glb",
+    "meshes": 1,
+    "triangles": 104,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_B_LOD1",
+    "base_id": "C_CrossingSignal_B",
+    "file": "Exports/City/C_CrossingSignal_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 80,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_C",
+    "base_id": "C_CrossingSignal_C",
+    "file": "Exports/City/C_CrossingSignal_C.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_CrossingSignal_C_LOD1",
+    "base_id": "C_CrossingSignal_C",
+    "file": "Exports/City/C_CrossingSignal_C_LOD1.glb",
+    "meshes": 1,
+    "triangles": 68,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_QuayEdge_4m",
+    "base_id": "C_QuayEdge_4m",
+    "file": "Exports/City/C_QuayEdge_4m.glb",
+    "meshes": 1,
+    "triangles": 88,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_QuayEdge_4m_LOD1",
+    "base_id": "C_QuayEdge_4m",
+    "file": "Exports/City/C_QuayEdge_4m_LOD1.glb",
+    "meshes": 1,
+    "triangles": 88,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_QuayEdge_4m_Corner",
+    "base_id": "C_QuayEdge_4m_Corner",
+    "file": "Exports/City/C_QuayEdge_4m_Corner.glb",
+    "meshes": 1,
+    "triangles": 112,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_QuayEdge_4m_Corner_LOD1",
+    "base_id": "C_QuayEdge_4m_Corner",
+    "file": "Exports/City/C_QuayEdge_4m_Corner_LOD1.glb",
+    "meshes": 1,
+    "triangles": 112,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Railing_4m",
+    "base_id": "C_Railing_4m",
+    "file": "Exports/City/C_Railing_4m.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Railing_4m_LOD1",
+    "base_id": "C_Railing_4m",
+    "file": "Exports/City/C_Railing_4m_LOD1.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Railing_4m_Corner",
+    "base_id": "C_Railing_4m_Corner",
+    "file": "Exports/City/C_Railing_4m_Corner.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Railing_4m_Corner_LOD1",
+    "base_id": "C_Railing_4m_Corner",
+    "file": "Exports/City/C_Railing_4m_Corner_LOD1.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Promenade_4x4",
+    "base_id": "C_Promenade_4x4",
+    "file": "Exports/City/C_Promenade_4x4.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Promenade_4x4_LOD1",
+    "base_id": "C_Promenade_4x4",
+    "file": "Exports/City/C_Promenade_4x4_LOD1.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Promenade_4x4_Corner",
+    "base_id": "C_Promenade_4x4_Corner",
+    "file": "Exports/City/C_Promenade_4x4_Corner.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Promenade_4x4_Corner_LOD1",
+    "base_id": "C_Promenade_4x4_Corner",
+    "file": "Exports/City/C_Promenade_4x4_Corner_LOD1.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_RowHouse_A",
+    "base_id": "C_RowHouse_A",
+    "file": "Exports/City/C_RowHouse_A.glb",
+    "meshes": 2,
+    "triangles": 140,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_RowHouse_A_LOD1",
+    "base_id": "C_RowHouse_A",
+    "file": "Exports/City/C_RowHouse_A_LOD1.glb",
+    "meshes": 2,
+    "triangles": 92,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_RowHouse_B",
+    "base_id": "C_RowHouse_B",
+    "file": "Exports/City/C_RowHouse_B.glb",
+    "meshes": 2,
+    "triangles": 254,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_RowHouse_B_LOD1",
+    "base_id": "C_RowHouse_B",
+    "file": "Exports/City/C_RowHouse_B_LOD1.glb",
+    "meshes": 2,
+    "triangles": 182,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_RowHouse_C",
+    "base_id": "C_RowHouse_C",
+    "file": "Exports/City/C_RowHouse_C.glb",
+    "meshes": 2,
+    "triangles": 200,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_RowHouse_C_LOD1",
+    "base_id": "C_RowHouse_C",
+    "file": "Exports/City/C_RowHouse_C_LOD1.glb",
+    "meshes": 2,
+    "triangles": 128,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_MarketStall_A",
+    "base_id": "C_MarketStall_A",
+    "file": "Exports/City/C_MarketStall_A.glb",
+    "meshes": 2,
+    "triangles": 340,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_MarketStall_A_LOD1",
+    "base_id": "C_MarketStall_A",
+    "file": "Exports/City/C_MarketStall_A_LOD1.glb",
+    "meshes": 2,
+    "triangles": 76,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_MarketStall_B",
+    "base_id": "C_MarketStall_B",
+    "file": "Exports/City/C_MarketStall_B.glb",
+    "meshes": 2,
+    "triangles": 244,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_MarketStall_B_LOD1",
+    "base_id": "C_MarketStall_B",
+    "file": "Exports/City/C_MarketStall_B_LOD1.glb",
+    "meshes": 2,
+    "triangles": 76,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_A",
+    "base_id": "C_ServiceYard_Dressing_A",
+    "file": "Exports/City/C_ServiceYard_Dressing_A.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_A_LOD1",
+    "base_id": "C_ServiceYard_Dressing_A",
+    "file": "Exports/City/C_ServiceYard_Dressing_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_B",
+    "base_id": "C_ServiceYard_Dressing_B",
+    "file": "Exports/City/C_ServiceYard_Dressing_B.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_B_LOD1",
+    "base_id": "C_ServiceYard_Dressing_B",
+    "file": "Exports/City/C_ServiceYard_Dressing_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_C",
+    "base_id": "C_ServiceYard_Dressing_C",
+    "file": "Exports/City/C_ServiceYard_Dressing_C.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_ServiceYard_Dressing_C_LOD1",
+    "base_id": "C_ServiceYard_Dressing_C",
+    "file": "Exports/City/C_ServiceYard_Dressing_C_LOD1.glb",
+    "meshes": 1,
+    "triangles": 84,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P2"
+  },
+  {
+    "id": "C_Curb_Straight_2m",
+    "base_id": "C_Curb_Straight_2m",
+    "file": "Exports/City/C_Curb_Straight_2m.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Straight_2m_LOD1",
+    "base_id": "C_Curb_Straight_2m",
+    "file": "Exports/City/C_Curb_Straight_2m_LOD1.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Curve_R4_22p5",
+    "base_id": "C_Curb_Curve_R4_22p5",
+    "file": "Exports/City/C_Curb_Curve_R4_22p5.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Curve_R4_22p5_LOD1",
+    "base_id": "C_Curb_Curve_R4_22p5",
+    "file": "Exports/City/C_Curb_Curve_R4_22p5_LOD1.glb",
+    "meshes": 1,
+    "triangles": 26,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Curve_R8_15",
+    "base_id": "C_Curb_Curve_R8_15",
+    "file": "Exports/City/C_Curb_Curve_R8_15.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Curve_R8_15_LOD1",
+    "base_id": "C_Curb_Curve_R8_15",
+    "file": "Exports/City/C_Curb_Curve_R8_15_LOD1.glb",
+    "meshes": 1,
+    "triangles": 26,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Corner_45",
+    "base_id": "C_Curb_Corner_45",
+    "file": "Exports/City/C_Curb_Corner_45.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Corner_45_LOD1",
+    "base_id": "C_Curb_Corner_45",
+    "file": "Exports/City/C_Curb_Corner_45_LOD1.glb",
+    "meshes": 1,
+    "triangles": 26,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Corner_90",
+    "base_id": "C_Curb_Corner_90",
+    "file": "Exports/City/C_Curb_Corner_90.glb",
+    "meshes": 1,
+    "triangles": 66,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Corner_90_LOD1",
+    "base_id": "C_Curb_Corner_90",
+    "file": "Exports/City/C_Curb_Corner_90_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Diagonal_2m",
+    "base_id": "C_Curb_Diagonal_2m",
+    "file": "Exports/City/C_Curb_Diagonal_2m.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Diagonal_2m_LOD1",
+    "base_id": "C_Curb_Diagonal_2m",
+    "file": "Exports/City/C_Curb_Diagonal_2m_LOD1.glb",
+    "meshes": 1,
+    "triangles": 16,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_TJunction_Left",
+    "base_id": "C_Curb_TJunction_Left",
+    "file": "Exports/City/C_Curb_TJunction_Left.glb",
+    "meshes": 1,
+    "triangles": 66,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_TJunction_Left_LOD1",
+    "base_id": "C_Curb_TJunction_Left",
+    "file": "Exports/City/C_Curb_TJunction_Left_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_TJunction_Right",
+    "base_id": "C_Curb_TJunction_Right",
+    "file": "Exports/City/C_Curb_TJunction_Right.glb",
+    "meshes": 1,
+    "triangles": 66,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_TJunction_Right_LOD1",
+    "base_id": "C_Curb_TJunction_Right",
+    "file": "Exports/City/C_Curb_TJunction_Right_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Driveway_2m",
+    "base_id": "C_Curb_Driveway_2m",
+    "file": "Exports/City/C_Curb_Driveway_2m.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Driveway_2m_LOD1",
+    "base_id": "C_Curb_Driveway_2m",
+    "file": "Exports/City/C_Curb_Driveway_2m_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Transition_Left",
+    "base_id": "C_Curb_Transition_Left",
+    "file": "Exports/City/C_Curb_Transition_Left.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Transition_Left_LOD1",
+    "base_id": "C_Curb_Transition_Left",
+    "file": "Exports/City/C_Curb_Transition_Left_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Transition_Right",
+    "base_id": "C_Curb_Transition_Right",
+    "file": "Exports/City/C_Curb_Transition_Right.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_Transition_Right_LOD1",
+    "base_id": "C_Curb_Transition_Right",
+    "file": "Exports/City/C_Curb_Transition_Right_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_EndCap",
+    "base_id": "C_Curb_EndCap",
+    "file": "Exports/City/C_Curb_EndCap.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Curb_EndCap_LOD1",
+    "base_id": "C_Curb_EndCap",
+    "file": "Exports/City/C_Curb_EndCap_LOD1.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ServiceWorkbench_A",
+    "base_id": "C_ServiceWorkbench_A",
+    "file": "Exports/City/C_ServiceWorkbench_A.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ServiceWorkbench_A_LOD1",
+    "base_id": "C_ServiceWorkbench_A",
+    "file": "Exports/City/C_ServiceWorkbench_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 96,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ServiceWorkbench_B",
+    "base_id": "C_ServiceWorkbench_B",
+    "file": "Exports/City/C_ServiceWorkbench_B.glb",
+    "meshes": 1,
+    "triangles": 84,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ServiceWorkbench_B_LOD1",
+    "base_id": "C_ServiceWorkbench_B",
+    "file": "Exports/City/C_ServiceWorkbench_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ToolChest",
+    "base_id": "C_ToolChest",
+    "file": "Exports/City/C_ToolChest.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_ToolChest_LOD1",
+    "base_id": "C_ToolChest",
+    "file": "Exports/City/C_ToolChest_LOD1.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Toolbox_Closed",
+    "base_id": "C_Toolbox_Closed",
+    "file": "Exports/City/C_Toolbox_Closed.glb",
+    "meshes": 2,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Toolbox_Closed_LOD1",
+    "base_id": "C_Toolbox_Closed",
+    "file": "Exports/City/C_Toolbox_Closed_LOD1.glb",
+    "meshes": 2,
+    "triangles": 72,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Toolbox_Open",
+    "base_id": "C_Toolbox_Open",
+    "file": "Exports/City/C_Toolbox_Open.glb",
+    "meshes": 2,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Toolbox_Open_LOD1",
+    "base_id": "C_Toolbox_Open",
+    "file": "Exports/City/C_Toolbox_Open_LOD1.glb",
+    "meshes": 2,
+    "triangles": 96,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_RepairTools_Set",
+    "base_id": "C_RepairTools_Set",
+    "file": "Exports/City/C_RepairTools_Set.glb",
+    "meshes": 3,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_RepairTools_Set_LOD1",
+    "base_id": "C_RepairTools_Set",
+    "file": "Exports/City/C_RepairTools_Set_LOD1.glb",
+    "meshes": 3,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Service_MeterBox",
+    "base_id": "C_Service_MeterBox",
+    "file": "Exports/City/C_Service_MeterBox.glb",
+    "meshes": 1,
+    "triangles": 86,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Service_MeterBox_LOD1",
+    "base_id": "C_Service_MeterBox",
+    "file": "Exports/City/C_Service_MeterBox_LOD1.glb",
+    "meshes": 1,
+    "triangles": 82,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Service_DistributionPanel",
+    "base_id": "C_Service_DistributionPanel",
+    "file": "Exports/City/C_Service_DistributionPanel.glb",
+    "meshes": 2,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Service_DistributionPanel_LOD1",
+    "base_id": "C_Service_DistributionPanel",
+    "file": "Exports/City/C_Service_DistributionPanel_LOD1.glb",
+    "meshes": 2,
+    "triangles": 132,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_HandCart_A",
+    "base_id": "C_HandCart_A",
+    "file": "Exports/City/C_HandCart_A.glb",
+    "meshes": 3,
+    "triangles": 276,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_HandCart_A_LOD1",
+    "base_id": "C_HandCart_A",
+    "file": "Exports/City/C_HandCart_A_LOD1.glb",
+    "meshes": 3,
+    "triangles": 172,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_HandCart_B",
+    "base_id": "C_HandCart_B",
+    "file": "Exports/City/C_HandCart_B.glb",
+    "meshes": 5,
+    "triangles": 360,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_HandCart_B_LOD1",
+    "base_id": "C_HandCart_B",
+    "file": "Exports/City/C_HandCart_B_LOD1.glb",
+    "meshes": 5,
+    "triangles": 152,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Cargo_HandPalletJack",
+    "base_id": "C_Cargo_HandPalletJack",
+    "file": "Exports/City/C_Cargo_HandPalletJack.glb",
+    "meshes": 4,
+    "triangles": 292,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Cargo_HandPalletJack_LOD1",
+    "base_id": "C_Cargo_HandPalletJack",
+    "file": "Exports/City/C_Cargo_HandPalletJack_LOD1.glb",
+    "meshes": 4,
+    "triangles": 136,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Unloading_PalletStack",
+    "base_id": "C_Unloading_PalletStack",
+    "file": "Exports/City/C_Unloading_PalletStack.glb",
+    "meshes": 1,
+    "triangles": 288,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Unloading_PalletStack_LOD1",
+    "base_id": "C_Unloading_PalletStack",
+    "file": "Exports/City/C_Unloading_PalletStack_LOD1.glb",
+    "meshes": 1,
+    "triangles": 288,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Unloading_SackPile",
+    "base_id": "C_Unloading_SackPile",
+    "file": "Exports/City/C_Unloading_SackPile.glb",
+    "meshes": 2,
+    "triangles": 296,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_Unloading_SackPile_LOD1",
+    "base_id": "C_Unloading_SackPile",
+    "file": "Exports/City/C_Unloading_SackPile_LOD1.glb",
+    "meshes": 2,
+    "triangles": 236,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_PedestrianGuide_A",
+    "base_id": "C_PedestrianGuide_A",
+    "file": "Exports/City/C_PedestrianGuide_A.glb",
+    "meshes": 1,
+    "triangles": 86,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_PedestrianGuide_A_LOD1",
+    "base_id": "C_PedestrianGuide_A",
+    "file": "Exports/City/C_PedestrianGuide_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 86,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_PedestrianGuide_B",
+    "base_id": "C_PedestrianGuide_B",
+    "file": "Exports/City/C_PedestrianGuide_B.glb",
+    "meshes": 1,
+    "triangles": 40,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_PedestrianGuide_B_LOD1",
+    "base_id": "C_PedestrianGuide_B",
+    "file": "Exports/City/C_PedestrianGuide_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 40,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BikeRack_A",
+    "base_id": "C_BikeRack_A",
+    "file": "Exports/City/C_BikeRack_A.glb",
+    "meshes": 1,
+    "triangles": 248,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BikeRack_A_LOD1",
+    "base_id": "C_BikeRack_A",
+    "file": "Exports/City/C_BikeRack_A_LOD1.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BikeRack_B",
+    "base_id": "C_BikeRack_B",
+    "file": "Exports/City/C_BikeRack_B.glb",
+    "meshes": 1,
+    "triangles": 412,
+    "skeletal": false,
+    "lod": 0,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "C_BikeRack_B_LOD1",
+    "base_id": "C_BikeRack_B",
+    "file": "Exports/City/C_BikeRack_B_LOD1.glb",
+    "meshes": 1,
+    "triangles": 276,
+    "skeletal": false,
+    "lod": 1,
+    "axis_up": "Z",
+    "front": "-Y",
+    "priority": "P1"
+  },
+  {
+    "id": "D_Torso_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Torso_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Neck_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Neck_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "Neck",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Head_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Head_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 140,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Muzzle_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": true,
+    "slot": "Muzzle",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Jaw_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Jaw_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 100,
+    "skeletal": true,
+    "slot": "Jaw",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Ears_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Ears_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": true,
+    "slot": "Ears",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Tail_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Tail_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Tail",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Torso_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Torso_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Neck_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Neck_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "Neck",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Head_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Head_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 128,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Muzzle_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Muzzle_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": true,
+    "slot": "Muzzle",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Jaw_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Jaw_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 100,
+    "skeletal": true,
+    "slot": "Jaw",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Ears_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Ears_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": true,
+    "slot": "Ears",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Tail_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Tail_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Tail",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Accessory_Collar",
+    "file": "Exports/Dogs/Parts/D_Accessory_Collar.glb",
+    "meshes": 1,
+    "triangles": 140,
+    "skeletal": true,
+    "slot": "Collar",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Accessory_Harness",
+    "file": "Exports/Dogs/Parts/D_Accessory_Harness.glb",
+    "meshes": 1,
+    "triangles": 280,
+    "skeletal": true,
+    "slot": "Harness",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Rottweiler",
+    "file": "Exports/Dogs/Presets/D_Rottweiler.glb",
+    "meshes": 20,
+    "triangles": 2116,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Rottweiler_Working",
+    "file": "Exports/Dogs/Presets/D_Rottweiler_Working.glb",
+    "meshes": 21,
+    "triangles": 2396,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Shepherd",
+    "file": "Exports/Dogs/Presets/D_Shepherd.glb",
+    "meshes": 20,
+    "triangles": 2096,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Shepherd_Working",
+    "file": "Exports/Dogs/Presets/D_Shepherd_Working.glb",
+    "meshes": 21,
+    "triangles": 2376,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "A_Wall_Concrete_2m",
+    "file": "Exports/Architecture/A_Wall_Concrete_2m.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Plaster_2m",
+    "file": "Exports/Architecture/A_Wall_Plaster_2m.glb",
+    "meshes": 1,
+    "triangles": 135,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Brick_2m",
+    "file": "Exports/Architecture/A_Wall_Brick_2m.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Window_2m",
+    "file": "Exports/Architecture/A_Wall_Window_2m.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "opening_m": [
+        1.02,
+        0.2,
+        1.0
+      ],
+      "opening_bottom_m": 1.0
+    }
+  },
+  {
+    "id": "A_Wall_Door_2m",
+    "file": "Exports/Architecture/A_Wall_Door_2m.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "opening_m": [
+        0.98,
+        0.2,
+        2.15
+      ]
+    }
+  },
+  {
+    "id": "A_Column_Corner",
+    "file": "Exports/Architecture/A_Column_Corner.glb",
+    "meshes": 1,
+    "triangles": 88,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Floor_Concrete_2x2",
+    "file": "Exports/Architecture/A_Floor_Concrete_2x2.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Floor_Wood_2x2",
+    "file": "Exports/Architecture/A_Floor_Wood_2x2.glb",
+    "meshes": 1,
+    "triangles": 452,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Corrugated_2x2",
+    "file": "Exports/Architecture/A_Roof_Corrugated_2x2.glb",
+    "meshes": 1,
+    "triangles": 384,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Slope_2x2",
+    "file": "Exports/Architecture/A_Roof_Slope_2x2.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_GableEnd_2m",
+    "file": "Exports/Architecture/A_Roof_GableEnd_2m.glb",
+    "meshes": 1,
+    "triangles": 8,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Ridge_2m",
+    "file": "Exports/Architecture/A_Roof_Ridge_2m.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Foundation_2x2",
+    "file": "Exports/Architecture/A_Foundation_2x2.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Fence_Metal_2m",
+    "file": "Exports/Architecture/A_Fence_Metal_2m.glb",
+    "meshes": 1,
+    "triangles": 204,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Fence_Board_2m",
+    "file": "Exports/Architecture/A_Fence_Board_2m.glb",
+    "meshes": 1,
+    "triangles": 464,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Pipe_Drain_2p8m",
+    "file": "Exports/Architecture/A_Pipe_Drain_2p8m.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Stairs_2p8m",
+    "file": "Exports/Architecture/A_Stairs_2p8m.glb",
+    "meshes": 1,
+    "triangles": 840,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "rise_m": 2.8,
+      "run_m": 3.08,
+      "width_m": 1.0
+    }
+  },
+  {
+    "id": "A_Road_Asphalt_2x2",
+    "file": "Exports/Architecture/A_Road_Asphalt_2x2.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Curb_2m",
+    "file": "Exports/Architecture/A_Curb_2m.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Door_Steel",
+    "file": "Exports/Architecture/A_Door_Steel.glb",
+    "meshes": 6,
+    "triangles": 136,
+    "skeletal": true,
+    "mechanism": "A_Door_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Door_Steel_V1"
+  },
+  {
+    "id": "A_Window_Hinged",
+    "file": "Exports/Architecture/A_Window_Hinged.glb",
+    "meshes": 6,
+    "triangles": 72,
+    "skeletal": true,
+    "mechanism": "A_Window_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Window_Hinged_V1"
+  },
+  {
+    "id": "A_Gate_Sliding",
+    "file": "Exports/Architecture/A_Gate_Sliding.glb",
+    "meshes": 3,
+    "triangles": 68,
+    "skeletal": true,
+    "mechanism": "A_Gate_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Gate_Sliding_V1"
+  },
+  {
+    "id": "P_Table_Wood",
+    "file": "Exports/Props/P_Table_Wood.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Chair_Metal",
+    "file": "Exports/Props/P_Chair_Metal.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bed_Industrial",
+    "file": "Exports/Props/P_Bed_Industrial.glb",
+    "meshes": 1,
+    "triangles": 224,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shelf_Open",
+    "file": "Exports/Props/P_Shelf_Open.glb",
+    "meshes": 1,
+    "triangles": 224,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Crate_Wood",
+    "file": "Exports/Props/P_Crate_Wood.glb",
+    "meshes": 1,
+    "triangles": 68,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Pallet",
+    "file": "Exports/Props/P_Pallet.glb",
+    "meshes": 1,
+    "triangles": 256,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Barrel_Rusted",
+    "file": "Exports/Props/P_Barrel_Rusted.glb",
+    "meshes": 1,
+    "triangles": 180,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bucket",
+    "file": "Exports/Props/P_Bucket.glb",
+    "meshes": 1,
+    "triangles": 160,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shared_Bowl",
+    "file": "Exports/Props/P_Shared_Bowl.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Pot_Cooking",
+    "file": "Exports/Props/P_Pot_Cooking.glb",
+    "meshes": 1,
+    "triangles": 180,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Cup",
+    "file": "Exports/Props/P_Cup.glb",
+    "meshes": 1,
+    "triangles": 104,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bottle",
+    "file": "Exports/Props/P_Bottle.glb",
+    "meshes": 1,
+    "triangles": 104,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Lantern",
+    "file": "Exports/Props/P_Lantern.glb",
+    "meshes": 1,
+    "triangles": 244,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Streetlight",
+    "file": "Exports/Props/P_Streetlight.glb",
+    "meshes": 1,
+    "triangles": 112,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shovel",
+    "file": "Exports/Props/P_Shovel.glb",
+    "meshes": 1,
+    "triangles": 76,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Hammer",
+    "file": "Exports/Props/P_Hammer.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Broom",
+    "file": "Exports/Props/P_Broom.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Sandbag",
+    "file": "Exports/Props/P_Sandbag.glb",
+    "meshes": 1,
+    "triangles": 80,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_TrashBag",
+    "file": "Exports/Props/P_TrashBag.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_ConcreteBarrier",
+    "file": "Exports/Props/P_ConcreteBarrier.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Cabinet",
+    "file": "Exports/Props/P_Cabinet.glb",
+    "meshes": 8,
+    "triangles": 128,
+    "skeletal": true,
+    "mechanism": "P_Cabinet_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_P_Cabinet_V1"
+  },
+  {
+    "id": "P_Locker",
+    "file": "Exports/Props/P_Locker.glb",
+    "meshes": 12,
+    "triangles": 208,
+    "skeletal": true,
+    "mechanism": "P_Locker_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_P_Locker_V1"
+  },
+  {
+    "id": "A_House_Rowhouse",
+    "file": "Exports/Architecture/A_House_Rowhouse.glb",
+    "meshes": 56,
+    "triangles": 3646,
+    "skeletal": false,
+    "footprint_m": [
+      4,
+      4
+    ],
+    "module_instances": 56,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  },
+  {
+    "id": "A_House_GuardBooth",
+    "file": "Exports/Architecture/A_House_GuardBooth.glb",
+    "meshes": 28,
+    "triangles": 1543,
+    "skeletal": false,
+    "footprint_m": [
+      2,
+      2
+    ],
+    "module_instances": 28,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  },
+  {
+    "id": "A_House_WorkerShack",
+    "file": "Exports/Architecture/A_House_WorkerShack.glb",
+    "meshes": 38,
+    "triangles": 2334,
+    "skeletal": false,
+    "footprint_m": [
+      2,
+      4
+    ],
+    "module_instances": 38,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  },
+  {
+    "id": "H_Head_Standard",
+    "file": "Exports/Humans/Parts/H_Head_Standard.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Gaunt",
+    "file": "Exports/Humans/Parts/H_Head_Gaunt.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Broad",
+    "file": "Exports/Humans/Parts/H_Head_Broad.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Neutral",
+    "file": "Exports/Humans/Parts/H_Face_Neutral.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Stern",
+    "file": "Exports/Humans/Parts/H_Face_Stern.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Scarred",
+    "file": "Exports/Humans/Parts/H_Face_Scarred.glb",
+    "meshes": 1,
+    "triangles": 188,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hair_Cropped",
+    "file": "Exports/Humans/Parts/H_Hair_Cropped.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Hair",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hair_Swept",
+    "file": "Exports/Humans/Parts/H_Hair_Swept.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Hair",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_Beanie",
+    "file": "Exports/Humans/Parts/H_Headwear_Beanie.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_Hardhat",
+    "file": "Exports/Humans/Parts/H_Headwear_Hardhat.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_SecurityHelmet",
+    "file": "Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb",
+    "meshes": 1,
+    "triangles": 100,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Neck",
+    "file": "Exports/Humans/Parts/H_Neck.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Neck",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Body",
+    "file": "Exports/Humans/Parts/H_Torso_Body.glb",
+    "meshes": 1,
+    "triangles": 96,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_CivilianJacket",
+    "file": "Exports/Humans/Parts/H_Torso_CivilianJacket.glb",
+    "meshes": 1,
+    "triangles": 372,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_WorkerCoat",
+    "file": "Exports/Humans/Parts/H_Torso_WorkerCoat.glb",
+    "meshes": 1,
+    "triangles": 396,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_SecurityVest",
+    "file": "Exports/Humans/Parts/H_Torso_SecurityVest.glb",
+    "meshes": 1,
+    "triangles": 460,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Bare_L",
+    "file": "Exports/Humans/Parts/H_UpperArm_Bare_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Bare_L",
+    "file": "Exports/Humans/Parts/H_Forearm_Bare_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Bare_R",
+    "file": "Exports/Humans/Parts/H_UpperArm_Bare_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Bare_R",
+    "file": "Exports/Humans/Parts/H_Forearm_Bare_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Jacket_L",
+    "file": "Exports/Humans/Parts/H_UpperArm_Jacket_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Jacket_L",
+    "file": "Exports/Humans/Parts/H_Forearm_Jacket_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Jacket_R",
+    "file": "Exports/Humans/Parts/H_UpperArm_Jacket_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Jacket_R",
+    "file": "Exports/Humans/Parts/H_Forearm_Jacket_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Worker_L",
+    "file": "Exports/Humans/Parts/H_UpperArm_Worker_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Worker_L",
+    "file": "Exports/Humans/Parts/H_Forearm_Worker_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Worker_R",
+    "file": "Exports/Humans/Parts/H_UpperArm_Worker_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Worker_R",
+    "file": "Exports/Humans/Parts/H_Forearm_Worker_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Security_L",
+    "file": "Exports/Humans/Parts/H_UpperArm_Security_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Security_L",
+    "file": "Exports/Humans/Parts/H_Forearm_Security_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Security_R",
+    "file": "Exports/Humans/Parts/H_UpperArm_Security_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Security_R",
+    "file": "Exports/Humans/Parts/H_Forearm_Security_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hand_Skin_L",
+    "file": "Exports/Humans/Parts/H_Hand_Skin_L.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": true,
+    "slot": "Hand.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hand_Skin_R",
+    "file": "Exports/Humans/Parts/H_Hand_Skin_R.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": true,
+    "slot": "Hand.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hand_Glove_L",
+    "file": "Exports/Humans/Parts/H_Hand_Glove_L.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": true,
+    "slot": "Hand.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Hand_Glove_R",
+    "file": "Exports/Humans/Parts/H_Hand_Glove_R.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": true,
+    "slot": "Hand.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Pelvis_Work",
+    "file": "Exports/Humans/Parts/H_Pelvis_Work.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Pelvis",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Thigh_Work_L",
+    "file": "Exports/Humans/Parts/H_Thigh_Work_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Thigh.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Shin_Work_L",
+    "file": "Exports/Humans/Parts/H_Shin_Work_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Shin.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Thigh_Work_R",
+    "file": "Exports/Humans/Parts/H_Thigh_Work_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Thigh.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Shin_Work_R",
+    "file": "Exports/Humans/Parts/H_Shin_Work_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Shin.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Pelvis_Dark",
+    "file": "Exports/Humans/Parts/H_Pelvis_Dark.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Pelvis",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Thigh_Dark_L",
+    "file": "Exports/Humans/Parts/H_Thigh_Dark_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Thigh.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Shin_Dark_L",
+    "file": "Exports/Humans/Parts/H_Shin_Dark_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Shin.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Thigh_Dark_R",
+    "file": "Exports/Humans/Parts/H_Thigh_Dark_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Thigh.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Shin_Dark_R",
+    "file": "Exports/Humans/Parts/H_Shin_Dark_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "Shin.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Foot_Boot_L",
+    "file": "Exports/Humans/Parts/H_Foot_Boot_L.glb",
+    "meshes": 1,
+    "triangles": 152,
+    "skeletal": true,
+    "slot": "Foot.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Foot_HeavyBoot_L",
+    "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_L.glb",
+    "meshes": 1,
+    "triangles": 152,
+    "skeletal": true,
+    "slot": "Foot.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Foot_Boot_R",
+    "file": "Exports/Humans/Parts/H_Foot_Boot_R.glb",
+    "meshes": 1,
+    "triangles": 152,
+    "skeletal": true,
+    "slot": "Foot.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Foot_HeavyBoot_R",
+    "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_R.glb",
+    "meshes": 1,
+    "triangles": 152,
+    "skeletal": true,
+    "slot": "Foot.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_Backpack",
+    "file": "Exports/Humans/Parts/H_Accessory_Backpack.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "Back",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_UtilityPouch",
+    "file": "Exports/Humans/Parts/H_Accessory_UtilityPouch.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": true,
+    "slot": "Waist",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Civilian",
+    "file": "Exports/Humans/Presets/H_Civilian.glb",
+    "meshes": 19,
+    "triangles": 1760,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Gaunt",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_CivilianJacket",
+      "H_Pelvis_Dark",
+      "H_Hair_Swept",
+      "H_UpperArm_Jacket_L",
+      "H_Forearm_Jacket_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Jacket_R",
+      "H_Forearm_Jacket_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Backpack"
+    ],
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Worker",
+    "file": "Exports/Humans/Presets/H_Worker.glb",
+    "meshes": 18,
+    "triangles": 1708,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_WorkerCoat",
+      "H_Pelvis_Work",
+      "H_Headwear_Hardhat",
+      "H_UpperArm_Worker_L",
+      "H_Forearm_Worker_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Worker_R",
+      "H_Forearm_Worker_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R"
+    ],
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Security",
+    "file": "Exports/Humans/Presets/H_Security.glb",
+    "meshes": 18,
+    "triangles": 1760,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_SecurityVest",
+      "H_Pelvis_Dark",
+      "H_Headwear_SecurityHelmet",
+      "H_UpperArm_Security_L",
+      "H_Forearm_Security_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Security_R",
+      "H_Forearm_Security_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R"
+    ],
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Survivor",
+    "file": "Exports/Humans/Presets/H_Survivor.glb",
+    "meshes": 19,
+    "triangles": 1808,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_CivilianJacket",
+      "H_Pelvis_Work",
+      "H_Headwear_Beanie",
+      "H_UpperArm_Jacket_L",
+      "H_Forearm_Jacket_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Jacket_R",
+      "H_Forearm_Jacket_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Backpack"
+    ],
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "N_AshTree",
+    "file": "Exports/Nature/N_AshTree.glb",
+    "meshes": 1,
+    "triangles": 408,
+    "skeletal": true,
+    "skeleton_id": "AD_ASHTREE_V1",
+    "action": "N_AshTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_PineTree",
+    "file": "Exports/Nature/N_PineTree.glb",
+    "meshes": 1,
+    "triangles": 264,
+    "skeletal": true,
+    "skeleton_id": "AD_PINETREE_V1",
+    "action": "N_PineTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_DeadTree",
+    "file": "Exports/Nature/N_DeadTree.glb",
+    "meshes": 1,
+    "triangles": 264,
+    "skeletal": true,
+    "skeleton_id": "AD_DEADTREE_V1",
+    "action": "N_DeadTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_GrassClump",
+    "file": "Exports/Nature/N_GrassClump.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "skeleton_id": "AD_GRASSCLUMP_V1",
+    "action": "N_GrassClump_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_DryGrass",
+    "file": "Exports/Nature/N_DryGrass.glb",
+    "meshes": 1,
+    "triangles": 30,
+    "skeletal": true,
+    "skeleton_id": "AD_DRYGRASS_V1",
+    "action": "N_DryGrass_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Reeds",
+    "file": "Exports/Nature/N_Reeds.glb",
+    "meshes": 1,
+    "triangles": 234,
+    "skeletal": true,
+    "skeleton_id": "AD_REEDS_V1",
+    "action": "N_Reeds_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Shrub",
+    "file": "Exports/Nature/N_Shrub.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_SHRUB_V1",
+    "action": "N_Shrub_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Rock_1",
+    "file": "Exports/Nature/N_Rock_1.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rock_2",
+    "file": "Exports/Nature/N_Rock_2.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rock_3",
+    "file": "Exports/Nature/N_Rock_3.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rubble",
+    "file": "Exports/Nature/N_Rubble.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": false
+  },
+  {
+    "id": "N_Log",
+    "file": "Exports/Nature/N_Log.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Soil_2x2",
+    "file": "Exports/Nature/N_Ground_Soil_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Grass_2x2",
+    "file": "Exports/Nature/N_Ground_Grass_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Mud_2x2",
+    "file": "Exports/Nature/N_Ground_Mud_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Asphalt_2x2",
+    "file": "Exports/Nature/N_Ground_Asphalt_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Embankment_2x2",
+    "file": "Exports/Nature/N_Embankment_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Water_2x2",
+    "file": "Exports/Nature/N_Water_2x2.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_WATER_V1",
+    "action": "N_Water_Ripple",
+    "loop": true
+  },
+  {
+    "id": "N_CanalWater_2x2",
+    "file": "Exports/Nature/N_CanalWater_2x2.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_CANALWATER_V1",
+    "action": "N_CanalWater_Ripple",
+    "loop": true
+  },
+  {
+    "id": "H_Torso_Sinhang",
+    "file": "Exports/NPCs/Parts/H_Torso_Sinhang.glb",
+    "meshes": 1,
+    "triangles": 372,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Sinhang_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Sinhang_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Sinhang_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Sinhang_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Sinhang_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Sinhang_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Sinhang_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Sinhang_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Ironworks",
+    "file": "Exports/NPCs/Parts/H_Torso_Ironworks.glb",
+    "meshes": 1,
+    "triangles": 396,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Ironworks_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Ironworks_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Ironworks_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Ironworks_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Ironworks_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Ironworks_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Ironworks_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Ironworks_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Market",
+    "file": "Exports/NPCs/Parts/H_Torso_Market.glb",
+    "meshes": 1,
+    "triangles": 372,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Market_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Market_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Market_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Market_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Market_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Market_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Market_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Market_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Harbor",
+    "file": "Exports/NPCs/Parts/H_Torso_Harbor.glb",
+    "meshes": 1,
+    "triangles": 396,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Harbor_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Harbor_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Harbor_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Harbor_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Harbor_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Harbor_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Harbor_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Harbor_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Highland",
+    "file": "Exports/NPCs/Parts/H_Torso_Highland.glb",
+    "meshes": 1,
+    "triangles": 372,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Highland_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Highland_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Highland_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Highland_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Highland_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Highland_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Highland_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Highland_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Medic",
+    "file": "Exports/NPCs/Parts/H_Torso_Medic.glb",
+    "meshes": 1,
+    "triangles": 420,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Medic_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Medic_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Medic_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Medic_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Medic_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Medic_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Medic_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Medic_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Security",
+    "file": "Exports/NPCs/Parts/H_Torso_Security.glb",
+    "meshes": 1,
+    "triangles": 496,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Security_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Security_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Security_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Security_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Security_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Security_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Security_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Security_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Organization",
+    "file": "Exports/NPCs/Parts/H_Torso_Organization.glb",
+    "meshes": 1,
+    "triangles": 484,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Organization_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Organization_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Organization_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Organization_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Organization_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Organization_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Organization_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Organization_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Smugglers",
+    "file": "Exports/NPCs/Parts/H_Torso_Smugglers.glb",
+    "meshes": 1,
+    "triangles": 472,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Smugglers_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Smugglers_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Smugglers_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Smugglers_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Smugglers_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Smugglers_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Smugglers_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Smugglers_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Rangers",
+    "file": "Exports/NPCs/Parts/H_Torso_Rangers.glb",
+    "meshes": 1,
+    "triangles": 508,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Rangers_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Rangers_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Rangers_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Rangers_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Rangers_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Rangers_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Rangers_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Rangers_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Torso_Union",
+    "file": "Exports/NPCs/Parts/H_Torso_Union.glb",
+    "meshes": 1,
+    "triangles": 520,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Union_L",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Union_L.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Union_L",
+    "file": "Exports/NPCs/Parts/H_Forearm_Union_L.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.L",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_UpperArm_Union_R",
+    "file": "Exports/NPCs/Parts/H_UpperArm_Union_R.glb",
+    "meshes": 1,
+    "triangles": 28,
+    "skeletal": true,
+    "slot": "UpperArm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Forearm_Union_R",
+    "file": "Exports/NPCs/Parts/H_Forearm_Union_R.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Forearm.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_CourierSatchel",
+    "file": "Exports/NPCs/Parts/H_Accessory_CourierSatchel.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "Back",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_Apron",
+    "file": "Exports/NPCs/Parts/H_Accessory_Apron.glb",
+    "meshes": 1,
+    "triangles": 46,
+    "skeletal": true,
+    "slot": "Apron",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_ToolBelt",
+    "file": "Exports/NPCs/Parts/H_Accessory_ToolBelt.glb",
+    "meshes": 1,
+    "triangles": 128,
+    "skeletal": true,
+    "slot": "Waist",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_MedicBag",
+    "file": "Exports/NPCs/Parts/H_Accessory_MedicBag.glb",
+    "meshes": 1,
+    "triangles": 68,
+    "skeletal": true,
+    "slot": "Waist",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_Radio",
+    "file": "Exports/NPCs/Parts/H_Accessory_Radio.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "ChestGear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Accessory_Handset",
+    "file": "Exports/NPCs/Parts/H_Accessory_Handset.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": true,
+    "slot": "HandItem.R",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_SinhangCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_SinhangCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_MarketCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_MarketCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_HarborCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_HarborCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_HighlandCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_HighlandCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_SecurityCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_SecurityCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_OrganizationCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_OrganizationCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_SmugglersCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_SmugglersCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_RangersCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_RangersCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Headwear_UnionCap",
+    "file": "Exports/NPCs/Parts/H_Headwear_UnionCap.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": true,
+    "slot": "Headwear",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Standard_Dark",
+    "file": "Exports/NPCs/Parts/H_Head_Standard_Dark.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Gaunt_Dark",
+    "file": "Exports/NPCs/Parts/H_Head_Gaunt_Dark.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Broad_Dark",
+    "file": "Exports/NPCs/Parts/H_Head_Broad_Dark.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Neutral_Dark",
+    "file": "Exports/NPCs/Parts/H_Face_Neutral_Dark.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Stern_Dark",
+    "file": "Exports/NPCs/Parts/H_Face_Stern_Dark.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Scarred_Dark",
+    "file": "Exports/NPCs/Parts/H_Face_Scarred_Dark.glb",
+    "meshes": 1,
+    "triangles": 188,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Standard_Pale",
+    "file": "Exports/NPCs/Parts/H_Head_Standard_Pale.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Gaunt_Pale",
+    "file": "Exports/NPCs/Parts/H_Head_Gaunt_Pale.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Head_Broad_Pale",
+    "file": "Exports/NPCs/Parts/H_Head_Broad_Pale.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Neutral_Pale",
+    "file": "Exports/NPCs/Parts/H_Face_Neutral_Pale.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Stern_Pale",
+    "file": "Exports/NPCs/Parts/H_Face_Stern_Pale.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "H_Face_Scarred_Pale",
+    "file": "Exports/NPCs/Parts/H_Face_Scarred_Pale.glb",
+    "meshes": 1,
+    "triangles": 188,
+    "skeletal": true,
+    "slot": "Face",
+    "skeleton_id": "AD_HUMAN_V1"
+  },
+  {
+    "id": "NPC_Sinhang_Resident",
+    "file": "Exports/NPCs/Presets/NPC_Sinhang_Resident.glb",
+    "meshes": 18,
+    "triangles": 1584,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Gaunt",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Sinhang",
+      "H_Pelvis_Dark",
+      "H_Hair_Cropped",
+      "H_UpperArm_Sinhang_L",
+      "H_Forearm_Sinhang_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Sinhang_R",
+      "H_Forearm_Sinhang_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Sinhang",
+    "role": "resident",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Sinhang_Courier",
+    "file": "Exports/NPCs/Presets/NPC_Sinhang_Courier.glb",
+    "meshes": 19,
+    "triangles": 1728,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Sinhang",
+      "H_Pelvis_Dark",
+      "H_Headwear_SinhangCap",
+      "H_UpperArm_Sinhang_L",
+      "H_Forearm_Sinhang_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Sinhang_R",
+      "H_Forearm_Sinhang_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_CourierSatchel"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Sinhang",
+    "role": "courier",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Ironworks_Mechanic",
+    "file": "Exports/NPCs/Presets/NPC_Ironworks_Mechanic.glb",
+    "meshes": 19,
+    "triangles": 1748,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Ironworks",
+      "H_Pelvis_Work",
+      "H_Hair_Cropped",
+      "H_UpperArm_Ironworks_L",
+      "H_Forearm_Ironworks_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Ironworks_R",
+      "H_Forearm_Ironworks_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_ToolBelt"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Ironworks",
+    "role": "mechanic",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Ironworks_FoundryWorker",
+    "file": "Exports/NPCs/Presets/NPC_Ironworks_FoundryWorker.glb",
+    "meshes": 19,
+    "triangles": 1824,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Ironworks",
+      "H_Pelvis_Work",
+      "H_Headwear_Hardhat",
+      "H_UpperArm_Ironworks_L",
+      "H_Forearm_Ironworks_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Ironworks_R",
+      "H_Forearm_Ironworks_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_ToolBelt"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Ironworks",
+    "role": "foundry_worker",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Market_Vendor",
+    "file": "Exports/NPCs/Presets/NPC_Market_Vendor.glb",
+    "meshes": 19,
+    "triangles": 1710,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Market",
+      "H_Pelvis_Dark",
+      "H_Headwear_MarketCap",
+      "H_UpperArm_Market_L",
+      "H_Forearm_Market_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Market_R",
+      "H_Forearm_Market_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Apron"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Market",
+    "role": "vendor",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Market_Shopkeeper",
+    "file": "Exports/NPCs/Presets/NPC_Market_Shopkeeper.glb",
+    "meshes": 19,
+    "triangles": 1628,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Gaunt",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Market",
+      "H_Pelvis_Dark",
+      "H_Hair_Cropped",
+      "H_UpperArm_Market_L",
+      "H_Forearm_Market_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Market_R",
+      "H_Forearm_Market_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Market",
+    "role": "shopkeeper",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Harbor_Dockworker",
+    "file": "Exports/NPCs/Presets/NPC_Harbor_Dockworker.glb",
+    "meshes": 19,
+    "triangles": 1824,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Harbor",
+      "H_Pelvis_Dark",
+      "H_Headwear_Hardhat",
+      "H_UpperArm_Harbor_L",
+      "H_Forearm_Harbor_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Harbor_R",
+      "H_Forearm_Harbor_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_ToolBelt"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Harbor",
+    "role": "dockworker",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Harbor_Fisher",
+    "file": "Exports/NPCs/Presets/NPC_Harbor_Fisher.glb",
+    "meshes": 19,
+    "triangles": 1778,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Harbor",
+      "H_Pelvis_Dark",
+      "H_Headwear_HarborCap",
+      "H_UpperArm_Harbor_L",
+      "H_Forearm_Harbor_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Harbor_R",
+      "H_Forearm_Harbor_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Apron"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Harbor",
+    "role": "fisher",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Highland_Medic",
+    "file": "Exports/NPCs/Presets/NPC_Highland_Medic.glb",
+    "meshes": 19,
+    "triangles": 1700,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Medic",
+      "H_Pelvis_Work",
+      "H_Hair_Cropped",
+      "H_UpperArm_Medic_L",
+      "H_Forearm_Medic_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Medic_R",
+      "H_Forearm_Medic_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_MedicBag"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Highland",
+    "role": "medic",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Highland_CooperativeWorker",
+    "file": "Exports/NPCs/Presets/NPC_Highland_CooperativeWorker.glb",
+    "meshes": 19,
+    "triangles": 1840,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_Highland",
+      "H_Pelvis_Work",
+      "H_Headwear_HighlandCap",
+      "H_UpperArm_Highland_L",
+      "H_Forearm_Highland_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Highland_R",
+      "H_Forearm_Highland_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Backpack"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Highland",
+    "role": "cooperative_worker",
+    "faction": null,
+    "field": false
+  },
+  {
+    "id": "NPC_Security_Garrison",
+    "file": "Exports/NPCs/Presets/NPC_Security_Garrison.glb",
+    "meshes": 19,
+    "triangles": 1896,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Security",
+      "H_Pelvis_Dark",
+      "H_Headwear_SecurityCap",
+      "H_UpperArm_Security_L",
+      "H_Forearm_Security_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Security_R",
+      "H_Forearm_Security_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Sinhang",
+    "role": "garrison",
+    "faction": "Security",
+    "field": false
+  },
+  {
+    "id": "NPC_Security_Field",
+    "file": "Exports/NPCs/Presets/NPC_Security_Field.glb",
+    "meshes": 21,
+    "triangles": 2048,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Security",
+      "H_Pelvis_Dark",
+      "H_Headwear_SecurityHelmet",
+      "H_UpperArm_Security_L",
+      "H_Forearm_Security_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Security_R",
+      "H_Forearm_Security_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio",
+      "H_Accessory_Backpack",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Sinhang",
+    "role": "field",
+    "faction": "Security",
+    "field": true
+  },
+  {
+    "id": "NPC_Organization_Garrison",
+    "file": "Exports/NPCs/Presets/NPC_Organization_Garrison.glb",
+    "meshes": 19,
+    "triangles": 1884,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Organization",
+      "H_Pelvis_Work",
+      "H_Headwear_OrganizationCap",
+      "H_UpperArm_Organization_L",
+      "H_Forearm_Organization_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Organization_R",
+      "H_Forearm_Organization_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Ironworks",
+    "role": "garrison",
+    "faction": "Organization",
+    "field": false
+  },
+  {
+    "id": "NPC_Organization_Field",
+    "file": "Exports/NPCs/Presets/NPC_Organization_Field.glb",
+    "meshes": 21,
+    "triangles": 2072,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Organization",
+      "H_Pelvis_Work",
+      "H_Headwear_OrganizationCap",
+      "H_UpperArm_Organization_L",
+      "H_Forearm_Organization_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Organization_R",
+      "H_Forearm_Organization_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio",
+      "H_Accessory_Backpack",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Ironworks",
+    "role": "field",
+    "faction": "Organization",
+    "field": true
+  },
+  {
+    "id": "NPC_Smugglers_Garrison",
+    "file": "Exports/NPCs/Presets/NPC_Smugglers_Garrison.glb",
+    "meshes": 19,
+    "triangles": 1872,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Smugglers",
+      "H_Pelvis_Dark",
+      "H_Headwear_SmugglersCap",
+      "H_UpperArm_Smugglers_L",
+      "H_Forearm_Smugglers_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Smugglers_R",
+      "H_Forearm_Smugglers_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Market",
+    "role": "garrison",
+    "faction": "Smugglers",
+    "field": false
+  },
+  {
+    "id": "NPC_Smugglers_Field",
+    "file": "Exports/NPCs/Presets/NPC_Smugglers_Field.glb",
+    "meshes": 21,
+    "triangles": 2060,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Smugglers",
+      "H_Pelvis_Dark",
+      "H_Headwear_SmugglersCap",
+      "H_UpperArm_Smugglers_L",
+      "H_Forearm_Smugglers_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Smugglers_R",
+      "H_Forearm_Smugglers_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio",
+      "H_Accessory_Backpack",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Market",
+    "role": "field",
+    "faction": "Smugglers",
+    "field": true
+  },
+  {
+    "id": "NPC_Rangers_Garrison",
+    "file": "Exports/NPCs/Presets/NPC_Rangers_Garrison.glb",
+    "meshes": 19,
+    "triangles": 1908,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Rangers",
+      "H_Pelvis_Dark",
+      "H_Headwear_RangersCap",
+      "H_UpperArm_Rangers_L",
+      "H_Forearm_Rangers_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Rangers_R",
+      "H_Forearm_Rangers_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Harbor",
+    "role": "garrison",
+    "faction": "Rangers",
+    "field": false
+  },
+  {
+    "id": "NPC_Rangers_Field",
+    "file": "Exports/NPCs/Presets/NPC_Rangers_Field.glb",
+    "meshes": 21,
+    "triangles": 2096,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Rangers",
+      "H_Pelvis_Dark",
+      "H_Headwear_RangersCap",
+      "H_UpperArm_Rangers_L",
+      "H_Forearm_Rangers_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Rangers_R",
+      "H_Forearm_Rangers_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio",
+      "H_Accessory_Backpack",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Harbor",
+    "role": "field",
+    "faction": "Rangers",
+    "field": true
+  },
+  {
+    "id": "NPC_Union_Garrison",
+    "file": "Exports/NPCs/Presets/NPC_Union_Garrison.glb",
+    "meshes": 19,
+    "triangles": 1920,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_Union",
+      "H_Pelvis_Work",
+      "H_Headwear_UnionCap",
+      "H_UpperArm_Union_L",
+      "H_Forearm_Union_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Union_R",
+      "H_Forearm_Union_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Highland",
+    "role": "garrison",
+    "faction": "Union",
+    "field": false
+  },
+  {
+    "id": "NPC_Union_Field",
+    "file": "Exports/NPCs/Presets/NPC_Union_Field.glb",
+    "meshes": 21,
+    "triangles": 2108,
+    "skeletal": true,
+    "parts": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_Union",
+      "H_Pelvis_Work",
+      "H_Headwear_UnionCap",
+      "H_UpperArm_Union_L",
+      "H_Forearm_Union_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Union_R",
+      "H_Forearm_Union_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_HeavyBoot_R",
+      "H_Accessory_Radio",
+      "H_Accessory_Backpack",
+      "H_Accessory_UtilityPouch"
+    ],
+    "actions": [
+      "H_Attack",
+      "H_CarryWalk",
+      "H_GuardIdle",
+      "H_Idle",
+      "H_Jump",
+      "H_JumpAir",
+      "H_JumpLand",
+      "H_JumpStart",
+      "H_PhoneCall",
+      "H_ReferencePose",
+      "H_Run",
+      "H_RunToWalk",
+      "H_Shelter",
+      "H_Talk",
+      "H_TurnBase",
+      "H_TurnLeft",
+      "H_TurnRight",
+      "H_Walk",
+      "H_WalkToRun",
+      "H_WorkIdle"
+    ],
+    "skeleton_id": "AD_HUMAN_V1",
+    "district": "Highland",
+    "role": "field",
+    "faction": "Union",
+    "field": true
+  },
+  {
+    "id": "V_Sinhang_RowHouse",
+    "file": "Exports/Villages/Buildings/V_Sinhang_RowHouse.glb",
+    "meshes": 75,
+    "triangles": 10560,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "ROW HOUSE",
+    "dimensions_m": [
+      10,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -3.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Laundry",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Laundry.glb",
+    "meshes": 46,
+    "triangles": 4310,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "LAUNDRY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -4.03,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        4.03,
+        4.03,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "laundry",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_NeighborhoodShop",
+    "file": "Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb",
+    "meshes": 38,
+    "triangles": 7026,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "NEIGHBORHOOD SHOP",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "shop",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Housing",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Housing.glb",
+    "meshes": 113,
+    "triangles": 15480,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "HOUSING",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Bakery",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Bakery.glb",
+    "meshes": 26,
+    "triangles": 3932,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "BAKERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        4.19
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "bakery",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Sinhang_Workshop",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Workshop.glb",
+    "meshes": 33,
+    "triangles": 6160,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "WORKSHOP",
+    "dimensions_m": [
+      10,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "workshop",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_PostOffice",
+    "file": "Exports/Villages/Buildings/V_Sinhang_PostOffice.glb",
+    "meshes": 29,
+    "triangles": 5188,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "POST OFFICE",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        3.225,
+        4.9
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "post",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Grocery",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Grocery.glb",
+    "meshes": 59,
+    "triangles": 5606,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "GROCERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.235,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "grocer",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_CommunityHall",
+    "file": "Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb",
+    "meshes": 48,
+    "triangles": 6244,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "COMMUNITY HALL",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "hall",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Sinhang_Clinic",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Clinic.glb",
+    "meshes": 30,
+    "triangles": 4548,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "CLINIC",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "clinic",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_WaterOffice",
+    "file": "Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb",
+    "meshes": 29,
+    "triangles": 4640,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "WATER OFFICE",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        3.225,
+        4.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "water",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_Foundry",
+    "file": "Exports/Villages/Buildings/V_Ironworks_Foundry.glb",
+    "meshes": 63,
+    "triangles": 12396,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "FOUNDRY",
+    "dimensions_m": [
+      14,
+      10,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -5.225,
+        -0.22
+      ],
+      "max": [
+        7.225,
+        5.225,
+        8.29
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "foundry",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Ironworks_MachineShop",
+    "file": "Exports/Villages/Buildings/V_Ironworks_MachineShop.glb",
+    "meshes": 35,
+    "triangles": 6332,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "MACHINE SHOP",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "machine",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_ToolDepot",
+    "file": "Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb",
+    "meshes": 38,
+    "triangles": 6384,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "TOOL DEPOT",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -5.2,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "warehouse",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_WorkersCanteen",
+    "file": "Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb",
+    "meshes": 58,
+    "triangles": 7170,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "WORKERS CANTEEN",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "canteen",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_OldMill",
+    "file": "Exports/Villages/Buildings/V_Ironworks_OldMill.glb",
+    "meshes": 54,
+    "triangles": 9376,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "OLD MILL",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.29
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "mill",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Ironworks_RepairYard",
+    "file": "Exports/Villages/Buildings/V_Ironworks_RepairYard.glb",
+    "meshes": 39,
+    "triangles": 6380,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "REPAIR YARD",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.12,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.95
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "repair",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_WorkersHousing",
+    "file": "Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb",
+    "meshes": 125,
+    "triangles": 20256,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "WORKERS HOUSING",
+    "dimensions_m": [
+      14,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        8.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_UnionOffice",
+    "file": "Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb",
+    "meshes": 51,
+    "triangles": 10356,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "UNION OFFICE",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "union",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_MarketHall",
+    "file": "Exports/Villages/Buildings/V_Market_MarketHall.glb",
+    "meshes": 86,
+    "triangles": 6974,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "MARKET HALL",
+    "dimensions_m": [
+      14,
+      10,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -7.235,
+        -0.22
+      ],
+      "max": [
+        7.225,
+        5.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "market",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Market_Grocer",
+    "file": "Exports/Villages/Buildings/V_Market_Grocer.glb",
+    "meshes": 59,
+    "triangles": 5574,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "GROCER",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.235,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "grocer",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Cafe",
+    "file": "Exports/Villages/Buildings/V_Market_Cafe.glb",
+    "meshes": 56,
+    "triangles": 6326,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "CAFE",
+    "dimensions_m": [
+      6,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -4.8,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "cafe",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Pharmacy",
+    "file": "Exports/Villages/Buildings/V_Market_Pharmacy.glb",
+    "meshes": 41,
+    "triangles": 4474,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "PHARMACY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "pharmacy",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Tailor",
+    "file": "Exports/Villages/Buildings/V_Market_Tailor.glb",
+    "meshes": 53,
+    "triangles": 6650,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "TAILOR",
+    "dimensions_m": [
+      6,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.56,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "tailor",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_TradingHouse",
+    "file": "Exports/Villages/Buildings/V_Market_TradingHouse.glb",
+    "meshes": 99,
+    "triangles": 15572,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "TRADING HOUSE",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "trading",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Apartments",
+    "file": "Exports/Villages/Buildings/V_Market_Apartments.glb",
+    "meshes": 99,
+    "triangles": 14556,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "APARTMENTS",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "apartment",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_PostOffice",
+    "file": "Exports/Villages/Buildings/V_Market_PostOffice.glb",
+    "meshes": 45,
+    "triangles": 8740,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "POST OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "post",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_CargoTerminal",
+    "file": "Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb",
+    "meshes": 44,
+    "triangles": 8156,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "CARGO TERMINAL",
+    "dimensions_m": [
+      14,
+      10,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -6.2,
+        -0.22
+      ],
+      "max": [
+        8.45,
+        5.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cargo",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_BondedWarehouse",
+    "file": "Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb",
+    "meshes": 68,
+    "triangles": 14372,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "BONDED WAREHOUSE",
+    "dimensions_m": [
+      14,
+      10,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -6.2,
+        -0.22
+      ],
+      "max": [
+        8.45,
+        5.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "warehouse",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_FishMarket",
+    "file": "Exports/Villages/Buildings/V_Harbor_FishMarket.glb",
+    "meshes": 80,
+    "triangles": 6506,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "FISH MARKET",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -6.235,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "fish",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_DockOffice",
+    "file": "Exports/Villages/Buildings/V_Harbor_DockOffice.glb",
+    "meshes": 43,
+    "triangles": 8592,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DOCK OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "dockoffice",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_ColdStorage",
+    "file": "Exports/Villages/Buildings/V_Harbor_ColdStorage.glb",
+    "meshes": 42,
+    "triangles": 7692,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "COLD STORAGE",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -5.2,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.925
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cold",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_ShipChandler",
+    "file": "Exports/Villages/Buildings/V_Harbor_ShipChandler.glb",
+    "meshes": 48,
+    "triangles": 6006,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "SHIP CHANDLER",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        4.45,
+        4.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "chandler",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Harbor_DockHousing",
+    "file": "Exports/Villages/Buildings/V_Harbor_DockHousing.glb",
+    "meshes": 113,
+    "triangles": 16508,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DOCK HOUSING",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_DispatchOffice",
+    "file": "Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb",
+    "meshes": 45,
+    "triangles": 9060,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DISPATCH OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "dispatch",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Highland_Clinic",
+    "file": "Exports/Villages/Buildings/V_Highland_Clinic.glb",
+    "meshes": 29,
+    "triangles": 4388,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "CLINIC",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "clinic",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Cooperative",
+    "file": "Exports/Villages/Buildings/V_Highland_Cooperative.glb",
+    "meshes": 84,
+    "triangles": 7194,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "COOPERATIVE",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.6,
+        -6.235,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cooperative",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_School",
+    "file": "Exports/Villages/Buildings/V_Highland_School.glb",
+    "meshes": 66,
+    "triangles": 10576,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "SCHOOL",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "school",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_CommunityHall",
+    "file": "Exports/Villages/Buildings/V_Highland_CommunityHall.glb",
+    "meshes": 48,
+    "triangles": 6244,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "COMMUNITY HALL",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "hall",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Bakery",
+    "file": "Exports/Villages/Buildings/V_Highland_Bakery.glb",
+    "meshes": 26,
+    "triangles": 3932,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "BAKERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        4.19
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "bakery",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Workshop",
+    "file": "Exports/Villages/Buildings/V_Highland_Workshop.glb",
+    "meshes": 32,
+    "triangles": 6000,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "WORKSHOP",
+    "dimensions_m": [
+      10,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        3.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "workshop",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_FamilyHomes",
+    "file": "Exports/Villages/Buildings/V_Highland_FamilyHomes.glb",
+    "meshes": 90,
+    "triangles": 10820,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "FAMILY HOMES",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.6,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "family",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Library",
+    "file": "Exports/Villages/Buildings/V_Highland_Library.glb",
+    "meshes": 75,
+    "triangles": 8206,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "LIBRARY",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -4.8,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "library",
+    "roof": "gable"
+  },
+  {
+    "id": "VM_Sinhang_Solid",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Window",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Door",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Shop",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Garage",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Solid",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Window",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Door",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Shop",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Garage",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Solid",
+    "file": "Exports/Villages/Modules/VM_Market_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Window",
+    "file": "Exports/Villages/Modules/VM_Market_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Door",
+    "file": "Exports/Villages/Modules/VM_Market_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Shop",
+    "file": "Exports/Villages/Modules/VM_Market_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Garage",
+    "file": "Exports/Villages/Modules/VM_Market_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Solid",
+    "file": "Exports/Villages/Modules/VM_Harbor_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Window",
+    "file": "Exports/Villages/Modules/VM_Harbor_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Door",
+    "file": "Exports/Villages/Modules/VM_Harbor_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Shop",
+    "file": "Exports/Villages/Modules/VM_Harbor_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Garage",
+    "file": "Exports/Villages/Modules/VM_Harbor_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Solid",
+    "file": "Exports/Villages/Modules/VM_Highland_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Window",
+    "file": "Exports/Villages/Modules/VM_Highland_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Door",
+    "file": "Exports/Villages/Modules/VM_Highland_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Shop",
+    "file": "Exports/Villages/Modules/VM_Highland_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Garage",
+    "file": "Exports/Villages/Modules/VM_Highland_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "V_Checkpoint_Barrier",
+    "file": "Exports/Villages/Props/V_Checkpoint_Barrier.glb",
+    "meshes": 2,
+    "triangles": 572,
+    "skeletal": true,
+    "skeleton_id": "AD_BOOM_V1",
+    "mechanism": "V_BarrierOpen",
+    "grid_m": 2
+  },
+  {
+    "id": "V_PhoneRelay",
+    "file": "Exports/Villages/Props/V_PhoneRelay.glb",
+    "meshes": 5,
+    "triangles": 204,
+    "skeletal": true,
+    "skeleton_id": "AD_RELAY_V1",
+    "mechanism": "V_RelayOpen",
+    "purpose": "rumour relay prop; power state is runtime-controlled"
+  }
+]

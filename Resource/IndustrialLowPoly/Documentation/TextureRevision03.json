@@ -1,0 +1,1251 @@
+﻿{
+  "version": "0.3",
+  "status": "pass",
+  "cause": "Directional sine-wave texture fields repeated over world surfaces.",
+  "scope": "Resource only; original PNGs, packed Blender images, embedded GLB images, runtime atlas.",
+  "glbs": [
+    {
+      "file": "Exports/Architecture/A_Column_Corner.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "773f0aac462c8e623d77373ed06eb163b842da3c1e3e0b30a734e7bdda6bb3b4"
+    },
+    {
+      "file": "Exports/Architecture/A_Curb_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "322d7c01dfc708e5f0f96c5359bbe27273a44b70edd489fc85327c514fd1926d"
+    },
+    {
+      "file": "Exports/Architecture/A_Door_Steel.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "826dd340991f4d2db294f32d04218c55d89f1f57c36d42e22ff707e19942a1e3"
+    },
+    {
+      "file": "Exports/Architecture/A_Fence_Board_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f766f3d11cca52f67377739a5eb89bcfec951960dd83992d50df0720b3018c59"
+    },
+    {
+      "file": "Exports/Architecture/A_Fence_Metal_2m.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f2699e0b53db432499058e69ecd8d93860e969227030ad20da66168989124e49"
+    },
+    {
+      "file": "Exports/Architecture/A_Floor_Concrete_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "ef0aa9c27ee9ccf7cb6f662cee2d9d204486f3ef3db5ae4ef7e411d4f46fe22e"
+    },
+    {
+      "file": "Exports/Architecture/A_Floor_Wood_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "93bef970c2b72e56596372ef3e7e94ff78579d323af2654551727b180d942eb0"
+    },
+    {
+      "file": "Exports/Architecture/A_Foundation_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "89977ab2532ca50ab30b974e18167fdec52d4f7c2d020aebc848ab6a6a0e905a"
+    },
+    {
+      "file": "Exports/Architecture/A_Gate_Sliding.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9a3a21f396969e99e36517f60cbe47868a489360d3688611ec0c2c7f2b62afb7"
+    },
+    {
+      "file": "Exports/Architecture/A_House_GuardBooth.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "d17e253293ccc19ae14787e5cc4293acecd54554908be6b12a26dce020aa7b01"
+    },
+    {
+      "file": "Exports/Architecture/A_House_Rowhouse.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "fddb501903f0c037ae76c6bfe3ec9ac781d33ba53de1126f2a7bf241eb6b4e9b"
+    },
+    {
+      "file": "Exports/Architecture/A_House_WorkerShack.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "627bfa9fa32b5d31d4de9dc2e8f2ab71caef2e07588009055a0833bd0d170c4e"
+    },
+    {
+      "file": "Exports/Architecture/A_Pipe_Drain_2p8m.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f9a9b30f0715015180f3275332cd312554c89b78bee7bbf77e19646e688982fe"
+    },
+    {
+      "file": "Exports/Architecture/A_Road_Asphalt_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "b1ff41642d79071d297ed6d070901dcc6833c4e4ed878151d635ebd7ecdd2edc"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Corrugated_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "772940e66af1e00eb5264aef77533da4f7903ec2a3e4e3f0120dee4191859a97"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_GableEnd_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8352c6c7f95b518041ed08f76d7a62fbe182c713d436b9d0c07c4d0407526508"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Ridge_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "d774ccd19568645778ad4e1df974866b059525c295e0f9ff7355c7d1e586fe63"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Slope_2x2.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "60af3c6237c6876ac9d71961714fe2ba6fbf07ee6125ea5fbf67288bb9cc3468"
+    },
+    {
+      "file": "Exports/Architecture/A_Stairs_2p8m.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "dabf407d3490a6a923a20ca4c58fccae9f07cbd2f3c1d5f9474ba45568839f9a"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Brick_2m.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "53d33bab6e84d3253c176f4c8d706b1c72cee47e1b0056b76552c2e323c2620a"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Concrete_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a17f32edf240d7131a0596f6c1682b6dba417f923e084e39968eaa3c2f02d998"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Door_2m.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "6686603931f7af9d268530d2c2b3b9fad962b5b87b47b3e1c656036dd553645c"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Plaster_2m.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2fbea68ca95d5fe25db7ce0c24591ffd2ce2a9484892d977a17face544b55cba"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Window_2m.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "1400b904d6e064082e91a4f093947d0c813bd51cbd340950730de435a49db408"
+    },
+    {
+      "file": "Exports/Architecture/A_Window_Hinged.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "237750afbd83317defc41a3880d27c0a9e4979bd38291675e0aacd6910ec872d"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Accessory_Collar.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9e6fe050f924618851b21ebc7b8f807d88f66265d4d44a182c6d2ace14021c41"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Accessory_Harness.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "6802ac96999d605e3c06f3f47017744f52330c44766e4663948f9b3240be390d"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Rottweiler.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f11d72ca3b634d095fff70b85066c864bdb44b542ef1ee411daff64e95430899"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Rottweiler_Working.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a7ce45dc7a27011b862101732b6e8c3c4941b83f6ee5998efcd3a7575b13bf25"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Shepherd.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "fb5e871b4a730e2a0733d6d6af66fd83a21ce198b2a4f69b48d703ddae504f7d"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Shepherd_Working.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "71fbb4c2be2719a7ee952dab16336c80578b2227126f1d8fb1dfabaadf1d6241"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Accessory_Backpack.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "14e76b6fd370316e00ee6d635f6d26bf278a6cebc5e164d00191d092ed85dc64"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_L.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "b6b306fb545a77605b215c7b0e67a8ec48f22353e2c24a93f74f22ab0e1cc700"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_R.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a7d9dc7838807eb8092d0c9a7bd3e320118a37454a714f475c0b17d277d8dde0"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Headwear_Beanie.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "586d5a6a56b26c101309640c078c5171e69b4978c4cdc4f852dfc77a7e94a764"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "83f82db72469e904984e38fd7517d3f3647b24d1ae127141ee7a07ab013dc4f9"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Pelvis_Dark.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8e498d42b1b9c8cbeed42b2f2d65452a0e5a143c326c146908944d3d111da204"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Pelvis_Work.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "14a3c7a366853672ccc305b1d1a3456a0d6075f20a4956510403fcccfdf8749f"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Work_L.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "126d1a3b1c795702ac61beabbd25b959e0053744e13292c4d10be8bd6ce20c9a"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Work_R.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "b519a5eea9d22586757f960a84da08a198f77adfd97087a047bd503a0349a5ea"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Work_L.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e7ec54496445fb3dc4546cf92e6ac4e4dd1485203434f514e280a28e7c94ec01"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Work_R.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "665f9af5c11824f167840a288a7dc4668e095b3f3c6aed7291751c17c0487b7e"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_CivilianJacket.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "546ec56753048699aa72e19b7d3f118b0d0fe6f1ab6fee556566874beb51739a"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_SecurityVest.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c6d278e73dde167837865e1906241b58b029efd01f7dfa66844074be5ff0438a"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_WorkerCoat.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "250ddb89728c59bc66f2dca42fbd875104c63ce1c639d73e09c9616fb8966799"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_L.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2ab3ad195791b77156c4fc66ffffcab6b58d841feb2d6cfe7decd79bf31c7f9d"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_R.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a8cefe1d611e045a26e897651e1d601fbcaf2567ae14ab51ec32654fbc58805e"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Civilian.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a2b8ee7588b527c9731e787fcdb8ff821f517e59d0ad54688035bb965592964d"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Security.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "86b16a1eb9f5d8879a14b8f3d75cbf7d7516784bf5ea03e2a325c1168f7529b7"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Survivor.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e9e0c57ca54d03e3d4cf2590aa1cdc611a8c6148af16e5f2139e2f0521119027"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Worker.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a9afce475dd7c796663911f3554a262e2961f95a5284b0446a9a2dca262902e9"
+    },
+    {
+      "file": "Exports/Nature/N_AshTree.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "30586d693f4b9ede21fbbb09e6b69be731fc40dd1f9c8aa85b58bca0f7582fca"
+    },
+    {
+      "file": "Exports/Nature/N_CanalWater_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "327fe1dba83c9b562802e599fcbf46361f312d06a85e7c64d951a1e70fa5b867"
+    },
+    {
+      "file": "Exports/Nature/N_DeadTree.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "61882643bd10e6c13c5e440153ed31b987f94459cdfb53706ef3648bdda9f133"
+    },
+    {
+      "file": "Exports/Nature/N_Embankment_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8ad6ada49c08f6927c4c6516441680d3796bd6f3309e3ed772ba3d331f22c023"
+    },
+    {
+      "file": "Exports/Nature/N_GrassClump.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "83b2611c87427a5dffa96041f8c25214dcf7017b3a7373fe11d1b7a67684ca44"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Asphalt_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "cb3f36d1706a439509582aba50d935034a6d5684d92631b176fdee6e00e45809"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Grass_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "aa1d191db13c20e4df45148924a662d4a93d439dc2d6461a69620c66c20f637b"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Mud_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "afcb48ae094ecea50a4d60095c474699100928c91e10dc0b999bd8103de3b953"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Soil_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "685bf64833bb2c51044b0705b1e04661a6997425053066c40f6257857caafee3"
+    },
+    {
+      "file": "Exports/Nature/N_Log.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "97ca71c1bfd054cdb56d5e844fe1ce37f4a46c673feb74b7a5cb3ddd648bd757"
+    },
+    {
+      "file": "Exports/Nature/N_PineTree.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9504feae909630c5110c1d19223627aa084b56826143d9d6e8298c714f922662"
+    },
+    {
+      "file": "Exports/Nature/N_Reeds.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "64d25e50bf1ed366df5ccb9a159ee427daff3ae53a458d0e53f6be233301a974"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_1.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c2f22b26a43a9f3581eda35eac1fe83b563eced68e418cbd523019b0b655fbd3"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "ea9332991bacc0279c9973326fb350d50f52531dfb15149b9d68914d45813cb1"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_3.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "01d5d8818ec018cceac3f7e2f4dacbd1b784e3bab03a1fb0767eb6fcfcc4dc13"
+    },
+    {
+      "file": "Exports/Nature/N_Rubble.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "cef9906897de50b2e059e97cc9087300b6aa05402a37e49f389021f7114ccb1d"
+    },
+    {
+      "file": "Exports/Nature/N_Shrub.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "784fe5910334c749d4f8426d14c0025e1d9c922544d960201a1b6c537eafbad6"
+    },
+    {
+      "file": "Exports/Nature/N_Water_2x2.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e7fdfc6e594101ab1af17e1e7b87f335576b69e6bf78f7446bc56da79cbf282d"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_Apron.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "82a12ae2e7cfe29fa854c659a219fa6a83370d1040a622f12d1625915aea5884"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_ToolBelt.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c72d2e3e7536ed0f1c7a28be30c3c53cda962156c31dec686dd5eb09654ec7ab"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Harbor_Dockworker.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8023d750ea10f3f6b9616b143765e29ed9de39f16dada53a9fcc20c83170c9fc"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Harbor_Fisher.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "1d031356cf06922176b8a3335b4d367922e5e04e10b7594bce27bf04b26a63c3"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Highland_CooperativeWorker.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "de393d92aaab9f3439ef63e5c24b2c4a68bbfc7ec78166d3427aa90c8a92955f"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Highland_Medic.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9e7011182a78fbd0444d782452a2d954544fdc9132a03c2903a97e01cfa26766"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Ironworks_FoundryWorker.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "df7d596d2a0c5b2b8da3944552039793bc0aa307193e9dae4ca59f313aa6d11e"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Ironworks_Mechanic.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f6bbd0fc94017d057329fa43a55fdf0122583a8e932ea8b3bae5372e9d85fd3b"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Market_Shopkeeper.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "1ea236f348a77e5d128f3ab32350f602f66710e453c2a0f0b99947fd66799900"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Market_Vendor.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "978f9af5da4f14720c0f8c97bcea3c10f5a89b0d2bcb0f62f4f13d2f497800e8"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Organization_Field.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "77aa7407bb82baac2a1e37fdd54042e4bb6636c1842b9c7c041c953c228c1fb4"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Organization_Garrison.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "276a259176b660409f59b1ebf31e141ea8b6b9ad01f8862de6188c1badba1dcd"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Rangers_Field.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "acc0151f12ca1964d7452c978d5905fc9f7663200c169acaf30ed8f8b22985b0"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Rangers_Garrison.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "be179f12cddf95664c548694a4d45bff16a7700c84811c5498046f9c0cbb9233"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Security_Field.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c5c2de1444e2cd76cb93cf94f5dd61367210c26363024b7e78d98c6ffd23a570"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Security_Garrison.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "fec0d01dd8ac157fe7f1166c98b7976be1112fa2f174dd6766f281e1d5ffa943"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Sinhang_Courier.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c7cee66b0ef0a1ca9afd2442ec84e4139c12661e9b1a1b1842f7cfbf33cdd956"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Sinhang_Resident.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "bae84d9c9df507b4ce5175dddd7d458c0e86cd59bbab6b6eb0f8c7de9760e5f5"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Smugglers_Field.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "97fd45e0fdbd6e21daad52dd43b0c0dab494dbc86004c11c1f4be76068e9a537"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Smugglers_Garrison.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "437dab9ca4707a0e6ae6d7a3028456ef552b133da577442b2c64494190ce4fe9"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Union_Field.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a0b3142014cfcf9cf9f842359f0e99ee62d43375030633179455a8062aec2b9c"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Union_Garrison.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "896711e01f70d391dcc7218ed455218a84d4150b1b114815efec9c809e2da2b1"
+    },
+    {
+      "file": "Exports/Props/P_Barrel_Rusted.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "81d1bf63b92a15c23cc448a7a964847424cb64186ec2fa47aad0f5b03c333681"
+    },
+    {
+      "file": "Exports/Props/P_Bed_Industrial.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "1244493204eb4bd04fcffd647051f98166b17058690145afae496a597dd72339"
+    },
+    {
+      "file": "Exports/Props/P_Bottle.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "5d507acd67b204e1477c06e92b6d8382cb474e2f699781b94f5818430dc2a03f"
+    },
+    {
+      "file": "Exports/Props/P_Broom.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "60c736ad38ba4853fd8786bbcfc16c5e474e0c208ec97132db4a704097386010"
+    },
+    {
+      "file": "Exports/Props/P_Bucket.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "25abc753718a940c8a5ca64c786fae43ef7320d1714fe8c804298086c0e58628"
+    },
+    {
+      "file": "Exports/Props/P_Cabinet.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "0f20abbc02b8d3a57b194d53b9b30b8cc62a24667e8e723154e32e10c727f516"
+    },
+    {
+      "file": "Exports/Props/P_Chair_Metal.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9d05441daed0afd299e0779856d71e21c676a17b437d83010d31f2d127e78c01"
+    },
+    {
+      "file": "Exports/Props/P_ConcreteBarrier.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e8cef49d62a7eb16f0595b959718fcb82f918898c0739d96ecd11f3c5619da47"
+    },
+    {
+      "file": "Exports/Props/P_Crate_Wood.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "3fca4f67e37e2f6236cf2838da146732ae4ac109d1b048eb2bf5a1abab2182c2"
+    },
+    {
+      "file": "Exports/Props/P_Cup.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "1df704732dc9484a5a39a0ed771f7d4a7e266b57f37a3616818866055c19fff1"
+    },
+    {
+      "file": "Exports/Props/P_Hammer.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a55e27d4a7f8636ec7c7cadf335be6af5400761fdd9a8c7cde72ee30f4f546e7"
+    },
+    {
+      "file": "Exports/Props/P_Lantern.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "fbfba410b6710e983ae6ebe35b0c65e5173604fbc744f738d8ee63d3182d1b9d"
+    },
+    {
+      "file": "Exports/Props/P_Locker.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "feedca496daa6ad75a85276632f2c597fe01133f8f805c7da9ff687f30a0d378"
+    },
+    {
+      "file": "Exports/Props/P_Pallet.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "64179548bb050afbc7733051aa6cc2b2b9ac7c1403501e88ad2a801433602ee4"
+    },
+    {
+      "file": "Exports/Props/P_Pot_Cooking.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e1e130ece72e67da2ba75d0fd507439fe6199d1185048d09328f374769e15d1f"
+    },
+    {
+      "file": "Exports/Props/P_Sandbag.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "0b8e1f93faa1985ec60c5798b11ca8edb5ae2e2fd2fa17b9c9e76138ac3b1fe1"
+    },
+    {
+      "file": "Exports/Props/P_Shared_Bowl.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "944eb2ba504dd1f29a40e016a7d153ce74f3d9f6b6e4b72df2fb22f5f1e08f5f"
+    },
+    {
+      "file": "Exports/Props/P_Shelf_Open.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "24628fc0eafb7c80458c20f25777cdd447cdb12901e8cb4af20d8f2149f75e8a"
+    },
+    {
+      "file": "Exports/Props/P_Shovel.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "25f889fe04fb94928349c68646782d67f2a3d275b705eba04f2e830f94800bbe"
+    },
+    {
+      "file": "Exports/Props/P_Streetlight.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2272bf727ceba26571f7ca82c203adbfe96af4a1437a3c4f8113a63f781d2b18"
+    },
+    {
+      "file": "Exports/Props/P_Table_Wood.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "11515e5593a782f5dfb711319249a8bc977169a2b188f51e0a8a0f130c2e70a5"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "6c7d245fc239126bc15b32645db30a5d51c325534afe1cd32a67244da4cbb0ae"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "aa0ba54de0d37599c7f33beb5f41daf1c58349bbb518cf4601fc4230afadb44b"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_ColdStorage.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "ef814652de279a7a7fba8a7ff2ead70bcd8c9220e41f48071565b73e3c39f5f7"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f8eb318fe3af2615cf14880ca1f6c9a7a5c0dbbd966478845de6ce8796dbf02e"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DockHousing.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "781f04d7e3239960ebdc60fab78f29b77c9a48aacc8f4f01d110acb14057d84b"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DockOffice.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "65c206fad7647926156a995433b90af72008bdf79a7521da0ac406998cf6311f"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_FishMarket.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "de63759fe391eb4a9bd83b95d8dbea846355d440de41cb57606cb2c27645b89c"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_ShipChandler.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9cb6fd34cdd875fcb3233a679ff78cc18a321d06ad44e00545aa3feb3f621726"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Bakery.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f74e2ef64450d79e2ac4b389fd106d4f207023aabaab6722f6ef9556458dfc88"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Clinic.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "5e5f509c07d325c925d41d7d06d73ed9f6ad88ae7331ed6dd7196117abcd58f0"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_CommunityHall.glb",
+      "images_replaced": 18,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "48d9a73fef56dc94ae774ec9fb0490a4c9463cb315407667d6b125f889dbdacc"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Cooperative.glb",
+      "images_replaced": 21,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e5bcbc2abd503858140458305951dcdd257cd9caf3b5d778b1edba3f0edf5eed"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_FamilyHomes.glb",
+      "images_replaced": 18,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e6ba638a63f103a42ee6268e7c7427fa27a5f2264cc69d9d0df33db9fe087df0"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Library.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "3f94b99a61e3cbb75361574bab666afb11c6e82fd9f5c651dc03bab7b5fd34bf"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_School.glb",
+      "images_replaced": 18,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "7c3f055c7470f1f1063e8353059210aaaa55b14a441d2e7f66f1b131150b9f7c"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Workshop.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a62d8fc769bb00cc59b81432163a9d0cdf135bf0a5b4f54258b92a8095dc1f71"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_Foundry.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e615124ac30af223e00cd923039a95f8920cf1badf2e529b1c0ed294036dbb7e"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_MachineShop.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "172be380f3cfd7b8198139f3f9e87ff8e7be72a4aa10f16cdae76382ccdf5451"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_OldMill.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "d84bce15b5829d0cf1bbdf6f7147912603d5d86efa297ec764924b59c92410cd"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_RepairYard.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "5a7ef4b3ba2f8cfd5a809436f2c6283961fddb2e4f25951cb0fc2bc2b28c14a8"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "49dbd69c453be7da8c10bd2b8c156493423c1e597f54ec21151bd2abeebdfe28"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "203a7558981f65606ebd4b7a735cf407dd6c94009bce61a29be852c7fd9b6af1"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb",
+      "images_replaced": 18,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2b643879c7fa003f80a7084a384c093f8887d393b89fb26cc0fabb41250076a0"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "076c257a1626d718ff7b329f1004461e334c18a5bfceb43a912209f1e3b11320"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Apartments.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "15fed66415a238e4337388af43f623f5e00f0ed83ff4475ece8c6044e1b56343"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Cafe.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "0a5aeaf69ee24b43a5321f6981d2b3a6382f1567bf5ee410ae7d2080d8b2bd58"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Grocer.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f715a636ad576c5a3dc7eb226a90d7031a55f4be7a3ad6a126862d66107aed7b"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_MarketHall.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "429ae4646b1068aa141713cb917e228b638ab1c49659b317785a10c053d860e5"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Pharmacy.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "3480b777dbbfc92b51f079a07baa87da5dba554c5df0613f97aebb1bb8fecf58"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_PostOffice.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f8948fa61177d37bb7251d280ab575ec736d9640352a58353b7322dd89728ded"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Tailor.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f2863816c6ecfbf659411aa3a4ac5cfda1a89ba1663991fa033449c4107dafc6"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_TradingHouse.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2c90f27fb75e8c6227e2869cf7b4d8e9fe265dabd5241b7dcba5972dd45fdbc5"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Bakery.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "4911dc87f12d109b53a77a59cc977cb27065015313315ed48808942ff7839944"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Clinic.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8ece71e4445e04d25d870a2b7cd44e2308af8a734adb34dacad4784a7c3ba407"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb",
+      "images_replaced": 21,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "d67bad3f0d37b72ba86c889c83459aac08dbba614e733aedaecbcdf204e59c21"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Grocery.glb",
+      "images_replaced": 18,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "b3f82d26d6a4f5c146c6661a174e9d715d83adb196d5bcac51d7e5a6c64e0f0a"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Housing.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2bdcab05de4f7790a0bb411d9b0e6c0128702348066d586c238bde0b8346bcb2"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Laundry.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "0b98056aac3868e7f956128862545fffb17fb21548ebce3c5b81faedad622363"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "ac0e65d9762e8d28206845f8d58fd2ef0f96a924f33f3c0021935e1ac12d1325"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_PostOffice.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2285ee9bd5cf5f07d4d1626fbcc3444d40c300b1b8aae98e8364b08be4b411f7"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_RowHouse.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "90a2f0f7f83adcc42691f3dc954ed7185a8479d5aa53088e1a77712d96727cbf"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "266e32a2415066c6116a10fa628a1ada93647d0d4a976820bb9d29c11b72772d"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Workshop.glb",
+      "images_replaced": 15,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "797e4c409e7f9eae4515a9bf7ad96ec8fe2ba8088e31c916a0f173668c64851a"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Door.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "e40b979e61a6960858a569a0f660342a9d192aa2186533bf6cae7c408092ad3d"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Garage.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "8b7c3326c08504f2322c20942ab45b3bbb71238a417588e1190e4da81665414a"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Shop.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "5de7690604c5e419d6c0494c88d514788c94f43a15e869ed90781dc7c499be64"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Solid.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9a9c78ed23654379c84bcb0c83d8657d3e9ee008a20cde8555dc0b0fdbaf5580"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Window.glb",
+      "images_replaced": 3,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c8a235f93742b559e663d76856f35b3b1c22c59abcf9f01c9dd3eae4b759100a"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Door.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "afd1b0f2812d4140701a4764b461d8855bd495b15c55f6997a439828a4771ecf"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Garage.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2f87112c0a4755ae362522acd80f53938ff61f230abbc25065c64e6ee5214236"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Shop.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "796ffc1df0b95491fb82ba923cb6e305a3980e7a8362db0d93f55715dba98f84"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Solid.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "92c80abfb025165711215d5c2561e7f44e5b1e7f6e258d1f059416d65273460f"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Window.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "c41399fd30f86bef6cc1a4cd247b11cae3e73f16b260755fd541e47d10ef9a3e"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Door.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "f9d084fe1664d8a6cf333c370cc3bb094d50279740891ff957b6f0da8ac026f0"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Garage.glb",
+      "images_replaced": 12,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "ec2b2a8e2789b7e90cff7e15395584f0923171970639dcaf64403c217b9d974d"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Shop.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "2e2f8deb6f23640e25d570380c2ec9c323680c836482609379eec09b441028be"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Solid.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "91656cc4e2b04c085ea833965a7a4fbda5e7bff4f2f14c0b66db81effaaa04ca"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Window.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "9775cc395cddac1ab2267c67227619ce7652c6dc0822e59a24c5532ce16f3316"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Door.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "209705e5c8ba17b7bf0235baabb1728f42c685df8afe84718b7a625fb5f18a5a"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Garage.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "a414635c6f4fa8af3319423d413e3abc12a864f951c8256837607e019a8eef4f"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Shop.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "6c300c940eea0508b9fcc7685d93f9ee08272b66a10445b2b2af76b8d94259fe"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Solid.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "750aceba9d98bd97982c11749842e0461b316033416b28e1b6994649f25c05ea"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Window.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "fd9000ef994a1d15fe524aacd050d913c0c0628135e20e31a9ae25b15969bc1b"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Door.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "bbf1e34ce9694f372593934439f656a9684bf3c7c74162ef1f7a9b26691a0f43"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Garage.glb",
+      "images_replaced": 9,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "00f005be0f934a2bd77a44d1a1ac202a3e45b6ba03b9f10e10ab045c5373df23"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Shop.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "0ef5b82f98b341087196fd7bd8c2fd7a36e8c6e06b13f79a230eab566de1581c"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Solid.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "56fe29440587ce0388b4a870cb64cff2d17045a2c999574cf3fc992253c2ce55"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Window.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "6b9a05b97716a8e1fb07ba19f5f93609fe69257c13d35c7b9b0e9b25e6ee3a3f"
+    },
+    {
+      "file": "Exports/Villages/Props/V_Checkpoint_Barrier.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "5f6b16b32fcf4ef244a1506a934a795e526816d99a89081c62040bc9d73308b6"
+    },
+    {
+      "file": "Exports/Villages/Props/V_PhoneRelay.glb",
+      "images_replaced": 6,
+      "geometry_skin_animation_bytes_unchanged": true,
+      "sha256": "145b57be40a2028e6a5a3290d35b15616b01f58cf94a34fb35efe8457bb0b717"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Source/Architecture_And_Props.blend",
+      "packed_textures_replaced": 42
+    },
+    {
+      "file": "Source/Dogs_Modular.blend",
+      "packed_textures_replaced": 42
+    },
+    {
+      "file": "Source/Humans_Modular.blend",
+      "packed_textures_replaced": 42
+    },
+    {
+      "file": "Source/Nature_And_Water.blend",
+      "packed_textures_replaced": 42
+    },
+    {
+      "file": "Source/NPC_Districts.blend",
+      "packed_textures_replaced": 6
+    },
+    {
+      "file": "Source/Village_Expansion.blend",
+      "packed_textures_replaced": 42
+    }
+  ],
+  "game_build_or_run": false,
+  "runtime": {
+    "file": "Runtime/game-assets.sgr",
+    "texture_layers_updated": 14,
+    "texture_size": 256,
+    "assets": 257,
+    "geometry_animation_payload_sha256": "204895c75d683361009dfc460ff218657badb7dff862a415123c6835df935d37",
+    "geometry_animation_payload_unchanged": true,
+    "pack_sha256": "3f5e7edf09c79eed8863ec3e05d868f7efc483394df073c6abb8617661476af8"
+  },
+  "texture_checks": [
+    {
+      "surface": "asphalt",
+      "old_luminance_std_8bit": 4.8463,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "bark",
+      "old_luminance_std_8bit": 7.1531,
+      "new_luminance_std_8bit": 0.6451,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "brick",
+      "old_luminance_std_8bit": 6.6383,
+      "new_luminance_std_8bit": 0.5765,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "canvas",
+      "old_luminance_std_8bit": 2.2136,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "concrete",
+      "old_luminance_std_8bit": 8.7403,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "grass",
+      "old_luminance_std_8bit": 6.0545,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "leaf",
+      "old_luminance_std_8bit": 5.7703,
+      "new_luminance_std_8bit": 0.5561,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "mud",
+      "old_luminance_std_8bit": 5.495,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "plaster",
+      "old_luminance_std_8bit": 11.905,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "rust",
+      "old_luminance_std_8bit": 7.0347,
+      "new_luminance_std_8bit": 0.4102,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "soil",
+      "old_luminance_std_8bit": 5.7115,
+      "new_luminance_std_8bit": 0.0,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": true
+    },
+    {
+      "surface": "steel",
+      "old_luminance_std_8bit": 4.9526,
+      "new_luminance_std_8bit": 0.3141,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "water",
+      "old_luminance_std_8bit": 6.8363,
+      "new_luminance_std_8bit": 0.5034,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    },
+    {
+      "surface": "wood",
+      "old_luminance_std_8bit": 8.2452,
+      "new_luminance_std_8bit": 0.715,
+      "normal_flat": true,
+      "roughness_uniform": true,
+      "terrain_flat": false
+    }
+  ],
+  "texture_png_count": 42
+}

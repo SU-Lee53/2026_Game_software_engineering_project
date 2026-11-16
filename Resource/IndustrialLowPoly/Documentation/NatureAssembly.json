@@ -1,0 +1,75 @@
+﻿{
+  "ground_grid_m": 2.0,
+  "wind": "per-asset skeletal loops; same rest-space origin",
+  "water": "2x2m; 25-bone wave grid; periodic boundary displacements; synchronise clip phase across adjacent tiles",
+  "materials": "Textures/*_BaseColor.png, *_Roughness.png, *_Normal.png; seamless periodic generation; normal maps are OpenGL (+Y), tangent-space",
+  "water_transparency": "alpha 0.84, double-sided; sorting must be supported by the renderer",
+  "actions": [
+    {
+      "id": "N_AshTree",
+      "action": "N_AshTree_Wind",
+      "loop": true,
+      "skeleton": "AD_ASHTREE_V1"
+    },
+    {
+      "id": "N_PineTree",
+      "action": "N_PineTree_Wind",
+      "loop": true,
+      "skeleton": "AD_PINETREE_V1"
+    },
+    {
+      "id": "N_DeadTree",
+      "action": "N_DeadTree_Wind",
+      "loop": true,
+      "skeleton": "AD_DEADTREE_V1"
+    },
+    {
+      "id": "N_GrassClump",
+      "action": "N_GrassClump_Wind",
+      "loop": true,
+      "skeleton": "AD_GRASSCLUMP_V1"
+    },
+    {
+      "id": "N_DryGrass",
+      "action": "N_DryGrass_Wind",
+      "loop": true,
+      "skeleton": "AD_DRYGRASS_V1"
+    },
+    {
+      "id": "N_Reeds",
+      "action": "N_Reeds_Wind",
+      "loop": true,
+      "skeleton": "AD_REEDS_V1"
+    },
+    {
+      "id": "N_Shrub",
+      "action": "N_Shrub_Wind",
+      "loop": true,
+      "skeleton": "AD_SHRUB_V1"
+    },
+    {
+      "id": "N_Water_2x2",
+      "action": "N_Water_Ripple",
+      "loop": true,
+      "skeleton": "AD_WATER_V1"
+    },
+    {
+      "id": "N_CanalWater_2x2",
+      "action": "N_CanalWater_Ripple",
+      "loop": true,
+      "skeleton": "AD_CANALWATER_V1"
+    }
+  ],
+  "static_assets": [
+    "Rock_1",
+    "Rock_2",
+    "Rock_3",
+    "Rubble",
+    "Log",
+    "Ground_Soil",
+    "Ground_Grass",
+    "Ground_Mud",
+    "Ground_Asphalt",
+    "Embankment"
+  ]
+}

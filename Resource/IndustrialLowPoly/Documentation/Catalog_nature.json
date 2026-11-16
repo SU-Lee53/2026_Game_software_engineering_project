@@ -1,0 +1,162 @@
+﻿[
+  {
+    "id": "N_AshTree",
+    "file": "Exports/Nature/N_AshTree.glb",
+    "meshes": 1,
+    "triangles": 408,
+    "skeletal": true,
+    "skeleton_id": "AD_ASHTREE_V1",
+    "action": "N_AshTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_PineTree",
+    "file": "Exports/Nature/N_PineTree.glb",
+    "meshes": 1,
+    "triangles": 264,
+    "skeletal": true,
+    "skeleton_id": "AD_PINETREE_V1",
+    "action": "N_PineTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_DeadTree",
+    "file": "Exports/Nature/N_DeadTree.glb",
+    "meshes": 1,
+    "triangles": 264,
+    "skeletal": true,
+    "skeleton_id": "AD_DEADTREE_V1",
+    "action": "N_DeadTree_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_GrassClump",
+    "file": "Exports/Nature/N_GrassClump.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "skeleton_id": "AD_GRASSCLUMP_V1",
+    "action": "N_GrassClump_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_DryGrass",
+    "file": "Exports/Nature/N_DryGrass.glb",
+    "meshes": 1,
+    "triangles": 30,
+    "skeletal": true,
+    "skeleton_id": "AD_DRYGRASS_V1",
+    "action": "N_DryGrass_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Reeds",
+    "file": "Exports/Nature/N_Reeds.glb",
+    "meshes": 1,
+    "triangles": 234,
+    "skeletal": true,
+    "skeleton_id": "AD_REEDS_V1",
+    "action": "N_Reeds_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Shrub",
+    "file": "Exports/Nature/N_Shrub.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_SHRUB_V1",
+    "action": "N_Shrub_Wind",
+    "loop": true
+  },
+  {
+    "id": "N_Rock_1",
+    "file": "Exports/Nature/N_Rock_1.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rock_2",
+    "file": "Exports/Nature/N_Rock_2.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rock_3",
+    "file": "Exports/Nature/N_Rock_3.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": false
+  },
+  {
+    "id": "N_Rubble",
+    "file": "Exports/Nature/N_Rubble.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": false
+  },
+  {
+    "id": "N_Log",
+    "file": "Exports/Nature/N_Log.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Soil_2x2",
+    "file": "Exports/Nature/N_Ground_Soil_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Grass_2x2",
+    "file": "Exports/Nature/N_Ground_Grass_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Mud_2x2",
+    "file": "Exports/Nature/N_Ground_Mud_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Ground_Asphalt_2x2",
+    "file": "Exports/Nature/N_Ground_Asphalt_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Embankment_2x2",
+    "file": "Exports/Nature/N_Embankment_2x2.glb",
+    "meshes": 1,
+    "triangles": 2,
+    "skeletal": false
+  },
+  {
+    "id": "N_Water_2x2",
+    "file": "Exports/Nature/N_Water_2x2.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_WATER_V1",
+    "action": "N_Water_Ripple",
+    "loop": true
+  },
+  {
+    "id": "N_CanalWater_2x2",
+    "file": "Exports/Nature/N_CanalWater_2x2.glb",
+    "meshes": 1,
+    "triangles": 32,
+    "skeletal": true,
+    "skeleton_id": "AD_CANALWATER_V1",
+    "action": "N_CanalWater_Ripple",
+    "loop": true
+  }
+]

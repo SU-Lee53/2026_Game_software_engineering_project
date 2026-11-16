@@ -60,9 +60,10 @@ negotiates a player truce with the current or most recently visited ruler.
 ## Build and run
 
 Install Visual Studio 2022's **Desktop development with C++** workload with the
-v143 toolset and Windows SDK. Game assets under `Resource/` are stored locally.
-In a new worktree, copy `Resource/` from an existing checkout before building.
-Run these commands from the repository root in a Developer PowerShell:
+v143 toolset and Windows SDK. The checkout includes the prepared game assets
+in `Resource/Runtime/game-assets.zip`. MSBuild extracts the pack automatically.
+Run these commands from the repository root in a
+Developer PowerShell:
 
 ```powershell
 msbuild SimpleGame.sln /p:Configuration=Debug /p:Platform=x64
@@ -245,7 +246,14 @@ generated effects. The shader uses base color and diffuse lighting; original
 normal/roughness maps remain available. Revised dogs are audited but the current
 game has no dog actors or handler AI, so the revision does not spawn new dogs.
 
-Normal game builds copy the prepared pack and manifest beside the executable;
+To run asset tests before the first game build, extract the prepared pack once
+from the repository root in PowerShell:
+
+```powershell
+Expand-Archive -LiteralPath Resource/Runtime/game-assets.zip -DestinationPath Resource/Runtime -Force
+```
+
+Normal game builds extract the pack and copy it with the manifest beside the executable;
 Python is not a game runtime dependency. After editing/exporting GLBs or their
 assembly data, prepare the pack and generated ResourceBindings.h again, then
 build the game and restart it:

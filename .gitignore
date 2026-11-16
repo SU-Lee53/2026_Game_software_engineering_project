@@ -50,11 +50,15 @@ Desktop.ini
 # AI generated markdown docs
 *.md
 !README.md
+!/Resource/**/*.md
 # Generated primitive mesh cache
 Cache/
 
-# Local game assets and generated resource packs
-/Resource/
+# Temporary files from resource authoring
+/Resource/IndustrialLowPoly/_Temp/
 
 # Python bytecode cache
 __pycache__/
+
+# Restored from the tracked runtime archive
+/Resource/Runtime/game-assets.sgr

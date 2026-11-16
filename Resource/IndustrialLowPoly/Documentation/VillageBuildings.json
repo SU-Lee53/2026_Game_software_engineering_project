@@ -1,0 +1,1352 @@
+﻿{
+  "version": 2,
+  "units": "metres; Blender Z up -Y front",
+  "wall_grid_m": 2,
+  "storey_height_m": 2.8,
+  "districts": {
+    "Sinhang": [
+      {
+        "id": "V_Sinhang_RowHouse",
+        "district": "Sinhang",
+        "game_building_label": "ROW HOUSE",
+        "dimensions_m": [
+          10,
+          6,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -3.955,
+            -0.22
+          ],
+          "max": [
+            6.225,
+            3.225,
+            5.98
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "housing",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_Laundry",
+        "district": "Sinhang",
+        "game_building_label": "LAUNDRY",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -4.03,
+            -4.25,
+            -0.22
+          ],
+          "max": [
+            4.03,
+            4.03,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "laundry",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_NeighborhoodShop",
+        "district": "Sinhang",
+        "game_building_label": "NEIGHBORHOOD SHOP",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.25,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "shop",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_Housing",
+        "district": "Sinhang",
+        "game_building_label": "HOUSING",
+        "dimensions_m": [
+          10,
+          8,
+          8.4
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            6.225,
+            4.225,
+            8.78
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 3,
+        "feature": "housing",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_Bakery",
+        "district": "Sinhang",
+        "game_building_label": "BAKERY",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            4.19
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "bakery",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Sinhang_Workshop",
+        "district": "Sinhang",
+        "game_building_label": "WORKSHOP",
+        "dimensions_m": [
+          10,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.65,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            3.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "workshop",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_PostOffice",
+        "district": "Sinhang",
+        "game_building_label": "POST OFFICE",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            3.66,
+            3.225,
+            4.9
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "post",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_Grocery",
+        "district": "Sinhang",
+        "game_building_label": "GROCERY",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -5.235,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "grocer",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_CommunityHall",
+        "district": "Sinhang",
+        "game_building_label": "COMMUNITY HALL",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.8,
+            -4.24,
+            -0.22
+          ],
+          "max": [
+            6.6,
+            4.225,
+            3.66
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "hall",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Sinhang_Clinic",
+        "district": "Sinhang",
+        "game_building_label": "CLINIC",
+        "dimensions_m": [
+          6,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            4.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "clinic",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Sinhang_WaterOffice",
+        "district": "Sinhang",
+        "game_building_label": "WATER OFFICE",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            3.66,
+            3.225,
+            4.7
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "water",
+        "roof": "flat"
+      }
+    ],
+    "Ironworks": [
+      {
+        "id": "V_Ironworks_Foundry",
+        "district": "Ironworks",
+        "game_building_label": "FOUNDRY",
+        "dimensions_m": [
+          14,
+          10,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -7.225,
+            -5.225,
+            -0.22
+          ],
+          "max": [
+            7.225,
+            5.225,
+            8.29
+          ]
+        },
+        "entrance_m": [
+          0,
+          -5.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "foundry",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Ironworks_MachineShop",
+        "district": "Ironworks",
+        "game_building_label": "MACHINE SHOP",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.65,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "machine",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Ironworks_ToolDepot",
+        "district": "Ironworks",
+        "game_building_label": "TOOL DEPOT",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -5.2,
+            -0.22
+          ],
+          "max": [
+            6.45,
+            4.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "warehouse",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Ironworks_WorkersCanteen",
+        "district": "Ironworks",
+        "game_building_label": "WORKERS CANTEEN",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.8,
+            -5.25,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "canteen",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Ironworks_OldMill",
+        "district": "Ironworks",
+        "game_building_label": "OLD MILL",
+        "dimensions_m": [
+          10,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -6.65,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            8.29
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "mill",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Ironworks_RepairYard",
+        "district": "Ironworks",
+        "game_building_label": "REPAIR YARD",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -7.12,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            3.95
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "repair",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Ironworks_WorkersHousing",
+        "district": "Ironworks",
+        "game_building_label": "WORKERS HOUSING",
+        "dimensions_m": [
+          14,
+          8,
+          8.4
+        ],
+        "bounds_m": {
+          "min": [
+            -7.225,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            8.225,
+            4.225,
+            8.78
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 3,
+        "feature": "housing",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Ironworks_UnionOffice",
+        "district": "Ironworks",
+        "game_building_label": "UNION OFFICE",
+        "dimensions_m": [
+          10,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            7.7
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "union",
+        "roof": "flat"
+      }
+    ],
+    "Market": [
+      {
+        "id": "V_Market_MarketHall",
+        "district": "Market",
+        "game_building_label": "MARKET HALL",
+        "dimensions_m": [
+          14,
+          10,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -7.225,
+            -7.235,
+            -0.22
+          ],
+          "max": [
+            7.225,
+            5.225,
+            3.66
+          ]
+        },
+        "entrance_m": [
+          0,
+          -5.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "market",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Market_Grocer",
+        "district": "Market",
+        "game_building_label": "GROCER",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -5.235,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "grocer",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_Cafe",
+        "district": "Market",
+        "game_building_label": "CAFE",
+        "dimensions_m": [
+          6,
+          6,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -4.8,
+            -4.25,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            5.98
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "cafe",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_Pharmacy",
+        "district": "Market",
+        "game_building_label": "PHARMACY",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.25,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "pharmacy",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_Tailor",
+        "district": "Market",
+        "game_building_label": "TAILOR",
+        "dimensions_m": [
+          6,
+          6,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -3.56,
+            -4.25,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            5.98
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "tailor",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_TradingHouse",
+        "district": "Market",
+        "game_building_label": "TRADING HOUSE",
+        "dimensions_m": [
+          10,
+          8,
+          8.4
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            8.78
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 3,
+        "feature": "trading",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_Apartments",
+        "district": "Market",
+        "game_building_label": "APARTMENTS",
+        "dimensions_m": [
+          10,
+          8,
+          8.4
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            4.225,
+            8.78
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 3,
+        "feature": "apartment",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Market_PostOffice",
+        "district": "Market",
+        "game_building_label": "POST OFFICE",
+        "dimensions_m": [
+          6,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            3.66,
+            4.225,
+            7.7
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "post",
+        "roof": "flat"
+      }
+    ],
+    "Harbor": [
+      {
+        "id": "V_Harbor_CargoTerminal",
+        "district": "Harbor",
+        "game_building_label": "CARGO TERMINAL",
+        "dimensions_m": [
+          14,
+          10,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -7.225,
+            -6.2,
+            -0.22
+          ],
+          "max": [
+            8.45,
+            5.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -5.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "cargo",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_BondedWarehouse",
+        "district": "Harbor",
+        "game_building_label": "BONDED WAREHOUSE",
+        "dimensions_m": [
+          14,
+          10,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -7.225,
+            -6.2,
+            -0.22
+          ],
+          "max": [
+            8.45,
+            5.225,
+            5.98
+          ]
+        },
+        "entrance_m": [
+          0,
+          -5.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "warehouse",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_FishMarket",
+        "district": "Harbor",
+        "game_building_label": "FISH MARKET",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -6.235,
+            -0.22
+          ],
+          "max": [
+            6.45,
+            4.225,
+            3.18
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "fish",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_DockOffice",
+        "district": "Harbor",
+        "game_building_label": "DOCK OFFICE",
+        "dimensions_m": [
+          6,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            4.225,
+            7.7
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "dockoffice",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_ColdStorage",
+        "district": "Harbor",
+        "game_building_label": "COLD STORAGE",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -5.2,
+            -0.22
+          ],
+          "max": [
+            6.45,
+            4.225,
+            3.925
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "cold",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_ShipChandler",
+        "district": "Harbor",
+        "game_building_label": "SHIP CHANDLER",
+        "dimensions_m": [
+          6,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -5.25,
+            -0.22
+          ],
+          "max": [
+            4.45,
+            4.225,
+            3.66
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "chandler",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Harbor_DockHousing",
+        "district": "Harbor",
+        "game_building_label": "DOCK HOUSING",
+        "dimensions_m": [
+          10,
+          8,
+          8.4
+        ],
+        "bounds_m": {
+          "min": [
+            -5.225,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            6.225,
+            4.225,
+            8.78
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 3,
+        "feature": "housing",
+        "roof": "flat"
+      },
+      {
+        "id": "V_Harbor_DispatchOffice",
+        "district": "Harbor",
+        "game_building_label": "DISPATCH OFFICE",
+        "dimensions_m": [
+          6,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            3.66,
+            4.225,
+            7.7
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "dispatch",
+        "roof": "flat"
+      }
+    ],
+    "Highland": [
+      {
+        "id": "V_Highland_Clinic",
+        "district": "Highland",
+        "game_building_label": "CLINIC",
+        "dimensions_m": [
+          6,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -4.225,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            4.225,
+            3.96
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "clinic",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_Cooperative",
+        "district": "Highland",
+        "game_building_label": "COOPERATIVE",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.6,
+            -6.235,
+            -0.22
+          ],
+          "max": [
+            6.6,
+            4.225,
+            3.96
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "cooperative",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_School",
+        "district": "Highland",
+        "game_building_label": "SCHOOL",
+        "dimensions_m": [
+          10,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -6.8,
+            -4.24,
+            -0.22
+          ],
+          "max": [
+            6.6,
+            4.225,
+            6.76
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "school",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_CommunityHall",
+        "district": "Highland",
+        "game_building_label": "COMMUNITY HALL",
+        "dimensions_m": [
+          10,
+          8,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.8,
+            -4.24,
+            -0.22
+          ],
+          "max": [
+            6.6,
+            4.225,
+            3.96
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "hall",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_Bakery",
+        "district": "Highland",
+        "game_building_label": "BAKERY",
+        "dimensions_m": [
+          6,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -3.225,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            3.225,
+            4.19
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "bakery",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_Workshop",
+        "district": "Highland",
+        "game_building_label": "WORKSHOP",
+        "dimensions_m": [
+          10,
+          6,
+          2.8
+        ],
+        "bounds_m": {
+          "min": [
+            -6.65,
+            -3.225,
+            -0.22
+          ],
+          "max": [
+            5.225,
+            3.225,
+            3.96
+          ]
+        },
+        "entrance_m": [
+          0,
+          -3.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 1,
+        "feature": "workshop",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_FamilyHomes",
+        "district": "Highland",
+        "game_building_label": "FAMILY HOMES",
+        "dimensions_m": [
+          10,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -6.6,
+            -4.955,
+            -0.22
+          ],
+          "max": [
+            6.6,
+            4.225,
+            6.76
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "family",
+        "roof": "gable"
+      },
+      {
+        "id": "V_Highland_Library",
+        "district": "Highland",
+        "game_building_label": "LIBRARY",
+        "dimensions_m": [
+          6,
+          8,
+          5.6
+        ],
+        "bounds_m": {
+          "min": [
+            -4.8,
+            -5.25,
+            -0.22
+          ],
+          "max": [
+            3.225,
+            4.225,
+            6.76
+          ]
+        },
+        "entrance_m": [
+          0,
+          -4.25,
+          0
+        ],
+        "wall_grid_m": 2,
+        "floors": 2,
+        "feature": "library",
+        "roof": "gable"
+      }
+    ]
+  },
+  "layout_note": "Buildings are reusable prefabs, not a complete level. Convert game logical units to metres before placement. Full measured bounds include awnings, steps and side props. Do not use nominal wall footprint for collision. Doors are separate mesh objects within each prefab but not animated; use existing A_Door assets for functional entrances."
+}

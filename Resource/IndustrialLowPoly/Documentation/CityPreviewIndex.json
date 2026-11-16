@@ -1,0 +1,16 @@
+﻿{
+  "models": 69,
+  "per_model_pngs": 69,
+  "large_landmark_pngs": 5,
+  "assembly_pngs": 5,
+  "overview": "Previews/City/00_Overview.png",
+  "contact_sheets": [
+    "Previews/City/01_Buildings.png",
+    "Previews/City/02_StreetAndWaterfront.png",
+    "Previews/City/03_Curbs.png",
+    "Previews/City/04_DutyProps.png"
+  ],
+  "reference_figure": "1.75m grey preview mannequin, not included in exported City assets.",
+  "capture_source": "Blender Cycles CPU; real delivered model materials. Contact sheets only arrange the rendered PNGs.",
+  "runtime_screenshots": false
+}

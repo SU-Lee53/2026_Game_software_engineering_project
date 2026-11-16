@@ -1,0 +1,207 @@
+﻿{
+  "skeleton": "AD_HUMAN_V1",
+  "height_m": 1.75,
+  "head_units": 7,
+  "slots": {
+    "Head": [
+      "H_Head_Standard",
+      "H_Head_Gaunt",
+      "H_Head_Broad"
+    ],
+    "Face": [
+      "H_Face_Neutral",
+      "H_Face_Stern",
+      "H_Face_Scarred"
+    ],
+    "Hair": [
+      "H_Hair_Cropped",
+      "H_Hair_Swept"
+    ],
+    "Headwear": [
+      "H_Headwear_Beanie",
+      "H_Headwear_Hardhat",
+      "H_Headwear_SecurityHelmet"
+    ],
+    "Neck": [
+      "H_Neck"
+    ],
+    "Torso": [
+      "H_Torso_Body",
+      "H_Torso_CivilianJacket",
+      "H_Torso_WorkerCoat",
+      "H_Torso_SecurityVest"
+    ],
+    "UpperArm.L": [
+      "H_UpperArm_Bare_L",
+      "H_UpperArm_Jacket_L",
+      "H_UpperArm_Worker_L",
+      "H_UpperArm_Security_L"
+    ],
+    "Forearm.L": [
+      "H_Forearm_Bare_L",
+      "H_Forearm_Jacket_L",
+      "H_Forearm_Worker_L",
+      "H_Forearm_Security_L"
+    ],
+    "UpperArm.R": [
+      "H_UpperArm_Bare_R",
+      "H_UpperArm_Jacket_R",
+      "H_UpperArm_Worker_R",
+      "H_UpperArm_Security_R"
+    ],
+    "Forearm.R": [
+      "H_Forearm_Bare_R",
+      "H_Forearm_Jacket_R",
+      "H_Forearm_Worker_R",
+      "H_Forearm_Security_R"
+    ],
+    "Hand.L": [
+      "H_Hand_Skin_L",
+      "H_Hand_Glove_L"
+    ],
+    "Hand.R": [
+      "H_Hand_Skin_R",
+      "H_Hand_Glove_R"
+    ],
+    "Pelvis": [
+      "H_Pelvis_Work",
+      "H_Pelvis_Dark"
+    ],
+    "Thigh.L": [
+      "H_Thigh_Work_L",
+      "H_Thigh_Dark_L"
+    ],
+    "Shin.L": [
+      "H_Shin_Work_L",
+      "H_Shin_Dark_L"
+    ],
+    "Thigh.R": [
+      "H_Thigh_Work_R",
+      "H_Thigh_Dark_R"
+    ],
+    "Shin.R": [
+      "H_Shin_Work_R",
+      "H_Shin_Dark_R"
+    ],
+    "Foot.L": [
+      "H_Foot_Boot_L",
+      "H_Foot_HeavyBoot_L"
+    ],
+    "Foot.R": [
+      "H_Foot_Boot_R",
+      "H_Foot_HeavyBoot_R"
+    ],
+    "Back": [
+      "H_Accessory_Backpack"
+    ],
+    "Waist": [
+      "H_Accessory_UtilityPouch"
+    ]
+  },
+  "presets": {
+    "H_Civilian": [
+      "H_Head_Gaunt",
+      "H_Face_Neutral",
+      "H_Neck",
+      "H_Torso_CivilianJacket",
+      "H_Pelvis_Dark",
+      "H_Hair_Swept",
+      "H_UpperArm_Jacket_L",
+      "H_Forearm_Jacket_L",
+      "H_Hand_Skin_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Jacket_R",
+      "H_Forearm_Jacket_R",
+      "H_Hand_Skin_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Backpack"
+    ],
+    "H_Worker": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_WorkerCoat",
+      "H_Pelvis_Work",
+      "H_Headwear_Hardhat",
+      "H_UpperArm_Worker_L",
+      "H_Forearm_Worker_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Worker_R",
+      "H_Forearm_Worker_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R"
+    ],
+    "H_Security": [
+      "H_Head_Broad",
+      "H_Face_Stern",
+      "H_Neck",
+      "H_Torso_SecurityVest",
+      "H_Pelvis_Dark",
+      "H_Headwear_SecurityHelmet",
+      "H_UpperArm_Security_L",
+      "H_Forearm_Security_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Dark_L",
+      "H_Shin_Dark_L",
+      "H_Foot_HeavyBoot_L",
+      "H_UpperArm_Security_R",
+      "H_Forearm_Security_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Dark_R",
+      "H_Shin_Dark_R",
+      "H_Foot_HeavyBoot_R"
+    ],
+    "H_Survivor": [
+      "H_Head_Standard",
+      "H_Face_Scarred",
+      "H_Neck",
+      "H_Torso_CivilianJacket",
+      "H_Pelvis_Work",
+      "H_Headwear_Beanie",
+      "H_UpperArm_Jacket_L",
+      "H_Forearm_Jacket_L",
+      "H_Hand_Glove_L",
+      "H_Thigh_Work_L",
+      "H_Shin_Work_L",
+      "H_Foot_Boot_L",
+      "H_UpperArm_Jacket_R",
+      "H_Forearm_Jacket_R",
+      "H_Hand_Glove_R",
+      "H_Thigh_Work_R",
+      "H_Shin_Work_R",
+      "H_Foot_Boot_R",
+      "H_Accessory_Backpack"
+    ]
+  },
+  "replace_rules": [
+    "Headwear replaces Hair by default",
+    "Select exactly one mesh per body slot",
+    "Face, Neck and accessories are optional additive slots",
+    "Keep armature and part transforms unchanged; rebind duplicate imported skins to the shared skeleton by bone name"
+  ],
+  "actions": [
+    "H_ReferencePose",
+    "H_TurnBase",
+    "H_Idle",
+    "H_Walk",
+    "H_Run",
+    "H_WalkToRun",
+    "H_RunToWalk",
+    "H_TurnLeft",
+    "H_TurnRight",
+    "H_Attack",
+    "H_Jump",
+    "H_JumpStart",
+    "H_JumpAir",
+    "H_JumpLand"
+  ]
+}

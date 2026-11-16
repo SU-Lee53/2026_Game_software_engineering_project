@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 import struct
+import zipfile
 import zlib
 
 import numpy as np
@@ -378,6 +379,13 @@ def write_pack():
                 "clips": {k: {"seconds": x[0], "frames": len(x[1])} for k, x in asset["clips"].items()}}
     manifest["pack_sha256"] = hashlib.sha256(temporary.read_bytes()).hexdigest()
     temporary.replace(path)
+    archive = OUTPUT / "game-assets.zip"
+    temporary_archive = archive.with_suffix(".zip.tmp")
+    with zipfile.ZipFile(temporary_archive, "w") as output:
+        # A fixed timestamp gives identical packs a reproducible archive.
+        entry = zipfile.ZipInfo(path.name)
+        output.writestr(entry, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+    temporary_archive.replace(archive)
     temporary_manifest = OUTPUT / "manifest.json.tmp"
     temporary_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     temporary_manifest.replace(OUTPUT / "manifest.json")
