@@ -52,3 +52,9 @@ Desktop.ini
 !README.md
 # Generated primitive mesh cache
 Cache/
+
+# Local game assets and generated resource packs
+/Resource/
+
+# Python bytecode cache
+__pycache__/

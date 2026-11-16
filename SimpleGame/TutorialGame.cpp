@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "TutorialGame.h"
 #include "ProfileLog.h"
+#include "WorldAssets.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -105,6 +106,19 @@ void TutorialGame::Reset()
 void TutorialGame::RebuildObstacleIndex()
 {
 	ProfileLog::Scope profile("collision.index_build");
+	for (Obstacle& obstacle : m_Obstacles)
+	{
+		if (obstacle.m_Style < 2 && obstacle.m_Height >= 4 && obstacle.m_ArtScale <= 0)
+		{
+			const auto* binding = WorldAssets::Definition(obstacle);
+			if (binding)
+			{
+				obstacle.m_ArtScale = WorldAssets::FitScale(obstacle);
+				obstacle.m_Size = Vec2(binding->m_Width * obstacle.m_ArtScale, binding->m_Depth * obstacle.m_ArtScale);
+				obstacle.m_Height = binding->m_Height * obstacle.m_ArtScale;
+			}
+		}
+	}
 	for (auto& cell : m_ObstacleGrid)
 	{
 		cell.clear();
@@ -138,7 +152,7 @@ bool TutorialGame::IsBlocked(Vec2 point, float radius) const
 {
 	ProfileLog::Scope profile("collision.point_query");
 	ProfileLog::Get().Count("collision.point_queries");
-	if (point.x < 3 + radius || point.x > WorldWidth - 3 - radius || point.y < 3 + radius || point.y > WorldHeight - 3 - radius)
+	if (point.x < 3 + radius || point.x > MapWidth() - 3 - radius || point.y < 3 + radius || point.y > MapHeight() - 3 - radius)
 	{
 		return true;
 	}
@@ -190,8 +204,8 @@ bool TutorialGame::ClearSight(Vec2 start, Vec2 end) const
 	ProfileLog::Scope profile("collision.line_of_sight");
 	ProfileLog::Get().Count("collision.sight_queries");
 	Vec2 delta = Difference(end, start);
-	if (start.x < 3 || start.x > WorldWidth - 3 || start.y < 3 || start.y > WorldHeight - 3 ||
-		end.x < 3 || end.x > WorldWidth - 3 || end.y < 3 || end.y > WorldHeight - 3)
+	if (start.x < 3 || start.x > MapWidth() - 3 || start.y < 3 || start.y > MapHeight() - 3 ||
+		end.x < 3 || end.x > MapWidth() - 3 || end.y < 3 || end.y > MapHeight() - 3)
 	{
 		return false;
 	}

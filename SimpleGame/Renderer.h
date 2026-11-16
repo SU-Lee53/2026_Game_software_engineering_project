@@ -3,6 +3,7 @@
 #include <GL/glew.h>
 #include "TutorialGame.h"
 #include "SceneGraph.h"
+#include "ResourcePack.h"
 #include "TextFont.h"
 #include <chrono>
 #include <array>
@@ -73,6 +74,49 @@ private:
 	void ResetTransform();
 	void Translate(float x, float y, float z);
 	void Rotate(float degrees, float x, float y, float z);
+	void Scale(float x, float y, float z);
+	void CreateResourcePipeline();
+	void BuildCityDetailMeshes();
+	const ResourcePack::Model* CityModel(const std::string& name, float scale) const;
+	std::vector<std::string> m_CityDetailModels;
+	void ReleaseResourcePipeline();
+	void Resource(const std::string& name, float x, float y, float z, float width, float depth, float height,
+		float yaw = 0, float alpha = 1, float phase = 0);
+	void Mechanism(const Obstacle& obstacle, bool open, float yaw, float alpha);
+	const char* BuildingModel(const Obstacle& obstacle) const;
+	float BuildingScale(const Obstacle& obstacle) const;
+	float VisualHeight(const Obstacle& obstacle) const;
+	void SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones = nullptr,
+		float alpha = 1, float r = 1, float g = 1, float b = 1);
+	void SampleResourcePose(const ResourcePack::Model& model, const std::string& clip, float phase,
+		std::vector<Matrix>& bones, Matrix& hand) const;
+	struct PersonPose
+	{
+		Vec2 m_Position;
+		float m_Time = -1;
+		float m_Phase = 0;
+		float m_MoveBlend = 0;
+		float m_RunBlend = 0;
+		std::string m_Routine = "H_Idle";
+		std::string m_PreviousRoutine = "H_Idle";
+		float m_RoutineBlend = 1;
+	};
+	std::map<const Character*, PersonPose> m_PersonPoses;
+	std::map<const Obstacle*, float> m_MechanismPoses;
+	float m_ResourceDelta = 0;
+	ResourcePack m_Resources;
+	std::vector<MeshVertex> m_GroundTile;
+	GLuint m_ResourceVertexArray = 0;
+	GLuint m_ResourceVertexBuffer = 0;
+	GLuint m_ResourceIndexBuffer = 0;
+	GLuint m_ResourceTexture = 0;
+	GLuint m_ResourceShader = 0;
+	GLint m_ResourceMvpUniform = -1;
+	GLint m_ResourceNormalUniform = -1;
+	GLint m_ResourceBonesUniform = -1;
+	GLint m_ResourceSkinnedUniform = -1;
+	GLint m_ResourceTintUniform = -1;
+	float m_ResourceTime = 0;
 	void SetProjection(float left, float right, float bottom, float top, float nearPlane, float farPlane);
 	void StrokeWidth(float width) { m_StrokeWidth = width; }
 	void PointSize(float size) { m_PointSize = size; }
@@ -117,6 +161,8 @@ private:
 	FrameTimings m_FrameTimings;
 	std::chrono::steady_clock::time_point m_FpsStart;
 	enum Material { Grass, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
+	std::array<std::array<float, 3>, MaterialCount> m_MaterialScale = {};
+	int m_CurrentMaterial = -1;
 	struct TerrainBatch
 	{
 		int m_Material = -1;
@@ -137,8 +183,8 @@ private:
 		float b;
 		float alpha;
 	};
-	static const int CellColumns = 10;
-	static const int CellRows = 8;
+	static const int CellColumns = 35;
+	static const int CellRows = 22;
 	std::vector<TerrainBatch> m_TerrainBatches;
 	std::map<std::tuple<int, int, int>, size_t> m_TerrainBatchLookup;
 	std::vector<TerrainEllipse> m_TerrainEllipses;
@@ -160,19 +206,19 @@ private:
 	void EndGpuTimer(GpuSection section);
 	void CreateMaterials();
 	GLuint LoadShader(const char* vertex, const char* fragment);
-	void LoadModels();
-	std::vector<float> m_ModelVertices;
+	void CreateEffectGeometry();
+	std::vector<float> m_CircleVertices;
 	GLuint m_EnvironmentShader = 0;
 	void ReleaseTarget();
 	void PostProcess(float damage);
 	void UseMaterial(int material);
 	void Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
-	void Box(float x, float y, float width, float depth, float height, float r, float g, float b, float alpha = 1);
 	void Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
 	void Shadow(float x, float y, float width, float depth, float height);
 	void Building(const Obstacle& obstacle, float alpha);
-	void Prop(const Obstacle& obstacle, float alpha);
-	void Person(const Character& actor, float r, float g, float b, int weapon = 0);
+	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
+	void Person(const Character& actor, float r, float g, float b, int weapon = 0,
+		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
 	void Terrain(const TutorialGame& game);
 	void Reservoir(const Obstacle& lake, float time);
 	void Effect(const CombatEffect& effect);
@@ -182,7 +228,7 @@ private:
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
 	Actor& AddPart(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
-	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
+	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f, float yaw = 0, bool rounded = false);
 	void QueueEllipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
 	SceneGraph m_Scene;
 	SceneGraph m_Overlay;
@@ -191,6 +237,7 @@ private:
 	void Text(float x, float y, const std::string& text, float r = 0.87f, float g = 0.9f, float b = 0.92f);
 	void Panel(float x, float y, float width, float height);
 	void Hud(const TutorialGame& game, bool aiming);
+	void Minimap(const TutorialGame& game);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;

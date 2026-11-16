@@ -236,6 +236,71 @@ class SnapshotStoreTests(unittest.TestCase):
 		self.assertEqual(stored["entities"][0]["task"], "portal_wait")
 		self.assertNotIn("future_extension", stored)
 
+	def test_region_metadata_survives_validation_and_aggregation(self):
+		snapshot = make_snapshot(entities=[make_entity(home_village_id="outskirts", courier=True, field_unit=False, generation=3, respawn_seconds=2.5, rumors=5,
+			routine="working", routine_wait_seconds=42, activity_arrived=True, home_position={"x": 4, "y": 5}, work_position={"x": 8, "y": 9})])
+		snapshot["villages"][0].update(area_kind="village", ruler="union", mood="tense", tension=35,
+			phone_enabled=False, rumor_count=2, travel_reports=3, phone_reports=1, registered_residents=20, building_count=36, roads=2, closed_roads=1)
+		snapshot["faction_relations"] = [{"from": "union", "to": "rangers", "value": -60}]
+		self.store.accept(snapshot)
+		world = self.store.state()["worlds"][0]
+		village = world["villages"][0]
+		self.assertEqual(village["counts"]["npc_active"], 1)
+		self.assertEqual(village["registered_residents"], 20)
+		self.assertEqual(village["mood"], "tense")
+		self.assertFalse(village["phone_enabled"])
+		self.assertEqual(village["travel_reports"], 3)
+		self.assertEqual(village["building_count"], 36)
+		self.assertEqual(world["snapshot"]["entities"][0]["generation"], 3)
+		self.assertEqual(world["snapshot"]["entities"][0]["routine_wait_seconds"], 42)
+		self.assertTrue(world["snapshot"]["entities"][0]["activity_arrived"])
+		self.assertEqual(world["snapshot"]["entities"][0]["work_position"], {"x": 8, "y": 9})
+		self.assertEqual(world["snapshot"]["faction_relations"], snapshot["faction_relations"])
+
+	def test_city_district_landmark_and_mixed_use_counts_survive(self):
+		snapshot = make_snapshot()
+		snapshot["villages"][0].update(area_kind="district", landmark="Central Exchange", mixed_use_buildings=12, building_count=80)
+		self.store.accept(snapshot)
+		district = self.store.state()["worlds"][0]["villages"][0]
+		self.assertEqual(district["area_kind"], "district")
+		self.assertEqual(district["landmark"], "Central Exchange")
+		self.assertEqual(district["mixed_use_buildings"], 12)
+		for changes in ({"landmark": "x" * 257}, {"mixed_use_buildings": -1}, {"mixed_use_buildings": True}):
+			value = make_snapshot(sequence=1)
+			value["villages"][0].update(changes)
+			self.assert_rejected(value)
+
+	def test_npc_duty_survives_and_rejects_invalid_tokens(self):
+		snapshot = make_snapshot(entities=[make_entity(duty="logistics")])
+		self.store.accept(snapshot)
+		self.assertEqual(self.store.state()["worlds"][0]["snapshot"]["entities"][0]["duty"], "logistics")
+		for value in (True, "street patrol", "x" * 65):
+			self.assert_rejected(make_snapshot(sequence=1, entities=[make_entity(duty=value)]))
+
+	def test_reject_invalid_region_metadata(self):
+		mutations = [
+			lambda value: value["villages"][0].update(tension=101),
+			lambda value: value["villages"][0].update(phone_enabled=1),
+			lambda value: value["villages"][0].update(travel_reports=-1),
+			lambda value: value["villages"][0].update(roads=1, closed_roads=2),
+			lambda value: value["entities"][0].update(home_village_id="missing"),
+			lambda value: value["entities"][0].update(generation=-1),
+			lambda value: value["entities"][0].update(field_unit="yes"),
+			lambda value: value["entities"][0].update(respawn_seconds=float("nan")),
+			lambda value: value["entities"][0].update(routine_wait_seconds=-1),
+			lambda value: value["entities"][0].update(activity_arrived=1),
+			lambda value: value["entities"][0].update(home_position={"x": float("nan"), "y": 1}),
+			lambda value: value["villages"][0].update(building_count=-1),
+			lambda value: value.update(faction_relations=[{"from": "union", "to": "rangers", "value": 101}]),
+			lambda value: value.update(faction_relations=[{"from": "union", "to": "union", "value": 0}]),
+			lambda value: value.update(faction_relations=[{"from": "union", "to": "rangers", "value": 0}, {"from": "rangers", "to": "union", "value": 0}]),
+		]
+		for index, mutate in enumerate(mutations):
+			with self.subTest(case=index):
+				snapshot = make_snapshot()
+				mutate(snapshot)
+				self.assert_rejected(snapshot)
+
 	def test_optional_news_and_arbitrary_bounded_relations(self):
 		snapshot = make_snapshot()
 		del snapshot["news"]

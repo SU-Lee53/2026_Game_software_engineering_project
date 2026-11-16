@@ -33,6 +33,7 @@
     <ClCompile Include="StoryWorldTests.cpp" />
     <ClCompile Include="..\SimpleGame\KoreanText.cpp" />
     <ClCompile Include="..\SimpleGame\StoryWorld.cpp" />
+    <ClCompile Include="..\SimpleGame\StoryRegion.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

@@ -7,7 +7,10 @@ class StoryGame : public TutorialGame
 {
 public:
 	StoryGame();
+	float MapWidth() const override { return StoryWorld::MapWidth; }
+	float MapHeight() const override { return StoryWorld::MapHeight; }
 	void StartNewGame();
+	int m_MinimapMode = 1;
 	void Update(float dt, const GameInput& input) override;
 	void Press(unsigned char key) override;
 	std::string Objective() const override;

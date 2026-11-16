@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "WorldMonitor.h"
 #include "StoryGame.h"
+#include "CityLayout.h"
 #include <Windows.h>
 #include <winhttp.h>
 #include <objbase.h>
@@ -201,6 +202,8 @@ namespace
 		case StoryFaction::Security: return "security";
 		case StoryFaction::Organization: return "organization";
 		case StoryFaction::Smugglers: return "smugglers";
+		case StoryFaction::Rangers: return "rangers";
+		case StoryFaction::Union: return "union";
 		default: return "unknown";
 		}
 	}
@@ -355,7 +358,6 @@ namespace
 			{
 				CloseHandle(process.hThread);
 				CloseHandle(process.hProcess);
-				std::fprintf(stderr, "[Monitor] Starting local receiver; it exits after 10 seconds without game data.\n");
 				return true;
 			}
 		}
@@ -483,7 +485,7 @@ void WorldMonitor::Start()
 	m_WorldName = Utf8(Environment(L"SIMPLEGAME_WORLD_NAME"));
 	if (m_WorldName.empty())
 	{
-		m_WorldName = "Sinhang";
+		m_WorldName = "Sinhang City";
 	}
 	m_SessionId = NewSessionId();
 	if (m_SessionId.empty())
@@ -581,7 +583,64 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 	JsonString(output, m_SessionId, 128);
 	output << ",\"sequence\":" << m_Sequence << ",\"sent_at_ms\":" << (sentAt < 0 ? 0 : sentAt);
 	output << ",\"simulation\":{\"minutes_of_day\":" << minute << ",\"paused\":" << paused << '}';
-	output << ",\"villages\":[{\"id\":\"outskirts\",\"name\":\"Sinhang outskirts\"}],\"entities\":[";
+	output << ",\"villages\":[";
+	for (int index = 0; index < StoryWorld::VillageCount; ++index)
+	{
+		if (index)
+		{
+			output << ',';
+		}
+		const StoryVillage& village = world.Villages()[index];
+		int registered = 0;
+		int buildings = 0;
+		int mixedUse = 0;
+		int rumors = 0;
+		int closed = 0;
+		int roads = 0;
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			if (!npc.m_Guard && npc.m_HomeVillage == index)
+			{
+				++registered;
+			}
+		}
+		for (const Obstacle& obstacle : game.m_Obstacles)
+		{
+			if (obstacle.m_Style < 2 && obstacle.m_Height >= 4 && obstacle.m_Size.x >= 8 && obstacle.m_Size.y >= 8 &&
+				world.VillageAt(obstacle.m_Position) == index)
+			{
+				++buildings;
+				if (obstacle.m_ArtDistrict >= 0 && obstacle.m_ArtDistrict != index) ++mixedUse;
+			}
+		}
+		for (std::uint32_t bits = village.m_Rumors; bits; bits >>= 1)
+		{
+			rumors += bits & 1;
+		}
+		for (const StoryRoute& route : world.Routes())
+		{
+			if (route.m_From != index && route.m_To != index)
+			{
+				continue;
+			}
+			++roads;
+			if (route.m_Blocked)
+			{
+				++closed;
+			}
+		}
+		output << "{\"id\":\"village-" << index << "\",\"name\":";
+		JsonString(output, village.m_Name, MaxNameCharacters);
+		output << ",\"area_kind\":\"district\",\"ruler\":\"" << FactionName(village.m_Ruler);
+		output << "\",\"mood\":\"" << world.VillageMood(index) << "\",\"tension\":" << Finite(village.m_Tension);
+		output << ",\"phone_enabled\":" << village.m_PhoneEnabled << ",\"rumor_count\":" << rumors;
+		output << ",\"travel_reports\":" << village.m_TravelReports << ",\"phone_reports\":" << village.m_PhoneReports;
+		output << ",\"landmark\":";
+		JsonString(output, CityLayout::Landmarks[index].m_Name, MaxNameCharacters);
+		output << ",\"mixed_use_buildings\":" << mixedUse;
+		output << ",\"building_count\":" << buildings << ",\"registered_residents\":" << registered << ",\"roads\":" << roads << ",\"closed_roads\":" << closed << '}';
+	}
+	output << ",{\"id\":\"wilderness\",\"name\":\"City edge and bay\",\"area_kind\":\"wilderness\"}],\"entities\":[";
 	bool first = true;
 	for (const StoryNpc& npc : world.Npcs())
 	{
@@ -600,7 +659,10 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 			health = 0;
 		}
 		bool active = health > 0 && !npc.m_Detained && !npc.m_Departed && npc.m_Alert != StoryAlert::Down;
-		output << "{\"id\":\"person-" << npc.m_Id << "\",\"village_id\":\"outskirts\",\"name\":";
+		int village = world.VillageAt(npc.m_Position);
+		output << "{\"id\":\"person-" << npc.m_Id << "\",\"village_id\":";
+		JsonString(output, village >= 0 ? "village-" + std::to_string(village) : "wilderness", 128);
+		output << ",\"name\":";
 		JsonString(output, name, MaxNameCharacters);
 		output << ",\"kind\":\"" << (npc.m_Guard ? "mob" : "npc") << "\",\"role\":\"" << RoleName(npc.m_Role);
 		output << "\",\"faction\":\"" << FactionName(npc.m_Faction) << "\",\"task\":\"" << TaskName(npc.m_Task);
@@ -608,7 +670,15 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 		output << ",\"position\":{\"x\":" << Finite(npc.m_Position.x) << ",\"y\":" << Finite(npc.m_Position.y) << '}';
 		output << ",\"destination\":{\"x\":" << Finite(npc.m_Destination.x) << ",\"y\":" << Finite(npc.m_Destination.y) << '}';
 		output << ",\"active\":" << active << ",\"detained\":" << npc.m_Detained << ",\"departed\":" << npc.m_Departed;
-		output << ",\"affinity\":" << npc.m_Affinity << ",\"trust\":" << npc.m_Trust << '}';
+		output << ",\"affinity\":" << npc.m_Affinity << ",\"trust\":" << npc.m_Trust;
+		output << ",\"home_village_id\":\"village-" << npc.m_HomeVillage << "\",\"field_unit\":" << npc.m_FieldUnit;
+		output << ",\"courier\":" << npc.m_Courier << ",\"generation\":" << npc.m_Generation;
+		output << ",\"respawn_seconds\":" << Finite(npc.m_RespawnTime) << ",\"rumors\":" << npc.m_Rumors;
+		output << ",\"duty\":\"" << StoryWorld::DutyName(npc) << '"';
+		output << ",\"routine\":\"" << (npc.m_Regional ? StoryWorld::RoutineName(npc.m_Routine) : TaskName(npc.m_Task));
+		output << "\",\"routine_wait_seconds\":" << Finite(npc.m_RoutineWait) << ",\"activity_arrived\":" << npc.m_RoutineArrived;
+		output << ",\"home_position\":{\"x\":" << Finite(npc.m_Home.x) << ",\"y\":" << Finite(npc.m_Home.y) << '}';
+		output << ",\"work_position\":{\"x\":" << Finite(npc.m_Visit.x) << ",\"y\":" << Finite(npc.m_Visit.y) << "}}";
 		if (output.tellp() > std::streampos(MaxSnapshotBytes))
 		{
 			return std::string();
@@ -616,7 +686,24 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 	}
 	output << "],\"relations\":{\"karma\":" << world.Karma() << ",\"organization\":" << world.Organization();
 	output << ",\"residents\":" << world.Residents() << ",\"security\":" << world.Security() << ",\"police\":" << world.Police();
-	output << "},\"news\":[";
+	output << ",\"smugglers\":" << world.PlayerRelation(StoryFaction::Smugglers);
+	output << ",\"rangers\":" << world.PlayerRelation(StoryFaction::Rangers) << ",\"union\":" << world.PlayerRelation(StoryFaction::Union);
+	output << "},\"faction_relations\":[";
+	bool firstPair = true;
+	for (int from = 1; from < StoryWorld::FactionCount; ++from)
+	{
+		for (int to = from + 1; to < StoryWorld::FactionCount; ++to)
+		{
+			if (!firstPair)
+			{
+				output << ',';
+			}
+			firstPair = false;
+			output << "{\"from\":\"" << FactionName(StoryFaction(from)) << "\",\"to\":\"" << FactionName(StoryFaction(to));
+			output << "\",\"value\":" << world.FactionRelation(StoryFaction(from), StoryFaction(to)) << '}';
+		}
+	}
+	output << "],\"news\":[";
 	const std::vector<std::string>& news = world.News();
 	size_t begin = news.size() > MaxNewsItems ? news.size() - MaxNewsItems : 0;
 	bool firstNews = true;
@@ -673,11 +760,7 @@ void WorldMonitor::Run()
 		}
 		if (!hasResult || success != previousSuccess)
 		{
-			if (success)
-			{
-				std::fprintf(stderr, "[Monitor] Sending %s to http://127.0.0.1:%u/ (one snapshot per second).\n", m_WorldId.c_str(), unsigned(m_Port));
-			}
-			else
+			if (!success)
 			{
 				std::fprintf(stderr, "[Monitor] Receiver unavailable or rejected snapshot (HTTP %lu, Windows error %lu); will retry with latest state.\n", status, error);
 			}

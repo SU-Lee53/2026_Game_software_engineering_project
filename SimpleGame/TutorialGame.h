@@ -17,6 +17,11 @@ struct Obstacle : Actor
 	Vec2 m_Size;
 	float m_Height;
 	int m_Style;
+	float m_ArtScale = 0;
+	float m_Yaw = 0;
+	float m_ArtElevation = 0;
+	int m_ArtDistrict = -1;
+	std::string m_ResourceModel;
 };
 
 enum class EffectKind { Shot, Swing, Impact, Hit };
@@ -41,6 +46,7 @@ struct Character : Actor
 	bool m_Alert = false;
 	bool m_Surrender = false;
 	bool m_Reported = false;
+	bool m_PhoneCall = false;
 };
 
 enum class LootKind { Medicine, Ammunition, Crystal };
@@ -70,6 +76,8 @@ public:
 	virtual ~TutorialGame() = default;
 	static constexpr float WorldWidth = 360;
 	static constexpr float WorldHeight = 280;
+	virtual float MapWidth() const { return WorldWidth; }
+	virtual float MapHeight() const { return WorldHeight; }
 	static Vec2 CameraPosition() { return Vec2(240, 160); }
 	static Vec2 BagPosition() { return Vec2(290, 222); }
 	void Reset();
@@ -144,9 +152,11 @@ private:
 	void CollectLoot();
 	void SpawnWave();
 	void BuildWorld();
-	void RebuildObstacleIndex();
 
 protected:
+	void BuildRegionWorld();
+	void RebuildObstacleIndex();
+
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
 	void Move(Character& actor, Vec2 delta);
 
@@ -158,8 +168,8 @@ private:
 	void Respawn();
 	int NearestResident() const;
 	GameInput m_Input;
-	static const int ObstacleGridWidth = 10;
-	static const int ObstacleGridHeight = 8;
+	static const int ObstacleGridWidth = 35;
+	static const int ObstacleGridHeight = 22;
 	static const int ObstacleCellSize = 40;
 	std::array<std::vector<unsigned int>, ObstacleGridWidth * ObstacleGridHeight> m_ObstacleGrid;
 	mutable std::vector<std::uint32_t> m_QueryStamps;

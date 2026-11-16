@@ -1,11 +1,13 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
+#include "StoryGame.h"
+#include "CityLayout.h"
 #include <cmath>
 
 void Renderer::Terrain(const TutorialGame& game)
 {
 	int material = Grass;
-	QueueGround(material, 180, 140, TutorialGame::WorldWidth, TutorialGame::WorldHeight, 0.36f, 0.4f, 0.3f, 1, 0);
+	QueueGround(material, game.MapWidth() * 0.5f, game.MapHeight() * 0.5f, game.MapWidth(), game.MapHeight(), 0.36f, 0.4f, 0.3f, 1, 0);
 	if (game.m_FirstLevel)
 	{
 		// Paved lots connect to sidewalks; the 24-unit lanes stay clear.
@@ -72,6 +74,47 @@ void Renderer::Terrain(const TutorialGame& game)
 		QueueGround(Concrete, 25, 25, 22, 22, 0.55f, 0.5f, 0.4f, 1, 0.03f);
 		return;
 	}
+	if (game.IsStoryMode())
+	{
+		// One common urban surface, with block-level changes rather than isolated town pads.
+		QueueGround(Concrete, 679, 432, 1342, 848, 0.43f, 0.44f, 0.41f, 1, 0.018f);
+		for (const CityLayout::Lot& lot : CityLayout::Lots)
+		{
+			float shade = lot.m_ArtDistrict == 1 ? 0.40f : lot.m_ArtDistrict == 2 ? 0.49f : 0.45f;
+			QueueGround(Concrete, lot.m_Position.x, lot.m_Position.y, lot.m_Footprint.x + 4, lot.m_Footprint.y + 4, shade, shade, shade - 0.035f, 1, 0.022f, lot.m_Yaw);
+		}
+		for (const CityLayout::Park& park : CityLayout::Parks)
+		{
+			QueueGround(Grass, park.m_Position.x, park.m_Position.y, park.m_Size.x, park.m_Size.y, 0.35f, 0.44f, 0.30f, 1, 0.024f);
+			QueueGround(Concrete, park.m_Position.x, park.m_Position.y, 4, park.m_Size.y, 0.56f, 0.53f, 0.46f, 1, 0.026f);
+			QueueGround(Concrete, park.m_Position.x, park.m_Position.y, park.m_Size.x, 4, 0.56f, 0.53f, 0.46f, 1, 0.026f);
+		}
+		QueueGround(Concrete, 110, 238, 146, 78, 0.54f, 0.53f, 0.46f, 1, 0.024f);
+		QueueGround(Concrete, 1340, 440, 20, 804, 0.56f, 0.55f, 0.48f, 1, 0.024f);
+		for (const CityLayout::Street& street : CityLayout::Streets)
+		{
+			float x = (street.m_From.x + street.m_To.x) * 0.5f;
+			float y = (street.m_From.y + street.m_To.y) * 0.5f;
+			float dx = street.m_To.x - street.m_From.x;
+			float dy = street.m_To.y - street.m_From.y;
+			float length = std::sqrt(dx * dx + dy * dy);
+			float yaw = std::atan2(dy, dx) * 57.2957795f;
+			QueueGround(Concrete, x, y, length, street.m_Width + 6, 0.53f, 0.52f, 0.47f, 1, 0.028f, yaw, true);
+			bool footway = street.m_Kind == 3;
+			QueueGround(footway ? Concrete : Asphalt, x, y, length, street.m_Width,
+				footway ? 0.57f : 0.27f, footway ? 0.56f : 0.29f, footway ? 0.49f : 0.30f, 1, 0.04f, yaw, true);
+			if (street.m_Width < 12 || footway) continue;
+			int steps = int(length / 10);
+			for (int mark = 1; mark < steps; ++mark)
+			{
+				float t = float(mark) / steps;
+				QueueGround(-1, street.m_From.x + dx * t, street.m_From.y + dy * t,
+					3, 0.22f, 0.82f, 0.73f, 0.48f, 1, 0.055f, yaw);
+			}
+		}
+		QueueGround(Concrete, 244, 226, 116, 20, 0.41f, 0.43f, 0.40f, 1, 0.029f);
+		return;
+	}
 	// Soil and grass use the same fine-grain atlas with distinct material tints.
 	for (int i = 0; i < 55; ++i)
 	{
@@ -109,22 +152,16 @@ void Renderer::Terrain(const TutorialGame& game)
 void Renderer::Reservoir(const Obstacle& lake, float time)
 {
 	UseMaterial(Concrete);
-	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x + 1, lake.m_Size.y + 1, 0.42f, 0.45f, 0.41f, 1, 0.05f);
-	UseMaterial(-1);
-	UseShader(m_EnvironmentShader);
-	if (m_EnvironmentShader)
-	{
-		glUniform1f(m_EnvironmentTimeUniform, time);
-		glUniform1i(m_EnvironmentFireUniform, 0);
-	}
-	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x, lake.m_Size.y, 0.1f, 0.28f, 0.36f, 1, 0.16f);
-	UseShader(0);
+	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x + 1, lake.m_Size.y + 1, 0.62f, 0.66f, 0.65f, 1, 0.05f);
+	Resource(lake.m_Size.x < 40 ? "N_CanalWater_2x2" : "N_Water_2x2", lake.m_Position.x, lake.m_Position.y,
+		0.16f, lake.m_Size.x, lake.m_Size.y, 0.08f);
 }
 
 void Renderer::Campfire(Vec2 position, float time)
 {
 	UseMaterial(-1);
-	Box(position.x, position.y, 1.2f, 1.2f, 0.4f, 0.3f, 0.2f, 0.1f);
+	Resource("N_Log", position.x, position.y, 0.1f, 1.7f, 0.4f, 0.4f, 30);
+	Resource("N_Log", position.x, position.y, 0.3f, 1.7f, 0.4f, 0.4f, -30);
 	UseShader(m_EnvironmentShader);
 	if (m_EnvironmentShader)
 	{
@@ -212,7 +249,7 @@ void Renderer::EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, floa
 	if (obstacle.m_Style == 5)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		Ellipse(obstacle.m_Position.x - 1.4f, obstacle.m_Position.y, obstacle.m_Height + 0.3f, 2, 2, 1, 0.7f, 0.3f, 0.26f);
+		Ellipse(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f, obstacle.m_Height * 0.97f, 2, 2, 1, 0.7f, 0.3f, 0.26f);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	}
 }

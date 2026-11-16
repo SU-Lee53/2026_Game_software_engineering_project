@@ -191,7 +191,22 @@ def validate_snapshot(value):
 		if village_id in village_ids:
 			raise SnapshotError("Duplicate village id: " + village_id)
 		village_ids.add(village_id)
-		snapshot["villages"].append({"id": village_id, "name": _text(_field(village, "name", path), path + ".name")})
+		canonical = {"id": village_id, "name": _text(_field(village, "name", path), path + ".name")}
+		for key in ("area_kind", "ruler", "mood"):
+			if key in village:
+				canonical[key] = _text(village[key], path + "." + key, 64, TOKEN_PATTERN)
+		if "landmark" in village:
+			canonical["landmark"] = _text(village["landmark"], path + ".landmark")
+		if "phone_enabled" in village:
+			canonical["phone_enabled"] = _boolean(village["phone_enabled"], path + ".phone_enabled")
+		if "tension" in village:
+			canonical["tension"] = _number(village["tension"], path + ".tension", 0, 100)
+		for key in ("rumor_count", "travel_reports", "phone_reports", "registered_residents", "building_count", "mixed_use_buildings", "roads", "closed_roads"):
+			if key in village:
+				canonical[key] = _integer(village[key], path + "." + key, 0)
+		if canonical.get("closed_roads", 0) > canonical.get("roads", 0):
+			raise SnapshotError(path + ".closed_roads cannot exceed roads")
+		snapshot["villages"].append(canonical)
 	entity_ids = set()
 	for index, entity in enumerate(_array(_field(value, "entities", "snapshot"), "entities", MAX_ENTITIES)):
 		path = "entities[" + str(index) + "]"
@@ -210,6 +225,8 @@ def validate_snapshot(value):
 			raise SnapshotError(path + ".kind must be npc or mob")
 		for key in ("role", "faction", "task", "alert"):
 			canonical[key] = _text(_field(entity, key, path), path + "." + key, 64, TOKEN_PATTERN)
+		if "duty" in entity:
+			canonical["duty"] = _text(entity["duty"], path + ".duty", 64, TOKEN_PATTERN)
 		canonical["health"] = _number(_field(entity, "health", path), path + ".health")
 		canonical["max_health"] = _number(_field(entity, "max_health", path), path + ".max_health", 0)
 		if canonical["max_health"] <= 0:
@@ -220,12 +237,46 @@ def validate_snapshot(value):
 			canonical[key] = _boolean(_field(entity, key, path), path + "." + key)
 		for key in ("affinity", "trust"):
 			canonical[key] = _integer(_field(entity, key, path), path + "." + key)
+		if "home_village_id" in entity:
+			canonical["home_village_id"] = _identifier(entity["home_village_id"], path + ".home_village_id")
+			if canonical["home_village_id"] not in village_ids:
+				raise SnapshotError(path + ".home_village_id must reference a village in this snapshot")
+		for key in ("field_unit", "courier"):
+			if key in entity:
+				canonical[key] = _boolean(entity[key], path + "." + key)
+		for key in ("generation", "rumors"):
+			if key in entity:
+				canonical[key] = _integer(entity[key], path + "." + key, 0)
+		if "respawn_seconds" in entity:
+			canonical["respawn_seconds"] = _number(entity["respawn_seconds"], path + ".respawn_seconds", 0)
+		if "routine" in entity:
+			canonical["routine"] = _text(entity["routine"], path + ".routine", 64, TOKEN_PATTERN)
+		if "routine_wait_seconds" in entity:
+			canonical["routine_wait_seconds"] = _number(entity["routine_wait_seconds"], path + ".routine_wait_seconds", 0, 600)
+		if "activity_arrived" in entity:
+			canonical["activity_arrived"] = _boolean(entity["activity_arrived"], path + ".activity_arrived")
+		for key in ("home_position", "work_position"):
+			if key in entity:
+				canonical[key] = _position(entity[key], path + "." + key)
 		canonical["active"] = canonical["health"] > 0 and not canonical["detained"] and not canonical["departed"] and canonical["alert"] != "down"
 		snapshot["entities"].append(canonical)
 	relations = _object(value.get("relations", {}), "relations")
 	if len(relations) > 64:
 		raise SnapshotError("relations must contain at most 64 entries")
 	snapshot["relations"] = {_text(key, "relations key", 64, TOKEN_PATTERN): _number(number, "relations." + key) for key, number in relations.items()}
+	if "faction_relations" in value:
+		snapshot["faction_relations"] = []
+		pairs = set()
+		for index, relation in enumerate(_array(value["faction_relations"], "faction_relations", 64)):
+			path = "faction_relations[" + str(index) + "]"
+			relation = _object(relation, path)
+			canonical = {key: _text(_field(relation, key, path), path + "." + key, 64, TOKEN_PATTERN) for key in ("from", "to")}
+			pair = tuple(sorted((canonical["from"], canonical["to"])))
+			if pair in pairs or pair[0] == pair[1]:
+				raise SnapshotError(path + " must identify a unique pair of different factions")
+			pairs.add(pair)
+			canonical["value"] = _integer(_field(relation, "value", path), path + ".value", -100, 100)
+			snapshot["faction_relations"].append(canonical)
 	snapshot["news"] = [_text(item, "news[" + str(index) + "]", 512) for index, item in enumerate(_array(value.get("news", []), "news", 64))]
 	return snapshot
 
@@ -303,7 +354,7 @@ class SnapshotStore:
 				villages = []
 				for village in snapshot["villages"]:
 					village_counts, status = summarize_entities(by_village[village["id"]])
-					villages.append({"id": village["id"], "name": village["name"], "status": status, "counts": village_counts})
+					villages.append({**village, "status": status, "counts": village_counts})
 				result["worlds"].append({
 					"snapshot": copy.deepcopy(snapshot),
 					"received_at_ms": record["received_at_ms"],
@@ -319,6 +370,11 @@ class MonitoringHandler(BaseHTTPRequestHandler):
 	protocol_version = "HTTP/1.1"
 	server_version = "GameMonitor/1"
 	sys_version = ""
+
+	def log_request(self, code="-", size="-"):
+		# Normal dashboard polling and snapshots should not flood the console.
+		if isinstance(code, int) and code >= 400:
+			super().log_request(code, size)
 
 	def setup(self):
 		self.request.settimeout(REQUEST_TIMEOUT_SECONDS)

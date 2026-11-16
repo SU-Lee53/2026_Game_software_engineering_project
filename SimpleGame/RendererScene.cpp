@@ -40,7 +40,7 @@ Actor& Renderer::AddPart(Actor& parent, const Actor& source, SceneRect bounds, f
 	});
 }
 
-void Renderer::QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha, float z)
+void Renderer::QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha, float z, float yaw, bool rounded)
 {
 	int cell = width > 40 || depth > 40 ? CellColumns * CellRows :
 		(std::max)(0, (std::min)(CellRows - 1, int(y / 40))) * CellColumns +
@@ -54,16 +54,46 @@ void Renderer::QueueGround(int material, float x, float y, float width, float de
 	size_t index = entry.first->second;
 	TerrainBatch& batch = m_TerrainBatches[index];
 	batch.m_Material = material;
-	float left = x - width * 0.5f;
-	float right = x + width * 0.5f;
-	float front = y - depth * 0.5f;
-	float back = y + depth * 0.5f;
-	batch.m_Bounds.Include(SceneRect(left, front, right, back));
-	MeshVertex a = { left, front, z, left / 6, front / 6, r, g, b, alpha };
-	MeshVertex bVertex = { right, front, z, right / 6, front / 6, r, g, b, alpha };
-	MeshVertex c = { right, back, z, right / 6, back / 6, r, g, b, alpha };
-	MeshVertex d = { left, back, z, left / 6, back / 6, r, g, b, alpha };
-	batch.m_Vertices.insert(batch.m_Vertices.end(), { a, bVertex, c, a, c, d });
+	float angle = yaw * 0.0174532925f;
+	float cosine = std::cos(angle);
+	float sine = std::sin(angle);
+	float halfWidth = width * 0.5f + (rounded ? depth * 0.5f : 0);
+	float rx = std::abs(cosine) * halfWidth + std::abs(sine) * depth * 0.5f;
+	float ry = std::abs(sine) * halfWidth + std::abs(cosine) * depth * 0.5f;
+	batch.m_Bounds.Include(SceneRect(x - rx, y - ry, x + rx, y + ry));
+	auto emit = [&](float localX, float localY)
+	{
+		MeshVertex vertex = {};
+		vertex.x = x + cosine * localX - sine * localY;
+		vertex.y = y + sine * localX + cosine * localY;
+		vertex.z = z;
+		vertex.u = vertex.x / 6;
+		vertex.v = vertex.y / 6;
+		vertex.r = r * (material < 0 ? 1 : m_MaterialScale[material][0]);
+		vertex.g = g * (material < 0 ? 1 : m_MaterialScale[material][1]);
+		vertex.b = b * (material < 0 ? 1 : m_MaterialScale[material][2]);
+		vertex.a = alpha;
+		batch.m_Vertices.push_back(vertex);
+	};
+	for (const MeshVertex& vertex : m_GroundTile)
+	{
+		emit(vertex.x * width, vertex.y * depth);
+	}
+	if (rounded)
+	{
+		for (int side = 0; side < 2; ++side)
+		{
+			float center = (side ? -1 : 1) * width * 0.5f;
+			for (int step = 0; step < 12; ++step)
+			{
+				float a = (side ? 1.5707963f : -1.5707963f) + step * 3.14159265f / 12;
+				float b = a + 3.14159265f / 12;
+				emit(center, 0);
+				emit(center + std::cos(a) * depth * 0.5f, std::sin(a) * depth * 0.5f);
+				emit(center + std::cos(b) * depth * 0.5f, std::sin(b) * depth * 0.5f);
+			}
+		}
+	}
 }
 
 void Renderer::UploadTerrainBatches()
@@ -216,6 +246,8 @@ void Renderer::RenderScene(SceneGraph& scene, const SceneView& view)
 
 void Renderer::BuildStaticScene(const TutorialGame& game)
 {
+	m_PersonPoses.clear();
+	m_MechanismPoses.clear();
 	ProfileLog::Scope profile("render.static_scene_build");
 	m_Scene.Clear();
 	m_Scene.Root() = game.m_WorldRoot;
@@ -239,7 +271,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 			cell.m_Name = "World cell " + std::to_string(x) + "," + std::to_string(y);
 			cell.m_CullChildren = true;
 			cell.m_MinHeight = -4;
-			cell.m_MaxHeight = 30;
+			cell.m_MaxHeight = 48;
 			m_StaticCells[y * CellColumns + x] = &world.AddChild(cell);
 			m_DynamicCells[y * CellColumns + x] = &dynamicWorld.AddChild(std::move(cell));
 		}
@@ -250,6 +282,25 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		int y = (std::max)(0, (std::min)(CellRows - 1, int(position.y / 40)));
 		return *m_StaticCells[y * CellColumns + x];
 	};
+	if (game.IsStoryMode())
+	{
+		for (const std::string& name : m_CityDetailModels)
+		{
+			const auto* model = m_Resources.Find(name);
+			if (!model) continue;
+			const auto& bounds = model->m_Bounds;
+			Actor detail;
+			detail.m_Name = name;
+			detail.m_Bounds = SceneRect(bounds[0], bounds[1], bounds[3], bounds[4]);
+			detail.m_MinHeight = bounds[2];
+			detail.m_MaxHeight = bounds[5];
+			detail.m_Pass = ScenePass::Opaque;
+			detail.m_Draw = [this, model]() { SubmitResource(*model); };
+			Actor& cell = cellFor(Vec2((bounds[0] + bounds[3]) * 0.5f, (bounds[1] + bounds[4]) * 0.5f));
+			cell.m_Bounds.Include(detail.m_Bounds);
+			cell.AddChild(std::move(detail));
+		}
+	}
 	m_Opacity.assign(game.m_Obstacles.size(), 1);
 	m_ObstacleBodies.clear();
 	m_ObstacleBodies.reserve(game.m_Obstacles.size());
@@ -267,8 +318,9 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		float labelExtent = m_TextFont.Measure(KoreanLabel(obstacle.m_Name)) / minimumScale;
 		rx += labelExtent;
 		ry += labelExtent;
-		float height = (std::max)(8.0f, obstacle.m_Height + 5);
-		SceneRect bounds(-rx, -ry, rx + obstacle.m_Height, ry + obstacle.m_Height);
+		float visualHeight = VisualHeight(obstacle);
+		float height = (std::max)(8.0f, visualHeight + 5);
+		SceneRect bounds(-rx, -ry, rx + visualHeight, ry + visualHeight);
 		float extentX = (std::max)(rx + height, obstacle.m_Style == 2 || obstacle.m_Style == 5 ? 70.0f : 0.0f);
 		float extentY = (std::max)(ry + height, obstacle.m_Style == 2 || obstacle.m_Style == 5 ? 40.0f : 0.0f);
 		cell.m_Bounds.Include(SceneRect(obstacle.m_Position.x - extentX, obstacle.m_Position.y - extentY,
@@ -283,10 +335,10 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		{
 			AddPart(object, obstacle, bounds, height, ScenePass::Shadow, [this, &obstacle]()
 			{
-				Shadow(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, obstacle.m_Height);
+				Shadow(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, VisualHeight(obstacle));
 			});
 			Actor& body = AddPart(object, obstacle, bounds, height, ScenePass::Opaque,
-				[this, &obstacle, i]()
+				[this, &obstacle, &game, i]()
 			{
 				float alpha = m_Opacity[i];
 				if (obstacle.m_Style < 2)
@@ -295,7 +347,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 				}
 				else
 				{
-					Prop(obstacle, alpha);
+					Prop(obstacle, alpha, game);
 				}
 			});
 			m_ObstacleBodies.push_back(&body);
@@ -309,8 +361,8 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 				float y = obstacle.m_Position.y;
 				if (obstacle.m_Style == 5)
 				{
-					Ellipse(x - 1, y, 0.08f, 8, 7, 1, 0.6f, 0.23f, 0.26f);
-					Ellipse(x - 3, y, 0.085f, 3, 4, 1, 0.7f, 0.32f, 0.2f);
+					Ellipse(x, y - 1.2f, 0.08f, 8, 7, 1, 0.6f, 0.23f, 0.26f);
+					Ellipse(x, y - 3, 0.085f, 3, 4, 1, 0.7f, 0.32f, 0.2f);
 				}
 				else
 				{
@@ -337,6 +389,8 @@ void Renderer::BuildScene(const TutorialGame& game)
 	ProfileLog::Scope profile("render.dynamic_scene_build");
 	if (game.m_Elapsed < m_LastSceneTime)
 	{
+		m_PersonPoses.clear();
+		m_MechanismPoses.clear();
 		m_Opacity.assign(game.m_Obstacles.size(), 1);
 	}
 	float fadeStep = (std::min)(0.1f, (std::max)(0.0f, game.m_Elapsed - m_LastSceneTime)) * 4;
@@ -363,7 +417,43 @@ void Renderer::BuildScene(const TutorialGame& game)
 		cell.m_Bounds.Include(SceneRect(position.x - 50, position.y - 50, position.x + 50, position.y + 50));
 		return cell;
 	};
-	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel)
+	auto routineFor = [](const StoryNpc* npc, const Character& character) -> std::string
+	{
+		if (character.m_PhoneCall && character.m_Moving < 0.5f && !character.m_Alert)
+		{
+			return "H_PhoneCall";
+		}
+		if (!npc)
+		{
+			return "H_Idle";
+		}
+		if (npc->m_Routine == StoryRoutine::Shelter && character.m_Moving < 0.5f)
+		{
+			return "H_Shelter";
+		}
+		if (character.m_Alert)
+		{
+			return "H_Idle";
+		}
+		if ((npc->m_Routine == StoryRoutine::Errand && !npc->m_Guard) ||
+			(npc->m_Guard && std::string(StoryWorld::DutyName(*npc)) == "logistics" &&
+			(npc->m_Routine == StoryRoutine::Errand || npc->m_Routine == StoryRoutine::Courier)))
+		{
+			return character.m_Moving > 0.5f ? "H_CarryWalk" : "H_WorkIdle";
+		}
+		if (!npc->m_RoutineArrived)
+		{
+			return "H_Idle";
+		}
+		switch (npc->m_Routine)
+		{
+		case StoryRoutine::Work: return "H_WorkIdle";
+		case StoryRoutine::Social: return "H_Talk";
+		case StoryRoutine::GuardPost: return "H_GuardIdle";
+		default: return "H_Idle";
+		}
+	};
+	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel, const std::string& model, const std::string& routine)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
 		float labelExtent = 100.0f / CameraScale();
@@ -372,9 +462,9 @@ void Renderer::BuildScene(const TutorialGame& game)
 		{
 			Shadow(character.m_Position.x, character.m_Position.y, 1, 0.8f, 2.9f);
 		});
-		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label, idleLabel]()
+		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label, idleLabel, model, routine]()
 		{
-			Person(character, r, g, b, weapon);
+			Person(character, r, g, b, weapon, model, routine);
 			if (label && character.m_Health > 0)
 			{
 				Tint(1, 0.73f, 0.35f);
@@ -385,22 +475,52 @@ void Renderer::BuildScene(const TutorialGame& game)
 	};
 	for (size_t i = 0; i < game.m_Residents.size(); ++i)
 	{
-		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f, 0, false, "");
+		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().Find(int(i)) : nullptr;
+		std::string model = npc ? "R_Resident_" + std::to_string(npc->m_HomeVillage) + "_" + std::to_string(npc->m_DutySlot) : "H_Civilian";
+		if (npc && npc->m_Role == StoryRole::Mechanic)
+		{
+			model = "NPC_Ironworks_Mechanic";
+		}
+		if (npc && npc->m_Role == StoryRole::Shopkeeper)
+		{
+			model = "NPC_Market_Shopkeeper";
+		}
+		if (npc && npc->m_Role == StoryRole::Fisherman)
+		{
+			model = "NPC_Harbor_Fisher";
+		}
+		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f,
+			0, false, "", model, routineFor(npc, game.m_Residents[i]));
 	}
 	for (size_t index = 0; index < game.m_Enemies.size(); ++index)
 	{
 		const Character& enemy = game.m_Enemies[index];
 		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().Find(100 + int(index)) : nullptr;
-		bool organization = npc && npc->m_Faction == StoryFaction::Organization;
-		bool smugglers = npc && npc->m_Faction == StoryFaction::Smugglers;
-		float red = enemy.m_Surrender ? 0.7f : smugglers ? 0.72f : organization ? 0.45f : 0.55f;
-		float green = enemy.m_Surrender ? 0.62f : smugglers ? 0.51f : organization ? 0.27f : 0.26f;
-		float blue = smugglers ? 0.17f : organization ? 0.45f : 0.22f;
-		const char* label = npc && npc->m_Role == StoryRole::GangCollector ? "수금원" :
-			npc && npc->m_Role == StoryRole::GangLookout ? "망보기" : smugglers ? "창고" : "경비";
-		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : 1, true, label);
+		const float colors[6][3] = { {0.4f, 0.5f, 0.4f}, {0.55f, 0.26f, 0.22f}, {0.45f, 0.27f, 0.45f},
+			{0.72f, 0.51f, 0.17f}, {0.25f, 0.46f, 0.3f}, {0.3f, 0.47f, 0.67f} };
+		int faction = npc ? int(npc->m_Faction) : 1;
+		float red = enemy.m_Surrender ? 0.7f : colors[faction][0];
+		float green = enemy.m_Surrender ? 0.62f : colors[faction][1];
+		float blue = colors[faction][2];
+		const char* label = npc ? StoryWorld::FactionLabel(npc->m_Faction) : "경비";
+		int appearance = npc ? npc->m_FieldUnit ? npc->m_DutySlot % 6 : npc->m_Regional ? npc->m_DutySlot % 4 : int(index) % 4 : 0;
+		std::string model = std::string(npc && npc->m_FieldUnit ? "R_Field_" : "R_Garrison_") +
+			std::to_string((std::max)(1, (std::min)(5, faction))) + "_" + std::to_string(appearance);
+		if (npc && npc->m_FieldUnit)
+		{
+			const char* maintenance[] = { "NPC_Ironworks_Mechanic", "NPC_Ironworks_FoundryWorker", "NPC_Market_Shopkeeper", "NPC_Harbor_Dockworker", "NPC_Highland_CooperativeWorker" };
+			const char* logistics[] = { "NPC_Sinhang_Courier", "NPC_Ironworks_Mechanic", "NPC_Market_Vendor", "NPC_Harbor_Dockworker", "NPC_Highland_CooperativeWorker" };
+			std::string duty = StoryWorld::DutyName(*npc);
+			if (duty == "maintenance") model = maintenance[npc->m_HomeVillage];
+			else if (duty == "logistics") model = logistics[npc->m_HomeVillage];
+		}
+		bool holstered = npc && npc->m_Regional && !enemy.m_Alert &&
+			(npc->m_Routine == StoryRoutine::Home || npc->m_Routine == StoryRoutine::Social ||
+			 npc->m_Routine == StoryRoutine::Work && (std::string(StoryWorld::DutyName(*npc)) == "maintenance" ||
+			 std::string(StoryWorld::DutyName(*npc)) == "logistics"));
+		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : holstered ? 0 : 1, true, label, model, routineFor(npc, enemy));
 	}
-	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "");
+	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "", "H_Survivor", "H_Idle");
 	for (const Loot& item : game.m_Loot)
 	{
 		Actor& object = cellFor(item.m_Position).AddChild(item);
@@ -409,7 +529,8 @@ void Renderer::BuildScene(const TutorialGame& game)
 			bool medicine = item.m_Kind == LootKind::Medicine;
 			bool crystal = item.m_Kind == LootKind::Crystal;
 			Ellipse(item.m_Position.x, item.m_Position.y, 0.2f, 2, 2, crystal ? 0.3f : 1, medicine ? 0.3f : 0.8f, crystal ? 1 : 0.2f, 0.7f);
-			Box(item.m_Position.x, item.m_Position.y, 0.8f, 0.8f, 0.9f, crystal ? 0.3f : 1, medicine ? 0.2f : 0.8f, crystal ? 1 : 0.2f);
+			Resource(medicine ? "G_Medicine" : crystal ? "G_Crystal" : "G_Ammunition",
+				item.m_Position.x, item.m_Position.y, 0.22f, 0.9f, 0.7f, crystal ? 1.1f : 0.8f);
 		});
 	}
 	for (const CombatEffect& effect : game.m_Effects)
@@ -436,7 +557,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 		{
 			Vec2 position = game.m_CameraActor.m_Position;
 			UseMaterial(-1);
-			Box(position.x, position.y, 0.5f, 0.5f, 5, 0.5f, 0.56f, 0.59f);
+			Resource("G_Camera", position.x, position.y, 0, 0.7f, 1.1f, 5.5f);
 			Ground(position.x, position.y, 1.5f, 1, game.m_Camera ? 0.2f : 1, game.m_Camera ? 0.8f : 0.12f, 0.16f, 1, 5.2f);
 		});
 		Actor bag = game.m_BagActor;
@@ -445,8 +566,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 		{
 			Vec2 position = game.m_BagActor.m_Position;
 			UseMaterial(-1);
-			Box(position.x, position.y, 1.8f, 1.1f, 0.8f, 0.07f, 0.09f, 0.12f);
-			Ground(position.x, position.y, 0.15f, 1.12f, 0.85f, 0.66f, 0.31f, 1, 0.82f);
+			Resource("G_Bag", position.x, position.y, 0.05f, 1.8f, 1.1f, 0.8f);
 		});
 	}
 }

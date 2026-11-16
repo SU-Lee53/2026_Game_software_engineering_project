@@ -40,15 +40,15 @@ cd SimpleGame
 
 - NPC별 이름, ID, 역할·소속, 행동, 경계 상태, 체력, 현재 위치와 목적지, 호감도·신뢰도,
   제압·이탈 여부를 표시합니다.
-- 월드와 마을별 NPC/몹의 전체 수와 활동 가능 수, 경계·쓰러짐·제압·이탈 수를 표시합니다.
-- 월드·마을·종류·상태·검색 필터로 대상을 찾고 개별 대상을 선택해 상세 정보를 확인합니다.
+- 월드와 구역별 NPC/몹의 전체 수와 활동 가능 수, 경계·쓰러짐·제압·이탈 수를 표시합니다.
+- 월드·구역·종류·상태·검색 필터로 대상을 찾고 개별 대상을 선택해 상세 정보를 확인합니다.
 - 게임 시간, 시뮬레이션 정지 여부, 관계 수치, 최근 소식을 함께 확인합니다.
 - 마지막 수신 후 5초가 지나면 수신 중단으로 표시합니다. 이는 수신 서버의 단조 시계로
   판정하므로 게임과 PC의 시계 차이로 정상 연결이 끊긴 것으로 판단하지 않습니다.
 
-현재 게임에는 실제 플레이 가능한 마을이 하나이므로 `outskirts`(신항 외곽) 한 곳을
-보냅니다. 저수지·창고·도로의 인물도 이 구역에 속합니다. 아직 구현하지 않은 도심·항구를
-별도 마을로 꾸며 표시하지 않습니다. 다른 게임은 메시지의 `villages`에 여러 마을을 보낼 수 있습니다.
+현재 게임은 하나의 연속된 도시 안에 구역 다섯 곳을 전송합니다. 구역 경계의 혼합 용도
+가로도 구역에 포함하며, 서비스 야드의 세력 병력도 현재 위치의 구역으로 집계합니다.
+도시 가장자리와 만은 `wilderness`라는 기존 호환 ID로 남깁니다.
 
 `npc`는 주민 계열, `mob`는 경비·조직원·밀수업자 등 필드 전투원입니다. 현재 게임에
 괴물 종족이 있다는 의미가 아닙니다. 전투원도 인공지능 인물이지만 두 집계에 중복 포함하지 않습니다.
@@ -58,7 +58,7 @@ cd SimpleGame
 항복만 한 인물은 아직 활동 가능 수에 포함되며 제압되면 제외됩니다. 쓰러짐·제압·이탈은
 서로 겹칠 수 있는 상태별 집계입니다. 수신 서버가 원본 엔티티에서 집계를 계산합니다.
 
-마을의 종합 상태는 모니터의 집계 규칙입니다. 게임의 공식 치안·행복도 수치가 아닙니다.
+구역의 종합 상태는 모니터의 집계 규칙입니다. 게임의 공식 치안·행복도 수치가 아닙니다.
 활동 중인 인물이 `hostile` 또는 `calling_support`이면 `danger`, 그 외 경계 인물이 있거나
 쓰러짐·제압이 있으면 `caution`, 나머지는 `normal`입니다. 경계 인물은 활동 중이며
 `suspicious`, `hostile`, `searching`, `calling_support`, `retreating`이거나 `task == "flee"`인 인물입니다.
@@ -69,7 +69,7 @@ cd SimpleGame
 StoryGame / StoryWorld
   -> WorldMonitor: 1초마다 전체 JSON 스냅샷 생성
   -> 전용 전송 스레드: HTTP POST /api/snapshots
-  -> Python 수신 서버: 검증, 월드별 최신 상태, 마을 집계
+  -> Python 수신 서버: 검증, 월드별 최신 상태, 구역 집계
   -> HTML: GET /api/state를 1초마다 조회
 ```
 
@@ -100,6 +100,27 @@ StoryGame / StoryWorld
 
 ## JSON 규격 v1
 
+현재 게임은 하나의 신항 도시 안의 구역 5곳과 도시 가장자리/만인 `wilderness`를 보냅니다.
+구역마다 주민 20명과 주둔 세력 NPC 4명이 있으며, 구역 근무 병력 총 100명과 기존 퀘스트
+전투원 9명도 유지됩니다. `village_id`는 현재 위치, `home_village_id`는 소속 구역입니다.
+JSON 키와 기존 `village-0`~`village-4` ID는 호환을 위해 유지하며, `area_kind`는 `district`입니다.
+활동/등록 집계는 현재 위치 기준이고 `registered_residents`는 거주 등록 인원입니다.
+
+구역 카드에서 지배 세력, 분위기, 긴장도, 전화 연결, 연결 도로 차단 수, 소문 종류와
+이동/전화 전파 횟수, 랜드마크(`landmark`), 건물 수(`building_count`), 경계 혼합 용도 건물 수
+(`mixed_use_buildings`) 및 현재 구역 구역 근무 병력 인원을 확인합니다. 건물 수는 실제
+충돌 건물의 위치로 계산하며 구역 안의 주둔 시설도 포함합니다. 혼합 용도 건물 수는
+해당 구역에서 인접 구역의 외관 모델을 사용한 건물 수입니다. 이미 아는 소문은 횟수가 늘지 않습니다.
+개체 상세의 생활 루틴, 이동/도착 상태, 체류 시간, 집·초소/일터 좌표로 주소와 체류를 확인합니다.
+전달자는 도로의 모서리를 따라 배송하고 복귀합니다. 근무 병력은 여러 시설과 가로에 분산되어 순찰·경비·정비·보급을 수행합니다.
+월드 이벤트에는 세력 쌍의 동맹/중립/적대 관계도 표시합니다.
+
+게임에서 파란 `PHONE RELAY` 근처 E는 전화 전파를, 주황 `ROAD CHECKPOINT` 근처 E는
+해당 도로의 전달자 이동을 차단/복구합니다. 전화는 양쪽 중계기와 살아 있는 송수신자가
+필요하고 8초마다 한 연결 구간씩 전파합니다. 도로 차단은 전화에 영향을 주지 않으며,
+전화 차단만으로는 이동 전파를 막지 못합니다. 우회 도로도 차단해야 구역을 고립시킬 수
+있습니다. 이미 전해진 소문은 차단 이후에도 남습니다. 모니터는 관측만 하며 제어는 게임에서 합니다.
+
 `POST /api/snapshots`, `Content-Type: application/json; charset=utf-8`로 UTF-8 JSON을 보냅니다.
 예제는 [example-snapshot.json](example-snapshot.json)에 있습니다. 이 파일은 규격 설명용
 샘플이며 서버가 자동으로 읽거나 게임 데이터에 섞지 않습니다.
@@ -121,14 +142,27 @@ curl.exe -H "Content-Type: application/json" --data-binary "@monitoring/example-
 | `sequence` | 같은 세션 안에서 증가하는 정수. 시뮬레이션 시간과 독립 |
 | `sent_at_ms` | 송신 PC의 Unix epoch 밀리초. 참고용이며 순서·연결 판정에 사용하지 않음 |
 | `simulation` | `{minutes_of_day, paused}`. 시간은 0~1439, paused는 실제 시뮬레이션 정지 여부 |
-| `villages` | `[{id, name}]`. ID는 해당 월드 안에서 고유 |
+| `villages` | `[{id, name, ...}]`. ID는 해당 월드 안에서 고유. 구역/야외의 선택 메타데이터는 아래 참고 |
 | `entities` | 해당 월드 인물의 전체 목록. 없는 인물은 이전 화면에서도 제거 |
-| `relations` | 선택 항목. 월드별 관계 이름과 수치의 맵. 현재 게임은 `karma`, `organization`, `residents`, `security`, `police`를 전송 |
+| `relations` | 선택 항목. 월드별 플레이어 관계 이름과 수치의 맵. 현재 게임은 `karma`, `organization`, `residents`, `security`, `police`, `smugglers`, `rangers`, `union`을 전송 |
+| `faction_relations` | 선택 항목. `[{from, to, value}]`. 중복 없는 서로 다른 세력 쌍, 관계는 -100~100. 30 이상 동맹, -30 이하 적대 |
 | `news` | 선택 항목. 오래된 것부터 나열한 최근 소식 문자열 배열 |
 
 엔티티는 `id`, `village_id`, `name`, `kind`, `role`, `faction`, `task`, `alert`, `health`,
 `max_health`, `position`, `destination`, `active`, `detained`, `departed`, `affinity`, `trust`를
 포함합니다. 위치와 목적지는 `{x, y}`이며 좌표는 해당 월드 로컬 좌표입니다.
+선택 필드 `home_village_id`, `field_unit`, `courier`, `generation`, `respawn_seconds`, `rumors`는
+소속 구역, 야외 순찰 여부, 전달자 여부, 재생성 횟수, 대기 초와 소문 비트 집합입니다.
+`rumors`의 비트는 폭력 1, 증거 2, 감시 장치 4, 구호 8, 초기 수색 16입니다.
+
+구역의 선택 필드는 `area_kind`(`district`/기존 `village`/`wilderness`), `ruler`, `mood`, `tension`(0~100),
+`phone_enabled`, `rumor_count`, `travel_reports`, `phone_reports`, `registered_residents`,
+`building_count`, `roads`, `closed_roads`입니다. 기존 v1 송신기는 이 필드들을 생략할 수 있습니다.
+
+생활 루틴 관련 선택 엔티티 필드는 `routine`, `routine_wait_seconds`(0~600초),
+`activity_arrived`, `home_position`, `work_position`입니다. `routine`은 `home`, `working`,
+`errand`, `socializing`, `guard_post`, `local_patrol`, `courier`, `sheltering`을 사용합니다.
+좌표는 다른 위치 필드와 같이 `{x, y}` 형식입니다. 기존 퀘스트 인물은 원래 행동 토큰을 보냅니다.
 `max_health`는 현재 게임의 역할별 초기 체력(주민·경비대장 100, 창고 집행자 90,
 창고 운반원 65, 그 외 전투원 75)에 대응합니다.
 
@@ -136,9 +170,9 @@ curl.exe -H "Content-Type: application/json" --data-binary "@monitoring/example-
 역할·소속·행동·경계 및 관계 키는 영문 소문자로 시작하는 소문자·숫자·밑줄 1~64자입니다.
 다른 게임은 `relations`와 `news`를 생략할 수 있고, 서버가 각각 빈 객체와 빈 배열로 채웁니다.
 알려지지 않은 최상위 필드는 저장하지 않으므로 새 공통 필드는 계약을 합의한 뒤 추가합니다.
-`active`는 수신한 상태 필드로 다시 계산합니다. JSON 중복 키, 비유한 수, 잘못된 마을 참조,
+`active`는 수신한 상태 필드로 다시 계산합니다. JSON 중복 키, 비유한 수, 잘못된 구역 참조,
 중복 엔티티 ID, 과도하게 큰 요청은 거절합니다. 본문 최대 크기는 1 MiB이며 월드 최대
-64개, 월드당 마을 최대 256개, 엔티티 최대 5000개입니다. 이름은 256자까지, 소식은
+64개, 월드당 구역 최대 256개, 엔티티 최대 5000개입니다. 이름은 256자까지, 소식은
 64개 각 512자까지, 관계 수치는 최대 64개 키를 허용합니다. 현재 C++ 송신기는 이름을
 128자로 제한하고 최근 소식 최대 24개, 인물 최대 4096개를 처리합니다. 전송 크기나
 인물 수를 넘으면 일부만 보내는 대신 해당 스냅샷을 건너뛰고 오류를 기록합니다.
@@ -157,7 +191,7 @@ curl.exe -H "Content-Type: application/json" --data-binary "@monitoring/example-
 ## 향후 수업 통합 시 지켜야 할 경계
 
 각 게임은 자신의 내부 구조를 공통 JSON으로 바꾸는 어댑터만 구현하면 같은 모니터에
-연결할 수 있습니다. 월드·마을·엔티티는 각각 `world.id`, `(world.id, village.id)`,
+연결할 수 있습니다. 월드·구역·엔티티는 각각 `world.id`, `(world.id, village.id)`,
 `(world.id, entity.id)`로 식별하므로 다른 게임의 로컬 ID가 겹쳐도 구분됩니다.
 현재 `person-<StoryNpc ID>`는 이 게임 월드 안에서 저장·불러오기 후에도 같은 인물을 가리킵니다.
 
@@ -184,11 +218,19 @@ node --check monitoring/app.js
 
 사용자가 게임을 빌드한 뒤 다음을 확인합니다.
 
-1. 수동 서버를 끈 뒤 게임을 시작하면 별도 명령 없이 서버가 실행되고 마을과 모든 인물이 표시되고 주민/전투원이 중복 집계되지 않는지 확인.
+1. 수동 서버를 끈 뒤 게임을 시작하면 별도 명령 없이 서버가 실행되고 구역과 모든 인물이 표시되고 주민/전투원이 중복 집계되지 않는지 확인.
 2. NPC 이동·대화·전투·항복·제압·이탈 후 상태와 집계가 다음 수신에 반영되는지 확인.
 3. 일시정지·일지·대화 중에는 시뮬레이션 정지로 보이면서 연결은 유지되는지 확인.
 4. 서버를 중단해도 게임이 진행되고, 재시작 후 자동으로 다시 수신되는지 확인.
 5. 게임을 종료하면 5초 이후 수신 지연이 표시되고 약 10초 이내 자동 서버도 종료되는지 확인.
    브라우저를 계속 켜두거나 게임을 강제 종료해도 서버가 종료되는지 확인.
    별도로 실행한 수동 서버는 게임 종료 후에도 유지되는지 확인.
-6. 다른 월드 ID의 JSON을 보냈을 때 동일한 로컬 인물·마을 ID라도 데이터가 섞이지 않는지 확인.
+6. 다른 월드 ID의 JSON을 보냈을 때 동일한 로컬 인물·구역 ID라도 데이터가 섞이지 않는지 확인.
+
+도시 추가 필드 `landmark`는 최대 256자의 문자열, `mixed_use_buildings`는 0 이상의 정수입니다.
+기존 클라이언트의 `villages`/`village_id` 참조는 유지됩니다. UI는 구역으로 표시합니다.
+
+NPC의 선택 필드 `duty`는 `street_patrol`, `facility_guard`, `maintenance`, `logistics`,
+`civilian`, `story` 등 64자 이내의 토큰입니다. 개체 상세의 담당 임무에서 현재 행동(`routine`)
+및 작업(`task`)과 구별하여 표시합니다. 구역별 병력 20명의 임무 배분은 순찰 8 / 시설 경비 4 /
+정비 4 / 보급 4이며 별도 주둔 경비 4명도 분산 배치합니다.

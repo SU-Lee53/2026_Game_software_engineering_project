@@ -3,14 +3,17 @@
 (() => {
 	const $ = (id) => document.getElementById(id);
 	const labels = {
-		kind: { npc: "NPC", mob: "몹" },
+		duty: { street_patrol: "가로 순찰", facility_guard: "시설 경비", maintenance: "시설 정비", logistics: "보급·운반", civilian: "주민 생활", story: "퀘스트 인물" },
+		kind: { npc: "주민 NPC", mob: "세력 NPC" },
+		mood: { calm: "평온", tense: "긴장", fearful: "공포", isolated: "통신 두절", welcoming: "우호" },
+		routine: { home: "집에서 휴식", working: "근무", errand: "장보기·용무", socializing: "이웃 방문·휴식", guard_post: "초소 근무", local_patrol: "담당 구역 순찰", courier: "배송·보급", sheltering: "대피", work: "근무", visit: "방문", patrol: "순찰", hide_bag: "가방 은닉", recover_bag: "가방 회수", search: "수색", flee: "대피", return: "복귀", support: "지원", retreat: "후퇴", pursue: "추적" },
 		status: { active: "활동 중", inactive: "비활동", down: "쓰러짐", detained: "구금", departed: "이탈" },
 		village: { normal: "정상", caution: "주의", danger: "위험" },
 		alert: { routine: "평상", suspicious: "의심", hostile: "적대", searching: "수색", surrendered: "항복", down: "쓰러짐", calling_support: "지원 요청", retreating: "후퇴" },
 		task: { work: "일하는 중", visit: "방문", patrol: "순찰", hide_bag: "가방 은닉", recover_bag: "가방 회수", search: "수색", flee: "도주", return: "복귀", support: "지원", retreat: "후퇴", pursue: "추적" },
-		faction: { residents: "주민", security: "경비대", organization: "조직", smugglers: "밀수단" },
+		faction: { residents: "주민", security: "경비대", organization: "조직", smugglers: "밀수단", rangers: "수비대", union: "협동조합" },
 		role: { mechanic: "정비공", shopkeeper: "상점 주인", fisherman: "어부", representative: "대표", resident: "주민", debtor: "채무자", gate_guard: "입구 경비", pump_guard: "펌프 경비", trail_guard: "샛길 경비", security_chief: "경비 대장", roving_guard: "순회 경비", gang_collector: "조직 수금원", gang_lookout: "조직 망꾼", warehouse_enforcer: "창고 행동대원", warehouse_runner: "창고 운반책" },
-		relations: { karma: "카르마", organization: "조직", residents: "주민", security: "경비대", police: "경찰" }
+		relations: { karma: "카르마", organization: "조직", residents: "주민", security: "경비대", police: "경찰", smugglers: "밀수단", rangers: "수비대", union: "협동조합" }
 	};
 	const state = {
 		worlds: [],
@@ -126,7 +129,7 @@
 	function updateOptions()
 	{
 		setOptions(filters.world, [["", "전체 월드"], ...state.worlds.map((world) => [worldId(world), worldName(world) + " · " + worldId(world)])]);
-		const options = [["", "전체 마을"]];
+		const options = [["", "전체 구역"]];
 		for (const world of selectedWorlds())
 		{
 			for (const village of world.villages)
@@ -189,7 +192,7 @@
 				title.append(node("p", "world-label", worldName(world)), node("h3", "", display(village.name)));
 				header.append(title, node("span", "badge " + (live ? village.status : "stale"), live ? translated("village", village.status) : connectionLabel(world)));
 				const countRow = node("div", "card-counts");
-				for (const [kind, label] of [["npc", "NPC"], ["mob", "몹"]])
+				for (const [kind, label] of [["npc", "주민"], ["mob", "세력 NPC"]])
 				{
 					const block = node("div");
 					const value = node("div", "card-count-value", format(counts(village.counts, kind + "_active")));
@@ -200,11 +203,30 @@
 				const bottom = node("div", "card-bottom");
 				bottom.append(node("span", "", "경계 " + format(counts(village.counts, "alerted")) + " · 쓰러짐 " + format(counts(village.counts, "down")) + " · 구금 " + format(counts(village.counts, "detained"))), node("span", "", live ? "이탈 " + format(counts(village.counts, "departed")) : "마지막 상태: " + translated("village", village.status)));
 				card.append(header, countRow, bottom);
+				if (["district", "village"].includes(village.area_kind))
+				{
+					card.append(node("p", "world-meta", "지배 세력: " + translated("faction", village.ruler) + " · 거주 등록 " + format(village.registered_residents) + "명"));
+					if (typeof village.building_count === "number") card.append(node("p", "world-meta", "건물 " + format(village.building_count) + "동 · 경계 혼합 용도 " + format(village.mixed_use_buildings) + "동"));
+					if (village.landmark) card.append(node("p", "world-meta", "랜드마크: " + display(village.landmark)));
+					const yardUnits = world.snapshot.entities.filter((entity) => entity.field_unit && entity.village_id === village.id);
+					const yardActive = yardUnits.filter((entity) => entityStatus(entity) === "active").length;
+					card.append(node("p", "world-meta", "구역 근무 병력 " + format(yardActive) + "/" + format(yardUnits.length) + "명"));
+					card.append(node("p", "world-meta", "분위기: " + translated("mood", village.mood) + " · 긴장도 " + format(village.tension) + "/100"));
+					card.append(node("p", "world-meta", "전화 " + (village.phone_enabled ? "연결" : "차단") + " · 도로 차단 " + format(village.closed_roads) + "/" + format(village.roads)));
+					card.append(node("p", "world-meta", "알려진 소문 " + format(village.rumor_count) + "종 · 이동 전파 " + format(village.travel_reports) + "회 · 전화 전파 " + format(village.phone_reports) + "회"));
+				}
+				else if (village.area_kind === "wilderness")
+				{
+					const units = world.snapshot.entities.filter((entity) => entity.field_unit && entity.village_id === village.id);
+					const active = units.filter((entity) => entityStatus(entity) === "active").length;
+					const generations = units.reduce((sum, entity) => sum + number(entity.generation), 0);
+					card.append(node("p", "world-meta", "야외 순찰대 " + format(active) + "/" + format(units.length) + "명 · 재생성 누계 " + format(generations) + "회"));
+				}
 				cards.push(card);
 			}
 		}
 		grid.replaceChildren(...cards);
-		if (!cards.length) grid.append(node("p", "placeholder", state.worlds.length ? "선택한 월드에 등록된 마을이 없습니다." : "월드 메시지를 받으면 마을 현황이 표시됩니다."));
+		if (!cards.length) grid.append(node("p", "placeholder", state.worlds.length ? "선택한 월드에 등록된 구역이 없습니다." : "월드 메시지를 받으면 구역 현황이 표시됩니다."));
 	}
 
 	function filteredEntities()
@@ -291,11 +313,18 @@
 		panel.append(node("p", "detail-id", display(entity.id)), node("span", "badge " + (isLive(world) ? "normal" : "stale"), connectionLabel(world)));
 		const detail = node("dl", "detail-list");
 		const pairs = [
-			["월드", worldName(world)], ["월드 ID", worldId(world)], ["마을", villageName(world, entity.village_id)],
+			["월드", worldName(world)], ["월드 ID", worldId(world)], ["구역", villageName(world, entity.village_id)],
 			["종류", translated("kind", entity.kind)], ["역할", translated("role", entity.role)], ["소속", translated("faction", entity.faction)],
 			["상태", translated("status", entityStatus(entity))], ["체력", format(entity.health) + " / " + format(entity.max_health)],
 			["행동", translated("task", entity.task)], ["경계", translated("alert", entity.alert)], ["현재 위치", position(entity.position)], ["목적지", position(entity.destination)],
 			["호감도", display(entity.affinity)], ["신뢰도", display(entity.trust)], ["구금", entity.detained ? "예" : "아니요"], ["이탈", entity.departed ? "예" : "아니요"],
+			["소속 구역", entity.home_village_id ? villageName(world, entity.home_village_id) : "—"], ["전달자", entity.courier ? "예" : "아니요"],
+			["재생성 횟수", format(entity.generation)], ["재생성 대기", format(entity.respawn_seconds) + "초"],
+			["담당 임무", entity.duty ? translated("duty", entity.duty) : "—"],
+			["생활 루틴", entity.routine ? translated("routine", entity.routine) : "—"],
+			["루틴 상태", typeof entity.activity_arrived === "boolean" ? entity.activity_arrived ? "도착·체류 중" : "목적지로 이동 중" : "—"],
+			["남은 체류 시간", typeof entity.routine_wait_seconds === "number" ? format(entity.routine_wait_seconds) + "초" : "—"],
+			["집·초소 위치", entity.home_position ? position(entity.home_position) : "—"], ["일터 위치", entity.work_position ? position(entity.work_position) : "—"],
 			["메시지", "#" + display(world.snapshot.sequence)], ["최근 수신", ageLabel(age(world))]
 		];
 		for (const [label, value] of pairs)
@@ -329,6 +358,18 @@
 				relations.append(item);
 			}
 			if (relations.childElementCount) card.append(relations);
+			if (Array.isArray(world.snapshot.faction_relations))
+			{
+				const treaties = node("div", "relation-list");
+				for (const relation of world.snapshot.faction_relations)
+				{
+					const value = number(relation.value);
+					const item = node("span", "relation-item", translated("faction", relation.from) + " ↔ " + translated("faction", relation.to));
+					item.append(node("strong", value >= 30 ? "normal" : value <= -30 ? "danger" : "muted", (value >= 30 ? "동맹 " : value <= -30 ? "적대 " : "중립 ") + format(value)));
+					treaties.append(item);
+				}
+				card.append(node("p", "world-meta", "세력 간 관계"), treaties);
+			}
 			const news = Array.isArray(world.snapshot.news) ? world.snapshot.news : [];
 			if (news.length)
 			{

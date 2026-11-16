@@ -43,6 +43,7 @@ StoryGame::StoryGame()
 void StoryGame::StartNewGame()
 {
 	Reset();
+	m_MinimapMode = 1;
 	for (int index = 0; index < int(m_Residents.size()); ++index)
 	{
 		const char* name = StoryWorld::ResidentName(index);
@@ -74,6 +75,7 @@ void StoryGame::StartNewGame()
 		enemy.m_Name = extraNames[index];
 		m_Enemies.push_back(enemy);
 	}
+	BuildRegionWorld();
 	m_World.Reset([this](Vec2 point, float radius) { return IsBlocked(point, radius); },
 		[this](Vec2 from, Vec2 to) { return ClearSight(from, to); });
 	for (int index = 0; index < int(m_Residents.size()); ++index)
@@ -90,6 +92,19 @@ void StoryGame::StartNewGame()
 			StoryRole::GangLookout, StoryRole::WarehouseEnforcer, StoryRole::WarehouseRunner };
 		StoryRole role = roles[index];
 		m_World.AddGuard(index, m_Enemies[index].m_Position, role);
+	}
+	m_World.PopulateRegion();
+	for (const StoryNpc& npc : m_World.Npcs())
+	{
+		if (npc.m_Guard && npc.m_VisualIndex >= int(m_Enemies.size()))
+		{
+			Character guard;
+			guard.m_Position = guard.m_Home = npc.m_Position;
+			std::string assignment = StoryWorld::DutyName(npc);
+			std::replace(assignment.begin(), assignment.end(), '_', ' ');
+			guard.m_Name = KoreanLabel(StoryWorld::FactionLabel(npc.m_Faction)) + " / " + KoreanLabel(assignment);
+			m_Enemies.push_back(guard);
+		}
 	}
 	m_Weapon = 0;
 	m_Ammo = 0;
@@ -125,6 +140,7 @@ void StoryGame::SyncWorldVisuals()
 		view.m_Alert = npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
 			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating;
 		view.m_Surrender = npc.m_Alert == StoryAlert::Surrendered;
+		view.m_PhoneCall = npc.m_PhonePoseTime > 0;
 		float traveled = Distance(previous, view.m_Position);
 		view.m_Moving = traveled > 0.001f ? 1.0f : 0.0f;
 		view.m_WalkPhase += traveled * 2.8f;
@@ -187,7 +203,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	float magnitude = std::sqrt(movement.x * movement.x + movement.y * movement.y);
 	if (magnitude > 0.001f)
 	{
-		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : 8.4f;
+		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
 		Move(m_Player, Vec2(movement.x / magnitude * speed * dt, movement.y / magnitude * speed * dt));
 	}
 	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);
@@ -201,7 +217,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	for (const StoryShot& shot : m_World.Shots())
 	{
 		AddEffect(EffectKind::Shot, shot.m_From, shot.m_To, 0.18f);
-		if (m_Dodge <= 0)
+		if (m_Dodge <= 0 && shot.m_TargetNpc < 0)
 		{
 			const StoryNpc* attacker = m_World.Find(100 + shot.m_GuardIndex);
 			int power = attacker && attacker->m_Faction == StoryFaction::Smugglers ? 11 :
@@ -219,7 +235,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	if (m_Player.m_Health <= 0)
 	{
 		m_Finished = true;
-		m_Message = "부상당했습니다. Enter를 누르면 치료 후 마을로 돌아갑니다. 그동안에도 도시는 움직입니다.";
+		m_Message = "부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.";
 	}
 }
 
@@ -313,7 +329,7 @@ void StoryGame::Attack(bool nonlethal)
 			++m_Defeated;
 		}
 		m_Message = guard ? (target.m_Surrender ? "경비가 항복했습니다. 가까이서 F를 눌러 구속하세요." :
-			target.m_Health <= 0 ? target.m_Name + ": 쓰러짐. 초소는 비어 있게 됩니다." :
+			target.m_Health <= 0 ? target.m_Name + (m_World.FindByVisual(true, hit)->m_Regional ? ": 쓰러짐. 곧 증원 병력이 배치됩니다." : ": 쓰러짐.") :
 				target.m_Name + ": 피격.") : "주민이 공격당했습니다. 목격자가 신고할 수 있습니다.";
 	}
 	if (pistol)
@@ -324,6 +340,11 @@ void StoryGame::Attack(bool nonlethal)
 
 void StoryGame::Interact()
 {
+	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
+	{
+		m_Dialogue = KoreanEvent(m_Dialogue);
+		return;
+	}
 	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
 	{
 		m_Camera = 1;
@@ -482,7 +503,11 @@ void StoryGame::Press(unsigned char key)
 	{
 		return;
 	}
-	if (key == 'e')
+	if (key == 'm' || key == 'M')
+	{
+		m_MinimapMode = (m_MinimapMode + 1) % 3;
+	}
+	else if (key == 'e')
 	{
 		Interact();
 	}
@@ -541,6 +566,11 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
+	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
+	if (!network.empty())
+	{
+		return network;
+	}
 	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
 	{
 		return "E: 증거 가방 회수   C: 전화   Tab: 일지";
@@ -563,7 +593,7 @@ std::string StoryGame::Interaction() const
 			}
 		}
 	}
-	return "E: 상호작용   C: 전화   Tab: 일지   Esc: 저장·불러오기";
+	return "E: 상호작용   C: 전화   Tab: 일지   M: 지도   Esc: 저장·불러오기";
 }
 
 Vec2 StoryGame::Target() const
@@ -574,7 +604,7 @@ Vec2 StoryGame::Target() const
 	}
 	if (m_World.PlayerHasEvidence())
 	{
-		return m_Residents.back().m_Position;
+		return m_Residents[24].m_Position;
 	}
 	if (!m_World.PlayerKnowsBag())
 	{
@@ -604,6 +634,8 @@ std::string StoryGame::JournalText() const
 	int security = 0;
 	int organization = 0;
 	int smugglers = 0;
+	int rangers = 0;
+	int unionMembers = 0;
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
 		if (npc.m_Health <= 0 || npc.m_Departed || npc.m_Detained)
@@ -622,14 +654,22 @@ std::string StoryGame::JournalText() const
 		{
 			++organization;
 		}
-		else
+		else if (npc.m_Faction == StoryFaction::Smugglers)
 		{
 			++smugglers;
+		}
+		else if (npc.m_Faction == StoryFaction::Rangers)
+		{
+			++rangers;
+		}
+		else
+		{
+			++unionMembers;
 		}
 	}
 	text << "도시 현황 / " << TimeAndRelations() << "\n" << m_World.Lead() << "\n"
 		<< "활동 인원: 주민 " << residents << ", 경비대 " << security << ", 조직 "
-		<< organization << ", 창고 경비 " << smugglers << "\n"
+		<< organization << ", 밀수단 " << smugglers << ", 순찰대 " << rangers << ", 노동조합 " << unionMembers << "\n"
 		<< "가방: " << (m_World.Bag() == BagHolder::Player ? "내가 보관 중" :
 			m_World.Bag() == BagHolder::Security ? "경비대가 보관 중" :
 			m_World.Bag() == BagHolder::Mechanic ? "정비공이 보관 중" :
@@ -639,6 +679,9 @@ std::string StoryGame::JournalText() const
 		<< "\n확보한 단서: " << (m_World.PlayerKnowsDriver() ? "모텔의 운전사 / " : "")
 		<< (m_World.PlayerKnowsCamera() ? "도로변 카메라 / " : "")
 		<< (m_World.PlayerKnowsLedger() ? "부두 화물 장부 / " : "")
+		<< "\n도시에는 5개 지구에 주민이 20명씩 있고, 세력 인원 100명이 돌아다닙니다."
+		<< "\n전화 중계기와 도로 검문소에서 E를 눌러 통신과 통행을 제어할 수 있습니다."
+		<< "\n지역 순찰대와 대화해 휴전이나 세력 간 협정을 맺을 수 있습니다."
 		<< "\n최근 사건";
 	const std::vector<std::string>& news = m_World.News();
 	size_t start = news.size() > 5 ? news.size() - 5 : 0;
@@ -697,7 +740,7 @@ bool StoryGame::LoadGame(const char* path)
 		title != "STORYGAME" || version != 4 || health <= 0 || health > 100 || weapon < 0 || weapon > 2 ||
 		camera < 0 || camera > 2 || ammo < 0 || ammo > 6 || reserve < 0 || heals < 0 ||
 		!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(elapsed) || elapsed < 0 ||
-		x < 4 || x > WorldWidth - 4 || y < 4 || y > WorldHeight - 4)
+		x < 4 || x > MapWidth() - 4 || y < 4 || y > MapHeight() - 4)
 	{
 		return false;
 	}
@@ -707,7 +750,7 @@ bool StoryGame::LoadGame(const char* path)
 		StartNewGame();
 		return false;
 	}
-	m_Player.m_Position = Vec2(x, y);
+	m_Player.m_Position = m_World.RestoredPlayerPosition(Vec2(x, y));
 	m_Player.m_Health = health;
 	m_Elapsed = elapsed;
 	m_Weapon = weapon;

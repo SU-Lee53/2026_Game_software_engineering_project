@@ -1,0 +1,908 @@
+﻿#include "stdafx.h"
+#include "StoryWorld.h"
+#include "WorldAssets.h"
+#include "CityLayout.h"
+#include <algorithm>
+#include <cmath>
+
+namespace
+{
+	float Distance(Vec2 first, Vec2 second)
+	{
+		float x = first.x - second.x;
+		float y = first.y - second.y;
+		return std::sqrt(x * x + y * y);
+	}
+
+	int Limit(int value, int low, int high)
+	{
+		return (std::max)(low, (std::min)(high, value));
+	}
+
+	const CityLayout::Duty& AssignedDuty(const StoryNpc& npc)
+	{
+		int district = Limit(npc.m_HomeVillage, 0, StoryWorld::VillageCount - 1);
+		int slot = npc.m_FieldUnit ? Limit(npc.m_DutySlot, 0, 19) : 20 + Limit(npc.m_DutySlot, 0, 3);
+		return CityLayout::Duties[district * 24 + slot];
+	}
+}
+
+Vec2 StoryWorld::VillageCenter(int index)
+{
+	return CityLayout::Centers[Limit(index, 0, VillageCount - 1)];
+}
+
+const std::vector<StoryBuilding>& StoryWorld::VillageBuildings(int village)
+{
+	static const std::array<std::vector<StoryBuilding>, VillageCount> layouts = []()
+	{
+		std::array<std::vector<StoryBuilding>, VillageCount> result;
+		auto append = [&](const CityLayout::Lot& lot)
+		{
+			StoryBuilding building;
+			building.m_Position = lot.m_Position;
+			building.m_Size = lot.m_Size;
+			building.m_Height = lot.m_Height;
+			building.m_Style = lot.m_ArtDistrict == 1 || lot.m_ArtDistrict == 3 ? 0 : 1;
+			building.m_Name = lot.m_Name;
+			building.m_ResourceModel = lot.m_Model;
+			building.m_ArtDistrict = lot.m_ArtDistrict;
+			building.m_ArtScale = lot.m_Scale;
+			building.m_Yaw = lot.m_Yaw;
+			result[lot.m_District].push_back(building);
+		};
+		for (const CityLayout::Lot& lot : CityLayout::LegacyLots)
+		{
+			append(lot);
+		}
+		for (const CityLayout::Lot& lot : CityLayout::Lots)
+		{
+			append(lot);
+		}
+		return result;
+	}();
+	return layouts[Limit(village, 0, VillageCount - 1)];
+}
+
+Vec2 StoryWorld::BuildingEntrance(int village, int building, int visitor)
+{
+	const std::vector<StoryBuilding>& buildings = VillageBuildings(village);
+	const StoryBuilding& address = buildings[size_t(building) % buildings.size()];
+	Obstacle parcel(address.m_Position, address.m_Size, address.m_Height, address.m_Style, address.m_Name.c_str());
+	parcel.m_ResourceModel = address.m_ResourceModel;
+	parcel.m_ArtDistrict = address.m_ArtDistrict;
+	parcel.m_ArtScale = address.m_ArtScale;
+	const auto* binding = WorldAssets::Definition(parcel);
+	float depth = binding ? binding->m_Depth * WorldAssets::FitScale(parcel) : address.m_Size.y;
+	float angle = address.m_Yaw * 0.0174532925f;
+	float lateral = (visitor % 3 - 1) * 3.5f;
+	float sine = std::sin(angle);
+	float cosine = std::cos(angle);
+	float exitX = std::abs(sine) > 0.00001f ? (address.m_Size.x * 0.5f + 2 - (sine > 0 ? 1 : -1) * cosine * lateral) / std::abs(sine) : 1e9f;
+	float exitY = std::abs(cosine) > 0.00001f ? (address.m_Size.y * 0.5f + 2 - (cosine < 0 ? 1 : -1) * sine * lateral) / std::abs(cosine) : 1e9f;
+	// The door direction rotates with the facade, while the arrival point clears
+	// the conservative world AABB used by collision for oblique buildings.
+	float distance = (std::max)(depth * 0.5f + 4, (std::min)(exitX, exitY)) + visitor / 3 * 3.5f;
+	return Vec2(address.m_Position.x + std::sin(angle) * distance + std::cos(angle) * lateral,
+		address.m_Position.y - std::cos(angle) * distance + std::sin(angle) * lateral);
+}
+
+Vec2 StoryWorld::CourierStop(int village, int courier)
+{
+	if (village == 0)
+	{
+		return Vec2(226 + courier % 5 * 4.0f, 86 + courier / 5 * 4.0f);
+	}
+	Vec2 center = VillageCenter(village);
+	return Vec2(center.x + (courier % 2 ? 4.0f : -4.0f), center.y - 16 + courier / 2 * 3.5f);
+}
+
+Vec2 StoryWorld::FieldCamp(int village)
+{
+	return CityLayout::Camps[Limit(village, 0, VillageCount - 1)];
+}
+
+Vec2 StoryWorld::FieldPost(int village, int slot)
+{
+	return CityLayout::Duties[Limit(village, 0, VillageCount - 1) * 24 + (slot % 20 + 20) % 20].m_Post;
+}
+
+Vec2 StoryWorld::GarrisonPost(int village, int slot)
+{
+	return CityLayout::Duties[Limit(village, 0, VillageCount - 1) * 24 + 20 + (slot % 4 + 4) % 4].m_Post;
+}
+
+bool StoryWorld::OnRoad(Vec2 position)
+{
+	return CityLayout::OnRoad(position);
+}
+
+const char* StoryWorld::RoutineName(StoryRoutine routine)
+{
+	const char* names[] = { "home", "working", "errand", "socializing", "guard_post", "local_patrol", "courier", "sheltering" };
+	return names[Limit(int(routine), 0, 7)];
+}
+
+const char* StoryWorld::DutyName(const StoryNpc& npc)
+{
+	if (!npc.m_Regional) return "story";
+	if (!npc.m_Guard) return "civilian";
+	const char* names[] = { "street_patrol", "facility_guard", "maintenance", "logistics" };
+	return names[AssignedDuty(npc).m_Kind];
+}
+
+const char* StoryWorld::VillageName(int index)
+{
+	return CityLayout::Names[Limit(index, 0, VillageCount - 1)];
+}
+
+const char* StoryWorld::FactionLabel(StoryFaction faction)
+{
+	const char* names[] = { "Residents", "Security", "Organization", "Smugglers", "Rangers", "Union" };
+	return names[Limit(int(faction), 0, FactionCount - 1)];
+}
+
+Vec2 StoryWorld::RelayPosition(int village)
+{
+	Vec2 center = VillageCenter(village);
+	return Vec2(center.x + 9, center.y);
+}
+
+Vec2 StoryWorld::RoutePosition(int route)
+{
+	return CityLayout::Routes[Limit(route, 0, 4)].m_Checkpoint;
+}
+
+void StoryWorld::ResetRegion()
+{
+	for (int village = 0; village < VillageCount; ++village)
+	{
+		m_Villages[village] = StoryVillage();
+		m_Villages[village].m_Name = VillageName(village);
+		m_Villages[village].m_Center = VillageCenter(village);
+		m_Villages[village].m_Ruler = StoryFaction(village + 1);
+	}
+	for (int route = 0; route < 5; ++route)
+	{
+		m_Routes[route] = StoryRoute();
+		m_Routes[route].m_From = CityLayout::Routes[route].m_From;
+		m_Routes[route].m_To = CityLayout::Routes[route].m_To;
+	}
+	for (int first = 0; first < FactionCount; ++first)
+	{
+		m_PlayerRelations[first] = 0;
+		for (int second = 0; second < FactionCount; ++second)
+		{
+			m_FactionRelations[first][second] = first == second ? 100 : 0;
+		}
+	}
+	SetFactionRelation(StoryFaction::Security, StoryFaction::Rangers, 50);
+	SetFactionRelation(StoryFaction::Organization, StoryFaction::Smugglers, 50);
+	SetFactionRelation(StoryFaction::Security, StoryFaction::Organization, -60);
+	SetFactionRelation(StoryFaction::Smugglers, StoryFaction::Rangers, -60);
+	m_RumorTimer = m_PhoneTimer = 0;
+	m_PlayerVillage = 0;
+	m_LoadedLayoutVersion = 10;
+}
+
+int StoryWorld::VillageAt(Vec2 position) const
+{
+	return CityLayout::DistrictAt(position);
+}
+
+Vec2 StoryWorld::RestoredPlayerPosition(Vec2 position) const
+{
+	if (m_LoadedLayoutVersion >= 9) return SafePosition(position);
+	if (position.x < 352 && position.y < (m_LoadedLayoutVersion == 8 ? 374 : 277))
+	{
+		return position;
+	}
+	const Vec2 compact[] = { Vec2(208, 80), Vec2(376, 80), Vec2(544, 80), Vec2(376, 248), Vec2(544, 248) };
+	const Vec2 separated[] = { Vec2(208, 192), Vec2(696, 192), Vec2(1184, 192), Vec2(696, 680), Vec2(1184, 680) };
+	const Vec2* oldCenters = m_LoadedLayoutVersion == 8 ? separated : compact;
+	int closest = 1;
+	for (int district = 2; district < VillageCount; ++district)
+	{
+		if (Distance(position, oldCenters[district]) < Distance(position, oldCenters[closest])) closest = district;
+	}
+	Vec2 center = VillageCenter(closest);
+	return SafePosition(Vec2(center.x + position.x - oldCenters[closest].x, center.y + position.y - oldCenters[closest].y));
+}
+
+int StoryWorld::PlayerRelation(StoryFaction faction) const
+{
+	return Limit(faction == StoryFaction::Security ? m_Security : faction == StoryFaction::Organization ? m_Organization :
+		faction == StoryFaction::Residents ? m_Residents : m_PlayerRelations[int(faction)], -100, 100);
+}
+
+void StoryWorld::SetPlayerRelation(StoryFaction faction, int relation)
+{
+	relation = Limit(relation, -100, 100);
+	if (faction == StoryFaction::Security)
+	{
+		m_Security = relation;
+	}
+	else if (faction == StoryFaction::Organization)
+	{
+		m_Organization = relation;
+	}
+	else if (faction == StoryFaction::Residents)
+	{
+		m_Residents = relation;
+	}
+	else
+	{
+		m_PlayerRelations[int(faction)] = relation;
+	}
+	if (relation >= 30)
+	{
+		for (StoryNpc& npc : m_Npcs)
+		{
+			if (npc.m_Faction == faction && npc.m_Health > 0 && !npc.m_Detained)
+			{
+				npc.m_Alert = StoryAlert::Routine;
+				npc.m_SuspicionTime = 0;
+				npc.m_SupportRequested = false;
+			}
+		}
+	}
+}
+
+void StoryWorld::ChangePlayerRelation(StoryFaction faction, int amount)
+{
+	SetPlayerRelation(faction, PlayerRelation(faction) + amount);
+}
+
+int StoryWorld::FactionRelation(StoryFaction first, StoryFaction second) const
+{
+	return m_FactionRelations[int(first)][int(second)];
+}
+
+void StoryWorld::SetFactionRelation(StoryFaction first, StoryFaction second, int relation)
+{
+	if (first == second)
+	{
+		return;
+	}
+	m_FactionRelations[int(first)][int(second)] = Limit(relation, -100, 100);
+	m_FactionRelations[int(second)][int(first)] = Limit(relation, -100, 100);
+}
+
+Vec2 StoryWorld::SafePosition(Vec2 desired) const
+{
+	for (int radius = 0; radius <= 40; radius += 2)
+	{
+		for (int step = 0; step < 16; ++step)
+		{
+			float angle = step * 0.392699f;
+			Vec2 point(desired.x + std::cos(angle) * radius, desired.y + std::sin(angle) * radius);
+			if (!m_Blocked(point, 1.0f))
+			{
+				return point;
+			}
+		}
+	}
+	return Vec2(208, 80);
+}
+
+void StoryWorld::ConfigureRoutine(StoryNpc& npc, bool relocate)
+{
+	int village = npc.m_HomeVillage;
+	int slot = npc.m_DutySlot;
+	if (npc.m_Guard)
+	{
+		const CityLayout::Duty& duty = AssignedDuty(npc);
+		npc.m_Home = SafePosition(duty.m_Post);
+		npc.m_Visit = SafePosition(duty.m_Work);
+		npc.m_Errand = SafePosition(duty.m_Supply);
+		npc.m_Social = SafePosition(duty.m_Rest);
+		npc.m_PatrolEnd = SafePosition(duty.m_Patrol[0]);
+		npc.m_ShiftStart = (6 + slot % 3) * 60;
+		npc.m_ShiftEnd = (18 + slot % 3) * 60;
+		npc.m_Routine = duty.m_Kind >= 2 ? StoryRoutine::Work : StoryRoutine::GuardPost;
+	}
+	else
+	{
+		if (village > 0)
+		{
+			npc.m_Home = SafePosition(BuildingEntrance(village, 16 + slot, 0));
+		}
+		npc.m_Visit = SafePosition(BuildingEntrance(village, village == 0 ? slot % 14 : slot * 7 % 16, slot / 16));
+		const int localShops[] = { 3, 5, 10, 12 };
+		npc.m_Errand = SafePosition(BuildingEntrance(village, village == 0 ? localShops[slot % 4] : 1 + slot % 4, slot / 4));
+		Vec2 social(84 + slot % 5 * 19.0f, 196 - slot / 5 * 3.0f);
+		if (village > 0)
+		{
+			for (const CityLayout::Park& park : CityLayout::Parks)
+			{
+				if (park.m_District == village)
+				{
+					social = Vec2(park.m_Position.x + (slot % 5 - 2) * 3.0f, park.m_Position.y - 6 + slot / 5 * 4.0f);
+					break;
+				}
+			}
+		}
+		npc.m_Social = SafePosition(social);
+		npc.m_Routine = StoryRoutine::Home;
+		npc.m_ShiftStart = (7 + slot % 3) * 60;
+		npc.m_ShiftEnd = (17 + slot % 3) * 60;
+	}
+	if (relocate)
+	{
+		npc.m_Position = npc.m_Home;
+	}
+	npc.m_Destination = npc.m_Position;
+	npc.m_Path.clear();
+	npc.m_PathIndex = 0;
+	npc.m_TravelRoute = npc.m_TravelVillage = -1;
+	npc.m_TravelTime = 0;
+	npc.m_RoutineArrived = true;
+	npc.m_RoutineWait = float(5 + npc.m_Id * 7 % 23);
+	npc.m_PatrolStep = slot % 6;
+	npc.m_CombatGrace = npc.m_Guard ? 12.0f : 0.0f;
+	npc.m_FactionContact = 0;
+	npc.m_FactionTarget = -1;
+}
+
+void StoryWorld::PopulateRegion()
+{
+	int counts[VillageCount] = {};
+	for (StoryNpc& npc : m_Npcs)
+	{
+		if (npc.m_Guard)
+		{
+			continue;
+		}
+		int index = npc.m_VisualIndex;
+		npc.m_HomeVillage = index >= 19 && index <= 23 ? 1 : index < 25 ? 0 :
+			index < 40 ? 1 : index < 60 ? 2 : index < 80 ? 3 : 4;
+		npc.m_DutySlot = counts[npc.m_HomeVillage]++;
+		npc.m_Regional = npc.m_Role == StoryRole::Resident;
+		npc.m_Courier = (npc.m_HomeVillage > 0 && npc.m_DutySlot < 2) || index == 15 || index == 16;
+		if (npc.m_Regional)
+		{
+			ConfigureRoutine(npc, true);
+		}
+	}
+	int visual = 0;
+	for (const StoryNpc& npc : m_Npcs)
+	{
+		if (npc.m_Guard)
+		{
+			visual = (std::max)(visual, npc.m_VisualIndex + 1);
+		}
+	}
+	for (int index = 0; index < 120; ++index)
+	{
+		bool field = index < 100;
+		int village = field ? index / 20 : (index - 100) / 4;
+		int slot = field ? index % 20 : (index - 100) % 4;
+		AddGuard(visual++, SafePosition(field ? FieldPost(village, slot) : GarrisonPost(village, slot)), StoryRole::RovingGuard);
+		StoryNpc& npc = m_Npcs.back();
+		npc.m_Regional = true;
+		npc.m_FieldUnit = field;
+		npc.m_HomeVillage = village;
+		npc.m_DutySlot = slot;
+		npc.m_Faction = m_Villages[village].m_Ruler;
+		npc.m_Affinity = 0;
+		ConfigureRoutine(npc, true);
+	}
+	AddRumor(0, RumorSearch);
+	Log("Sinhang City has a central market, mixed-use streets and five distinct districts. Factions patrol streets and work at dispersed facilities.");
+}
+
+void StoryWorld::BeginRoutine(StoryNpc& npc, Vec2 destination, StoryTask task, StoryRoutine routine, float dwell)
+{
+	npc.m_Routine = routine;
+	npc.m_RoutineWait = dwell;
+	npc.m_RoutineArrived = false;
+	SetDestination(npc, destination, task, false);
+	if (Distance(npc.m_Position, destination) <= 1)
+	{
+		npc.m_RoutineArrived = true;
+		npc.m_Path.clear();
+		npc.m_PathIndex = 0;
+	}
+}
+
+int StoryWorld::CourierRoute(int current, int home, int sequence) const
+{
+	if (current != home)
+	{
+		int queue[VillageCount] = {};
+		int distance[VillageCount];
+		std::fill(distance, distance + VillageCount, -1);
+		int begin = 0;
+		int end = 1;
+		queue[0] = home;
+		distance[home] = 0;
+		while (begin < end)
+		{
+			int at = queue[begin++];
+			for (const StoryRoute& road : m_Routes)
+			{
+				if (road.m_Blocked || (road.m_From != at && road.m_To != at))
+				{
+					continue;
+				}
+				int next = road.m_From == at ? road.m_To : road.m_From;
+				if (distance[next] < 0)
+				{
+					distance[next] = distance[at] + 1;
+					queue[end++] = next;
+				}
+			}
+		}
+		for (int route = 0; route < 5; ++route)
+		{
+			const StoryRoute& road = m_Routes[route];
+			if (road.m_Blocked || (road.m_From != current && road.m_To != current))
+			{
+				continue;
+			}
+			int next = road.m_From == current ? road.m_To : road.m_From;
+			if (distance[next] >= 0 && distance[current] == distance[next] + 1)
+			{
+				return route;
+			}
+		}
+		return -1;
+	}
+	for (int offset = 0; offset < 5; ++offset)
+	{
+		int route = (sequence + offset) % 5;
+		const StoryRoute& road = m_Routes[route];
+		if (!road.m_Blocked && (road.m_From == current || road.m_To == current))
+		{
+			return route;
+		}
+	}
+	return -1;
+}
+
+void StoryWorld::ScheduleRegional(StoryNpc& npc)
+{
+	if (npc.m_Task == StoryTask::Flee && npc.m_TravelTime > 0)
+	{
+		return;
+	}
+	if (!npc.m_RoutineArrived)
+	{
+		if (Distance(npc.m_Position, npc.m_Destination) > 1)
+		{
+			return;
+		}
+		npc.m_RoutineArrived = true;
+		npc.m_Path.clear();
+		npc.m_PathIndex = 0;
+		if (npc.m_Courier && npc.m_TravelRoute >= 0)
+		{
+			npc.m_TravelRoute = npc.m_TravelVillage = -1;
+		}
+		return;
+	}
+	if (npc.m_RoutineWait > 0)
+	{
+		return;
+	}
+	if (npc.m_Courier)
+	{
+		int current = VillageAt(npc.m_Position);
+		if (current < 0)
+		{
+			BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 20);
+			return;
+		}
+		bool offShift = MinutesOfDay() < npc.m_ShiftStart || MinutesOfDay() >= npc.m_ShiftEnd;
+		if (current == npc.m_HomeVillage && offShift)
+		{
+			BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 90);
+			return;
+		}
+		int route = CourierRoute(current, npc.m_HomeVillage, npc.m_Id + npc.m_PatrolStep++);
+		if (route >= 0)
+		{
+			const StoryRoute& road = m_Routes[route];
+			int target = road.m_From == current ? road.m_To : road.m_From;
+			npc.m_TravelRoute = route;
+			npc.m_TravelVillage = target;
+			BeginRoutine(npc, CourierStop(target, npc.m_HomeVillage * 2 + npc.m_DutySlot % 2), StoryTask::Visit, StoryRoutine::Courier, 25 + npc.m_Id % 20);
+		}
+		else
+		{
+			npc.m_RoutineWait = 10;
+		}
+		return;
+	}
+	if (npc.m_Guard)
+	{
+		const CityLayout::Duty& duty = AssignedDuty(npc);
+		int phase = (npc.m_PatrolStep++ + npc.m_DutySlot) % 6;
+		float stagger = float(npc.m_Id % 17);
+		bool offShift = MinutesOfDay() < npc.m_ShiftStart || MinutesOfDay() >= npc.m_ShiftEnd;
+		if (duty.m_Kind >= 2 && offShift)
+		{
+			BeginRoutine(npc, npc.m_Social, StoryTask::Return, StoryRoutine::Home, 70 + stagger);
+		}
+		else if (phase == 5)
+		{
+			BeginRoutine(npc, npc.m_Social, StoryTask::Visit, StoryRoutine::Social, 25 + stagger);
+		}
+		else if (duty.m_Kind == 0 && (phase == 0 || phase == 1 || phase == 3))
+		{
+			int corner = phase == 3 ? 2 : phase;
+			npc.m_PatrolEnd = SafePosition(duty.m_Patrol[corner]);
+			BeginRoutine(npc, npc.m_PatrolEnd, StoryTask::Patrol, StoryRoutine::Patrol, 8 + stagger);
+		}
+		else if (duty.m_Kind == 1 && phase == 2)
+		{
+			npc.m_PatrolEnd = SafePosition(duty.m_Patrol[1]);
+			BeginRoutine(npc, npc.m_PatrolEnd, StoryTask::Patrol, StoryRoutine::Patrol, 12 + stagger);
+		}
+		else if (phase == 4 || duty.m_Kind >= 2 && phase == 1)
+		{
+			BeginRoutine(npc, npc.m_Errand, StoryTask::Visit,
+				duty.m_Kind == 3 ? StoryRoutine::Courier : StoryRoutine::Errand, 14 + stagger);
+		}
+		else
+		{
+			BeginRoutine(npc, npc.m_Visit, StoryTask::Work,
+				duty.m_Kind >= 2 ? StoryRoutine::Work : StoryRoutine::GuardPost, 30 + stagger);
+		}
+		return;
+	}
+	bool offShift = MinutesOfDay() < npc.m_ShiftStart || MinutesOfDay() >= npc.m_ShiftEnd;
+	if (offShift)
+	{
+		BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 90 + npc.m_Id % 60);
+		return;
+	}
+	int stop = (npc.m_PatrolStep++ + npc.m_DutySlot) % 6;
+	if (stop == 1)
+	{
+		BeginRoutine(npc, npc.m_Errand, StoryTask::Visit, StoryRoutine::Errand, 22 + npc.m_Id % 25);
+	}
+	else if (stop == 4)
+	{
+		BeginRoutine(npc, npc.m_Social, StoryTask::Visit, StoryRoutine::Social, 25 + npc.m_Id % 40);
+	}
+	else if (stop == 5)
+	{
+		BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 35 + npc.m_Id % 45);
+	}
+	else
+	{
+		BeginRoutine(npc, npc.m_Visit, StoryTask::Work, StoryRoutine::Work, 45 + npc.m_Id % 50);
+	}
+}
+
+void StoryWorld::Respawn(StoryNpc& npc, Vec2 playerPosition)
+{
+	for (int attempt = 0; attempt < 40; ++attempt)
+	{
+		int slot = (npc.m_DutySlot + (npc.m_Generation + 1) * 7 + attempt) % 20;
+		int entry = npc.m_HomeVillage * 24 + (npc.m_FieldUnit ? slot : 20 + slot % 4);
+		Vec2 point = CityLayout::Duties[entry].m_Entry;
+		point = SafePosition(point);
+		if (Distance(point, npc.m_Position) < 24 || Distance(point, playerPosition) < 32 ||
+			VillageAt(point) != npc.m_HomeVillage)
+		{
+			continue;
+		}
+		bool occupied = false;
+		for (const StoryNpc& other : m_Npcs)
+		{
+			occupied = occupied || (&other != &npc && other.m_Health > 0 && !other.m_Detained && !other.m_Departed &&
+				Distance(point, other.m_Position) < 3);
+		}
+		if (occupied)
+		{
+			continue;
+		}
+		npc.m_Position = point;
+		// Keep the assigned duty after entering through a different local post.
+		ConfigureRoutine(npc, false);
+		npc.m_Health = 75;
+		npc.m_Detained = npc.m_Departed = npc.m_Nonlethal = false;
+		npc.m_Alert = StoryAlert::Routine;
+		npc.m_Task = StoryTask::Work;
+		npc.m_Cooldown = 1;
+		npc.m_SearchTime = npc.m_SuspicionTime = npc.m_SupportCooldown = 0;
+		npc.m_SupportRequested = false;
+		npc.m_Path.clear();
+		npc.m_PathIndex = 0;
+		npc.m_PathRetry = 0;
+		npc.m_TravelRoute = npc.m_TravelVillage = -1;
+		npc.m_Rumors = 0;
+		npc.m_RespawnTime = 0;
+		npc.m_RoutineArrived = true;
+		npc.m_RoutineWait = float(3 + npc.m_Id % 5);
+		npc.m_CombatGrace = 12;
+		npc.m_FactionContact = 0;
+		npc.m_FactionTarget = -1;
+		++npc.m_Generation;
+		return;
+	}
+	npc.m_RespawnTime = 1;
+}
+
+void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
+{
+	if (!npc.m_Guard || npc.m_CombatGrace > 0 || npc.m_Alert == StoryAlert::Surrendered ||
+		npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
+		npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating || !CityLayout::ServiceArea(npc.m_Position))
+	{
+		npc.m_FactionContact = 0;
+		npc.m_FactionTarget = -1;
+		return;
+	}
+	StoryNpc* target = nullptr;
+	float nearest = 20;
+	for (StoryNpc& other : m_Npcs)
+	{
+		if (!other.m_Guard || other.m_Health <= 0 || other.m_Detained || other.m_Departed || other.m_CombatGrace > 0 ||
+			!CityLayout::ServiceArea(other.m_Position) || FactionRelation(npc.m_Faction, other.m_Faction) > -30)
+		{
+			continue;
+		}
+		float distance = Distance(npc.m_Position, other.m_Position);
+		if (distance < nearest && m_Sight(npc.m_Position, other.m_Position))
+		{
+			target = &other;
+			nearest = distance;
+		}
+	}
+	if (!target)
+	{
+		npc.m_FactionContact = 0;
+		npc.m_FactionTarget = -1;
+		return;
+	}
+	if (npc.m_FactionTarget != target->m_Id)
+	{
+		npc.m_FactionTarget = target->m_Id;
+		npc.m_FactionContact = 0;
+	}
+	npc.m_FactionContact += dt;
+	if (npc.m_FactionContact < 3 || npc.m_Cooldown > 0)
+	{
+		return;
+	}
+	npc.m_Rumors |= RumorViolence;
+	target->m_Rumors |= RumorViolence;
+	npc.m_Cooldown = 2.5f;
+	m_Shots.push_back({ npc.m_VisualIndex, npc.m_Position, target->m_Position, target->m_Id });
+	target->m_Health = (std::max)(0.0f, target->m_Health - 12);
+	if (target->m_Health <= 0)
+	{
+		target->m_Alert = StoryAlert::Down;
+	}
+}
+
+void StoryWorld::TickRegion(float dt, Vec2 playerPosition)
+{
+	int current = VillageAt(playerPosition);
+	if (current >= 0)
+	{
+		m_PlayerVillage = current;
+	}
+	for (StoryVillage& village : m_Villages)
+	{
+		village.m_Tension = (std::max)(0.0f, village.m_Tension - dt * 0.25f);
+	}
+	for (StoryNpc& npc : m_Npcs)
+	{
+		npc.m_CombatGrace = (std::max)(0.0f, npc.m_CombatGrace - dt);
+		npc.m_PhonePoseTime = (std::max)(0.0f, npc.m_PhonePoseTime - dt);
+		if (npc.m_RoutineArrived && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed)
+		{
+			npc.m_RoutineWait = (std::max)(0.0f, npc.m_RoutineWait - dt);
+		}
+		if (!npc.m_Regional || !npc.m_Guard || npc.m_Health > 0)
+		{
+			continue;
+		}
+		if (npc.m_RespawnTime <= 0)
+		{
+			npc.m_RespawnTime = 3;
+		}
+		npc.m_RespawnTime -= dt;
+		if (npc.m_RespawnTime <= 0)
+		{
+			Respawn(npc, playerPosition);
+		}
+	}
+	m_RumorTimer += dt;
+	m_PhoneTimer += dt;
+	if (m_RumorTimer >= 1)
+	{
+		m_RumorTimer = 0;
+		SpreadRumors();
+	}
+}
+
+void StoryWorld::AddRumor(int village, std::uint32_t rumor)
+{
+	if (village < 0 || village >= VillageCount)
+	{
+		return;
+	}
+	m_Villages[village].m_Rumors |= rumor;
+	for (StoryNpc& npc : m_Npcs)
+	{
+		if (npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed && VillageAt(npc.m_Position) == village)
+		{
+			npc.m_Rumors |= rumor;
+			break;
+		}
+	}
+}
+
+void StoryWorld::SpreadRumors()
+{
+	std::vector<std::uint32_t> known;
+	for (const StoryNpc& npc : m_Npcs)
+	{
+		known.push_back(npc.m_Rumors);
+	}
+	for (size_t index = 0; index < m_Npcs.size(); ++index)
+	{
+		StoryNpc& npc = m_Npcs[index];
+		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed)
+		{
+			continue;
+		}
+		int village = VillageAt(npc.m_Position);
+		if (village >= 0 && npc.m_Courier && (npc.m_Rumors & ~m_Villages[village].m_Rumors))
+		{
+			m_Villages[village].m_Rumors |= npc.m_Rumors;
+			++m_Villages[village].m_TravelReports;
+			if (npc.m_Rumors & RumorViolence)
+			{
+				m_Villages[village].m_Tension = (std::min)(100.0f, m_Villages[village].m_Tension + 20);
+			}
+			Log(m_Villages[village].m_Name + " received news carried by a traveler.");
+		}
+		for (size_t other = 0; other < m_Npcs.size(); ++other)
+		{
+			StoryNpc& listener = m_Npcs[other];
+			if (listener.m_Health <= 0 || listener.m_Detained || listener.m_Departed || !known[index] ||
+				(known[index] & ~listener.m_Rumors) == 0 || Distance(npc.m_Position, listener.m_Position) > 12)
+			{
+				continue;
+			}
+			int destination = VillageAt(listener.m_Position);
+			// Inter-district delivery needs an arriving traveler or a phone call.
+			bool local = village >= 0 && village == destination;
+			bool roadside = village < 0 && destination < 0 &&
+				(npc.m_Courier || listener.m_Courier || npc.m_HomeVillage == listener.m_HomeVillage);
+			if ((local || roadside) && m_Sight(npc.m_Position, listener.m_Position))
+			{
+				listener.m_Rumors |= known[index];
+			}
+		}
+	}
+	if (m_PhoneTimer < 8)
+	{
+		return;
+	}
+	m_PhoneTimer = 0;
+	// A call transfers one hop per interval; both ends need a working relay and a live person.
+	std::array<std::uint32_t, VillageCount> outgoing = {};
+	for (const StoryNpc& npc : m_Npcs)
+	{
+		int village = VillageAt(npc.m_Position);
+		if (village >= 0 && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed)
+		{
+			outgoing[village] |= npc.m_Rumors;
+		}
+	}
+	for (const StoryRoute& route : m_Routes)
+	{
+		for (int direction = 0; direction < 2; ++direction)
+		{
+			int from = direction ? route.m_To : route.m_From;
+			int to = direction ? route.m_From : route.m_To;
+			if (!m_Villages[from].m_PhoneEnabled || !m_Villages[to].m_PhoneEnabled)
+			{
+				continue;
+			}
+			std::uint32_t news = outgoing[from] & ~m_Villages[to].m_Rumors;
+			if (!news)
+			{
+				continue;
+			}
+			for (StoryNpc& receiver : m_Npcs)
+			{
+				if (receiver.m_Health > 0 && !receiver.m_Detained && !receiver.m_Departed && VillageAt(receiver.m_Position) == to)
+				{
+					receiver.m_Rumors |= news;
+					receiver.m_PhonePoseTime = 3;
+					for (StoryNpc& sender : m_Npcs)
+					{
+						if (sender.m_Health > 0 && !sender.m_Detained && !sender.m_Departed &&
+							VillageAt(sender.m_Position) == from && (sender.m_Rumors & news))
+						{
+							sender.m_PhonePoseTime = 3;
+							break;
+						}
+					}
+					m_Villages[to].m_Rumors |= news;
+					++m_Villages[to].m_PhoneReports;
+					if (news & RumorViolence)
+					{
+						m_Villages[to].m_Tension = (std::min)(100.0f, m_Villages[to].m_Tension + 20);
+					}
+					Log(m_Villages[to].m_Name + " received a phone report.");
+					break;
+				}
+			}
+		}
+	}
+}
+
+std::string StoryWorld::NetworkPrompt(Vec2 position) const
+{
+	for (int village = 0; village < VillageCount; ++village)
+	{
+		if (Distance(position, RelayPosition(village)) < 6)
+		{
+			return m_Villages[village].m_PhoneEnabled ? "E: 전화 중계기 끄기 / 전화로 소문 차단" : "E: 전화 중계기 복구";
+		}
+	}
+	for (int route = 0; route < 5; ++route)
+	{
+		Vec2 point = RoutePosition(route);
+		if (Distance(position, Vec2(point.x + 10, point.y + 10)) < 6)
+		{
+			return m_Routes[route].m_Blocked ? "E: 도로 개방 / 주민과 세력의 통행 허용" : "E: 검문소 폐쇄 / 주민과 세력의 통행 차단";
+		}
+	}
+	return std::string();
+}
+
+bool StoryWorld::InteractNetwork(Vec2 position, std::string& message)
+{
+	for (int village = 0; village < VillageCount; ++village)
+	{
+		if (Distance(position, RelayPosition(village)) >= 6)
+		{
+			continue;
+		}
+		m_Villages[village].m_PhoneEnabled = !m_Villages[village].m_PhoneEnabled;
+		message = m_Villages[village].m_Name + (m_Villages[village].m_PhoneEnabled ? ": phone relay restored." : ": phone rumors blocked. Roads still carry news.");
+		Log(message);
+		return true;
+	}
+	for (int route = 0; route < 5; ++route)
+	{
+		Vec2 point = RoutePosition(route);
+		if (Distance(position, Vec2(point.x + 10, point.y + 10)) >= 6)
+		{
+			continue;
+		}
+		m_Routes[route].m_Blocked = !m_Routes[route].m_Blocked;
+		message = m_Routes[route].m_Blocked ? "Checkpoint closed. Traveling NPCs stop; phone relays still carry news." : "Checkpoint reopened. Traveling NPCs can continue.";
+		Log(message);
+		return true;
+	}
+	return false;
+}
+
+const char* StoryWorld::VillageMood(int village) const
+{
+	const StoryVillage& state = m_Villages[village];
+	if (state.m_Tension >= 60)
+	{
+		return "fearful";
+	}
+	if (state.m_Tension >= 25 || PlayerRelation(state.m_Ruler) <= -30)
+	{
+		return "tense";
+	}
+	if (!state.m_PhoneEnabled)
+	{
+		return "isolated";
+	}
+	return PlayerRelation(state.m_Ruler) >= 30 ? "welcoming" : "calm";
+}

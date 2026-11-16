@@ -44,6 +44,10 @@
     <ClInclude Include="WorldMonitor.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="CityLayout.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="WorldAssets.h" />
+    <ClInclude Include="ResourceBindings.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="ResourcePack.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="KoreanText.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="TextFont.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
@@ -63,6 +67,9 @@
     <ClCompile Include="TutorialGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+	<ClCompile Include="StoryRegion.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
 	<ClCompile Include="StoryWorld.cpp">
 		<Filter>소스 파일</Filter>
 	</ClCompile>
@@ -91,19 +98,23 @@
     <ClCompile Include="RendererPipeline.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="RendererAssets.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="ResourcePack.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Fonts\NotoSansKR-Regular.otf"><Filter>리소스 파일</Filter></None>
+    <None Include="Fonts\OFL.txt"><Filter>리소스 파일</Filter></None>
     <None Include="Shaders\PostProcess.vs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
     <None Include="Shaders\PostProcess.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
-    <None Include="Fonts\NotoSansKR-Regular.otf"><Filter>리소스 파일</Filter></None>
-    <None Include="Fonts\OFL.txt"><Filter>리소스 파일</Filter></None>
+    <None Include="Shaders\Resource.vs" />
+    <None Include="Shaders\Resource.fs" />
     <None Include="Shaders\Environment.vs" />
     <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs">
