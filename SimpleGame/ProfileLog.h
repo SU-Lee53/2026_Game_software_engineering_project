@@ -3,13 +3,14 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <map>
 #include <string>
 #include <vector>
 
-// One JSON object per reporting window. Names are stable metric identifiers.
+// Optional performance JSON; enable with SIMPLEGAME_PROFILE_LOG=1 before launch.
 class ProfileLog
 {
 public:
@@ -18,10 +19,13 @@ public:
 	class Scope
 	{
 	public:
-		explicit Scope(const char* name) : m_Name(name), m_Start(Clock::now()) {}
+		explicit Scope(const char* name) : m_Name(name), m_Start(ProfileLog::Get().Enabled() ? Clock::now() : Clock::time_point()) {}
 		~Scope()
 		{
-			ProfileLog::Get().Cpu(m_Name, ProfileLog::Milliseconds(m_Start, Clock::now()));
+			if (ProfileLog::Get().Enabled())
+			{
+				ProfileLog::Get().Cpu(m_Name, ProfileLog::Milliseconds(m_Start, Clock::now()));
+			}
 		}
 		Scope(const Scope&) = delete;
 		Scope& operator=(const Scope&) = delete;
@@ -42,13 +46,42 @@ public:
 		return std::chrono::duration<double, std::milli>(end - start).count();
 	}
 
-	void Cpu(const char* name, double milliseconds) { m_Cpu[name].Add(milliseconds); }
-	void Gpu(const char* name, double milliseconds) { m_Gpu[name].Add(milliseconds); }
-	void Gauge(const char* name, double value) { m_Gauges[name].Add(value); }
-	void Count(const char* name, std::uint64_t amount = 1) { m_Counters[name] += amount; }
+	bool Enabled() const { return m_Enabled; }
+	void Cpu(const char* name, double milliseconds)
+	{
+		if (m_Enabled)
+		{
+			m_Cpu[name].Add(milliseconds);
+		}
+	}
+	void Gpu(const char* name, double milliseconds)
+	{
+		if (m_Enabled)
+		{
+			m_Gpu[name].Add(milliseconds);
+		}
+	}
+	void Gauge(const char* name, double value)
+	{
+		if (m_Enabled)
+		{
+			m_Gauges[name].Add(value);
+		}
+	}
+	void Count(const char* name, std::uint64_t amount = 1)
+	{
+		if (m_Enabled)
+		{
+			m_Counters[name] += amount;
+		}
+	}
 
 	void EndFrame()
 	{
+		if (!m_Enabled)
+		{
+			return;
+		}
 		++m_Frames;
 		Clock::time_point now = Clock::now();
 		double seconds = std::chrono::duration<double>(now - m_Start).count();
@@ -150,7 +183,13 @@ private:
 		std::cout << '}';
 	}
 
-	ProfileLog() : m_SessionStart(Clock::now()), m_Start(m_SessionStart) {}
+	ProfileLog() : m_SessionStart(Clock::now()), m_Start(m_SessionStart)
+	{
+		char value[2] = {};
+		size_t length = 0;
+		m_Enabled = getenv_s(&length, value, sizeof(value), "SIMPLEGAME_PROFILE_LOG") == 0 && value[0] == '1';
+	}
+	bool m_Enabled = false;
 	Clock::time_point m_SessionStart;
 	Clock::time_point m_Start;
 	unsigned int m_WindowIndex = 0;
