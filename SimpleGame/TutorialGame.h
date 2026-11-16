@@ -60,6 +60,38 @@ struct Loot : Actor
 	LootKind m_Kind;
 };
 
+enum class Weapon { Unarmed, Pistol, Bat, Smg, AssaultRifle, Shotgun, Count };
+
+constexpr int WeaponCount = static_cast<int>(Weapon::Count);
+constexpr float WeaponSlotAngle = 6.283185307f / WeaponCount;
+constexpr float WeaponWheelOuterScale = 0.34f;
+constexpr float WeaponWheelInnerRatio = 0.39f;
+
+struct WeaponInfo
+{
+	const char* m_Name;
+	int m_MagazineSize;
+	int m_StartingReserve;
+	int m_Damage;
+	float m_Range;
+	float m_Cooldown;
+	float m_ReloadTime;
+	float m_HipWidth;
+	float m_AimWidth;
+	float m_Spread;
+	float m_DamageFalloff;
+};
+
+const WeaponInfo& GetWeaponInfo(Weapon weapon);
+bool IsFirearm(Weapon weapon);
+
+struct WeaponAmmo
+{
+	bool m_Owned = false;
+	int m_Loaded = 0;
+	int m_Reserve = 0;
+};
+
 struct GameInput
 {
 	bool m_Keys[256] = {};
@@ -85,6 +117,14 @@ public:
 	int MaxHealth() const;
 	int NextLevelXp() const;
 	int DamageBonus() const;
+	Weapon EquippedWeapon() const { return m_Weapon; }
+	const WeaponAmmo& AmmoFor(Weapon weapon) const { return m_Weapons[static_cast<int>(weapon)]; }
+	bool ModalOpen() const;
+	bool OpenWeaponWheel();
+	bool WeaponWheelOpen() const { return m_WeaponWheelOpen; }
+	Weapon WeaponWheelSelection() const { return m_WeaponWheelSelection; }
+	void PointWeaponWheel(float x, float y, float viewportSize);
+	void CloseWeaponWheel(bool equip);
 	bool m_FirstLevel = false;
 	unsigned int m_MapSeed = 0;
 	unsigned int m_WorldVersion = 0;
@@ -119,9 +159,6 @@ public:
 	int m_Quest = 0;
 	int m_Medicine = 0;
 	int m_Camera = 0;
-	int m_Weapon = 0;
-	int m_Ammo = 0;
-	int m_Reserve = 0;
 	int m_Heals = 1;
 	int m_Xp = 0;
 	int m_Level = 1;
@@ -160,6 +197,20 @@ protected:
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
 	void Move(Character& actor, Vec2 delta);
 
+	bool EquipWeapon(Weapon weapon);
+	void SelectWeaponShortcut(unsigned char key);
+	void GrantFirearms(int pistolReserve);
+	void AddReserveAmmo(Weapon weapon, int rounds);
+	void BeginReload();
+	void UpdateReload(float dt);
+	bool BeginAttack(Weapon weapon);
+	float ShotWidth(Weapon weapon, float distance, bool aiming) const;
+	int AttackDamage(Weapon weapon, float distance) const;
+
+	Weapon m_Weapon = Weapon::Unarmed;
+	std::array<WeaponAmmo, WeaponCount> m_Weapons = {};
+
+
 private:
 	void Interact();
 	void Attack(bool nonlethal);
@@ -168,6 +219,8 @@ private:
 	void Respawn();
 	int NearestResident() const;
 	GameInput m_Input;
+	bool m_WeaponWheelOpen = false;
+	Weapon m_WeaponWheelSelection = Weapon::Unarmed;
 	static const int ObstacleGridWidth = 35;
 	static const int ObstacleGridHeight = 22;
 	static const int ObstacleCellSize = 40;
@@ -181,8 +234,8 @@ private:
 	int m_SavedMedicine = 0;
 	int m_SavedCamera = 0;
 	int m_SavedDefeated = 0;
-	int m_SavedAmmo = 0;
-	int m_SavedReserve = 0;
+	Weapon m_SavedWeapon = Weapon::Unarmed;
+	std::array<WeaponAmmo, WeaponCount> m_SavedWeapons = {};
 	int m_SavedHeals = 0;
 	int m_SavedXp = 0;
 	int m_SavedLevel = 1;

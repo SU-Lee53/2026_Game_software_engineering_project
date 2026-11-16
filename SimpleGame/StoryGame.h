@@ -26,6 +26,7 @@ public:
 
 private:
 	void Interact();
+	void ClaimBagContents();
 	void Attack(bool nonlethal);
 	void SyncWorldVisuals();
 	void UpdateEffects(float dt);

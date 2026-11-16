@@ -453,7 +453,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 		default: return "H_Idle";
 		}
 	};
-	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel, const std::string& model, const std::string& routine)
+	auto person = [&](const Character& character, float r, float g, float b, Weapon weapon, bool label, const char* idleLabel, const std::string& model, const std::string& routine)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
 		float labelExtent = 100.0f / CameraScale();
@@ -490,7 +490,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 			model = "NPC_Harbor_Fisher";
 		}
 		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f,
-			0, false, "", model, routineFor(npc, game.m_Residents[i]));
+			Weapon::Unarmed, false, "", model, routineFor(npc, game.m_Residents[i]));
 	}
 	for (size_t index = 0; index < game.m_Enemies.size(); ++index)
 	{
@@ -518,9 +518,9 @@ void Renderer::BuildScene(const TutorialGame& game)
 			(npc->m_Routine == StoryRoutine::Home || npc->m_Routine == StoryRoutine::Social ||
 			 npc->m_Routine == StoryRoutine::Work && (std::string(StoryWorld::DutyName(*npc)) == "maintenance" ||
 			 std::string(StoryWorld::DutyName(*npc)) == "logistics"));
-		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : holstered ? 0 : 1, true, label, model, routineFor(npc, enemy));
+		person(enemy, red, green, blue, game.m_FirstLevel ? Weapon::Bat : holstered ? Weapon::Unarmed : Weapon::Pistol, true, label, model, routineFor(npc, enemy));
 	}
-	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "", "H_Survivor", "H_Idle");
+	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
 	for (const Loot& item : game.m_Loot)
 	{
 		Actor& object = cellFor(item.m_Position).AddChild(item);

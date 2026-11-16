@@ -35,9 +35,8 @@ void TutorialGame::StartLevel()
 	m_Player.m_Home = m_Player.m_Position;
 	m_Quest = 1;
 	m_Camera = 1;
-	m_Weapon = 2;
-	m_Ammo = 6;
-	m_Reserve = 36;
+	EquipWeapon(Weapon::Bat);
+	GrantFirearms(36);
 	m_Heals = 3;
 	m_Skills[2] = 0;
 	m_Wave = 1;
@@ -107,7 +106,7 @@ void TutorialGame::StartLevel()
 	m_Loot.push_back({ Vec2(20, 16), LootKind::Crystal });
 	m_Loot.push_back({ Vec2(16, 21), LootKind::Medicine });
 	SpawnWave();
-	m_Message = "적을 사냥하고 E로 전리품을 주운 뒤 Tab에서 능력치를 올리세요. 이동 WASD / 달리기 Shift / 회피 Space.";
+	m_Message = "적을 사냥하고 E로 전리품을 주운 뒤 J에서 능력치를 올리세요. 이동 WASD / 달리기 Shift / 회피 Space.";
 }
 
 void TutorialGame::SpawnWave()
@@ -162,12 +161,13 @@ void TutorialGame::CollectLoot()
 		}
 		else if (item->m_Kind == LootKind::Ammunition)
 		{
-			m_Reserve = (std::min)(999, m_Reserve + 18);
-			m_Message = "탄약 18발 획득 (경험치 +10). R: 재장전.";
+			const Weapon weapon = IsFirearm(m_Weapon) ? m_Weapon : Weapon::Pistol;
+			AddReserveAmmo(weapon, 18);
+			m_Message = std::string(GetWeaponInfo(weapon).m_Name) + " 탄약 18발 획득 (경험치 +10). R: 재장전.";
 		}
 		else
 		{
-			m_Message = "경험치 결정 획득 (경험치 +30). Tab: 능력치 배분.";
+			m_Message = "경험치 결정 획득 (경험치 +30). J: 능력치 배분.";
 		}
 		Reward(item->m_Kind == LootKind::Crystal ? 30 : 10);
 		item = m_Loot.erase(item);
