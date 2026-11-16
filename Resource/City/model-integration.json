@@ -1,0 +1,169 @@
+{
+  "city_models": 69,
+  "replaced_buildings": 332,
+  "solid_city_props": 316,
+  "batched_details": 3093,
+  "source_models_unchanged": true,
+  "clock_tower": "already included in C_CentralExchange; standalone module kept in runtime library",
+  "reserve_module_policy": "Standalone tower is embedded in exchange; corner/T-return modules remain stocked for matching road/coast junctions.",
+  "unused_modules": [
+    "C_Curb_Corner_45",
+    "C_Curb_Corner_90",
+    "C_Curb_EndCap",
+    "C_Curb_TJunction_Left",
+    "C_Curb_TJunction_Right",
+    "C_Exchange_ClockTower",
+    "C_Promenade_4x4_Corner",
+    "C_QuayEdge_4m_Corner",
+    "C_Railing_4m_Corner"
+  ],
+  "layout_version": 3,
+  "source_axis": "Z up / -Y forward / ground Z=0",
+  "uniform_scaling": true,
+  "solid_collision": "Conservative rotated full envelope; no indoor or under-crane navigation.",
+  "detail_cells": 172,
+  "building_models": {
+    "C_WorkshopResidence_A": 30,
+    "C_RowHouse_B": 35,
+    "C_RowHouse_C": 30,
+    "C_RowHouse_A": 33,
+    "C_MixedUse_Shop_A": 22,
+    "C_MixedUse_Corner_B": 19,
+    "C_MixedUse_Corner_A": 18,
+    "C_Ironworks_Foundry": 1,
+    "C_WorkshopResidence_B": 31,
+    "C_CentralExchange": 1,
+    "C_Market_Office_A": 1,
+    "C_MixedUse_Shop_B": 22,
+    "C_Market_Office_B": 2,
+    "C_ConvertedWarehouse_B": 45,
+    "C_ConvertedWarehouse_A": 41,
+    "C_Highland_CivicSchool": 1
+  },
+  "prop_models": {
+    "C_Ironworks_Stack": 2,
+    "C_Harbor_QuayCrane": 1,
+    "C_Sinhang_GardenPavilion": 1,
+    "C_ServiceWorkbench_B": 7,
+    "C_ToolChest": 14,
+    "C_Service_DistributionPanel": 7,
+    "C_ServiceWorkbench_A": 5,
+    "C_Service_MeterBox": 6,
+    "C_HandCart_A": 4,
+    "C_Unloading_SackPile": 16,
+    "C_HandCart_B": 2,
+    "C_Cargo_HandPalletJack": 2,
+    "C_Unloading_PalletStack": 4,
+    "C_ServiceYard_Dressing_B": 2,
+    "C_ServiceYard_Dressing_C": 1,
+    "C_ServiceYard_Dressing_A": 1,
+    "C_BusStop_A": 3,
+    "C_BusStop_B": 3,
+    "C_BusStop_C": 3,
+    "C_StreetSign_A": 3,
+    "C_StreetSign_B": 3,
+    "C_StreetSign_C": 3,
+    "C_CrossingSignal_A": 3,
+    "C_CrossingSignal_B": 3,
+    "C_CrossingSignal_C": 3,
+    "C_PedestrianGuide_A": 3,
+    "C_PedestrianGuide_B": 3,
+    "C_BikeRack_A": 3,
+    "C_BikeRack_B": 3,
+    "C_MarketStall_A": 1,
+    "C_MarketStall_B": 1,
+    "C_Railing_4m": 200
+  },
+  "detail_models": {
+    "C_Toolbox_Closed": 5,
+    "C_Toolbox_Open": 4,
+    "C_RepairTools_Set": 3,
+    "C_Promenade_4x4": 400,
+    "C_QuayEdge_4m": 200,
+    "C_Curb_Straight_2m": 1587,
+    "C_Curb_Curve_R8_15": 72,
+    "C_Curb_Curve_R4_22p5": 32,
+    "C_Curb_Transition_Left": 124,
+    "C_Curb_Driveway_2m": 124,
+    "C_Curb_Transition_Right": 124,
+    "C_Curb_Diagonal_2m": 418
+  },
+  "landmarks": [
+    {
+      "district": 0,
+      "name": "Reservoir Gardens",
+      "position": [
+        110,
+        238
+      ],
+      "stop": [
+        188,
+        193
+      ],
+      "model": "",
+      "label": "RESERVOIR",
+      "yaw": 0
+    },
+    {
+      "district": 1,
+      "name": "Twin Stack Foundry",
+      "position": [
+        238,
+        638
+      ],
+      "stop": [
+        242,
+        616
+      ],
+      "model": "C_Ironworks_Foundry",
+      "label": "FOUNDRY",
+      "yaw": 180
+    },
+    {
+      "district": 2,
+      "name": "Central Exchange",
+      "position": [
+        682,
+        418
+      ],
+      "stop": [
+        682,
+        440
+      ],
+      "model": "C_CentralExchange",
+      "label": "MARKET HALL",
+      "yaw": 180
+    },
+    {
+      "district": 3,
+      "name": "Cargo Quay",
+      "position": [
+        1254,
+        242
+      ],
+      "stop": [
+        1254,
+        264
+      ],
+      "model": "V_Harbor_BondedWarehouse",
+      "label": "BONDED WAREHOUSE",
+      "yaw": 180
+    },
+    {
+      "district": 4,
+      "name": "Civic Green School",
+      "position": [
+        1078,
+        728
+      ],
+      "stop": [
+        1078,
+        704
+      ],
+      "model": "C_Highland_CivicSchool",
+      "label": "SCHOOL",
+      "yaw": 0
+    }
+  ],
+  "resource_manifest_sha256": "1b1bc55ed424dde7560d2e267699961ad1e876013ec9461d7664ddca7f4f2f72"
+}

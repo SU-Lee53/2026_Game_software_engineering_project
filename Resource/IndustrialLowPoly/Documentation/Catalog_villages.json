@@ -1,0 +1,2302 @@
+﻿[
+  {
+    "id": "V_Sinhang_RowHouse",
+    "file": "Exports/Villages/Buildings/V_Sinhang_RowHouse.glb",
+    "meshes": 75,
+    "triangles": 10560,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "ROW HOUSE",
+    "dimensions_m": [
+      10,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -3.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Laundry",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Laundry.glb",
+    "meshes": 46,
+    "triangles": 4310,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "LAUNDRY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -4.03,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        4.03,
+        4.03,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "laundry",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_NeighborhoodShop",
+    "file": "Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb",
+    "meshes": 38,
+    "triangles": 7026,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "NEIGHBORHOOD SHOP",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "shop",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Housing",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Housing.glb",
+    "meshes": 113,
+    "triangles": 15480,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "HOUSING",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Bakery",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Bakery.glb",
+    "meshes": 26,
+    "triangles": 3932,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "BAKERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        4.19
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "bakery",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Sinhang_Workshop",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Workshop.glb",
+    "meshes": 33,
+    "triangles": 6160,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "WORKSHOP",
+    "dimensions_m": [
+      10,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "workshop",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_PostOffice",
+    "file": "Exports/Villages/Buildings/V_Sinhang_PostOffice.glb",
+    "meshes": 29,
+    "triangles": 5188,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "POST OFFICE",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        3.225,
+        4.9
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "post",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_Grocery",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Grocery.glb",
+    "meshes": 59,
+    "triangles": 5606,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "GROCERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.235,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "grocer",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_CommunityHall",
+    "file": "Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb",
+    "meshes": 48,
+    "triangles": 6244,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "COMMUNITY HALL",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "hall",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Sinhang_Clinic",
+    "file": "Exports/Villages/Buildings/V_Sinhang_Clinic.glb",
+    "meshes": 30,
+    "triangles": 4548,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "CLINIC",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "clinic",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Sinhang_WaterOffice",
+    "file": "Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb",
+    "meshes": 29,
+    "triangles": 4640,
+    "skeletal": false,
+    "district": "Sinhang",
+    "game_building_label": "WATER OFFICE",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        3.225,
+        4.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "water",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_Foundry",
+    "file": "Exports/Villages/Buildings/V_Ironworks_Foundry.glb",
+    "meshes": 63,
+    "triangles": 12396,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "FOUNDRY",
+    "dimensions_m": [
+      14,
+      10,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -5.225,
+        -0.22
+      ],
+      "max": [
+        7.225,
+        5.225,
+        8.29
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "foundry",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Ironworks_MachineShop",
+    "file": "Exports/Villages/Buildings/V_Ironworks_MachineShop.glb",
+    "meshes": 35,
+    "triangles": 6332,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "MACHINE SHOP",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "machine",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_ToolDepot",
+    "file": "Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb",
+    "meshes": 38,
+    "triangles": 6384,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "TOOL DEPOT",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -5.2,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "warehouse",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_WorkersCanteen",
+    "file": "Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb",
+    "meshes": 58,
+    "triangles": 7170,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "WORKERS CANTEEN",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "canteen",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_OldMill",
+    "file": "Exports/Villages/Buildings/V_Ironworks_OldMill.glb",
+    "meshes": 54,
+    "triangles": 9376,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "OLD MILL",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.29
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "mill",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Ironworks_RepairYard",
+    "file": "Exports/Villages/Buildings/V_Ironworks_RepairYard.glb",
+    "meshes": 39,
+    "triangles": 6380,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "REPAIR YARD",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.12,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        3.95
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "repair",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_WorkersHousing",
+    "file": "Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb",
+    "meshes": 125,
+    "triangles": 20256,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "WORKERS HOUSING",
+    "dimensions_m": [
+      14,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        8.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Ironworks_UnionOffice",
+    "file": "Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb",
+    "meshes": 51,
+    "triangles": 10356,
+    "skeletal": false,
+    "district": "Ironworks",
+    "game_building_label": "UNION OFFICE",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "union",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_MarketHall",
+    "file": "Exports/Villages/Buildings/V_Market_MarketHall.glb",
+    "meshes": 86,
+    "triangles": 6974,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "MARKET HALL",
+    "dimensions_m": [
+      14,
+      10,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -7.235,
+        -0.22
+      ],
+      "max": [
+        7.225,
+        5.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "market",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Market_Grocer",
+    "file": "Exports/Villages/Buildings/V_Market_Grocer.glb",
+    "meshes": 59,
+    "triangles": 5574,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "GROCER",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.235,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "grocer",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Cafe",
+    "file": "Exports/Villages/Buildings/V_Market_Cafe.glb",
+    "meshes": 56,
+    "triangles": 6326,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "CAFE",
+    "dimensions_m": [
+      6,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -4.8,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "cafe",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Pharmacy",
+    "file": "Exports/Villages/Buildings/V_Market_Pharmacy.glb",
+    "meshes": 41,
+    "triangles": 4474,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "PHARMACY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "pharmacy",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Tailor",
+    "file": "Exports/Villages/Buildings/V_Market_Tailor.glb",
+    "meshes": 53,
+    "triangles": 6650,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "TAILOR",
+    "dimensions_m": [
+      6,
+      6,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.56,
+        -4.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "tailor",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_TradingHouse",
+    "file": "Exports/Villages/Buildings/V_Market_TradingHouse.glb",
+    "meshes": 99,
+    "triangles": 15572,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "TRADING HOUSE",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "trading",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_Apartments",
+    "file": "Exports/Villages/Buildings/V_Market_Apartments.glb",
+    "meshes": 99,
+    "triangles": 14556,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "APARTMENTS",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "apartment",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Market_PostOffice",
+    "file": "Exports/Villages/Buildings/V_Market_PostOffice.glb",
+    "meshes": 45,
+    "triangles": 8740,
+    "skeletal": false,
+    "district": "Market",
+    "game_building_label": "POST OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "post",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_CargoTerminal",
+    "file": "Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb",
+    "meshes": 44,
+    "triangles": 8156,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "CARGO TERMINAL",
+    "dimensions_m": [
+      14,
+      10,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -6.2,
+        -0.22
+      ],
+      "max": [
+        8.45,
+        5.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cargo",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_BondedWarehouse",
+    "file": "Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb",
+    "meshes": 68,
+    "triangles": 14372,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "BONDED WAREHOUSE",
+    "dimensions_m": [
+      14,
+      10,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -7.225,
+        -6.2,
+        -0.22
+      ],
+      "max": [
+        8.45,
+        5.225,
+        5.98
+      ]
+    },
+    "entrance_m": [
+      0,
+      -5.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "warehouse",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_FishMarket",
+    "file": "Exports/Villages/Buildings/V_Harbor_FishMarket.glb",
+    "meshes": 80,
+    "triangles": 6506,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "FISH MARKET",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -6.235,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.18
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "fish",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_DockOffice",
+    "file": "Exports/Villages/Buildings/V_Harbor_DockOffice.glb",
+    "meshes": 43,
+    "triangles": 8592,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DOCK OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "dockoffice",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_ColdStorage",
+    "file": "Exports/Villages/Buildings/V_Harbor_ColdStorage.glb",
+    "meshes": 42,
+    "triangles": 7692,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "COLD STORAGE",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -5.2,
+        -0.22
+      ],
+      "max": [
+        6.45,
+        4.225,
+        3.925
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cold",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_ShipChandler",
+    "file": "Exports/Villages/Buildings/V_Harbor_ShipChandler.glb",
+    "meshes": 48,
+    "triangles": 6006,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "SHIP CHANDLER",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        4.45,
+        4.225,
+        3.66
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "chandler",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Harbor_DockHousing",
+    "file": "Exports/Villages/Buildings/V_Harbor_DockHousing.glb",
+    "meshes": 113,
+    "triangles": 16508,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DOCK HOUSING",
+    "dimensions_m": [
+      10,
+      8,
+      8.4
+    ],
+    "bounds_m": {
+      "min": [
+        -5.225,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.225,
+        4.225,
+        8.78
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 3,
+    "feature": "housing",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Harbor_DispatchOffice",
+    "file": "Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb",
+    "meshes": 45,
+    "triangles": 9060,
+    "skeletal": false,
+    "district": "Harbor",
+    "game_building_label": "DISPATCH OFFICE",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.66,
+        4.225,
+        7.7
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "dispatch",
+    "roof": "flat"
+  },
+  {
+    "id": "V_Highland_Clinic",
+    "file": "Exports/Villages/Buildings/V_Highland_Clinic.glb",
+    "meshes": 29,
+    "triangles": 4388,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "CLINIC",
+    "dimensions_m": [
+      6,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -4.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "clinic",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Cooperative",
+    "file": "Exports/Villages/Buildings/V_Highland_Cooperative.glb",
+    "meshes": 84,
+    "triangles": 7194,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "COOPERATIVE",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.6,
+        -6.235,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "cooperative",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_School",
+    "file": "Exports/Villages/Buildings/V_Highland_School.glb",
+    "meshes": 66,
+    "triangles": 10576,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "SCHOOL",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "school",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_CommunityHall",
+    "file": "Exports/Villages/Buildings/V_Highland_CommunityHall.glb",
+    "meshes": 48,
+    "triangles": 6244,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "COMMUNITY HALL",
+    "dimensions_m": [
+      10,
+      8,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.8,
+        -4.24,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "hall",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Bakery",
+    "file": "Exports/Villages/Buildings/V_Highland_Bakery.glb",
+    "meshes": 26,
+    "triangles": 3932,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "BAKERY",
+    "dimensions_m": [
+      6,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -3.225,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        3.225,
+        4.19
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "bakery",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Workshop",
+    "file": "Exports/Villages/Buildings/V_Highland_Workshop.glb",
+    "meshes": 32,
+    "triangles": 6000,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "WORKSHOP",
+    "dimensions_m": [
+      10,
+      6,
+      2.8
+    ],
+    "bounds_m": {
+      "min": [
+        -6.65,
+        -3.225,
+        -0.22
+      ],
+      "max": [
+        5.225,
+        3.225,
+        3.96
+      ]
+    },
+    "entrance_m": [
+      0,
+      -3.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 1,
+    "feature": "workshop",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_FamilyHomes",
+    "file": "Exports/Villages/Buildings/V_Highland_FamilyHomes.glb",
+    "meshes": 90,
+    "triangles": 10820,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "FAMILY HOMES",
+    "dimensions_m": [
+      10,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -6.6,
+        -4.955,
+        -0.22
+      ],
+      "max": [
+        6.6,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "family",
+    "roof": "gable"
+  },
+  {
+    "id": "V_Highland_Library",
+    "file": "Exports/Villages/Buildings/V_Highland_Library.glb",
+    "meshes": 75,
+    "triangles": 8206,
+    "skeletal": false,
+    "district": "Highland",
+    "game_building_label": "LIBRARY",
+    "dimensions_m": [
+      6,
+      8,
+      5.6
+    ],
+    "bounds_m": {
+      "min": [
+        -4.8,
+        -5.25,
+        -0.22
+      ],
+      "max": [
+        3.225,
+        4.225,
+        6.76
+      ]
+    },
+    "entrance_m": [
+      0,
+      -4.25,
+      0
+    ],
+    "wall_grid_m": 2,
+    "floors": 2,
+    "feature": "library",
+    "roof": "gable"
+  },
+  {
+    "id": "VM_Sinhang_Solid",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Window",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Door",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Shop",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Sinhang_Garage",
+    "file": "Exports/Villages/Modules/VM_Sinhang_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Sinhang",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Solid",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Window",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Door",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Shop",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Ironworks_Garage",
+    "file": "Exports/Villages/Modules/VM_Ironworks_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Ironworks",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Solid",
+    "file": "Exports/Villages/Modules/VM_Market_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Window",
+    "file": "Exports/Villages/Modules/VM_Market_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Door",
+    "file": "Exports/Villages/Modules/VM_Market_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Shop",
+    "file": "Exports/Villages/Modules/VM_Market_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Market_Garage",
+    "file": "Exports/Villages/Modules/VM_Market_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Market",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Solid",
+    "file": "Exports/Villages/Modules/VM_Harbor_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Window",
+    "file": "Exports/Villages/Modules/VM_Harbor_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Door",
+    "file": "Exports/Villages/Modules/VM_Harbor_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Shop",
+    "file": "Exports/Villages/Modules/VM_Harbor_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Harbor_Garage",
+    "file": "Exports/Villages/Modules/VM_Harbor_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Harbor",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Solid",
+    "file": "Exports/Villages/Modules/VM_Highland_Solid.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_solid",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Window",
+    "file": "Exports/Villages/Modules/VM_Highland_Window.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_window",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Door",
+    "file": "Exports/Villages/Modules/VM_Highland_Door.glb",
+    "meshes": 1,
+    "triangles": 300,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_door",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Shop",
+    "file": "Exports/Villages/Modules/VM_Highland_Shop.glb",
+    "meshes": 1,
+    "triangles": 252,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_shop",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "VM_Highland_Garage",
+    "file": "Exports/Villages/Modules/VM_Highland_Garage.glb",
+    "meshes": 1,
+    "triangles": 232,
+    "skeletal": false,
+    "district": "Highland",
+    "module": "wall_garage",
+    "dimensions_m": [
+      2,
+      0.24,
+      2.8
+    ],
+    "connection_planes_m": {
+      "left": [
+        -1,
+        0,
+        0
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        0,
+        2.8
+      ]
+    }
+  },
+  {
+    "id": "V_Checkpoint_Barrier",
+    "file": "Exports/Villages/Props/V_Checkpoint_Barrier.glb",
+    "meshes": 2,
+    "triangles": 572,
+    "skeletal": true,
+    "skeleton_id": "AD_BOOM_V1",
+    "mechanism": "V_BarrierOpen",
+    "grid_m": 2
+  },
+  {
+    "id": "V_PhoneRelay",
+    "file": "Exports/Villages/Props/V_PhoneRelay.glb",
+    "meshes": 5,
+    "triangles": 204,
+    "skeletal": true,
+    "skeleton_id": "AD_RELAY_V1",
+    "mechanism": "V_RelayOpen",
+    "purpose": "rumour relay prop; power state is runtime-controlled"
+  }
+]

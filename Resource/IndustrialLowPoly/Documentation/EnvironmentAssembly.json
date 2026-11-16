@@ -1,0 +1,90 @@
+﻿{
+  "grid_m": 2.0,
+  "storey_height_m": 2.8,
+  "wall_thickness_m": 0.2,
+  "wall_origin": "ground centre; endpoints x +-1; front -Y",
+  "floor_origin": "top at z=0; slab below ground",
+  "roof_origin": "panel eave at z=0; place at z=2.8",
+  "snap": "translate wall endpoints by exact 2m; rotate around Z in multiples of 90 degrees; add corner columns; use native object transforms for prefab parts",
+  "mechanisms": [
+    {
+      "id": "A_Door_Steel",
+      "action": "A_Door_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "A_Window_Hinged",
+      "action": "A_Window_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "A_Gate_Sliding",
+      "action": "A_Gate_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "P_Cabinet",
+      "action": "P_Cabinet_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "P_Locker",
+      "action": "P_Locker_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    }
+  ],
+  "modules": [
+    "A_Wall_Concrete_2m",
+    "A_Wall_Plaster_2m",
+    "A_Wall_Brick_2m",
+    "A_Wall_Window_2m",
+    "A_Wall_Door_2m",
+    "A_Column_Corner",
+    "A_Floor_Concrete_2x2",
+    "A_Floor_Wood_2x2",
+    "A_Roof_Corrugated_2x2",
+    "A_Roof_Slope_2x2",
+    "A_Roof_GableEnd_2m",
+    "A_Roof_Ridge_2m",
+    "A_Foundation_2x2",
+    "A_Fence_Metal_2m",
+    "A_Fence_Board_2m",
+    "A_Pipe_Drain_2p8m",
+    "A_Stairs_2p8m",
+    "A_Road_Asphalt_2x2",
+    "A_Curb_2m"
+  ],
+  "props": [
+    "P_Table_Wood",
+    "P_Chair_Metal",
+    "P_Bed_Industrial",
+    "P_Shelf_Open",
+    "P_Crate_Wood",
+    "P_Pallet",
+    "P_Barrel_Rusted",
+    "P_Bucket",
+    "P_Shared_Bowl",
+    "P_Pot_Cooking",
+    "P_Cup",
+    "P_Bottle",
+    "P_Lantern",
+    "P_Streetlight",
+    "P_Shovel",
+    "P_Hammer",
+    "P_Broom",
+    "P_Sandbag",
+    "P_TrashBag",
+    "P_ConcreteBarrier"
+  ],
+  "prefabs": [
+    "A_House_Rowhouse",
+    "A_House_GuardBooth",
+    "A_House_WorkerShack"
+  ],
+  "note": "Static objects intentionally have no locomotion skeleton. Door/window/gate/cabinet/locker supply hinge skeletons. Prefabs preserve module nodes; standalone animated infills may replace closed examples."
+}

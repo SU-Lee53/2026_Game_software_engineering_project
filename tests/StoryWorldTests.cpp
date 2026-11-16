@@ -1,0 +1,660 @@
+﻿#include "../SimpleGame/StoryWorld.h"
+#include "../SimpleGame/WorldAssets.h"
+#include <cassert>
+#include <cmath>
+#include <sstream>
+#include <set>
+
+namespace
+{
+	bool Walkable(Vec2 point, float radius)
+	{
+		return point.x < 3 + radius || point.x > 357 - radius ||
+			point.y < 3 + radius || point.y > 277 - radius;
+	}
+
+	StoryWorld::SightQuery Sight()
+	{
+		return [](Vec2, Vec2) { return true; };
+	}
+
+	void BagTakenBeforeSecuritySearch()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddGuard(3, Vec2(334, 190), StoryRole::SecurityChief);
+		assert(world.TakeBag(Vec2(290, 222)));
+		for (int step = 0; step < 150; ++step)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, true);
+		}
+		assert(world.Bag() == BagHolder::Player);
+		assert(world.MinutesOfDay() >= 8 * 60 + 18);
+	}
+
+	void SecurityCanRecoverUnclaimedBag()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddGuard(3, Vec2(334, 190), StoryRole::SecurityChief);
+		for (int step = 0; step < 160; ++step)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, true);
+		}
+		assert(world.Bag() == BagHolder::Security);
+	}
+
+	void ReportedDriverCanBeCaught()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(24, Vec2(79, 80), StoryRole::Debtor);
+		world.AddGuard(5, Vec2(80, 84), StoryRole::GangCollector);
+		assert(world.Find(25));
+		world.Choose(25, '3');
+		for (int step = 0; step < 22; ++step)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, true);
+		}
+		const StoryNpc* driver = world.Find(25);
+		assert(driver && driver->m_Detained && driver->m_Departed);
+	}
+
+	void DriverIsNotCapturedWithoutACollector()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(24, Vec2(79, 80), StoryRole::Debtor);
+		world.Choose(25, '3');
+		for (int step = 0; step < 8; ++step)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, true);
+		}
+		const StoryNpc* driver = world.Find(25);
+		assert(driver && !driver->m_Detained);
+	}
+
+	void CombatantCanCallNearbyFactionSupport()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddGuard(0, Vec2(260, 200), StoryRole::GateGuard);
+		world.AddGuard(4, Vec2(220, 200), StoryRole::RovingGuard);
+		world.AddGuard(6, Vec2(235, 200), StoryRole::GangLookout);
+		world.HitPerson(true, 0, 10, false, Vec2(260, 202));
+		for (int step = 0; step < 4; ++step)
+		{
+			world.Tick(1, Vec2(260, 202), false, 0, true);
+		}
+		const StoryNpc* responder = world.Find(104);
+		assert(responder && responder->m_Task == StoryTask::Support);
+		assert(responder->m_Alert == StoryAlert::Searching || responder->m_Alert == StoryAlert::Hostile);
+		assert(world.Find(106) && world.Find(106)->m_Task != StoryTask::Support);
+	}
+
+	void WoundedEnforcerRetreats()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddGuard(7, Vec2(300, 140), StoryRole::WarehouseEnforcer);
+		world.HitPerson(true, 7, 75, false, Vec2(302, 140));
+		world.Tick(1, Vec2(302, 140), false, 0, true);
+		const StoryNpc* enforcer = world.Find(107);
+		assert(enforcer && enforcer->m_Alert == StoryAlert::Retreating);
+		assert(enforcer->m_Task == StoryTask::Retreat);
+	}
+
+	void NamedResidentSharesAnIndividualLead()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(6, Vec2(214, 124), StoryRole::Resident);
+		assert(StoryWorld::ResidentName(6));
+		assert(!world.PlayerKnowsLedger());
+		world.Choose(7, '3');
+		assert(world.PlayerKnowsLedger());
+	}
+
+	void CautiousResidentFleesAnArmedVisitor()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(12, Vec2(200, 50), StoryRole::Resident);
+		world.AddResident(6, Vec2(204, 50), StoryRole::Resident);
+		world.Tick(1, Vec2(202, 50), true, 0, true);
+		assert(world.Find(13) && world.Find(13)->m_Task == StoryTask::Flee);
+		assert(world.Find(7) && world.Find(7)->m_Task != StoryTask::Flee);
+	}
+
+	void WitnessedResidentHarmChangesCooperation()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(0, Vec2(202, 54), StoryRole::Mechanic);
+		world.AddResident(1, Vec2(204, 54), StoryRole::Resident);
+		world.HitPerson(false, 1, 20, false, Vec2(200, 54));
+		assert(world.Residents() <= -20);
+		assert(world.Choose(1, '3') == "여기 사람들을 위협했잖아. 총을 내줄 수는 없어.");
+		assert(!world.GunIssued());
+	}
+
+	void SaveRestoresIndependentWorldState()
+	{
+		StoryWorld original;
+		original.Reset(Walkable, Sight());
+		original.AddResident(0, Vec2(202, 54), StoryRole::Mechanic);
+		original.AddResident(6, Vec2(214, 124), StoryRole::Resident);
+		original.AddGuard(3, Vec2(334, 190), StoryRole::SecurityChief);
+		original.Choose(1, '1');
+		original.Choose(7, '3');
+		original.TakeBag(Vec2(290, 222));
+		original.Phone('2');
+		original.Tick(4, Vec2(196, 30), false, 0, true);
+		std::stringstream stream;
+		assert(original.Save(stream));
+		StoryWorld restored;
+		restored.Reset(Walkable, Sight());
+		assert(restored.Load(stream));
+		assert(restored.Bag() == BagHolder::Player);
+		assert(restored.PlayerKnowsBag());
+		assert(restored.PlayerKnowsLedger());
+		assert(restored.Police() == original.Police());
+		assert(restored.MinutesOfDay() == original.MinutesOfDay());
+		assert(restored.News() == original.News());
+		assert(restored.Find(1) && restored.Find(7) && restored.Find(103));
+		assert(restored.Find(7)->m_Courage == original.Find(7)->m_Courage);
+	}
+
+	bool RegionalBlocked(Vec2 point, float radius)
+	{
+		return point.x < 3 + radius || point.x > StoryWorld::MapWidth - 3 - radius ||
+			point.y < 3 + radius || point.y > StoryWorld::MapHeight - 3 - radius;
+	}
+
+	void SetupRegion(StoryWorld& world)
+	{
+		world.Reset(RegionalBlocked, Sight());
+		for (int index = 0; index < 100; ++index)
+		{
+			int village = index >= 19 && index <= 23 ? 1 : index < 25 ? 0 :
+				index < 40 ? 1 : index < 60 ? 2 : index < 80 ? 3 : 4;
+			world.AddResident(index, StoryWorld::VillageCenter(village), StoryRole::Resident);
+		}
+		world.PopulateRegion();
+		for (int first = 1; first < StoryWorld::FactionCount; ++first)
+		{
+			world.SetPlayerRelation(StoryFaction(first), 40);
+			for (int second = first + 1; second < StoryWorld::FactionCount; ++second)
+			{
+				world.SetFactionRelation(StoryFaction(first), StoryFaction(second), 0);
+			}
+		}
+	}
+
+	void CityHasFiveDistrictPopulationsAndContinuousRoutes()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		int residents[StoryWorld::VillageCount] = {};
+		int garrisons[StoryWorld::VillageCount] = {};
+		int field = 0;
+		std::set<int> identifiers;
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			assert(identifiers.insert(npc.m_Id).second);
+			if (!npc.m_Guard) ++residents[npc.m_HomeVillage];
+			else if (npc.m_FieldUnit)
+			{
+				++field;
+				assert(world.VillageAt(npc.m_Position) == npc.m_HomeVillage);
+			}
+			else ++garrisons[npc.m_HomeVillage];
+		}
+		assert(field == 100);
+		for (int village = 0; village < StoryWorld::VillageCount; ++village)
+		{
+			assert(residents[village] == 20 && garrisons[village] == 4);
+			assert(world.Villages()[village].m_Ruler == StoryFaction(village + 1));
+		}
+		for (const CityLayout::Route& route : CityLayout::Routes)
+		{
+			assert(route.m_From == 2 || route.m_To == 2 || route.m_From == 3 && route.m_To == 4);
+			for (int point = 0; point < route.m_PointCount; ++point) assert(StoryWorld::OnRoad(route.m_Points[point]));
+		}
+		assert(world.VillageAt(Vec2(704, 440)) == 2);
+		assert(world.VillageAt(Vec2(462, 352)) >= 0);
+		assert(world.VillageAt(Vec2(528, 616)) >= 0);
+	}
+
+	void DistrictsHaveFullBlocksAndClearEntrances()
+	{
+		assert(StoryWorld::VillageBuildings(0).size() > 40);
+		for (int village = 1; village < StoryWorld::VillageCount; ++village)
+		{
+			const std::vector<StoryBuilding>& buildings = StoryWorld::VillageBuildings(village);
+			assert(buildings.size() > 40);
+			for (size_t index = 0; index < buildings.size(); ++index)
+			{
+				Vec2 entrance = StoryWorld::BuildingEntrance(village, int(index));
+				for (const StoryBuilding& building : buildings)
+				{
+					Vec2 size = building.m_Size;
+					bool blocked = std::abs(entrance.x - building.m_Position.x) < size.x * 0.5f + 0.8f &&
+						std::abs(entrance.y - building.m_Position.y) < size.y * 0.5f + 0.8f;
+					assert(!blocked);
+				}
+			}
+		}
+	}
+
+	void ResidentsHaveIndividualAddressesAndDwellAfterArrival()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		std::set<std::pair<float, float>> homes;
+		std::set<std::pair<float, float>> socialStops;
+		for (const StoryNpc& person : world.Npcs())
+		{
+			if (!person.m_Guard && person.m_HomeVillage == 2)
+			{
+				assert(homes.insert({ person.m_Home.x, person.m_Home.y }).second);
+				assert(socialStops.insert({ person.m_Social.x, person.m_Social.y }).second);
+			}
+		}
+		assert(homes.size() == 20 && socialStops.size() == 20);
+		StoryNpc* npc = world.FindByVisual(false, 42);
+		assert(npc && !npc->m_Courier);
+		npc->m_RoutineWait = 0;
+		npc->m_ShiftStart = 0;
+		npc->m_ShiftEnd = 1440;
+		world.Tick(0.1f, Vec2(10, 350), false, 0, false);
+		assert(!npc->m_RoutineArrived);
+		float plannedDwell = npc->m_RoutineWait;
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(npc->m_RoutineWait == plannedDwell);
+		npc->m_Position = npc->m_Destination;
+		world.Tick(0.1f, Vec2(10, 350), false, 0, false);
+		assert(npc->m_RoutineArrived);
+		Vec2 resting = npc->m_Position;
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(npc->m_Position.x == resting.x && npc->m_Position.y == resting.y);
+		assert(npc->m_RoutineWait < plannedDwell);
+	}
+
+	void SeparatedCampsDoNotStartAnImmediateWar()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		world.SetFactionRelation(StoryFaction::Security, StoryFaction::Organization, -60);
+		world.SetFactionRelation(StoryFaction::Smugglers, StoryFaction::Rangers, -60);
+		for (int second = 0; second < 60; ++second)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, false);
+			assert(world.Shots().empty());
+		}
+	}
+
+	void PublicWeaponCarryingDoesNotStartGunfire()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		world.SetPlayerRelation(StoryFaction::Smugglers, 0);
+		Vec2 post = StoryWorld::GarrisonPost(2, 0);
+		for (int second = 0; second < 6; ++second)
+		{
+			world.Tick(1, Vec2(post.x, post.y + 5), true, 0, false);
+			assert(world.Shots().empty());
+		}
+	}
+
+	void FactionCombatRequiresAServiceYardEncounterAndObservation()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		world.SetFactionRelation(StoryFaction::Security, StoryFaction::Organization, -60);
+		StoryNpc* first = world.FindByVisual(true, 0);
+		StoryNpc* second = world.FindByVisual(true, 20);
+		assert(first && second);
+		auto place = [&](StoryNpc& npc, Vec2 point)
+		{
+			npc.m_Position = npc.m_Home = npc.m_Destination = npc.m_PatrolEnd = point;
+			npc.m_CombatGrace = 0;
+			npc.m_RoutineArrived = true;
+			npc.m_RoutineWait = 100;
+			npc.m_Cooldown = 0;
+			npc.m_Path.clear();
+		};
+		Vec2 town = StoryWorld::VillageCenter(2);
+		place(*first, town);
+		place(*second, Vec2(town.x + 8, town.y));
+		for (int step = 0; step < 4; ++step)
+		{
+			world.Tick(1, Vec2(10, 350), false, 0, false);
+			assert(world.Shots().empty());
+		}
+		Vec2 border = StoryWorld::FieldCamp(0);
+		place(*first, border);
+		place(*second, Vec2(border.x + 8, border.y));
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.Shots().empty());
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.Shots().empty());
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(!world.Shots().empty());
+	}
+
+	void PreviousRegionSavesReceiveNewAddressesAndRoutines()
+	{
+		StoryWorld original;
+		SetupRegion(original);
+		StoryNpc* resident = original.FindByVisual(false, 40);
+		resident->m_Position = resident->m_Home = Vec2(544, 80);
+		resident->m_Destination = Vec2(560, 92);
+		original.FindByVisual(true, 0)->m_Faction = StoryFaction::Organization;
+		std::stringstream saved;
+		assert(original.Save(saved));
+		std::vector<std::string> lines;
+		std::string line;
+		while (std::getline(saved, line))
+		{
+			lines.push_back(line);
+		}
+		lines[0] = "STORYWORLD 7";
+		size_t count = std::stoul(lines[4]);
+		std::stringstream legacy;
+		for (size_t index = 0; index < lines.size(); ++index)
+		{
+			if (index >= 5 && index < 5 + count)
+			{
+				std::istringstream fields(lines[index]);
+				std::vector<std::string> words;
+				std::string word;
+				while (fields >> word)
+				{
+					words.push_back(word);
+				}
+				assert(words.size() > 13);
+				for (size_t field = 0; field < words.size() - 13; ++field)
+				{
+					legacy << words[field] << ' ';
+				}
+				legacy << '\n';
+			}
+			else
+			{
+				legacy << lines[index] << '\n';
+			}
+		}
+		StoryWorld restored;
+		SetupRegion(restored);
+		Vec2 newHome = restored.FindByVisual(false, 40)->m_Home;
+		assert(restored.Load(legacy));
+		resident = restored.FindByVisual(false, 40);
+		assert(resident->m_Position.x == newHome.x && resident->m_Position.y == newHome.y);
+		assert(resident->m_RoutineArrived && resident->m_TravelRoute == -1);
+		assert(restored.FindByVisual(true, 0)->m_Faction == StoryFaction::Security);
+		assert(restored.VillageAt(restored.RestoredPlayerPosition(Vec2(544, 80))) == 2);
+	}
+
+	void SeparatedCitySavesRelocateResidentsAndPlayer()
+	{
+		StoryWorld original;
+		SetupRegion(original);
+		StoryNpc* resident = original.FindByVisual(false, 40);
+		resident->m_Position = resident->m_Home = Vec2(1184, 192);
+		std::stringstream saved;
+		assert(original.Save(saved));
+		std::string legacy = saved.str();
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 8");
+		StoryWorld restored;
+		SetupRegion(restored);
+		Vec2 home = restored.FindByVisual(false, 40)->m_Home;
+		std::stringstream input(legacy);
+		assert(restored.Load(input));
+		resident = restored.FindByVisual(false, 40);
+		assert(resident->m_Position.x == home.x && resident->m_Position.y == home.y);
+		assert(restored.VillageAt(restored.RestoredPlayerPosition(Vec2(1184, 192))) == 2);
+		Vec2 oldTown = restored.RestoredPlayerPosition(Vec2(196, 30));
+		assert(oldTown.x == 196 && oldTown.y == 30);
+	}
+
+	void VersionNineCampsBecomeDispersedDuties()
+	{
+		StoryWorld original;
+		SetupRegion(original);
+		for (const StoryNpc& view : original.Npcs())
+		{
+			StoryNpc* npc = original.FindByVisual(view.m_Guard, view.m_VisualIndex);
+			if (npc->m_FieldUnit) npc->m_Position = StoryWorld::FieldCamp(npc->m_HomeVillage);
+		}
+		std::stringstream saved;
+		assert(original.Save(saved));
+		std::string text = saved.str();
+		text.replace(0, text.find('\n'), "STORYWORLD 9");
+		std::stringstream input(text);
+		StoryWorld restored;
+		SetupRegion(restored);
+		assert(restored.Load(input));
+		for (const StoryNpc& npc : restored.Npcs())
+		{
+			if (!npc.m_FieldUnit) continue;
+			for (const StoryNpc& other : restored.Npcs())
+			{
+				if (!other.m_FieldUnit || other.m_Id == npc.m_Id) continue;
+				float dx = npc.m_Position.x - other.m_Position.x;
+				float dy = npc.m_Position.y - other.m_Position.y;
+				assert(dx * dx + dy * dy > 24 * 24);
+			}
+		}
+	}
+
+	void VersionTenSavesRefreshModelArrivalsAndBlockedPositions()
+	{
+		StoryWorld original;
+		SetupRegion(original);
+		StoryNpc* resident = original.FindByVisual(false, 40);
+		assert(resident && resident->m_Regional);
+		Vec2 blocked = CityLayout::Lots[0].m_Position;
+		resident->m_Position = resident->m_Destination = blocked;
+		resident->m_Health = 73;
+		StoryFaction faction = resident->m_Faction;
+		std::stringstream saved;
+		assert(original.Save(saved));
+		std::string text = saved.str();
+		text.replace(0, text.find('\n'), "STORYWORLD 10");
+		StoryWorld restored;
+		SetupRegion(restored);
+		Vec2 expectedHome = restored.FindByVisual(false, 40)->m_Home;
+		std::stringstream input(text);
+		assert(restored.Load(input));
+		resident = restored.FindByVisual(false, 40);
+		assert(!RegionalBlocked(resident->m_Position, 0.65f));
+		assert(resident->m_Home.x == expectedHome.x && resident->m_Home.y == expectedHome.y);
+		assert(resident->m_Health == 73 && resident->m_Faction == faction);
+		assert(!RegionalBlocked(restored.RestoredPlayerPosition(blocked), 0.65f));
+	}
+
+	void FactionWorkersAndPatrolsHaveDifferentRoutines()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		for (int step = 0; step < 150; ++step)
+		{
+			world.Tick(1, Vec2(10, 350), false, 0, false);
+			for (const StoryNpc& npc : world.Npcs())
+			{
+				if (npc.m_FieldUnit) assert(world.VillageAt(npc.m_Position) == npc.m_HomeVillage);
+			}
+		}
+		bool sawPatrol = false;
+		bool sawWork = false;
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			if (!npc.m_FieldUnit) continue;
+			std::string duty = StoryWorld::DutyName(npc);
+			if (duty == "street_patrol") sawPatrol = sawPatrol || npc.m_PatrolStep > npc.m_DutySlot % 6;
+			if (duty == "maintenance" || duty == "logistics") sawWork = true;
+			assert(npc.m_Errand.x != npc.m_Home.x || npc.m_Errand.y != npc.m_Home.y);
+		}
+		assert(sawPatrol && sawWork);
+	}
+
+	void FieldUnitRespawnsQuicklyAtAnotherLocation()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		const StoryNpc* unit = world.Find(100);
+		assert(unit && unit->m_FieldUnit);
+		Vec2 previous = unit->m_Position;
+		world.HitPerson(true, unit->m_VisualIndex, 100, true, Vec2(10, 350));
+		world.Tick(3.1f, Vec2(10, 350), false, 0, false);
+		unit = world.Find(100);
+		assert(unit && unit->m_Health > 0 && unit->m_Generation == 1 && !unit->m_Detained);
+		float x = previous.x - unit->m_Position.x;
+		float y = previous.y - unit->m_Position.y;
+		assert(x * x + y * y >= 24 * 24);
+		assert(world.VillageAt(unit->m_Position) == unit->m_HomeVillage);
+	}
+
+	void PhoneRumorsTravelOneHopAndIgnoreRoadClosures()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		for (int village = 0; village < StoryWorld::VillageCount; ++village)
+		{
+			world.AddResident(25 + village, StoryWorld::VillageCenter(village), StoryRole::Resident);
+		}
+		std::string message;
+		Vec2 checkpoint = StoryWorld::RoutePosition(0);
+		world.InteractNetwork(Vec2(checkpoint.x + 8, checkpoint.y + 8), message);
+		world.AddRumor(0, StoryWorld::RumorEvidence);
+		world.Tick(8, Vec2(10, 350), false, 0, false);
+		assert(world.Villages()[2].m_Rumors & StoryWorld::RumorEvidence);
+		assert(world.Villages()[2].m_PhoneReports == 1);
+		assert(!(world.Villages()[1].m_Rumors & StoryWorld::RumorEvidence));
+	}
+
+	void DisabledRelayStopsPhoneRumors()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.AddResident(25, StoryWorld::VillageCenter(0), StoryRole::Resident);
+		world.AddResident(26, StoryWorld::VillageCenter(2), StoryRole::Resident);
+		std::string message;
+		world.InteractNetwork(StoryWorld::RelayPosition(0), message);
+		world.AddRumor(0, StoryWorld::RumorEvidence);
+		world.Tick(8, Vec2(10, 350), false, 0, false);
+		assert(world.Villages()[2].m_PhoneReports == 0);
+		assert(!(world.Villages()[2].m_Rumors & StoryWorld::RumorEvidence));
+	}
+
+	void TravelersCarryRumorsButClosedRoadsStopThem()
+	{
+		for (bool closed : { false, true })
+		{
+			StoryWorld world;
+			SetupRegion(world);
+			std::string message;
+			for (int village = 0; village < StoryWorld::VillageCount; ++village)
+			{
+				world.InteractNetwork(StoryWorld::RelayPosition(village), message);
+			}
+			if (closed)
+			{
+				for (int route = 0; route < 5; ++route)
+				{
+					Vec2 checkpoint = StoryWorld::RoutePosition(route);
+					world.InteractNetwork(Vec2(checkpoint.x + 8, checkpoint.y + 8), message);
+				}
+			}
+			world.AddRumor(0, StoryWorld::RumorEvidence);
+			for (int step = 0; step < 600; ++step)
+			{
+				world.Tick(1, Vec2(10, 350), false, 0, false);
+			}
+			int deliveries = 0;
+			for (int village = 1; village < StoryWorld::VillageCount; ++village)
+			{
+				deliveries += world.Villages()[village].m_TravelReports;
+				assert(world.Villages()[village].m_PhoneReports == 0);
+			}
+			assert(closed ? deliveries == 0 : deliveries > 0);
+		}
+	}
+
+	void RegionSaveRestoresNetworksRumorsAndTreaties()
+	{
+		StoryWorld original;
+		SetupRegion(original);
+		std::string message;
+		original.InteractNetwork(StoryWorld::RelayPosition(2), message);
+		Vec2 checkpoint = StoryWorld::RoutePosition(3);
+		original.InteractNetwork(Vec2(checkpoint.x + 8, checkpoint.y + 8), message);
+		original.SetFactionRelation(StoryFaction::Union, StoryFaction::Security, -60);
+		original.SetPlayerRelation(StoryFaction::Rangers, 55);
+		original.AddRumor(4, StoryWorld::RumorEvidence | StoryWorld::RumorAid);
+		std::stringstream stream;
+		assert(original.Save(stream));
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, Sight());
+		assert(restored.Load(stream));
+		assert(restored.Npcs().size() == original.Npcs().size());
+		assert(!restored.Villages()[2].m_PhoneEnabled && restored.Routes()[3].m_Blocked);
+		assert(restored.Villages()[4].m_Rumors == original.Villages()[4].m_Rumors);
+		assert(restored.PlayerRelation(StoryFaction::Rangers) == 55);
+		assert(restored.FactionRelation(StoryFaction::Security, StoryFaction::Union) == -60);
+	}
+
+	void NavigationDoesNotCrossBlockedGround()
+	{
+		auto blocked = [](Vec2 point, float radius)
+		{
+			return Walkable(point, radius) ||
+				(point.x > 226 - radius && point.x < 244 + radius &&
+				point.y > 3 - radius && point.y < 155 + radius);
+		};
+		StoryWorld world;
+		world.Reset(blocked, Sight());
+		world.AddResident(0, Vec2(202, 54), StoryRole::Mechanic);
+		world.Choose(1, '2');
+		for (int step = 0; step < 130; ++step)
+		{
+			world.Tick(1, Vec2(196, 30), false, 0, true);
+			const StoryNpc* mechanic = world.Find(1);
+			assert(mechanic);
+			assert(!blocked(mechanic->m_Position, 0.65f));
+		}
+	}
+}
+
+int main()
+{
+	BagTakenBeforeSecuritySearch();
+	SecurityCanRecoverUnclaimedBag();
+	ReportedDriverCanBeCaught();
+	DriverIsNotCapturedWithoutACollector();
+	CombatantCanCallNearbyFactionSupport();
+	WoundedEnforcerRetreats();
+	NamedResidentSharesAnIndividualLead();
+	CautiousResidentFleesAnArmedVisitor();
+	WitnessedResidentHarmChangesCooperation();
+	SaveRestoresIndependentWorldState();
+	CityHasFiveDistrictPopulationsAndContinuousRoutes();
+	DistrictsHaveFullBlocksAndClearEntrances();
+	ResidentsHaveIndividualAddressesAndDwellAfterArrival();
+	SeparatedCampsDoNotStartAnImmediateWar();
+	PublicWeaponCarryingDoesNotStartGunfire();
+	FactionCombatRequiresAServiceYardEncounterAndObservation();
+	PreviousRegionSavesReceiveNewAddressesAndRoutines();
+	SeparatedCitySavesRelocateResidentsAndPlayer();
+	VersionNineCampsBecomeDispersedDuties();
+	FactionWorkersAndPatrolsHaveDifferentRoutines();
+	VersionTenSavesRefreshModelArrivalsAndBlockedPositions();
+	FieldUnitRespawnsQuicklyAtAnotherLocation();
+	PhoneRumorsTravelOneHopAndIgnoreRoadClosures();
+	DisabledRelayStopsPhoneRumors();
+	TravelersCarryRumorsButClosedRoadsStopThem();
+	RegionSaveRestoresNetworksRumorsAndTreaties();
+	NavigationDoesNotCrossBlockedGround();
+	return 0;
+}

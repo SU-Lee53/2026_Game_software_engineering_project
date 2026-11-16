@@ -1,0 +1,2508 @@
+﻿{
+  "assets": [
+    {
+      "id": "D_Torso_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Torso_Rottweiler.glb",
+      "image": "Images/D_Torso_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Torso",
+      "triangles": 76,
+      "skeletal": true
+    },
+    {
+      "id": "D_Neck_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Neck_Rottweiler.glb",
+      "image": "Images/D_Neck_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Neck",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "D_Head_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Head_Rottweiler.glb",
+      "image": "Images/D_Head_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Head",
+      "triangles": 272,
+      "skeletal": true
+    },
+    {
+      "id": "D_Muzzle_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb",
+      "image": "Images/D_Muzzle_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Muzzle",
+      "triangles": 78,
+      "skeletal": true
+    },
+    {
+      "id": "D_Jaw_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Jaw_Rottweiler.glb",
+      "image": "Images/D_Jaw_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Jaw",
+      "triangles": 72,
+      "skeletal": true
+    },
+    {
+      "id": "D_Ears_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Ears_Rottweiler.glb",
+      "image": "Images/D_Ears_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Ears",
+      "triangles": 6,
+      "skeletal": true
+    },
+    {
+      "id": "D_Tail_Rottweiler",
+      "file": "Exports/Dogs/Parts/D_Tail_Rottweiler.glb",
+      "image": "Images/D_Tail_Rottweiler.png",
+      "category": "Dogs",
+      "slot": "Tail",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontUpper_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb",
+      "image": "Images/D_FrontUpper_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "FrontUpper.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontLower_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb",
+      "image": "Images/D_FrontLower_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "FrontLower.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontPaw_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb",
+      "image": "Images/D_FrontPaw_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "FrontPaw.L",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontUpper_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb",
+      "image": "Images/D_FrontUpper_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "FrontUpper.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontLower_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb",
+      "image": "Images/D_FrontLower_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "FrontLower.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontPaw_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb",
+      "image": "Images/D_FrontPaw_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "FrontPaw.R",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindUpper_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb",
+      "image": "Images/D_HindUpper_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "HindUpper.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindLower_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb",
+      "image": "Images/D_HindLower_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "HindLower.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindPaw_Rottweiler_L",
+      "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb",
+      "image": "Images/D_HindPaw_Rottweiler_L.png",
+      "category": "Dogs",
+      "slot": "HindPaw.L",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindUpper_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb",
+      "image": "Images/D_HindUpper_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "HindUpper.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindLower_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb",
+      "image": "Images/D_HindLower_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "HindLower.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindPaw_Rottweiler_R",
+      "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb",
+      "image": "Images/D_HindPaw_Rottweiler_R.png",
+      "category": "Dogs",
+      "slot": "HindPaw.R",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_Torso_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Torso_Shepherd.glb",
+      "image": "Images/D_Torso_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Torso",
+      "triangles": 76,
+      "skeletal": true
+    },
+    {
+      "id": "D_Neck_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Neck_Shepherd.glb",
+      "image": "Images/D_Neck_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Neck",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "D_Head_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Head_Shepherd.glb",
+      "image": "Images/D_Head_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Head",
+      "triangles": 272,
+      "skeletal": true
+    },
+    {
+      "id": "D_Muzzle_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Muzzle_Shepherd.glb",
+      "image": "Images/D_Muzzle_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Muzzle",
+      "triangles": 78,
+      "skeletal": true
+    },
+    {
+      "id": "D_Jaw_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Jaw_Shepherd.glb",
+      "image": "Images/D_Jaw_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Jaw",
+      "triangles": 72,
+      "skeletal": true
+    },
+    {
+      "id": "D_Ears_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Ears_Shepherd.glb",
+      "image": "Images/D_Ears_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Ears",
+      "triangles": 6,
+      "skeletal": true
+    },
+    {
+      "id": "D_Tail_Shepherd",
+      "file": "Exports/Dogs/Parts/D_Tail_Shepherd.glb",
+      "image": "Images/D_Tail_Shepherd.png",
+      "category": "Dogs",
+      "slot": "Tail",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontUpper_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb",
+      "image": "Images/D_FrontUpper_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "FrontUpper.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontLower_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb",
+      "image": "Images/D_FrontLower_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "FrontLower.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontPaw_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb",
+      "image": "Images/D_FrontPaw_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "FrontPaw.L",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontUpper_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb",
+      "image": "Images/D_FrontUpper_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "FrontUpper.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontLower_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb",
+      "image": "Images/D_FrontLower_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "FrontLower.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_FrontPaw_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb",
+      "image": "Images/D_FrontPaw_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "FrontPaw.R",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindUpper_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb",
+      "image": "Images/D_HindUpper_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "HindUpper.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindLower_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb",
+      "image": "Images/D_HindLower_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "HindLower.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindPaw_Shepherd_L",
+      "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb",
+      "image": "Images/D_HindPaw_Shepherd_L.png",
+      "category": "Dogs",
+      "slot": "HindPaw.L",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindUpper_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb",
+      "image": "Images/D_HindUpper_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "HindUpper.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindLower_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb",
+      "image": "Images/D_HindLower_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "HindLower.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "D_HindPaw_Shepherd_R",
+      "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb",
+      "image": "Images/D_HindPaw_Shepherd_R.png",
+      "category": "Dogs",
+      "slot": "HindPaw.R",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_Accessory_Collar",
+      "file": "Exports/Dogs/Parts/D_Accessory_Collar.glb",
+      "image": "Images/D_Accessory_Collar.png",
+      "category": "Dogs",
+      "slot": "Collar",
+      "triangles": 88,
+      "skeletal": true
+    },
+    {
+      "id": "D_Accessory_Harness",
+      "file": "Exports/Dogs/Parts/D_Accessory_Harness.glb",
+      "image": "Images/D_Accessory_Harness.png",
+      "category": "Dogs",
+      "slot": "Harness",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "D_Rottweiler",
+      "file": "Exports/Dogs/Presets/D_Rottweiler.glb",
+      "image": "Images/D_Rottweiler.png",
+      "category": "Dogs",
+      "slot": null,
+      "triangles": 1808,
+      "skeletal": true
+    },
+    {
+      "id": "D_Shepherd",
+      "file": "Exports/Dogs/Presets/D_Shepherd.glb",
+      "image": "Images/D_Shepherd.png",
+      "category": "Dogs",
+      "slot": null,
+      "triangles": 1808,
+      "skeletal": true
+    },
+    {
+      "id": "A_Wall_Concrete_2m",
+      "file": "Exports/Architecture/A_Wall_Concrete_2m.glb",
+      "image": "Images/A_Wall_Concrete_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 132,
+      "skeletal": false
+    },
+    {
+      "id": "A_Wall_Plaster_2m",
+      "file": "Exports/Architecture/A_Wall_Plaster_2m.glb",
+      "image": "Images/A_Wall_Plaster_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 135,
+      "skeletal": false
+    },
+    {
+      "id": "A_Wall_Brick_2m",
+      "file": "Exports/Architecture/A_Wall_Brick_2m.glb",
+      "image": "Images/A_Wall_Brick_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 132,
+      "skeletal": false
+    },
+    {
+      "id": "A_Wall_Window_2m",
+      "file": "Exports/Architecture/A_Wall_Window_2m.glb",
+      "image": "Images/A_Wall_Window_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 156,
+      "skeletal": false
+    },
+    {
+      "id": "A_Wall_Door_2m",
+      "file": "Exports/Architecture/A_Wall_Door_2m.glb",
+      "image": "Images/A_Wall_Door_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 36,
+      "skeletal": false
+    },
+    {
+      "id": "A_Column_Corner",
+      "file": "Exports/Architecture/A_Column_Corner.glb",
+      "image": "Images/A_Column_Corner.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 88,
+      "skeletal": false
+    },
+    {
+      "id": "A_Floor_Concrete_2x2",
+      "file": "Exports/Architecture/A_Floor_Concrete_2x2.glb",
+      "image": "Images/A_Floor_Concrete_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 44,
+      "skeletal": false
+    },
+    {
+      "id": "A_Floor_Wood_2x2",
+      "file": "Exports/Architecture/A_Floor_Wood_2x2.glb",
+      "image": "Images/A_Floor_Wood_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 452,
+      "skeletal": false
+    },
+    {
+      "id": "A_Roof_Corrugated_2x2",
+      "file": "Exports/Architecture/A_Roof_Corrugated_2x2.glb",
+      "image": "Images/A_Roof_Corrugated_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 384,
+      "skeletal": false
+    },
+    {
+      "id": "A_Roof_Slope_2x2",
+      "file": "Exports/Architecture/A_Roof_Slope_2x2.glb",
+      "image": "Images/A_Roof_Slope_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 144,
+      "skeletal": false
+    },
+    {
+      "id": "A_Roof_GableEnd_2m",
+      "file": "Exports/Architecture/A_Roof_GableEnd_2m.glb",
+      "image": "Images/A_Roof_GableEnd_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 8,
+      "skeletal": false
+    },
+    {
+      "id": "A_Roof_Ridge_2m",
+      "file": "Exports/Architecture/A_Roof_Ridge_2m.glb",
+      "image": "Images/A_Roof_Ridge_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 12,
+      "skeletal": false
+    },
+    {
+      "id": "A_Foundation_2x2",
+      "file": "Exports/Architecture/A_Foundation_2x2.glb",
+      "image": "Images/A_Foundation_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 44,
+      "skeletal": false
+    },
+    {
+      "id": "A_Fence_Metal_2m",
+      "file": "Exports/Architecture/A_Fence_Metal_2m.glb",
+      "image": "Images/A_Fence_Metal_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 204,
+      "skeletal": false
+    },
+    {
+      "id": "A_Fence_Board_2m",
+      "file": "Exports/Architecture/A_Fence_Board_2m.glb",
+      "image": "Images/A_Fence_Board_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 464,
+      "skeletal": false
+    },
+    {
+      "id": "A_Pipe_Drain_2p8m",
+      "file": "Exports/Architecture/A_Pipe_Drain_2p8m.glb",
+      "image": "Images/A_Pipe_Drain_2p8m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 64,
+      "skeletal": false
+    },
+    {
+      "id": "A_Stairs_2p8m",
+      "file": "Exports/Architecture/A_Stairs_2p8m.glb",
+      "image": "Images/A_Stairs_2p8m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 840,
+      "skeletal": false
+    },
+    {
+      "id": "A_Road_Asphalt_2x2",
+      "file": "Exports/Architecture/A_Road_Asphalt_2x2.glb",
+      "image": "Images/A_Road_Asphalt_2x2.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 12,
+      "skeletal": false
+    },
+    {
+      "id": "A_Curb_2m",
+      "file": "Exports/Architecture/A_Curb_2m.glb",
+      "image": "Images/A_Curb_2m.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 44,
+      "skeletal": false
+    },
+    {
+      "id": "A_Door_Steel",
+      "file": "Exports/Architecture/A_Door_Steel.glb",
+      "image": "Images/A_Door_Steel.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 136,
+      "skeletal": true
+    },
+    {
+      "id": "A_Window_Hinged",
+      "file": "Exports/Architecture/A_Window_Hinged.glb",
+      "image": "Images/A_Window_Hinged.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 72,
+      "skeletal": true
+    },
+    {
+      "id": "A_Gate_Sliding",
+      "file": "Exports/Architecture/A_Gate_Sliding.glb",
+      "image": "Images/A_Gate_Sliding.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 68,
+      "skeletal": true
+    },
+    {
+      "id": "P_Table_Wood",
+      "file": "Exports/Props/P_Table_Wood.glb",
+      "image": "Images/P_Table_Wood.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 220,
+      "skeletal": false
+    },
+    {
+      "id": "P_Chair_Metal",
+      "file": "Exports/Props/P_Chair_Metal.glb",
+      "image": "Images/P_Chair_Metal.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 136,
+      "skeletal": false
+    },
+    {
+      "id": "P_Bed_Industrial",
+      "file": "Exports/Props/P_Bed_Industrial.glb",
+      "image": "Images/P_Bed_Industrial.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 224,
+      "skeletal": false
+    },
+    {
+      "id": "P_Shelf_Open",
+      "file": "Exports/Props/P_Shelf_Open.glb",
+      "image": "Images/P_Shelf_Open.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 224,
+      "skeletal": false
+    },
+    {
+      "id": "P_Crate_Wood",
+      "file": "Exports/Props/P_Crate_Wood.glb",
+      "image": "Images/P_Crate_Wood.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 68,
+      "skeletal": false
+    },
+    {
+      "id": "P_Pallet",
+      "file": "Exports/Props/P_Pallet.glb",
+      "image": "Images/P_Pallet.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 256,
+      "skeletal": false
+    },
+    {
+      "id": "P_Barrel_Rusted",
+      "file": "Exports/Props/P_Barrel_Rusted.glb",
+      "image": "Images/P_Barrel_Rusted.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 180,
+      "skeletal": false
+    },
+    {
+      "id": "P_Bucket",
+      "file": "Exports/Props/P_Bucket.glb",
+      "image": "Images/P_Bucket.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 160,
+      "skeletal": false
+    },
+    {
+      "id": "P_Shared_Bowl",
+      "file": "Exports/Props/P_Shared_Bowl.glb",
+      "image": "Images/P_Shared_Bowl.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 92,
+      "skeletal": false
+    },
+    {
+      "id": "P_Pot_Cooking",
+      "file": "Exports/Props/P_Pot_Cooking.glb",
+      "image": "Images/P_Pot_Cooking.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 180,
+      "skeletal": false
+    },
+    {
+      "id": "P_Cup",
+      "file": "Exports/Props/P_Cup.glb",
+      "image": "Images/P_Cup.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 104,
+      "skeletal": false
+    },
+    {
+      "id": "P_Bottle",
+      "file": "Exports/Props/P_Bottle.glb",
+      "image": "Images/P_Bottle.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 104,
+      "skeletal": false
+    },
+    {
+      "id": "P_Lantern",
+      "file": "Exports/Props/P_Lantern.glb",
+      "image": "Images/P_Lantern.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 244,
+      "skeletal": false
+    },
+    {
+      "id": "P_Streetlight",
+      "file": "Exports/Props/P_Streetlight.glb",
+      "image": "Images/P_Streetlight.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 112,
+      "skeletal": false
+    },
+    {
+      "id": "P_Shovel",
+      "file": "Exports/Props/P_Shovel.glb",
+      "image": "Images/P_Shovel.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 76,
+      "skeletal": false
+    },
+    {
+      "id": "P_Hammer",
+      "file": "Exports/Props/P_Hammer.glb",
+      "image": "Images/P_Hammer.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 72,
+      "skeletal": false
+    },
+    {
+      "id": "P_Broom",
+      "file": "Exports/Props/P_Broom.glb",
+      "image": "Images/P_Broom.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 72,
+      "skeletal": false
+    },
+    {
+      "id": "P_Sandbag",
+      "file": "Exports/Props/P_Sandbag.glb",
+      "image": "Images/P_Sandbag.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 80,
+      "skeletal": false
+    },
+    {
+      "id": "P_TrashBag",
+      "file": "Exports/Props/P_TrashBag.glb",
+      "image": "Images/P_TrashBag.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 48,
+      "skeletal": false
+    },
+    {
+      "id": "P_ConcreteBarrier",
+      "file": "Exports/Props/P_ConcreteBarrier.glb",
+      "image": "Images/P_ConcreteBarrier.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 12,
+      "skeletal": false
+    },
+    {
+      "id": "P_Cabinet",
+      "file": "Exports/Props/P_Cabinet.glb",
+      "image": "Images/P_Cabinet.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 128,
+      "skeletal": true
+    },
+    {
+      "id": "P_Locker",
+      "file": "Exports/Props/P_Locker.glb",
+      "image": "Images/P_Locker.png",
+      "category": "Props",
+      "slot": null,
+      "triangles": 208,
+      "skeletal": true
+    },
+    {
+      "id": "A_House_Rowhouse",
+      "file": "Exports/Architecture/A_House_Rowhouse.glb",
+      "image": "Images/A_House_Rowhouse.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 3646,
+      "skeletal": false
+    },
+    {
+      "id": "A_House_GuardBooth",
+      "file": "Exports/Architecture/A_House_GuardBooth.glb",
+      "image": "Images/A_House_GuardBooth.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 1543,
+      "skeletal": false
+    },
+    {
+      "id": "A_House_WorkerShack",
+      "file": "Exports/Architecture/A_House_WorkerShack.glb",
+      "image": "Images/A_House_WorkerShack.png",
+      "category": "Architecture",
+      "slot": null,
+      "triangles": 2334,
+      "skeletal": false
+    },
+    {
+      "id": "H_Head_Standard",
+      "file": "Exports/Humans/Parts/H_Head_Standard.glb",
+      "image": "Images/H_Head_Standard.png",
+      "category": "Humans",
+      "slot": "Head",
+      "triangles": 156,
+      "skeletal": true
+    },
+    {
+      "id": "H_Head_Gaunt",
+      "file": "Exports/Humans/Parts/H_Head_Gaunt.glb",
+      "image": "Images/H_Head_Gaunt.png",
+      "category": "Humans",
+      "slot": "Head",
+      "triangles": 156,
+      "skeletal": true
+    },
+    {
+      "id": "H_Head_Broad",
+      "file": "Exports/Humans/Parts/H_Head_Broad.glb",
+      "image": "Images/H_Head_Broad.png",
+      "category": "Humans",
+      "slot": "Head",
+      "triangles": 156,
+      "skeletal": true
+    },
+    {
+      "id": "H_Face_Neutral",
+      "file": "Exports/Humans/Parts/H_Face_Neutral.glb",
+      "image": "Images/H_Face_Neutral.png",
+      "category": "Humans",
+      "slot": "Face",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "H_Face_Stern",
+      "file": "Exports/Humans/Parts/H_Face_Stern.glb",
+      "image": "Images/H_Face_Stern.png",
+      "category": "Humans",
+      "slot": "Face",
+      "triangles": 220,
+      "skeletal": true
+    },
+    {
+      "id": "H_Face_Scarred",
+      "file": "Exports/Humans/Parts/H_Face_Scarred.glb",
+      "image": "Images/H_Face_Scarred.png",
+      "category": "Humans",
+      "slot": "Face",
+      "triangles": 188,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hair_Cropped",
+      "file": "Exports/Humans/Parts/H_Hair_Cropped.glb",
+      "image": "Images/H_Hair_Cropped.png",
+      "category": "Humans",
+      "slot": "Hair",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hair_Swept",
+      "file": "Exports/Humans/Parts/H_Hair_Swept.glb",
+      "image": "Images/H_Hair_Swept.png",
+      "category": "Humans",
+      "slot": "Hair",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_Headwear_Beanie",
+      "file": "Exports/Humans/Parts/H_Headwear_Beanie.glb",
+      "image": "Images/H_Headwear_Beanie.png",
+      "category": "Humans",
+      "slot": "Headwear",
+      "triangles": 92,
+      "skeletal": true
+    },
+    {
+      "id": "H_Headwear_Hardhat",
+      "file": "Exports/Humans/Parts/H_Headwear_Hardhat.glb",
+      "image": "Images/H_Headwear_Hardhat.png",
+      "category": "Humans",
+      "slot": "Headwear",
+      "triangles": 144,
+      "skeletal": true
+    },
+    {
+      "id": "H_Headwear_SecurityHelmet",
+      "file": "Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb",
+      "image": "Images/H_Headwear_SecurityHelmet.png",
+      "category": "Humans",
+      "slot": "Headwear",
+      "triangles": 100,
+      "skeletal": true
+    },
+    {
+      "id": "H_Neck",
+      "file": "Exports/Humans/Parts/H_Neck.glb",
+      "image": "Images/H_Neck.png",
+      "category": "Humans",
+      "slot": "Neck",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Torso_Body",
+      "file": "Exports/Humans/Parts/H_Torso_Body.glb",
+      "image": "Images/H_Torso_Body.png",
+      "category": "Humans",
+      "slot": "Torso",
+      "triangles": 96,
+      "skeletal": true
+    },
+    {
+      "id": "H_Torso_CivilianJacket",
+      "file": "Exports/Humans/Parts/H_Torso_CivilianJacket.glb",
+      "image": "Images/H_Torso_CivilianJacket.png",
+      "category": "Humans",
+      "slot": "Torso",
+      "triangles": 372,
+      "skeletal": true
+    },
+    {
+      "id": "H_Torso_WorkerCoat",
+      "file": "Exports/Humans/Parts/H_Torso_WorkerCoat.glb",
+      "image": "Images/H_Torso_WorkerCoat.png",
+      "category": "Humans",
+      "slot": "Torso",
+      "triangles": 396,
+      "skeletal": true
+    },
+    {
+      "id": "H_Torso_SecurityVest",
+      "file": "Exports/Humans/Parts/H_Torso_SecurityVest.glb",
+      "image": "Images/H_Torso_SecurityVest.png",
+      "category": "Humans",
+      "slot": "Torso",
+      "triangles": 460,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Bare_L",
+      "file": "Exports/Humans/Parts/H_UpperArm_Bare_L.glb",
+      "image": "Images/H_UpperArm_Bare_L.png",
+      "category": "Humans",
+      "slot": "UpperArm.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Bare_L",
+      "file": "Exports/Humans/Parts/H_Forearm_Bare_L.glb",
+      "image": "Images/H_Forearm_Bare_L.png",
+      "category": "Humans",
+      "slot": "Forearm.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Bare_R",
+      "file": "Exports/Humans/Parts/H_UpperArm_Bare_R.glb",
+      "image": "Images/H_UpperArm_Bare_R.png",
+      "category": "Humans",
+      "slot": "UpperArm.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Bare_R",
+      "file": "Exports/Humans/Parts/H_Forearm_Bare_R.glb",
+      "image": "Images/H_Forearm_Bare_R.png",
+      "category": "Humans",
+      "slot": "Forearm.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Jacket_L",
+      "file": "Exports/Humans/Parts/H_UpperArm_Jacket_L.glb",
+      "image": "Images/H_UpperArm_Jacket_L.png",
+      "category": "Humans",
+      "slot": "UpperArm.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Jacket_L",
+      "file": "Exports/Humans/Parts/H_Forearm_Jacket_L.glb",
+      "image": "Images/H_Forearm_Jacket_L.png",
+      "category": "Humans",
+      "slot": "Forearm.L",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Jacket_R",
+      "file": "Exports/Humans/Parts/H_UpperArm_Jacket_R.glb",
+      "image": "Images/H_UpperArm_Jacket_R.png",
+      "category": "Humans",
+      "slot": "UpperArm.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Jacket_R",
+      "file": "Exports/Humans/Parts/H_Forearm_Jacket_R.glb",
+      "image": "Images/H_Forearm_Jacket_R.png",
+      "category": "Humans",
+      "slot": "Forearm.R",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Worker_L",
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_L.glb",
+      "image": "Images/H_UpperArm_Worker_L.png",
+      "category": "Humans",
+      "slot": "UpperArm.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Worker_L",
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_L.glb",
+      "image": "Images/H_Forearm_Worker_L.png",
+      "category": "Humans",
+      "slot": "Forearm.L",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Worker_R",
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_R.glb",
+      "image": "Images/H_UpperArm_Worker_R.png",
+      "category": "Humans",
+      "slot": "UpperArm.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Worker_R",
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_R.glb",
+      "image": "Images/H_Forearm_Worker_R.png",
+      "category": "Humans",
+      "slot": "Forearm.R",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Security_L",
+      "file": "Exports/Humans/Parts/H_UpperArm_Security_L.glb",
+      "image": "Images/H_UpperArm_Security_L.png",
+      "category": "Humans",
+      "slot": "UpperArm.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Security_L",
+      "file": "Exports/Humans/Parts/H_Forearm_Security_L.glb",
+      "image": "Images/H_Forearm_Security_L.png",
+      "category": "Humans",
+      "slot": "Forearm.L",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_UpperArm_Security_R",
+      "file": "Exports/Humans/Parts/H_UpperArm_Security_R.glb",
+      "image": "Images/H_UpperArm_Security_R.png",
+      "category": "Humans",
+      "slot": "UpperArm.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Forearm_Security_R",
+      "file": "Exports/Humans/Parts/H_Forearm_Security_R.glb",
+      "image": "Images/H_Forearm_Security_R.png",
+      "category": "Humans",
+      "slot": "Forearm.R",
+      "triangles": 56,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hand_Skin_L",
+      "file": "Exports/Humans/Parts/H_Hand_Skin_L.glb",
+      "image": "Images/H_Hand_Skin_L.png",
+      "category": "Humans",
+      "slot": "Hand.L",
+      "triangles": 48,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hand_Skin_R",
+      "file": "Exports/Humans/Parts/H_Hand_Skin_R.glb",
+      "image": "Images/H_Hand_Skin_R.png",
+      "category": "Humans",
+      "slot": "Hand.R",
+      "triangles": 48,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hand_Glove_L",
+      "file": "Exports/Humans/Parts/H_Hand_Glove_L.glb",
+      "image": "Images/H_Hand_Glove_L.png",
+      "category": "Humans",
+      "slot": "Hand.L",
+      "triangles": 48,
+      "skeletal": true
+    },
+    {
+      "id": "H_Hand_Glove_R",
+      "file": "Exports/Humans/Parts/H_Hand_Glove_R.glb",
+      "image": "Images/H_Hand_Glove_R.png",
+      "category": "Humans",
+      "slot": "Hand.R",
+      "triangles": 48,
+      "skeletal": true
+    },
+    {
+      "id": "H_Pelvis_Work",
+      "file": "Exports/Humans/Parts/H_Pelvis_Work.glb",
+      "image": "Images/H_Pelvis_Work.png",
+      "category": "Humans",
+      "slot": "Pelvis",
+      "triangles": 116,
+      "skeletal": true
+    },
+    {
+      "id": "H_Thigh_Work_L",
+      "file": "Exports/Humans/Parts/H_Thigh_Work_L.glb",
+      "image": "Images/H_Thigh_Work_L.png",
+      "category": "Humans",
+      "slot": "Thigh.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Shin_Work_L",
+      "file": "Exports/Humans/Parts/H_Shin_Work_L.glb",
+      "image": "Images/H_Shin_Work_L.png",
+      "category": "Humans",
+      "slot": "Shin.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Thigh_Work_R",
+      "file": "Exports/Humans/Parts/H_Thigh_Work_R.glb",
+      "image": "Images/H_Thigh_Work_R.png",
+      "category": "Humans",
+      "slot": "Thigh.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Shin_Work_R",
+      "file": "Exports/Humans/Parts/H_Shin_Work_R.glb",
+      "image": "Images/H_Shin_Work_R.png",
+      "category": "Humans",
+      "slot": "Shin.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Pelvis_Dark",
+      "file": "Exports/Humans/Parts/H_Pelvis_Dark.glb",
+      "image": "Images/H_Pelvis_Dark.png",
+      "category": "Humans",
+      "slot": "Pelvis",
+      "triangles": 116,
+      "skeletal": true
+    },
+    {
+      "id": "H_Thigh_Dark_L",
+      "file": "Exports/Humans/Parts/H_Thigh_Dark_L.glb",
+      "image": "Images/H_Thigh_Dark_L.png",
+      "category": "Humans",
+      "slot": "Thigh.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Shin_Dark_L",
+      "file": "Exports/Humans/Parts/H_Shin_Dark_L.glb",
+      "image": "Images/H_Shin_Dark_L.png",
+      "category": "Humans",
+      "slot": "Shin.L",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Thigh_Dark_R",
+      "file": "Exports/Humans/Parts/H_Thigh_Dark_R.glb",
+      "image": "Images/H_Thigh_Dark_R.png",
+      "category": "Humans",
+      "slot": "Thigh.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Shin_Dark_R",
+      "file": "Exports/Humans/Parts/H_Shin_Dark_R.glb",
+      "image": "Images/H_Shin_Dark_R.png",
+      "category": "Humans",
+      "slot": "Shin.R",
+      "triangles": 28,
+      "skeletal": true
+    },
+    {
+      "id": "H_Foot_Boot_L",
+      "file": "Exports/Humans/Parts/H_Foot_Boot_L.glb",
+      "image": "Images/H_Foot_Boot_L.png",
+      "category": "Humans",
+      "slot": "Foot.L",
+      "triangles": 152,
+      "skeletal": true
+    },
+    {
+      "id": "H_Foot_HeavyBoot_L",
+      "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_L.glb",
+      "image": "Images/H_Foot_HeavyBoot_L.png",
+      "category": "Humans",
+      "slot": "Foot.L",
+      "triangles": 152,
+      "skeletal": true
+    },
+    {
+      "id": "H_Foot_Boot_R",
+      "file": "Exports/Humans/Parts/H_Foot_Boot_R.glb",
+      "image": "Images/H_Foot_Boot_R.png",
+      "category": "Humans",
+      "slot": "Foot.R",
+      "triangles": 152,
+      "skeletal": true
+    },
+    {
+      "id": "H_Foot_HeavyBoot_R",
+      "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_R.glb",
+      "image": "Images/H_Foot_HeavyBoot_R.png",
+      "category": "Humans",
+      "slot": "Foot.R",
+      "triangles": 152,
+      "skeletal": true
+    },
+    {
+      "id": "H_Accessory_Backpack",
+      "file": "Exports/Humans/Parts/H_Accessory_Backpack.glb",
+      "image": "Images/H_Accessory_Backpack.png",
+      "category": "Humans",
+      "slot": "Back",
+      "triangles": 176,
+      "skeletal": true
+    },
+    {
+      "id": "H_Accessory_UtilityPouch",
+      "file": "Exports/Humans/Parts/H_Accessory_UtilityPouch.glb",
+      "image": "Images/H_Accessory_UtilityPouch.png",
+      "category": "Humans",
+      "slot": "Waist",
+      "triangles": 44,
+      "skeletal": true
+    },
+    {
+      "id": "H_Civilian",
+      "file": "Exports/Humans/Presets/H_Civilian.glb",
+      "image": "Images/H_Civilian.png",
+      "category": "Humans",
+      "slot": null,
+      "triangles": 1760,
+      "skeletal": true
+    },
+    {
+      "id": "H_Worker",
+      "file": "Exports/Humans/Presets/H_Worker.glb",
+      "image": "Images/H_Worker.png",
+      "category": "Humans",
+      "slot": null,
+      "triangles": 1708,
+      "skeletal": true
+    },
+    {
+      "id": "H_Security",
+      "file": "Exports/Humans/Presets/H_Security.glb",
+      "image": "Images/H_Security.png",
+      "category": "Humans",
+      "slot": null,
+      "triangles": 1760,
+      "skeletal": true
+    },
+    {
+      "id": "H_Survivor",
+      "file": "Exports/Humans/Presets/H_Survivor.glb",
+      "image": "Images/H_Survivor.png",
+      "category": "Humans",
+      "slot": null,
+      "triangles": 1808,
+      "skeletal": true
+    },
+    {
+      "id": "N_AshTree",
+      "file": "Exports/Nature/N_AshTree.glb",
+      "image": "Images/N_AshTree.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 408,
+      "skeletal": true
+    },
+    {
+      "id": "N_PineTree",
+      "file": "Exports/Nature/N_PineTree.glb",
+      "image": "Images/N_PineTree.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 264,
+      "skeletal": true
+    },
+    {
+      "id": "N_DeadTree",
+      "file": "Exports/Nature/N_DeadTree.glb",
+      "image": "Images/N_DeadTree.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 264,
+      "skeletal": true
+    },
+    {
+      "id": "N_GrassClump",
+      "file": "Exports/Nature/N_GrassClump.glb",
+      "image": "Images/N_GrassClump.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 36,
+      "skeletal": true
+    },
+    {
+      "id": "N_DryGrass",
+      "file": "Exports/Nature/N_DryGrass.glb",
+      "image": "Images/N_DryGrass.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 30,
+      "skeletal": true
+    },
+    {
+      "id": "N_Reeds",
+      "file": "Exports/Nature/N_Reeds.glb",
+      "image": "Images/N_Reeds.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 234,
+      "skeletal": true
+    },
+    {
+      "id": "N_Shrub",
+      "file": "Exports/Nature/N_Shrub.glb",
+      "image": "Images/N_Shrub.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 32,
+      "skeletal": true
+    },
+    {
+      "id": "N_Rock_1",
+      "file": "Exports/Nature/N_Rock_1.glb",
+      "image": "Images/N_Rock_1.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 20,
+      "skeletal": false
+    },
+    {
+      "id": "N_Rock_2",
+      "file": "Exports/Nature/N_Rock_2.glb",
+      "image": "Images/N_Rock_2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 20,
+      "skeletal": false
+    },
+    {
+      "id": "N_Rock_3",
+      "file": "Exports/Nature/N_Rock_3.glb",
+      "image": "Images/N_Rock_3.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 20,
+      "skeletal": false
+    },
+    {
+      "id": "N_Rubble",
+      "file": "Exports/Nature/N_Rubble.glb",
+      "image": "Images/N_Rubble.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 220,
+      "skeletal": false
+    },
+    {
+      "id": "N_Log",
+      "file": "Exports/Nature/N_Log.glb",
+      "image": "Images/N_Log.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 56,
+      "skeletal": false
+    },
+    {
+      "id": "N_Ground_Soil_2x2",
+      "file": "Exports/Nature/N_Ground_Soil_2x2.glb",
+      "image": "Images/N_Ground_Soil_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 2,
+      "skeletal": false
+    },
+    {
+      "id": "N_Ground_Grass_2x2",
+      "file": "Exports/Nature/N_Ground_Grass_2x2.glb",
+      "image": "Images/N_Ground_Grass_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 2,
+      "skeletal": false
+    },
+    {
+      "id": "N_Ground_Mud_2x2",
+      "file": "Exports/Nature/N_Ground_Mud_2x2.glb",
+      "image": "Images/N_Ground_Mud_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 2,
+      "skeletal": false
+    },
+    {
+      "id": "N_Ground_Asphalt_2x2",
+      "file": "Exports/Nature/N_Ground_Asphalt_2x2.glb",
+      "image": "Images/N_Ground_Asphalt_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 2,
+      "skeletal": false
+    },
+    {
+      "id": "N_Embankment_2x2",
+      "file": "Exports/Nature/N_Embankment_2x2.glb",
+      "image": "Images/N_Embankment_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 2,
+      "skeletal": false
+    },
+    {
+      "id": "N_Water_2x2",
+      "file": "Exports/Nature/N_Water_2x2.glb",
+      "image": "Images/N_Water_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 32,
+      "skeletal": true
+    },
+    {
+      "id": "N_CanalWater_2x2",
+      "file": "Exports/Nature/N_CanalWater_2x2.glb",
+      "image": "Images/N_CanalWater_2x2.png",
+      "category": "Nature",
+      "slot": null,
+      "triangles": 32,
+      "skeletal": true
+    }
+  ],
+  "motions": [
+    {
+      "id": "H_ReferencePose",
+      "action": "H_ReferencePose",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.03333333333333333,
+      "fps": 12,
+      "frame_count": 2,
+      "frames": "_Frames/H_ReferencePose",
+      "gif": "Animations/H_ReferencePose.gif",
+      "strip": "MotionSheets/H_ReferencePose.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_ReferencePose_poster.png",
+      "label": "기준 포즈",
+      "encoded_frames": 2,
+      "gif_bytes": 102350
+    },
+    {
+      "id": "H_TurnBase",
+      "action": "H_TurnBase",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.03333333333333333,
+      "fps": 12,
+      "frame_count": 2,
+      "frames": "_Frames/H_TurnBase",
+      "gif": "Animations/H_TurnBase.gif",
+      "strip": "MotionSheets/H_TurnBase.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_TurnBase_poster.png",
+      "label": "회전 기본 포즈",
+      "encoded_frames": 2,
+      "gif_bytes": 124693
+    },
+    {
+      "id": "H_Idle",
+      "action": "H_Idle",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 2.0,
+      "fps": 12,
+      "frame_count": 25,
+      "frames": "_Frames/H_Idle",
+      "gif": "Animations/H_Idle.gif",
+      "strip": "MotionSheets/H_Idle.png",
+      "loop_action": true,
+      "poster": "MotionSheets/H_Idle_poster.png",
+      "label": "대기",
+      "encoded_frames": 25,
+      "gif_bytes": 1546985
+    },
+    {
+      "id": "H_Walk",
+      "action": "H_Walk",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/H_Walk",
+      "gif": "Animations/H_Walk.gif",
+      "strip": "MotionSheets/H_Walk.png",
+      "loop_action": true,
+      "poster": "MotionSheets/H_Walk_poster.png",
+      "label": "걷기",
+      "encoded_frames": 13,
+      "gif_bytes": 794684
+    },
+    {
+      "id": "H_Run",
+      "action": "H_Run",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.6666666666666666,
+      "fps": 12,
+      "frame_count": 9,
+      "frames": "_Frames/H_Run",
+      "gif": "Animations/H_Run.gif",
+      "strip": "MotionSheets/H_Run.png",
+      "loop_action": true,
+      "poster": "MotionSheets/H_Run_poster.png",
+      "label": "뛰기",
+      "encoded_frames": 9,
+      "gif_bytes": 474971
+    },
+    {
+      "id": "H_WalkToRun",
+      "action": "H_WalkToRun",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/H_WalkToRun",
+      "gif": "Animations/H_WalkToRun.gif",
+      "strip": "MotionSheets/H_WalkToRun.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_WalkToRun_poster.png",
+      "label": "걷기에서 뛰기로",
+      "encoded_frames": 11,
+      "gif_bytes": 635350
+    },
+    {
+      "id": "H_RunToWalk",
+      "action": "H_RunToWalk",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/H_RunToWalk",
+      "gif": "Animations/H_RunToWalk.gif",
+      "strip": "MotionSheets/H_RunToWalk.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_RunToWalk_poster.png",
+      "label": "뛰기에서 걷기로",
+      "encoded_frames": 11,
+      "gif_bytes": 625008
+    },
+    {
+      "id": "H_TurnLeft",
+      "action": "H_TurnLeft",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/H_TurnLeft",
+      "gif": "Animations/H_TurnLeft.gif",
+      "strip": "MotionSheets/H_TurnLeft.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_TurnLeft_poster.png",
+      "label": "왼쪽 회전",
+      "encoded_frames": 11,
+      "gif_bytes": 629495
+    },
+    {
+      "id": "H_TurnRight",
+      "action": "H_TurnRight",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/H_TurnRight",
+      "gif": "Animations/H_TurnRight.gif",
+      "strip": "MotionSheets/H_TurnRight.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_TurnRight_poster.png",
+      "label": "오른쪽 회전",
+      "encoded_frames": 11,
+      "gif_bytes": 601504
+    },
+    {
+      "id": "H_Attack",
+      "action": "H_Attack",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/H_Attack",
+      "gif": "Animations/H_Attack.gif",
+      "strip": "MotionSheets/H_Attack.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_Attack_poster.png",
+      "label": "공격",
+      "encoded_frames": 13,
+      "gif_bytes": 707227
+    },
+    {
+      "id": "H_Jump",
+      "action": "H_Jump",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 1.3333333333333333,
+      "fps": 12,
+      "frame_count": 17,
+      "frames": "_Frames/H_Jump",
+      "gif": "Animations/H_Jump.gif",
+      "strip": "MotionSheets/H_Jump.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_Jump_poster.png",
+      "label": "전체 점프",
+      "encoded_frames": 17,
+      "gif_bytes": 1025794
+    },
+    {
+      "id": "H_JumpStart",
+      "action": "H_JumpStart",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.26666666666666666,
+      "fps": 12,
+      "frame_count": 5,
+      "frames": "_Frames/H_JumpStart",
+      "gif": "Animations/H_JumpStart.gif",
+      "strip": "MotionSheets/H_JumpStart.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_JumpStart_poster.png",
+      "label": "점프 준비",
+      "encoded_frames": 5,
+      "gif_bytes": 308525
+    },
+    {
+      "id": "H_JumpAir",
+      "action": "H_JumpAir",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.7333333333333333,
+      "fps": 12,
+      "frame_count": 10,
+      "frames": "_Frames/H_JumpAir",
+      "gif": "Animations/H_JumpAir.gif",
+      "strip": "MotionSheets/H_JumpAir.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_JumpAir_poster.png",
+      "label": "점프 공중",
+      "encoded_frames": 10,
+      "gif_bytes": 604895
+    },
+    {
+      "id": "H_JumpLand",
+      "action": "H_JumpLand",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 0.3333333333333333,
+      "fps": 12,
+      "frame_count": 5,
+      "frames": "_Frames/H_JumpLand",
+      "gif": "Animations/H_JumpLand.gif",
+      "strip": "MotionSheets/H_JumpLand.png",
+      "loop_action": false,
+      "poster": "MotionSheets/H_JumpLand_poster.png",
+      "label": "점프 착지",
+      "encoded_frames": 5,
+      "gif_bytes": 308869
+    },
+    {
+      "id": "D_ReferencePose",
+      "action": "D_ReferencePose",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.03333333333333333,
+      "fps": 12,
+      "frame_count": 2,
+      "frames": "_Frames/D_ReferencePose",
+      "gif": "Animations/D_ReferencePose.gif",
+      "strip": "MotionSheets/D_ReferencePose.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_ReferencePose_poster.png",
+      "label": "기준 포즈",
+      "encoded_frames": 2,
+      "gif_bytes": 117614
+    },
+    {
+      "id": "D_TurnBase",
+      "action": "D_TurnBase",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.03333333333333333,
+      "fps": 12,
+      "frame_count": 2,
+      "frames": "_Frames/D_TurnBase",
+      "gif": "Animations/D_TurnBase.gif",
+      "strip": "MotionSheets/D_TurnBase.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_TurnBase_poster.png",
+      "label": "회전 기본 포즈",
+      "encoded_frames": 2,
+      "gif_bytes": 116241
+    },
+    {
+      "id": "D_Idle",
+      "action": "D_Idle",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 2.0,
+      "fps": 12,
+      "frame_count": 25,
+      "frames": "_Frames/D_Idle",
+      "gif": "Animations/D_Idle.gif",
+      "strip": "MotionSheets/D_Idle.png",
+      "loop_action": true,
+      "poster": "MotionSheets/D_Idle_poster.png",
+      "label": "대기",
+      "encoded_frames": 25,
+      "gif_bytes": 1380660
+    },
+    {
+      "id": "D_Walk",
+      "action": "D_Walk",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/D_Walk",
+      "gif": "Animations/D_Walk.gif",
+      "strip": "MotionSheets/D_Walk.png",
+      "loop_action": true,
+      "poster": "MotionSheets/D_Walk_poster.png",
+      "label": "걷기",
+      "encoded_frames": 13,
+      "gif_bytes": 730287
+    },
+    {
+      "id": "D_Run",
+      "action": "D_Run",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.6,
+      "fps": 12,
+      "frame_count": 9,
+      "frames": "_Frames/D_Run",
+      "gif": "Animations/D_Run.gif",
+      "strip": "MotionSheets/D_Run.png",
+      "loop_action": true,
+      "poster": "MotionSheets/D_Run_poster.png",
+      "label": "뛰기",
+      "encoded_frames": 9,
+      "gif_bytes": 468074
+    },
+    {
+      "id": "D_WalkToRun",
+      "action": "D_WalkToRun",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/D_WalkToRun",
+      "gif": "Animations/D_WalkToRun.gif",
+      "strip": "MotionSheets/D_WalkToRun.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_WalkToRun_poster.png",
+      "label": "걷기에서 뛰기로",
+      "encoded_frames": 11,
+      "gif_bytes": 608320
+    },
+    {
+      "id": "D_RunToWalk",
+      "action": "D_RunToWalk",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/D_RunToWalk",
+      "gif": "Animations/D_RunToWalk.gif",
+      "strip": "MotionSheets/D_RunToWalk.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_RunToWalk_poster.png",
+      "label": "뛰기에서 걷기로",
+      "encoded_frames": 11,
+      "gif_bytes": 609945
+    },
+    {
+      "id": "D_TurnLeft",
+      "action": "D_TurnLeft",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/D_TurnLeft",
+      "gif": "Animations/D_TurnLeft.gif",
+      "strip": "MotionSheets/D_TurnLeft.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_TurnLeft_poster.png",
+      "label": "왼쪽 회전",
+      "encoded_frames": 11,
+      "gif_bytes": 447980
+    },
+    {
+      "id": "D_TurnRight",
+      "action": "D_TurnRight",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/D_TurnRight",
+      "gif": "Animations/D_TurnRight.gif",
+      "strip": "MotionSheets/D_TurnRight.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_TurnRight_poster.png",
+      "label": "오른쪽 회전",
+      "encoded_frames": 11,
+      "gif_bytes": 487781
+    },
+    {
+      "id": "D_Attack",
+      "action": "D_Attack",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.8,
+      "fps": 12,
+      "frame_count": 11,
+      "frames": "_Frames/D_Attack",
+      "gif": "Animations/D_Attack.gif",
+      "strip": "MotionSheets/D_Attack.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_Attack_poster.png",
+      "label": "공격",
+      "encoded_frames": 11,
+      "gif_bytes": 622749
+    },
+    {
+      "id": "D_Jump",
+      "action": "D_Jump",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 1.3333333333333333,
+      "fps": 12,
+      "frame_count": 17,
+      "frames": "_Frames/D_Jump",
+      "gif": "Animations/D_Jump.gif",
+      "strip": "MotionSheets/D_Jump.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_Jump_poster.png",
+      "label": "전체 점프",
+      "encoded_frames": 17,
+      "gif_bytes": 723237
+    },
+    {
+      "id": "D_JumpStart",
+      "action": "D_JumpStart",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.26666666666666666,
+      "fps": 12,
+      "frame_count": 5,
+      "frames": "_Frames/D_JumpStart",
+      "gif": "Animations/D_JumpStart.gif",
+      "strip": "MotionSheets/D_JumpStart.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_JumpStart_poster.png",
+      "label": "점프 준비",
+      "encoded_frames": 5,
+      "gif_bytes": 290806
+    },
+    {
+      "id": "D_JumpAir",
+      "action": "D_JumpAir",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.7333333333333333,
+      "fps": 12,
+      "frame_count": 10,
+      "frames": "_Frames/D_JumpAir",
+      "gif": "Animations/D_JumpAir.gif",
+      "strip": "MotionSheets/D_JumpAir.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_JumpAir_poster.png",
+      "label": "점프 공중",
+      "encoded_frames": 10,
+      "gif_bytes": 421575
+    },
+    {
+      "id": "D_JumpLand",
+      "action": "D_JumpLand",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 0.3333333333333333,
+      "fps": 12,
+      "frame_count": 5,
+      "frames": "_Frames/D_JumpLand",
+      "gif": "Animations/D_JumpLand.gif",
+      "strip": "MotionSheets/D_JumpLand.png",
+      "loop_action": false,
+      "poster": "MotionSheets/D_JumpLand_poster.png",
+      "label": "점프 착지",
+      "encoded_frames": 5,
+      "gif_bytes": 292872
+    },
+    {
+      "id": "D_Rottweiler_Turntable",
+      "action": "360 Turntable",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler"
+      ],
+      "source": "Exports/Dogs/Presets/D_Rottweiler.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/D_Rottweiler_Turntable",
+      "gif": "Animations/D_Rottweiler_Turntable.gif",
+      "strip": "MotionSheets/D_Rottweiler_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/D_Rottweiler_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 900077
+    },
+    {
+      "id": "D_Shepherd_Turntable",
+      "action": "360 Turntable",
+      "category": "Dogs",
+      "subjects": [
+        "D_Shepherd"
+      ],
+      "source": "Exports/Dogs/Presets/D_Shepherd.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/D_Shepherd_Turntable",
+      "gif": "Animations/D_Shepherd_Turntable.gif",
+      "strip": "MotionSheets/D_Shepherd_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/D_Shepherd_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 870248
+    },
+    {
+      "id": "H_Civilian_Turntable",
+      "action": "360 Turntable",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian"
+      ],
+      "source": "Exports/Humans/Presets/H_Civilian.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/H_Civilian_Turntable",
+      "gif": "Animations/H_Civilian_Turntable.gif",
+      "strip": "MotionSheets/H_Civilian_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/H_Civilian_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 940485
+    },
+    {
+      "id": "H_Worker_Turntable",
+      "action": "360 Turntable",
+      "category": "Humans",
+      "subjects": [
+        "H_Worker"
+      ],
+      "source": "Exports/Humans/Presets/H_Worker.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/H_Worker_Turntable",
+      "gif": "Animations/H_Worker_Turntable.gif",
+      "strip": "MotionSheets/H_Worker_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/H_Worker_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 918439
+    },
+    {
+      "id": "H_Security_Turntable",
+      "action": "360 Turntable",
+      "category": "Humans",
+      "subjects": [
+        "H_Security"
+      ],
+      "source": "Exports/Humans/Presets/H_Security.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/H_Security_Turntable",
+      "gif": "Animations/H_Security_Turntable.gif",
+      "strip": "MotionSheets/H_Security_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/H_Security_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 932766
+    },
+    {
+      "id": "H_Survivor_Turntable",
+      "action": "360 Turntable",
+      "category": "Humans",
+      "subjects": [
+        "H_Survivor"
+      ],
+      "source": "Exports/Humans/Presets/H_Survivor.glb",
+      "seconds": 3,
+      "fps": 12,
+      "frame_count": 36,
+      "frames": "_Frames/H_Survivor_Turntable",
+      "gif": "Animations/H_Survivor_Turntable.gif",
+      "strip": "MotionSheets/H_Survivor_Turntable.png",
+      "loop_action": true,
+      "turntable": true,
+      "poster": "MotionSheets/H_Survivor_Turntable_poster.png",
+      "label": "전체 방향 회전",
+      "encoded_frames": 36,
+      "gif_bytes": 939344
+    },
+    {
+      "id": "A_Door_Open",
+      "action": "A_Door_Open",
+      "category": "Architecture",
+      "subjects": [
+        "A_Door_Steel"
+      ],
+      "source": "Exports/Architecture/A_Door_Steel.glb",
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/A_Door_Open",
+      "gif": "Animations/A_Door_Open.gif",
+      "strip": "MotionSheets/A_Door_Open.png",
+      "loop_action": false,
+      "poster": "MotionSheets/A_Door_Open_poster.png",
+      "label": "열기",
+      "encoded_frames": 13,
+      "gif_bytes": 277599
+    },
+    {
+      "id": "A_Window_Open",
+      "action": "A_Window_Open",
+      "category": "Architecture",
+      "subjects": [
+        "A_Window_Hinged"
+      ],
+      "source": "Exports/Architecture/A_Window_Hinged.glb",
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/A_Window_Open",
+      "gif": "Animations/A_Window_Open.gif",
+      "strip": "MotionSheets/A_Window_Open.png",
+      "loop_action": false,
+      "poster": "MotionSheets/A_Window_Open_poster.png",
+      "label": "열기",
+      "encoded_frames": 13,
+      "gif_bytes": 566744
+    },
+    {
+      "id": "A_Gate_Open",
+      "action": "A_Gate_Open",
+      "category": "Architecture",
+      "subjects": [
+        "A_Gate_Sliding"
+      ],
+      "source": "Exports/Architecture/A_Gate_Sliding.glb",
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/A_Gate_Open",
+      "gif": "Animations/A_Gate_Open.gif",
+      "strip": "MotionSheets/A_Gate_Open.png",
+      "loop_action": false,
+      "poster": "MotionSheets/A_Gate_Open_poster.png",
+      "label": "열기",
+      "encoded_frames": 13,
+      "gif_bytes": 319560
+    },
+    {
+      "id": "P_Cabinet_Open",
+      "action": "P_Cabinet_Open",
+      "category": "Props",
+      "subjects": [
+        "P_Cabinet"
+      ],
+      "source": "Exports/Props/P_Cabinet.glb",
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/P_Cabinet_Open",
+      "gif": "Animations/P_Cabinet_Open.gif",
+      "strip": "MotionSheets/P_Cabinet_Open.png",
+      "loop_action": false,
+      "poster": "MotionSheets/P_Cabinet_Open_poster.png",
+      "label": "열기",
+      "encoded_frames": 13,
+      "gif_bytes": 489058
+    },
+    {
+      "id": "P_Locker_Open",
+      "action": "P_Locker_Open",
+      "category": "Props",
+      "subjects": [
+        "P_Locker"
+      ],
+      "source": "Exports/Props/P_Locker.glb",
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/P_Locker_Open",
+      "gif": "Animations/P_Locker_Open.gif",
+      "strip": "MotionSheets/P_Locker_Open.png",
+      "loop_action": false,
+      "poster": "MotionSheets/P_Locker_Open_poster.png",
+      "label": "열기",
+      "encoded_frames": 13,
+      "gif_bytes": 342014
+    },
+    {
+      "id": "N_AshTree_Wind",
+      "action": "N_AshTree_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_AshTree"
+      ],
+      "source": "Exports/Nature/N_AshTree.glb",
+      "seconds": 4.0,
+      "fps": 12,
+      "frame_count": 49,
+      "frames": "_Frames/N_AshTree_Wind",
+      "gif": "Animations/N_AshTree_Wind.gif",
+      "strip": "MotionSheets/N_AshTree_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_AshTree_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 49,
+      "gif_bytes": 1482109
+    },
+    {
+      "id": "N_PineTree_Wind",
+      "action": "N_PineTree_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_PineTree"
+      ],
+      "source": "Exports/Nature/N_PineTree.glb",
+      "seconds": 4.0,
+      "fps": 12,
+      "frame_count": 49,
+      "frames": "_Frames/N_PineTree_Wind",
+      "gif": "Animations/N_PineTree_Wind.gif",
+      "strip": "MotionSheets/N_PineTree_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_PineTree_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 49,
+      "gif_bytes": 1377596
+    },
+    {
+      "id": "N_DeadTree_Wind",
+      "action": "N_DeadTree_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_DeadTree"
+      ],
+      "source": "Exports/Nature/N_DeadTree.glb",
+      "seconds": 4.0,
+      "fps": 12,
+      "frame_count": 49,
+      "frames": "_Frames/N_DeadTree_Wind",
+      "gif": "Animations/N_DeadTree_Wind.gif",
+      "strip": "MotionSheets/N_DeadTree_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_DeadTree_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 49,
+      "gif_bytes": 909149
+    },
+    {
+      "id": "N_GrassClump_Wind",
+      "action": "N_GrassClump_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_GrassClump"
+      ],
+      "source": "Exports/Nature/N_GrassClump.glb",
+      "seconds": 3.0,
+      "fps": 12,
+      "frame_count": 37,
+      "frames": "_Frames/N_GrassClump_Wind",
+      "gif": "Animations/N_GrassClump_Wind.gif",
+      "strip": "MotionSheets/N_GrassClump_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_GrassClump_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 37,
+      "gif_bytes": 1220598
+    },
+    {
+      "id": "N_DryGrass_Wind",
+      "action": "N_DryGrass_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_DryGrass"
+      ],
+      "source": "Exports/Nature/N_DryGrass.glb",
+      "seconds": 3.0,
+      "fps": 12,
+      "frame_count": 37,
+      "frames": "_Frames/N_DryGrass_Wind",
+      "gif": "Animations/N_DryGrass_Wind.gif",
+      "strip": "MotionSheets/N_DryGrass_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_DryGrass_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 37,
+      "gif_bytes": 1270121
+    },
+    {
+      "id": "N_Reeds_Wind",
+      "action": "N_Reeds_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_Reeds"
+      ],
+      "source": "Exports/Nature/N_Reeds.glb",
+      "seconds": 3.0,
+      "fps": 12,
+      "frame_count": 37,
+      "frames": "_Frames/N_Reeds_Wind",
+      "gif": "Animations/N_Reeds_Wind.gif",
+      "strip": "MotionSheets/N_Reeds_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_Reeds_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 37,
+      "gif_bytes": 1207400
+    },
+    {
+      "id": "N_Shrub_Wind",
+      "action": "N_Shrub_Wind",
+      "category": "Nature",
+      "subjects": [
+        "N_Shrub"
+      ],
+      "source": "Exports/Nature/N_Shrub.glb",
+      "seconds": 3.0,
+      "fps": 12,
+      "frame_count": 37,
+      "frames": "_Frames/N_Shrub_Wind",
+      "gif": "Animations/N_Shrub_Wind.gif",
+      "strip": "MotionSheets/N_Shrub_Wind.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_Shrub_Wind_poster.png",
+      "label": "바람 흔들림",
+      "encoded_frames": 37,
+      "gif_bytes": 1452982
+    },
+    {
+      "id": "N_Water_Ripple",
+      "action": "N_Water_Ripple",
+      "category": "Nature",
+      "subjects": [
+        "N_Water_2x2"
+      ],
+      "source": "Exports/Nature/N_Water_2x2.glb",
+      "seconds": 2.0,
+      "fps": 12,
+      "frame_count": 25,
+      "frames": "_Frames/N_Water_Ripple",
+      "gif": "Animations/N_Water_Ripple.gif",
+      "strip": "MotionSheets/N_Water_Ripple.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_Water_Ripple_poster.png",
+      "label": "물결",
+      "encoded_frames": 25,
+      "gif_bytes": 475777
+    },
+    {
+      "id": "N_CanalWater_Ripple",
+      "action": "N_CanalWater_Ripple",
+      "category": "Nature",
+      "subjects": [
+        "N_CanalWater_2x2"
+      ],
+      "source": "Exports/Nature/N_CanalWater_2x2.glb",
+      "seconds": 2.0,
+      "fps": 12,
+      "frame_count": 25,
+      "frames": "_Frames/N_CanalWater_Ripple",
+      "gif": "Animations/N_CanalWater_Ripple.gif",
+      "strip": "MotionSheets/N_CanalWater_Ripple.png",
+      "loop_action": true,
+      "poster": "MotionSheets/N_CanalWater_Ripple_poster.png",
+      "label": "물결",
+      "encoded_frames": 25,
+      "gif_bytes": 485963
+    }
+  ],
+  "render_engine": "Blender Workbench studio material colours",
+  "screen_review_authorized": true,
+  "version": "0.1",
+  "status": "Historical snapshot; use Previews/Revision02 for the current models."
+}

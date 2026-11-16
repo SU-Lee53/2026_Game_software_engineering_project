@@ -1,0 +1,101 @@
+﻿{
+  "units": "metres; Blender local coordinates",
+  "wall_2m": {
+    "left": [
+      -1,
+      0,
+      0
+    ],
+    "right": [
+      1,
+      0,
+      0
+    ],
+    "top": [
+      0,
+      0,
+      2.8
+    ],
+    "front": [
+      0,
+      -0.1,
+      1.4
+    ],
+    "thickness": 0.2
+  },
+  "floor_2x2": {
+    "corners": [
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ]
+    ],
+    "top_z": 0
+  },
+  "roof_2x2": {
+    "place_at_storey_z": 2.8,
+    "corners": [
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        1,
+        0
+      ]
+    ]
+  },
+  "door": {
+    "opening_width": 0.98,
+    "opening_height": 2.15,
+    "hinge": [
+      -0.44,
+      0,
+      0
+    ]
+  },
+  "window": {
+    "opening_width": 1.02,
+    "bottom_z": 1,
+    "height": 1,
+    "hinge": [
+      -0.45,
+      0,
+      1.05
+    ]
+  },
+  "stairs": {
+    "rise": 2.8,
+    "run": 3.08,
+    "width": 1
+  },
+  "rotation_steps_degrees": 90
+}

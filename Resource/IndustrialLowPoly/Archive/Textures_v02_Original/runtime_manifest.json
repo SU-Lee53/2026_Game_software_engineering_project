@@ -1,0 +1,6484 @@
+{
+  "format": "SGRPACK1",
+  "version": 2,
+  "axis": "Z up, -Y forward",
+  "sources": {
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Column_Corner.glb": "714cc53fafdd63007a981ba39a8934aa8156082b2df43cc37d9552e5a7a33a7c",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Curb_2m.glb": "2321a1ccfc213943afa124e5b5652d62dd5cdec6ee8adab1cb4535b30dccb6d5",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Door_Steel.glb": "8257f131610e2ca31c66d1bad6328bf32775dd92495c90635ab235868da8af53",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Fence_Board_2m.glb": "ea2c735b425136929d67e9e56ff335d9d51f89bc15f2b45cd0cb2dd78f74c62c",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Fence_Metal_2m.glb": "795aaef4b8c06b229336ed04f3fd6cfc79ab4c2e4131c49c0f44e79cd4e562e7",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Floor_Concrete_2x2.glb": "430796bd990e57dc07bfcd41c1d1f3a978c53bcdd4f33a6cf6a7a2db9a56c3d8",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Floor_Wood_2x2.glb": "771fae470ec152dcb86c7b6cace52dc525e2eca11b60da27b1befa98342eb2e1",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Foundation_2x2.glb": "0cb9c80aef40ec89f60a3b0806988705367cc5e3b6ce8efbaef2dbcb597bb3ce",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Gate_Sliding.glb": "2a07385d2d9d6007da99b44dc3e8d41da64044fe2969edc85a7edd3b84080ff1",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_House_GuardBooth.glb": "9eb62293300a5fc7a1e3af8cbe939b9e6ce0a46669329ebca88b3ab862b4f49e",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_House_Rowhouse.glb": "3c0b4c71a0367e2a9dcd017f3b18632ce57e328050cdc806511e6dd38ee9c6b6",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_House_WorkerShack.glb": "9ea3d4daec5184178e137a6f9170a82c762fa535aeec24a99083c720f20c1441",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Pipe_Drain_2p8m.glb": "887ab1ebdba060b35a6bcf86f4bf1d714b8585d827933930d43180228b052cd1",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Road_Asphalt_2x2.glb": "52859d0559dd3f4d20dc8769e250c949f7d63cb8c7c269af0728821f7a6e2d7d",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Roof_Corrugated_2x2.glb": "304ae6037588721b5b5a5084f2953fbabd3a8ae79afa7da9420f62b4e4d541b2",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Roof_GableEnd_2m.glb": "4538b22df936e0f887e05ed78c1724e9710638f727921c9aa0765d51795aff53",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Roof_Ridge_2m.glb": "c9f7e435fee98e7f8cd3be722e000aea308e430098ba5fa020ae69e14b59f3d1",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Roof_Slope_2x2.glb": "f9f8087dca7a2485b2629036b954d4f0e4b59e01f4cbe73daefec511b4d14de5",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Stairs_2p8m.glb": "4a70d2e9586d2d8ae376d1309c7fc5538c71c2ef3403b46333c1d955384cd097",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Wall_Brick_2m.glb": "d64f179b1ad45b1ceb73d23fb5bd468fe843b58444142765a9e5a930729ca265",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Wall_Concrete_2m.glb": "d8596331045280fc72845f56cc44ba4971b0c2c9700c1eb6e21899835e229c82",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Wall_Door_2m.glb": "0f43de8cd8b97aa9c2401dde46a0ede2eb788e65a10dd7fd62c355dc339d2814",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Wall_Plaster_2m.glb": "6b39800d2d6f9f0df2a26f2b98548a8c90724bb3de6a426fb63ed4eb61f90e2e",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Wall_Window_2m.glb": "c4d2c2b8fb8d18faa1ac6240d8621f9064725884b5177964f95cbc4283936d65",
+    "Resource/IndustrialLowPoly/Exports/Architecture/A_Window_Hinged.glb": "aa2c96039041e4056db80e6adf2fb90e521e69d89c949d76f4c84feeff9316bc",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Accessory_Collar.glb": "a242bdab55305a0ebed386d088f76dcfebfacbe90084a12dfb1b9bcbc40ae191",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Accessory_Harness.glb": "a45369dc78e9e691b160c5e8b12d61720eb725464eee0da8cd521748e91f0703",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Ears_Rottweiler.glb": "862f69eaeb79ad3de78b8dd5ec210b926b794076f4a2da9408f16a7567f2a877",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Ears_Shepherd.glb": "a24498171e0f5c62d0000cc70e24cad936b4261512b9c4e430aedff84e375e60",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb": "e55c38c579ba6e94d8135de34b9f05126fe9038b8d33b8be192dc40ba334532a",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb": "8f42f8a02f399baf425fba5fe8aa996982161aef95da04a7a86b4c5cc34fa902",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb": "9b45e82db8077d1a9271fe8abd9b44204cc507d4eaa02f8e558f998d9fef957f",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb": "e06f01779ec688ba27cec37ba7b52a02ba6927ec51b359d31810ab33a783ec4d",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb": "989649f72f672be233d3f16577e9f441530d57d175cfa176f6564c3872f26f91",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb": "611bf20a4d6c180661820f036dd2cab723cd535b0ffd2534706674af10ce785c",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb": "7b0d05a8ce7d5b35b5763e7f33882d5fc44a0c836e11d774c07cb359450e9185",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb": "d34678be3f99f256306b48e175800cc6e862eeb7dda3bc9dfe8aa5dbae33a69f",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb": "9921c70271a4b81e8429755fc1192a4e432261c318dbc5f7a78c8f6ec50bb107",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb": "074f9cec1c667d1546923f54360a46423e320d53eeec37a65b6587463454f876",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb": "c1902c516b3201802ea32e0abf7fc6a22a4888543a8c6b02409220cf2e26f771",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb": "bac5499a188b63985ab0ab25c808872e250d314da8d51d0983d0dfa12c19fc2b",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Head_Rottweiler.glb": "6c9d83e448a7cb4a463fe8a57aeaf6a1fb06f770424584a8b087fc3b0d55af2b",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Head_Shepherd.glb": "2dea04d77431217b1dbdc9dacaa145321ad8e0cb39cc1dc33ea650a846ae6b1b",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb": "99db37bb8fc3cdd2333d14fb094a6bf785265aabff7ed24c9234b94252055a7f",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb": "4a4135be33e08f9548eb1db212b616b8896b63812ca2d07ecf4c2cff86b0ae8e",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb": "3054810adc7c6b9b605ce3a307053fbbe5e1dc6c0583f4ff3c2b4cbf65acfcca",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb": "9a1fda210444c2bd6bc1df7bb3855b65a3246874b9d62a0c5a5c57440d9ceea5",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb": "0ec69ff7c1cc852acf922b40b1e8ed3b03117264640930ce311087cb60250b6c",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb": "66ed4a1c4a0249d23f27cb421dc86c18caa54d412fe47718f9053a1bcfdc27cf",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb": "686960e1c952c816fcd4302da7ca24d7a187ae85a7108a5a64f2e3a36955c694",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb": "c677ddf957ea045f6af45f5f755e2a3a49e69faf0168d12f6516866d75acd9b9",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb": "475edba5c0a946c134efa2d37fe51698699e8296ced5ef39b9f9a8972ab2fb42",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb": "2d5ff1107914f8e65c7c69bc62a99c1fad17c5bba75906dfc36c4898c98c3bfe",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb": "0677311d05f85d1dfdaa0614dd6d59fdd1fe09a089d80648f550ef1fbea78ef3",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb": "43e9637c773563391a2f16ea831adc59e42e2b3175b3562c16437fdaa32ac078",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Jaw_Rottweiler.glb": "8f812263e2ce8084b2e4c0fdb51e50bc6e2fdd822f27a4cd6c818cf50da5eba7",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Jaw_Shepherd.glb": "842fe26e13ee6ca72f303222acf9d528e9a8a03494badc2205865230b91185c8",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb": "400ade9d5d12faf72cc6d63298e6fe9579f995ca91c7972268abb30623ef2fa5",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Muzzle_Shepherd.glb": "016194e97d46dce579ff12ad18d95f222ea555958fde1727636aede8d03436fb",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Neck_Rottweiler.glb": "3182ef9e710bea6a16c8c71454baf75f74924f970216fe956c57fd6a54cb8680",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Neck_Shepherd.glb": "ad12eec7770d4b7aeb921fc16c0a9bfc75b1e3fd9dcce74392720a1bb9d1eecd",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Tail_Rottweiler.glb": "da2ec1ff0e1ee43d8237db69052c950f410c1f8a618c50293ba37c91d2e040a7",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Tail_Shepherd.glb": "6623e7b95cbc7b1f0cc0e9cb27cec38a562bf53dfb7cbf01a242e4ed0779361f",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Torso_Rottweiler.glb": "6fdc6066099c842ecf01607860144ad420215f5fe3255b0e2d50ce90eb163c7e",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Parts/D_Torso_Shepherd.glb": "f15e45137417a76d558116fc2fe7c351a1c48ba51535ded36eecb8f9a9871cdf",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Presets/D_Rottweiler.glb": "816aef223b5b78df68bbd59207230a3fd3397b82649d7f57ae9cfdf2c558d1f7",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Presets/D_Rottweiler_Working.glb": "152d327a551a8149c5dfb969ae5dc33461b38564aaa31ed13ea9398b9caee9d1",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Presets/D_Shepherd.glb": "e5fbbd661170c5035071ce39e810f52f535c99a41125cd31377139bca2970e07",
+    "Resource/IndustrialLowPoly/Exports/Dogs/Presets/D_Shepherd_Working.glb": "23cf727e78b908e80ad3a3a90807d1a56ebc477ac33aa57db29bb3ea0bccc3f3",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Accessory_Backpack.glb": "6103ed4d697980af40e1bdf6b597aab0bba6a4eba599d0d8b7a9c31779d1b5f1",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Accessory_UtilityPouch.glb": "f6e5b74c9374f2b5599784a9fe7180dd7539300db524ce65620a1d54cef4123b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Face_Neutral.glb": "ae0c89983271e2a0987396b686237e6419bd686df43474dc175bbf057ddf26b7",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Face_Scarred.glb": "e93e24511b256fe52d88043fce8f7b056e2c9803a7ab2b7d017365756a9f5cfe",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Face_Stern.glb": "89767e0e48eeaff343935627915241df340a4253d3be9c6299ec301cb6a0d077",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Foot_Boot_L.glb": "1c2ab6507c7fd45dfd6edd24f5d6ffbe651ab86f5aaef3a2774af85764211126",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Foot_Boot_R.glb": "56cbd9899d0fd7ce04d2093c5fc3cb2190a1ad636e7f19c1db03c65a757bddd2",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Foot_HeavyBoot_L.glb": "b1c3b1588aea9bbdee8c2047b130a1cee782a1f6cb8f3dcc39bfde14f96b55bb",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Foot_HeavyBoot_R.glb": "f8bbcebad697adeb6c5ca167d009608bd26d896a673d179f90b95c6a7a3caee2",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Bare_L.glb": "c3370d1f0c7696142da5ae4b20243c1c66ea2cd3c568f5c614164030263a2f3e",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Bare_R.glb": "dc4de7c35f5301bad3eee41dd08ac4e8cd5a143178cdf2e95d01692b2b41e948",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Jacket_L.glb": "c1c8f29f13c60b315ff9f4ac43e2630f9a0221be5965211a94e142f9f0d5e839",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Jacket_R.glb": "2f473e1adb373ebcff5a97bb31a9dcf8d09c91b6a9f647b3e83845e2ad1f859f",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Security_L.glb": "5f3f2fa84dde92ddc90b01792f4b6855169a5f938f3b05d93b0254a4e116d56b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Security_R.glb": "e0729f7543de2e7b1bab1a086e01be6b01ca7cdd0f35246a48eac35139657c74",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Worker_L.glb": "aa48f84239a06b0e70fc1b57681945f75f7b1c9bdfd5598b9185beef62755d97",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Forearm_Worker_R.glb": "0e809dfead9213f8c15a17547aff53ad283de27712ef90ada1e1fedef4ed575b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hair_Cropped.glb": "40d962011f3e9dd69377b2b0886d7404de79b99d40b631d50ca4494bcf139f6c",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hair_Swept.glb": "42a9ce40fe7c883e8326762bc0b7a9aae9c68d1e708b9cac332a1dd59327bc3f",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hand_Glove_L.glb": "8a9c2c3a31d983a1f895c4412a714771a8fd881c147c48ec5d0478a6155153f0",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hand_Glove_R.glb": "60aaf98503b6bf65c8f6d0e750576adb5b49d9cbf7c4c309b1c1e593cafc5605",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hand_Skin_L.glb": "69ac4a002aae577b4c3f6793fb4b36ccfc72623952210e0c0ca9b6a87403f82e",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Hand_Skin_R.glb": "83bfc5c6acd4fe4953803db83374798c2d18d91921569c17456dbed86daf5937",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Head_Broad.glb": "5b26bb9ed1a56d6fe4356682221a12b9e629af86c4240d1726381a1d2d26ac75",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Head_Gaunt.glb": "3d845375c75815063a2aec89c394c35e3a5489130f994e9ecd46db2c9c2278df",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Head_Standard.glb": "fd0292e33e8dc3a98fc19041c313c66de2b49a1c6aa3b512296e56eb5e3cf3a6",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Headwear_Beanie.glb": "019bfe1c73dd62c40c7b195234e1d8876dfd6efece5aaa4fc2fe6ed2b6ea40b9",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Headwear_Hardhat.glb": "2fc4a245abe8804553f4f733f4d48acaa946610f4eefd235ff017483f2414a13",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb": "77e4f1ec10bf0b60ef7d06c1bf7dce286208c4f4c8fdbadac6696a0e56f1f613",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Neck.glb": "3d04c3f5e7825883342a6211fd2690dc5273419e7cb9fe2c18c04cc1a9d1bb33",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Pelvis_Dark.glb": "2b854f878a5762178b89b336cf6927a08c517f0e5b9e9e5ca4f4aed96d96104c",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Pelvis_Work.glb": "27a80f0d69bc642764d4cf64fc7b75787b6b2f5aac1dda010801b991a9b19d2e",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Shin_Dark_L.glb": "87e23324f89e08e87e29c2b30e0ff1d397b2f7cb6e0ba1405e3c158328d7973c",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Shin_Dark_R.glb": "cf729484eaec703a36788d6a038f77074282870e1248d0c946d48ee03cda2dc7",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Shin_Work_L.glb": "95f23684692e7a2abe567cccf654ae57c290561c420652c94e6e69d52a365d9d",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Shin_Work_R.glb": "5c8a505c6853fba192e375c7104363d10bb09bbc881925bfc14eca7c773c53bb",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Thigh_Dark_L.glb": "52596e2ee841ea0c228e279ffa65395171dee4dd4abe1b24623cbd2775bc3468",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Thigh_Dark_R.glb": "06dfd15c728b6201097024a3107e7a259158b78817597f6837288232d1635034",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Thigh_Work_L.glb": "12a2764a73512df661e011796bdb8dd2130f7956020ca3882dd40c75ddd5af4b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Thigh_Work_R.glb": "a35fc493186af73ee489c87404842ad60a9167bcea6c007d457dec2741d9b363",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Torso_Body.glb": "39d14cca4a86a477126709da3dc3cc091a36eea338a098c0b784602157f17384",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Torso_CivilianJacket.glb": "bc7c94ff9833d0fe5e34804573ff4b945e67a4f9a5421eaa6f6d7571ac713408",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Torso_SecurityVest.glb": "3765434b56c680d30a0ffa04880cd4957d7813a47ac7b047a05866d06104dc49",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_Torso_WorkerCoat.glb": "4c3fc2524d411756c864a62aaaf4d18c08ba079b634400f29a8bffaf0acb84bf",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Bare_L.glb": "392432746e0ea9374f57e6cbbcf9851c851c4ce6a4b376d10995ebca6fb93b6b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Bare_R.glb": "18edaabed77f5fa8fcb014d33b0ec639018d654ad9b193891784c4f8190c0648",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Jacket_L.glb": "61f75bb4116725c323f9871b3ec725d611e4dc1428b34ec05aa74808f93d4b4f",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Jacket_R.glb": "cb2ebba41b40fd9fec27269ce42fcd8d45e85df17327635d2caf16ced51c2605",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Security_L.glb": "68cfafd57f7f18d4ef0ec3c6a91c4502939ec8fbcdf6192212febb2693189fc0",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Security_R.glb": "10ba203425d2b1c2387bf2265fa90771b19503b7c84d216cfbfd393ab45725de",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Worker_L.glb": "fac3c8473a2f4f70f96f7e6dc618c0e86703935c11cf91ba526bfbadb66f2c3e",
+    "Resource/IndustrialLowPoly/Exports/Humans/Parts/H_UpperArm_Worker_R.glb": "51da86276e301f4267f6435b642f933ea326358118f0acf4131a6269017833e3",
+    "Resource/IndustrialLowPoly/Exports/Humans/Presets/H_Civilian.glb": "27be0615fefbdbf4b4aad526eecff5c8280823f09893bf46c83b2569e80cfabb",
+    "Resource/IndustrialLowPoly/Exports/Humans/Presets/H_Security.glb": "e78ec4eadf5191ed83fdcd5ef33e0c695e97069468f189f4274d2915c833c1fa",
+    "Resource/IndustrialLowPoly/Exports/Humans/Presets/H_Survivor.glb": "9929ef7c855da783baffbcc73a13d52a39a6cb50fdbd1a4e6cfb7a3014a2208b",
+    "Resource/IndustrialLowPoly/Exports/Humans/Presets/H_Worker.glb": "fc671ed405041254b78c854149095c51eb34bc333714315abd1d6f7e8b29a19d",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_Apron.glb": "c17bc580f03f370d3cef43fc8d2384665abe3cfed7ec66592d70ced2a94b2134",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_CourierSatchel.glb": "adb5a2be3864ea21a1972b5860f912dd480459c9290b3a517c121514f87a9efe",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_Handset.glb": "fbf8a495f33261bb74c79b57ece35aefe872c74302a9d860c8113a010103d545",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_MedicBag.glb": "70d41038ebdac0a2a0e429e7df4c13b8e053bd17c4559b549e753cb24bb4e9cb",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_Radio.glb": "2b79895f35ea35dbae65f8a0881595f6c02fea8b615d35a01250a4b7e1d61b88",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Accessory_ToolBelt.glb": "6155ffbfef606b0a99b816b0b42093ac7bc86b975d6c71c6df7fd7daba80fdae",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Neutral_Dark.glb": "65183c5669c64eb4d702ce7dc19aab24dffc6107195c16ed926e09cb489bca21",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Neutral_Pale.glb": "858c21ce2d73bb359acd7b7920e635add313aa59fa46cfb99f98b81c877ececa",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Scarred_Dark.glb": "5b464c397dffa17c5930291ea10241cafc5528f382424cf882224df7f60b00bb",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Scarred_Pale.glb": "393683420d087e27e34e161c14f69490845ec9070c9f18b086628ec4d6445e5d",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Stern_Dark.glb": "fa32f5896387d87e4cf89f8044608ea3c489bbafa9ec137fd5e43bc474b9051a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Face_Stern_Pale.glb": "c7f039ec4cd88eb2cb4536f1781e8a8c8fe63e8cd6fbab2b4410434b568c5f20",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Harbor_L.glb": "cba4ade4d6868c484a02b9be4f8e686f404413fd82a8790c73238cce404cc577",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Harbor_R.glb": "e47f4bda46c7925fb88f4065c678f2b4573cfdc7cb13cc20b8772462bb309069",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Highland_L.glb": "38a15443201d859d86e2d40f9e0e3e3fa15c93955f38b058871dd067a98c26ec",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Highland_R.glb": "24fc59fd6bca4ed0052fac325baad014684e5d3104aa137ef0fef253a9fcab64",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Ironworks_L.glb": "6a1a55a70fddef4f11f1c63ba9abdfaebb58ce39b0bb82c56b2a2ea402fcc997",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Ironworks_R.glb": "2ee5e52eee060b0cd432c31dc61f110f7d76f31de77041f9a39489f8c0abf461",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Market_L.glb": "0415253c043db2017a834e06b3c86bdf65d9b77845e225aeacf59e813143f4d0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Market_R.glb": "35727fdc88294f2410ed7328d3ea8dedaa260e4a58737d414e138b8b9655318c",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Medic_L.glb": "145c05538d981de2484cbec192976ef36f0cb0863b96eac28478d4da3485a47a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Medic_R.glb": "30d4e120dc07ee3495dfb35b2e438a31059c5e6ec0a67e1ff3157db2028920af",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Organization_L.glb": "552b262d396bc7c832baecaba1e3fd40b7d9467e2c064e2e9b44d3ee37cbe3e9",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Organization_R.glb": "57704ef5333b497b7278a2bd81d9e1d2f64640e9d1112536d69ce26742005895",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Rangers_L.glb": "c6a8c27f6f15f95c34ffcee036429f785ce10924be08ea274ba24bbd63cd630e",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Rangers_R.glb": "de64b82ba38b71249581b2d3e79c65e47d60c1e6879cb83fce95e19ff7d57acb",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Security_L.glb": "89e25c3826d15b08135ca18341d3275e8b1279d2747c1f0c659403d3d824b6a5",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Security_R.glb": "65ea45782cb0f08edb866ffffa36dc2bfa6bf4f1de10c7974a0ffe37463fdfe0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Sinhang_L.glb": "0fb486f7bd85f4b25434008ea3aa705af922c7070c494a734703f9fbdc35e8c4",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Sinhang_R.glb": "564ab0621e0a60472aad3ca06e6adaae9cdf77639d6fb00bbd3e552663964349",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Smugglers_L.glb": "c8d31a72fe65582569b6d5201b63f95ae0d800b60043ab5bc5bfb2077fa9d21f",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Smugglers_R.glb": "cb564f78f42f0b417ebc9b434cd03e6288415ad6390a21684ffe7fa96fac2d7a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Union_L.glb": "b3622b32fff4b3dc07292181cb84e1a2d8836a28ef793b32794923df5c15aed1",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Forearm_Union_R.glb": "80282501c7bf41ffbab45da17977ddb2e2fb967896fd035c06f914b6e2d4f7f4",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Broad_Dark.glb": "748f57681c6f7048fc50edefd41a60a66ff027ef18398d9b8201c4d2d8faa9c3",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Broad_Pale.glb": "f3c46e1f13d63d76f4448484d8be8fb232fa7401861c831c51b2d013fd0489b7",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Gaunt_Dark.glb": "b87b590149adbc29629da4a4a8d598e350fbcd3beb01f9bd519f478652aa52d9",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Gaunt_Pale.glb": "9158a17738639ebc2a5bbebd9c8d782a6b732d4aa7a05fcc831e3e894b777ab0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Standard_Dark.glb": "e71d217c85dd63d602bef31067e66ff36e2e030979eef476baa9cc2db32438b4",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Head_Standard_Pale.glb": "7ffaecb4eb4d2e82b8e4cf983086286669f4ed2c18537c391184a60578255d79",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_HarborCap.glb": "dc49cbb62f86cc02978937ebadfc9113fc89fb2ba8f21ae9bd91bbe849b55458",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_HighlandCap.glb": "22638f0da20e5e5e6b1bf5756d3ca7adb99011ac6a04406c46e6043c38741be0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_MarketCap.glb": "26b26a90ea7bbd4e19d6cdda0772d4593c02b7e8e2feba6518ad9ba31bbe4b5a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_OrganizationCap.glb": "ee97a2ab3adbcf30b5ea196a7e465f73526eac53269851ad780827a793a7722f",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_RangersCap.glb": "8b55207d4aad86eb8fc812b981087d11fcd3c603ff4da674c012623812f084e8",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_SecurityCap.glb": "68ef0a45a9f0ebf396a74cf8c0a4d903e67579cb7e3df9e27633574e638c0a7b",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_SinhangCap.glb": "ca8bee62132d4b3301b00bb3878e66dedf9eefc13c399ab9e8cb4fd8e422915d",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_SmugglersCap.glb": "398b145cb2188151449655620bb7491c8f1bca5a3fee0551d181b08cdc86bec0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Headwear_UnionCap.glb": "a033becd944430d3d2762ed5a059a1a75401604e234fd51bc63d03aa768ba046",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Harbor.glb": "2d720a50678b951056df2a64192257f33af166f161ff4ee06d7edcc5f0314a21",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Highland.glb": "bd2113a00b7ca65fdd572f6662e6419466c5a381c73c7e1abb4a71da8893f650",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Ironworks.glb": "7490cbfaf166f5cb1ef7ccc4f2e006364ace7290254ce5d87f53fd89ad69d204",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Market.glb": "e9bf9036faf409ad6736b4f52a4847df5bad882bc2928cc2df74c46540b9b5f7",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Medic.glb": "9b7247a3bb8af899d32111e2dfb99e92cd5b1b783a8c47ca9c278c2bc8db01f2",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Organization.glb": "cb361fdeed2bfb0b836cd86703f6d96e57ee47f8aff213bdff971dbc7393ae0b",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Rangers.glb": "6034cee7f385d863d5c3431ca1f260b101716ed28e0cf2b83cf32d4512ac74b3",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Security.glb": "a75f569befa969db75737f54f45a946b62544a5f4d9596e36cec69aa03606205",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Sinhang.glb": "a2eabeb28a11bc64046f597765be4f4ef0a55949f9078e371b35a357b3541e1c",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Smugglers.glb": "eada931605f573c816e774fc75890bfa673df30c68465e06ad2b171b07fa76fb",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_Torso_Union.glb": "f6c8267d80eeb39d79e4ee340de570d4af6424fcc278ad7dbf19dc98608976f2",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Harbor_L.glb": "5261c4a69d0cdec1a5a1cccafd32b468a3553441031346fdd23cd76ef422462f",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Harbor_R.glb": "604fba3b8c9eecfe85505a79519971b52848f9b9468fe7957570aa1166bd154e",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Highland_L.glb": "5bc30f91b60a2c182f70776c63de302931ac92651a33dc8c76606b64217842b7",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Highland_R.glb": "7e5012d1e4b67b0979e4a8112d1ff7689ed0f96a7cf926621c8aec54b06d1416",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Ironworks_L.glb": "8dbb93183d44df67bdb44909ebcd52a978244ddcaf5ff7d2fc2684099205e91b",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Ironworks_R.glb": "c2282594fec2448dde7833a6639909bce9467068db2bf8690667b37816e20173",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Market_L.glb": "b1be46e2c7f0fc7b2f63a164ca2034bb7ec9f50df7053f01bf0c596ca93e8e96",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Market_R.glb": "5784e4383a0b255d4396160c6976862f8494430ea84392162ca57ff67f4612b8",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Medic_L.glb": "e5b7a71f696c14f7025ac58148e0e1428cbc922c23ce21ff3d91cd8218c598ba",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Medic_R.glb": "40f87137449d13d9d125bbe09add1612955dd02be3bb3f391d359dac8b7a9d82",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Organization_L.glb": "b3b9b08e4f2f963228a8529ecec9da4c3eb998a341ca5da685ba26d42701b065",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Organization_R.glb": "1e6d265368a8c8270226be5d08d340e1972845f50ad3a991678276f415a76dad",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Rangers_L.glb": "8683e47f82f8146e9e953fde5634a73a745e985e446ea0bbfb094b6b3ed154de",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Rangers_R.glb": "94ef77a869debd5bde0cb6cbf7c5948798f23400dbeffa2f806d34ce035f152d",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Security_L.glb": "ad526c9fa8d6e43c7fb8aa1e9fc107e07b83744e90e74ea56d2cc3a00d7da3a8",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Security_R.glb": "0bc58304f25bf14d15d79640dfb01b84febbaa72bda1c92963c636272c3e8885",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Sinhang_L.glb": "3116abcece91dfddd28673d8eedc7783dcf230e89a57d9a0eb691dbe186cc8d2",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Sinhang_R.glb": "8156137cef734ce270fb4a5f922fd13663f135abf205f19dda1d7f319a63bad4",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Smugglers_L.glb": "57444f851746fc420c0b91dee76b4f84776c0c8c64c169c062f0acfac035d717",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Smugglers_R.glb": "2cffb513c9808da355e7510be904e840ba71048843bd19cb62750d6188495140",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Union_L.glb": "a0f4ccbb90718aa024da0c010c5005350bbef34755a874ab90638843ca67b7ca",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Parts/H_UpperArm_Union_R.glb": "f035b44a2a0c8c9391cb723a5342f5acd43eddc06428206085779c0f986db5a6",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Harbor_Dockworker.glb": "e79e4221a5d0f2c4aa2997aa268d49ab2d95756b3ac9ae7b10018f09513ed135",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Harbor_Fisher.glb": "c383aa63d189ae931c89e85645671cf96ca5632a0e648319663e02427ddd6772",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Highland_CooperativeWorker.glb": "8ec710edde0f36e901a97f31fcbbf697063856f02dd10455a95b8338d8558ab0",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Highland_Medic.glb": "bf40b6dd27521448ed89587ef96c907d0ff592cfc16b8f8a119a43b379bc677e",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Ironworks_FoundryWorker.glb": "52a59f17a20d81dbadef8d0c136947715758c1a0f0f1e76495a538f2e1f1daa6",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Ironworks_Mechanic.glb": "2fcbffb7ce6d39e6535ffdb22045d86afe91ece9c80b52d51a00522440bc3d0d",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Market_Shopkeeper.glb": "12a59af2b10fdbd6a91dcf66d810dad285b27ebee7896d4c7924f6268a2320be",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Market_Vendor.glb": "ec7d76aaf6f31c16cd6224e55aadd1895ac647445fe5acefb3c5e47f8f57772a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Organization_Field.glb": "206fa373516a6c7e202af202bca605bd152199c165b0c9b0db180be8029de43a",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Organization_Garrison.glb": "64360dda1d6172c9c4da6159174d5f1782dda876e083fe9d30f0247fbd7fbf49",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Rangers_Field.glb": "e65f681ed4fc12ceac49c0af05a4009230f703fbfc3d305f79bdab1acab37142",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Rangers_Garrison.glb": "e30fa3e2a9cfc516593342651561265fa6374702d1fed14eb173f9fdba9e0de3",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Security_Field.glb": "5e1bbdfb5a8e9ee9299fafa5dc0e33a616d234716c136af5da81844b37325dc3",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Security_Garrison.glb": "3ced0e12d744402c23d71bb54917d3133721968c7a4bf2589e93cfe2b0611830",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Sinhang_Courier.glb": "3825a662eb2ad42e787efca0e93bfd4b400cda32b3b3c357d43e6095a5000c6b",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Sinhang_Resident.glb": "ac378d7e9b1831a0c0960d360ecd59e8a82edeb53d608ceb7add4f1d6903a776",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Smugglers_Field.glb": "f46bf391c459e534f42a8628279d380b3bed990163558c2e7f4ff24dbe30ed75",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Smugglers_Garrison.glb": "b7e41806446a63ff2be08fef071103980df0ecbcf0c9b36bf28ce7911be9d4f4",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Union_Field.glb": "3cc2d128ae5521ee4fa229093312c5ca97f68ec335a7a16493bdfe6b229a49a8",
+    "Resource/IndustrialLowPoly/Exports/NPCs/Presets/NPC_Union_Garrison.glb": "3cc9ae964cb7b8820e2a0442a79186241a9d24a2a01487a3e1756da17f83664b",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_AshTree.glb": "1d9c033db77a581ab0e52ef16a05be2784535052750fc5010357fd892af141b7",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_CanalWater_2x2.glb": "d8d88d74ddc79311383306ad6dc8bf45977cb4605954ee818f0a71319b18aec6",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_DeadTree.glb": "c24814248faf6302291e596e89daddc5f00f550203b6bf2b772a23300f4177f7",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_DryGrass.glb": "050f1887442a0c0c27b982ee70254861b8cc11182ecbdcef524ce367c42e8ea2",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Embankment_2x2.glb": "d1dd5beff55f0353e1fb350ce232d9f8f50f2135d7385dc0d0e0fc339092801a",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_GrassClump.glb": "86cc1aa014487f007f66b92bd29267f23b495bce5f773a184a534d06bb9e2983",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Ground_Asphalt_2x2.glb": "d086fac2ce60e9fdc71c64819c49041b69c2a6a0c9f4607b41d66f39fe130a44",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Ground_Grass_2x2.glb": "e5b9773f9dbe0a8968696e279a667c8403781e837cba63bf9f9c9b50255aab74",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Ground_Mud_2x2.glb": "1da690103574bcbdbbbf3d52f1e9c1efe0eebfa1033e41315288a8d8a2ad00a4",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Ground_Soil_2x2.glb": "8e4ef46d845adf03486055f14be2323e37521e6a5d35a39f2504ba89bc9a190d",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Log.glb": "7c73f4b1d9baf5aa23cbb978c58658cac9fb440360186118d5539ede9058417c",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_PineTree.glb": "6d4e35bbb477488a2606404b27567fd274fa1e8d1f654d1f638a37f5e0c9f71d",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Reeds.glb": "f0027bc386e9f525fe416bf5b06c58e2cb0f6e123cf3d6f3fb653b571a5b78d3",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Rock_1.glb": "6c556fbc4e71d758b8d85ae5a5c8ceb3cdb5d33e9ab1cd3a3841886e5765608b",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Rock_2.glb": "b6421dd00387d26baacc987d76b4499d10983478cff2e5ee8af516293be92335",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Rock_3.glb": "c48140c7ebe7524a5b3ddcebf672fd318180a820d4fd8ed87ab34f685a1f8434",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Rubble.glb": "de97824ef258a92796c46506c5a009ccc40581a391c0a1fc497419e1e107bbce",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Shrub.glb": "a0fdfe8da85238a7cd6f3550d57a61be69841a1b300101986c792913a729c050",
+    "Resource/IndustrialLowPoly/Exports/Nature/N_Water_2x2.glb": "cb724a7961bafb23c754d76318ecc418b87ecc3ff4f7a426f858d3127591a540",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Barrel_Rusted.glb": "c26114a1aad7abad45e1253e214776536da0712e7bc8f3207d06581300e28439",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Bed_Industrial.glb": "f294f2adda5cbc422c6a692fa049a0c7952abb010360673931693a7c8147c466",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Bottle.glb": "768fabf061118c71629e3c57a34e7a98ced70e31302745e66d8d4842fa0b1c89",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Broom.glb": "7450bf37b1420ff3b4d1ea085c0cbaf9de14895bfabcd6b5a9f77629ef67556a",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Bucket.glb": "da269d3edb137523c9caae01c676ff744582022bacd860f3ec8f3eb7608a82e2",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Cabinet.glb": "8424c05e848135370d023f600a6b30df53a1203b0bf6bb6b058d23edc53cdb3f",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Chair_Metal.glb": "7c5a030bd2f0e0f63af1715e3491d52a160c51083957bfd51ebb376f3cb1bbd2",
+    "Resource/IndustrialLowPoly/Exports/Props/P_ConcreteBarrier.glb": "29748124660005907f345b1870203e8c589d76cf5ab31cf24eaf0b7be76a0834",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Crate_Wood.glb": "05449753a6df0f789e7a37d084e89a9466560c93ccb9d3442a35a8e115b7a3a2",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Cup.glb": "35d3858a9168f1671cf54626bd57947dd5f01936d5610200f540a9feda8beae7",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Hammer.glb": "545d88acbe2485d6306910929dbe8dd390cef13fce9df2cf26a7430a0f6e29e1",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Lantern.glb": "d8cc4cb7a0868f5591283461632b17bcc7fe9e2d75d57605aa0cd63facbafdce",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Locker.glb": "6a02bce0c477f0065ae0d5db72dd34213f45736a42b43b9a8d66f719a444894b",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Pallet.glb": "2923d1a717f20964d3212afea3c5c29ead725a49741bca55aec418ac972c1fb3",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Pot_Cooking.glb": "3bb1f7d02d57dd574c5f9d6b323c681cc6b16b79cbffe5f3ba348e73f10493c3",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Sandbag.glb": "a34a2145d2478401c64bb169f35fe283e81ac1d8fa2e85cf38530a695a39f199",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Shared_Bowl.glb": "cf0f7101f0c26ec89984c164b483861b3e6dfc731b8f87b4563b226c0f8b6c1a",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Shelf_Open.glb": "41a2e4a6b12c3e84ba9bc54b34f0c196c73cbf857b2f06403d81f9c6282c4176",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Shovel.glb": "3719b3939c88b426775c6e34845e69d34ee63bf51915babd3df848121547c283",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Streetlight.glb": "a4dc3d61b46f4e0db7831a98b6ddf65710c44a9957f9cc62c0d0fafbe21bb8b1",
+    "Resource/IndustrialLowPoly/Exports/Props/P_Table_Wood.glb": "5259c5684650e651783884096d499192a33f27868b18c9be919c44e7a8f1aa0a",
+    "Resource/IndustrialLowPoly/Exports/Props/P_TrashBag.glb": "48a96b5a73c21e8cccb09d9ef4d554f02636a7b697b446e746222e5cf760dbb6",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb": "6a32e1b88d26a93e71a15a60d2d528891ad5ca66c2f903d8b871c7421d2b8419",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb": "75e248be634795c50ea01e7a57322fba0f8c0aef6db881a9b424dedfa082ba41",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_ColdStorage.glb": "28a865d30c4c36627d87cac8f93eea29ec7fdd4bb8ea29faf5af3e1d6fc284dc",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb": "40193133703b79ba3379534151e534af5d1b4f1f3016564927c90a981f0e4026",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_DockHousing.glb": "43c1cab50f19cc7286cca2107861b18c34d3e812548f27e5b3c35dd9d87fe95c",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_DockOffice.glb": "0ea41453d07e5df8460b95ed2d94c0f30deeeaeb3d0a7dd95d5abc07cd6a7b9c",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_FishMarket.glb": "d833136580dd973d99a9f2d00581d685c56778d145913301c0d3ba6b59b44162",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Harbor_ShipChandler.glb": "050c3d92b927951c7872a63c81ef2c396ae842c9c16eba30fb18ccdbfcf4d192",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_Bakery.glb": "94c5d98fd7ba8ab7ff034e8b305428930d0f5caefa6522858a2000d43e6a2031",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_Clinic.glb": "9d064b3d963bda76f9152d64b52799eedb4f83e458585390f97ed4613466d692",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_CommunityHall.glb": "3123fd43ad4a8ac34016c19262bbc8f2fec0978619113f3a71af737830f462e9",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_Cooperative.glb": "1266b7fdd559f25973dbcfcb7320496e657bed30f63d0c93814a106ceb733c6c",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_FamilyHomes.glb": "5efaec1a7a1e38772f9ae261879b60c6a6b3a7c138d82fa02977b3111c37d7a9",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_Library.glb": "dcb70e7fce4889e44ce4d182bfb8a1f710acd4d6ed5913a88b097c700303ec09",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_School.glb": "2dc3963cb541d7cf4fe677a127d67a9d808bc0da3875d8d00885e1ffe086e126",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Highland_Workshop.glb": "dbd6bd8d7f8fd47b18b96130cb17cde7141267ce637f9ddfb382700a56fd8318",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_Foundry.glb": "950dff7f334cb8087c25f34ac89c087579933416989075e1f6412f32f21eaa62",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_MachineShop.glb": "e2d08602ed52e8328e50e4563fd5987604cb7dcd72f67d1f7ffd50f978fa7be3",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_OldMill.glb": "bc44a6dd0115c8854ee55d735021dddcdf458ed10bde49b9b0e3b2abe706a603",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_RepairYard.glb": "e3b6b9a1384d44d37c3f81610e2f5f4e5aae13838159450ffd33bd488fd40187",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb": "8b861cfce595a82752356e5cd4fad0d59976968bb0d36911a77d392255307f26",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb": "89a866192979dd2df0fc40a20cc6cb44fc4d57359533bf0fc3ae04d2fcbfac68",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb": "bc8d39de063fbe70edcfc97b304ce81050d2f17c7414f5e93217ca382373c0eb",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb": "48d6b4bb8d1fabf3b86327e2c2a7b903f454cb6dfcbd1e5aaa19fb73c222237f",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_Apartments.glb": "fa48f60bf9f3f35398ec55a560e2bfb1501fdd117fbfb3e1f766ed0f54781de0",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_Cafe.glb": "5c94b54f66f99be07fa1fccbf87de2c11aea3452201cfa7b21ae0e9d28763fbc",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_Grocer.glb": "2a6c53952eab6187e425dc16bca0f879f3262fae2b110de85f44feea7163bc01",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_MarketHall.glb": "0a80f3a0613fb17cf51b2ea6ca419849bea1a2e482fa5a01a6cc8bf038f11cab",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_Pharmacy.glb": "d2a8d845887a90b7915c1a6029a94e1cdbdbbc6bde63c27dafb828011f85bb6c",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_PostOffice.glb": "16edf216d2bf2c96d43cd8014ce1a6a7383f51d176d571631441a8ef6ca56921",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_Tailor.glb": "f9e338f9d032c12338522d57e345a996d6de10f2720e8f223b7dcd43a518bcd4",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Market_TradingHouse.glb": "97de72819ad57350ca0734dfaf4f8ee8224bbdb12cb9143119bb76af369aee3b",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Bakery.glb": "5a46152babbc7eaee081e0db2f0e6bf009361ec938bc225c3d05479557c05385",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Clinic.glb": "4d246c32573225eb2f18776d2636bec127afe17718f0b384ceccc392c7cd15d7",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb": "d5ae24c2947db81250e9031b891c817b92054e0f19eb00ba24a45b39ef6ea5de",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Grocery.glb": "fa957f5aaceb7fd33367ef77c3b1df45cf086e5d46c38c5056dd8fa062bc8006",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Housing.glb": "7bfdcd383b2933f5cc3710f0f9ba0af387bca9597bd79d5abc1aad5d2cb905d1",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Laundry.glb": "b6e7035df8c841db380c35e0d6526285c44536a7247525cc2a876f09277d4045",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb": "df077ff55da06cdaf1dd9d6a4cf8395a01915d3e2dd3ee93b87c6d402834b49d",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_PostOffice.glb": "8630fb2b424a4d7cc61e9b74298b31af2d84e4ab36d142231e73f1b7fe005d60",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_RowHouse.glb": "f678e00804a48618c99645fb0ff30ff329b24a77c4c35bb172df0e3750f02146",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb": "abb4d0df047388abf8b376ea55745eb17bd928441abad5a648361c6713109a33",
+    "Resource/IndustrialLowPoly/Exports/Villages/Buildings/V_Sinhang_Workshop.glb": "a2de77f649f466412cbf6d651dc659bb97e0880e4c4f0c608e37eadbbaac2210",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Harbor_Door.glb": "d0bd334ce2c9b0846288b60ad485b3f9818445c7e17cc24d298dfbcafa475a25",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Harbor_Garage.glb": "56eaabc5c9061a11513ac14e31b48026f005031e1ae1308fad12b6ca1d2551ef",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Harbor_Shop.glb": "d89ef0efe183d2ff21970d744f07c1de5742e3591d75a46a3ff7cb6d5f5ac7d6",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Harbor_Solid.glb": "115b15092b372b925fcdf5a3d188b3acf3920cefe40ceb2828e230200ce7a0e4",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Harbor_Window.glb": "db57dcadcaf550fdc8d405470678adcc4d424ae96f5de3901508d8bbb66aa884",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Highland_Door.glb": "46debb5814581a9fbdfc1c78afb93a0588595c8f5e8df77084ffd3ff895743ba",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Highland_Garage.glb": "fe629fd079bcecfccd1cfe3c0f5be7216a59d4160f52f189feb5f826c6743cac",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Highland_Shop.glb": "2c8adb233e3c1cc4ff15f913b6d1ae8b971d60e58582e771c9ff638c64edd08f",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Highland_Solid.glb": "01d25b888ebd4a19b2c5a56641346b4bd594623904905f30d0cfc7835ac55c65",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Highland_Window.glb": "353d8dbd7ca95e0cf42da91c25433544dbe1ce4d64bc727a37b69055748dc4b4",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Ironworks_Door.glb": "8c6c8a93d07947b634ad7624375ed986c4fd48ceeeab73975b3434156eabd081",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Ironworks_Garage.glb": "1cce83d754dfd58379d0389d24d6be263bcfb5bcd7e39f9f3ed9d8f502b14605",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Ironworks_Shop.glb": "eb0e82a68ffe3de61c48626a09c75f0a3817c2d5330516583c2886e9ce361363",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Ironworks_Solid.glb": "876fd95890b9bc79ba23e88f7ba7bbcc2afaa33a3de000271d0414c3be1697e1",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Ironworks_Window.glb": "1d755a9fa72aa80d6801ec15d9e83c8360b39641755091e3e572ed331f905d77",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Market_Door.glb": "fb23827348d55bb0ea496bfaea246d1b884809b50bb75b538483e544bdfdd575",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Market_Garage.glb": "c0c17f59c6229adca8fe98c67133e8c85d34014de76068fff953039c9db2291a",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Market_Shop.glb": "4621a45dc4c4a2de45e8b1de97a753c47cfbf5efeac6ff6427629ca17864450c",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Market_Solid.glb": "5c37dd376039568cc932fff1cd35a9b6765a8da95c815d803fc263f99d6b8acd",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Market_Window.glb": "df7ee52cd03bc080dc4c162ea4d14c09a0d8e08019b6a8e55b631b82318c15bf",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Sinhang_Door.glb": "33d81e71192aab1d961d8a20de257d53be242e661aa8c8bcc3cedccb8093cb1f",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Sinhang_Garage.glb": "d99e01ecae551502ca3bef3a36d341fc651fb67e96dd10f541454d3aa6681c47",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Sinhang_Shop.glb": "6f70979cae4db0e09f8d9acd9f3cf057438fe087f7c8cb61d947194f1ac48f71",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Sinhang_Solid.glb": "06018acc6cae5a75e2002596d3031a0ad67e8962af96ac64be30feb3a9d4b0f6",
+    "Resource/IndustrialLowPoly/Exports/Villages/Modules/VM_Sinhang_Window.glb": "8ae00eb79a43501993481de5f00772a095bcdb9c6fba13b2ecdcfdb00f944025",
+    "Resource/IndustrialLowPoly/Exports/Villages/Props/V_Checkpoint_Barrier.glb": "194557463a68d2329113080559bfb26acd080fde5a538aa765cce8d327c3b2f7",
+    "Resource/IndustrialLowPoly/Exports/Villages/Props/V_PhoneRelay.glb": "f199dccd7f1fa61bfc2a18d74c97ec520283d1324d4db26702e3dd725ec16b24"
+  },
+  "assets": {
+    "P_ConcreteBarrier": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds": [
+        -1.0,
+        -0.30000001192092896,
+        0.0,
+        1.0,
+        0.30000001192092896,
+        0.800000011920929
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "P_Crate_Wood": {
+      "vertices": 144,
+      "triangles": 68,
+      "bounds": [
+        -0.29499998688697815,
+        -0.24500000476837158,
+        0.0,
+        0.29499998688697815,
+        0.24500000476837158,
+        0.6000000238418579
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "P_Streetlight": {
+      "vertices": 216,
+      "triangles": 112,
+      "bounds": [
+        -0.14000000059604645,
+        -0.7799999713897705,
+        0.0,
+        0.14000000059604645,
+        0.054999999701976776,
+        3.43500018119812
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_AshTree": {
+      "vertices": 1020,
+      "triangles": 408,
+      "bounds": [
+        -1.3793529210127482,
+        -1.3214994033789356,
+        -0.009760093332810625,
+        1.7508181608418505,
+        1.266991863581245,
+        4.293636358073273
+      ],
+      "bones": 5,
+      "animation_source": null,
+      "clips": {
+        "N_AshTree_Wind": {
+          "seconds": 4.0,
+          "frames": 121
+        }
+      }
+    },
+    "N_CanalWater_2x2": {
+      "vertices": 25,
+      "triangles": 32,
+      "bounds": [
+        -1.0,
+        -1.0,
+        -0.017999999225139618,
+        1.0,
+        1.0,
+        0.018000006675720215
+      ],
+      "bones": 26,
+      "animation_source": null,
+      "clips": {
+        "N_CanalWater_Ripple": {
+          "seconds": 2.0,
+          "frames": 61
+        }
+      }
+    },
+    "N_DeadTree": {
+      "vertices": 480,
+      "triangles": 264,
+      "bounds": [
+        -1.1441225078799822,
+        -0.4656749821133393,
+        -0.009760093332810625,
+        1.1385369348654155,
+        0.4055433328802347,
+        3.808733240166316
+      ],
+      "bones": 5,
+      "animation_source": null,
+      "clips": {
+        "N_DeadTree_Wind": {
+          "seconds": 4.0,
+          "frames": 121
+        }
+      }
+    },
+    "N_DryGrass": {
+      "vertices": 90,
+      "triangles": 30,
+      "bounds": [
+        -0.40843563981956765,
+        -0.38317228834338857,
+        -0.016776581127164316,
+        0.35749320873626333,
+        0.3230247282994066,
+        0.4669935825787646
+      ],
+      "bones": 3,
+      "animation_source": null,
+      "clips": {
+        "N_DryGrass_Wind": {
+          "seconds": 3.0,
+          "frames": 91
+        }
+      }
+    },
+    "N_Embankment_2x2": {
+      "vertices": 4,
+      "triangles": 2,
+      "bounds": [
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.6499999761581421
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_GrassClump": {
+      "vertices": 108,
+      "triangles": 36,
+      "bounds": [
+        -0.38093742579796736,
+        -0.29372222955213556,
+        -0.02030032381920638,
+        0.36597508731602446,
+        0.25975212553301186,
+        0.4029581306523396
+      ],
+      "bones": 3,
+      "animation_source": null,
+      "clips": {
+        "N_GrassClump_Wind": {
+          "seconds": 3.0,
+          "frames": 91
+        }
+      }
+    },
+    "N_Ground_Asphalt_2x2": {
+      "vertices": 4,
+      "triangles": 2,
+      "bounds": [
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Ground_Grass_2x2": {
+      "vertices": 4,
+      "triangles": 2,
+      "bounds": [
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Ground_Mud_2x2": {
+      "vertices": 4,
+      "triangles": 2,
+      "bounds": [
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Ground_Soil_2x2": {
+      "vertices": 4,
+      "triangles": 2,
+      "bounds": [
+        -1.0,
+        -1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Log": {
+      "vertices": 96,
+      "triangles": 56,
+      "bounds": [
+        -0.7570000290870667,
+        -0.17000000178813934,
+        0.01000000536441803,
+        0.75,
+        0.17000000178813934,
+        0.3500000238418579
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_PineTree": {
+      "vertices": 468,
+      "triangles": 264,
+      "bounds": [
+        -1.1441225078799822,
+        -1.033982754300316,
+        -0.009760093332810625,
+        1.1385369348654155,
+        1.0339828259179433,
+        4.252132149450505
+      ],
+      "bones": 5,
+      "animation_source": null,
+      "clips": {
+        "N_PineTree_Wind": {
+          "seconds": 4.0,
+          "frames": 121
+        }
+      }
+    },
+    "N_Reeds": {
+      "vertices": 468,
+      "triangles": 234,
+      "bounds": [
+        -0.341513938707882,
+        -0.29213385392008384,
+        -0.018897360439835385,
+        0.4614969766399841,
+        0.40372518332307816,
+        0.9407156033133792
+      ],
+      "bones": 3,
+      "animation_source": null,
+      "clips": {
+        "N_Reeds_Wind": {
+          "seconds": 3.0,
+          "frames": 91
+        }
+      }
+    },
+    "N_Rock_1": {
+      "vertices": 60,
+      "triangles": 20,
+      "bounds": [
+        -0.2685525119304657,
+        -0.18982325494289398,
+        0.0,
+        0.2738635540008545,
+        0.2093370407819748,
+        0.3100000023841858
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Rock_2": {
+      "vertices": 60,
+      "triangles": 20,
+      "bounds": [
+        -0.6212090253829956,
+        -0.40319889783859253,
+        0.0,
+        0.5341062545776367,
+        0.4127359688282013,
+        0.6664999723434448
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Rock_3": {
+      "vertices": 60,
+      "triangles": 20,
+      "bounds": [
+        -1.0751020908355713,
+        -0.7042019367218018,
+        0.0,
+        1.014805555343628,
+        0.7041147351264954,
+        1.0074999332427979
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Rubble": {
+      "vertices": 660,
+      "triangles": 220,
+      "bounds": [
+        -0.7357197999954224,
+        -0.5536927580833435,
+        0.019999995827674866,
+        0.665275514125824,
+        0.5605831742286682,
+        0.3700000047683716
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Shrub": {
+      "vertices": 96,
+      "triangles": 32,
+      "bounds": [
+        -0.340537965297699,
+        -0.3053368926048279,
+        0.0,
+        0.32047179341316223,
+        0.21563191711902618,
+        0.6860567927360535
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "N_Water_2x2": {
+      "vertices": 25,
+      "triangles": 32,
+      "bounds": [
+        -1.0,
+        -1.0,
+        -0.017999999225139618,
+        1.0,
+        1.0,
+        0.018000006675720215
+      ],
+      "bones": 26,
+      "animation_source": null,
+      "clips": {
+        "N_Water_Ripple": {
+          "seconds": 2.0,
+          "frames": 61
+        }
+      }
+    },
+    "NPC_Sinhang_Resident": {
+      "vertices": 3172,
+      "triangles": 1584,
+      "bounds": [
+        -0.79606502186037,
+        -0.7141220118698028,
+        -0.18509693056793589,
+        0.7115057706832886,
+        0.7307432079628425,
+        2.036429010649157
+      ],
+      "bones": 24,
+      "animation_source": null,
+      "clips": {
+        "H_Attack": {
+          "seconds": 1.0,
+          "frames": 31
+        },
+        "H_CarryWalk": {
+          "seconds": 1.0,
+          "frames": 31
+        },
+        "H_GuardIdle": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_Idle": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_PhoneCall": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_Run": {
+          "seconds": 0.6666666865348816,
+          "frames": 21
+        },
+        "H_Shelter": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_Talk": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_TurnBase": {
+          "seconds": 0.03333333507180214,
+          "frames": 2
+        },
+        "H_Walk": {
+          "seconds": 1.0,
+          "frames": 31
+        },
+        "H_WorkIdle": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_AimIdle": {
+          "seconds": 2.0,
+          "frames": 61
+        },
+        "H_AimWalk": {
+          "seconds": 1.0,
+          "frames": 31
+        },
+        "H_AimRun": {
+          "seconds": 0.6666666865348816,
+          "frames": 21
+        },
+        "H_AimTurnBase": {
+          "seconds": 0.03333333507180214,
+          "frames": 2
+        },
+        "H_Surrender": {
+          "seconds": 0.03333333507180214,
+          "frames": 2
+        }
+      }
+    },
+    "H_Civilian": {
+      "vertices": 3556,
+      "triangles": 1760,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "H_Security": {
+      "vertices": 3556,
+      "triangles": 1760,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "H_Survivor": {
+      "vertices": 3640,
+      "triangles": 1808,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "H_Worker": {
+      "vertices": 3436,
+      "triangles": 1708,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Harbor_Dockworker": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Harbor_Fisher": {
+      "vertices": 3572,
+      "triangles": 1778,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Highland_CooperativeWorker": {
+      "vertices": 3712,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Highland_Medic": {
+      "vertices": 3412,
+      "triangles": 1700,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Ironworks_FoundryWorker": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Ironworks_Mechanic": {
+      "vertices": 3508,
+      "triangles": 1748,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Market_Shopkeeper": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Market_Vendor": {
+      "vertices": 3428,
+      "triangles": 1710,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Organization_Field": {
+      "vertices": 4204,
+      "triangles": 2072,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Organization_Garrison": {
+      "vertices": 3796,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Rangers_Field": {
+      "vertices": 4252,
+      "triangles": 2096,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Rangers_Garrison": {
+      "vertices": 3844,
+      "triangles": 1908,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Security_Field": {
+      "vertices": 4168,
+      "triangles": 2048,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Security_Garrison": {
+      "vertices": 3820,
+      "triangles": 1896,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Sinhang_Courier": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Smugglers_Field": {
+      "vertices": 4180,
+      "triangles": 2060,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Smugglers_Garrison": {
+      "vertices": 3772,
+      "triangles": 1872,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Union_Field": {
+      "vertices": 4276,
+      "triangles": 2108,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "NPC_Union_Garrison": {
+      "vertices": 3868,
+      "triangles": 1920,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "V_Harbor_BondedWarehouse": {
+      "vertices": 26700,
+      "triangles": 14372,
+      "bounds": [
+        -7.224999904632568,
+        -6.199999809265137,
+        -0.2199999988079071,
+        8.449999809265137,
+        5.224999904632568,
+        5.980000019073486
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_CargoTerminal": {
+      "vertices": 14812,
+      "triangles": 8156,
+      "bounds": [
+        -7.224999904632568,
+        -6.199999809265137,
+        -0.2199999988079071,
+        8.449999809265137,
+        5.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_ColdStorage": {
+      "vertices": 13366,
+      "triangles": 7692,
+      "bounds": [
+        -5.224999904632568,
+        -5.199999809265137,
+        -0.2199999988079071,
+        6.449999809265137,
+        4.224999904632568,
+        3.924999952316284
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_DispatchOffice": {
+      "vertices": 16532,
+      "triangles": 9060,
+      "bounds": [
+        -3.2250001430511475,
+        -4.224999904632568,
+        -0.2199999988079071,
+        3.6600000858306885,
+        4.224999904632568,
+        7.699999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_DockHousing": {
+      "vertices": 31428,
+      "triangles": 16508,
+      "bounds": [
+        -5.224999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        6.224999904632568,
+        4.224999904632568,
+        8.779999732971191
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_DockOffice": {
+      "vertices": 15908,
+      "triangles": 8592,
+      "bounds": [
+        -3.2250001430511475,
+        -4.224999904632568,
+        -0.2199999988079071,
+        3.2250001430511475,
+        4.224999904632568,
+        7.699999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_FishMarket": {
+      "vertices": 12756,
+      "triangles": 6506,
+      "bounds": [
+        -5.224999904632568,
+        -6.235000133514404,
+        -0.2199999988079071,
+        6.449999809265137,
+        4.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Harbor_ShipChandler": {
+      "vertices": 10496,
+      "triangles": 6006,
+      "bounds": [
+        -3.2250001430511475,
+        -5.25,
+        -0.2199999988079071,
+        4.449999809265137,
+        4.224999904632568,
+        3.6600000858306885
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_Bakery": {
+      "vertices": 7264,
+      "triangles": 3932,
+      "bounds": [
+        -3.2250001430511475,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        4.190000057220459
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_Clinic": {
+      "vertices": 8308,
+      "triangles": 4388,
+      "bounds": [
+        -3.2250001430511475,
+        -4.224999904632568,
+        -0.2199999988079071,
+        3.2250001430511475,
+        4.224999904632568,
+        3.9600000381469727
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_CommunityHall": {
+      "vertices": 11816,
+      "triangles": 6244,
+      "bounds": [
+        -6.800000190734863,
+        -4.239999771118164,
+        -0.2199999988079071,
+        6.599999904632568,
+        4.224999904632568,
+        3.9600000381469727
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_Cooperative": {
+      "vertices": 13440,
+      "triangles": 7194,
+      "bounds": [
+        -6.599999904632568,
+        -6.235000133514404,
+        -0.2199999988079071,
+        6.599999904632568,
+        4.224999904632568,
+        3.9600000381469727
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_FamilyHomes": {
+      "vertices": 21488,
+      "triangles": 10820,
+      "bounds": [
+        -6.599999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        6.599999904632568,
+        4.224999904632568,
+        6.759999752044678
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_Library": {
+      "vertices": 15728,
+      "triangles": 8206,
+      "bounds": [
+        -4.800000190734863,
+        -5.25,
+        -0.2199999988079071,
+        3.2250001430511475,
+        4.224999904632568,
+        6.759999752044678
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_School": {
+      "vertices": 20268,
+      "triangles": 10576,
+      "bounds": [
+        -6.800000190734863,
+        -4.239999771118164,
+        -0.2199999988079071,
+        6.599999904632568,
+        4.224999904632568,
+        6.759999752044678
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Highland_Workshop": {
+      "vertices": 10492,
+      "triangles": 6000,
+      "bounds": [
+        -6.650000095367432,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        5.224999904632568,
+        3.2250001430511475,
+        3.9600000381469727
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_Foundry": {
+      "vertices": 24156,
+      "triangles": 12396,
+      "bounds": [
+        -7.224999904632568,
+        -5.224999904632568,
+        -0.2199999988079071,
+        7.224999904632568,
+        5.224999904632568,
+        8.289999961853027
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_MachineShop": {
+      "vertices": 11484,
+      "triangles": 6332,
+      "bounds": [
+        -6.650000095367432,
+        -4.224999904632568,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_OldMill": {
+      "vertices": 18644,
+      "triangles": 9376,
+      "bounds": [
+        -6.650000095367432,
+        -4.224999904632568,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        8.289999961853027
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_RepairYard": {
+      "vertices": 11552,
+      "triangles": 6380,
+      "bounds": [
+        -7.119999885559082,
+        -4.224999904632568,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        3.950000047683716
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_ToolDepot": {
+      "vertices": 11568,
+      "triangles": 6384,
+      "bounds": [
+        -5.224999904632568,
+        -5.199999809265137,
+        -0.2199999988079071,
+        6.449999809265137,
+        4.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_UnionOffice": {
+      "vertices": 19768,
+      "triangles": 10356,
+      "bounds": [
+        -5.224999904632568,
+        -4.224999904632568,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        7.699999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_WorkersCanteen": {
+      "vertices": 12624,
+      "triangles": 7170,
+      "bounds": [
+        -6.800000190734863,
+        -5.25,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Ironworks_WorkersHousing": {
+      "vertices": 38396,
+      "triangles": 20256,
+      "bounds": [
+        -7.224999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        8.225000381469727,
+        4.224999904632568,
+        8.779999732971191
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_Apartments": {
+      "vertices": 28760,
+      "triangles": 14556,
+      "bounds": [
+        -5.224999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        8.779999732971191
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_Cafe": {
+      "vertices": 12672,
+      "triangles": 6326,
+      "bounds": [
+        -4.800000190734863,
+        -4.25,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        5.980000019073486
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_Grocer": {
+      "vertices": 9912,
+      "triangles": 5574,
+      "bounds": [
+        -3.2250001430511475,
+        -5.235000133514404,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_MarketHall": {
+      "vertices": 14144,
+      "triangles": 6974,
+      "bounds": [
+        -7.224999904632568,
+        -7.235000133514404,
+        -0.2199999988079071,
+        7.224999904632568,
+        5.224999904632568,
+        3.6600000858306885
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_Pharmacy": {
+      "vertices": 8212,
+      "triangles": 4474,
+      "bounds": [
+        -3.2250001430511475,
+        -4.25,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_PostOffice": {
+      "vertices": 16132,
+      "triangles": 8740,
+      "bounds": [
+        -3.2250001430511475,
+        -4.224999904632568,
+        -0.2199999988079071,
+        3.6600000858306885,
+        4.224999904632568,
+        7.699999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_Tailor": {
+      "vertices": 12936,
+      "triangles": 6650,
+      "bounds": [
+        -3.56000018119812,
+        -4.25,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        5.980000019073486
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Market_TradingHouse": {
+      "vertices": 29802,
+      "triangles": 15572,
+      "bounds": [
+        -5.224999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        5.224999904632568,
+        4.224999904632568,
+        8.779999732971191
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Bakery": {
+      "vertices": 7264,
+      "triangles": 3932,
+      "bounds": [
+        -3.2250001430511475,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        4.190000057220459
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Clinic": {
+      "vertices": 8660,
+      "triangles": 4548,
+      "bounds": [
+        -3.2250001430511475,
+        -4.224999904632568,
+        -0.2199999988079071,
+        3.2250001430511475,
+        4.224999904632568,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_CommunityHall": {
+      "vertices": 11816,
+      "triangles": 6244,
+      "bounds": [
+        -6.800000190734863,
+        -4.239999771118164,
+        -0.2199999988079071,
+        6.599999904632568,
+        4.224999904632568,
+        3.6600000858306885
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Grocery": {
+      "vertices": 9960,
+      "triangles": 5606,
+      "bounds": [
+        -3.2250001430511475,
+        -5.235000133514404,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Housing": {
+      "vertices": 30328,
+      "triangles": 15480,
+      "bounds": [
+        -5.224999904632568,
+        -4.954999923706055,
+        -0.2199999988079071,
+        6.224999904632568,
+        4.224999904632568,
+        8.779999732971191
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Laundry": {
+      "vertices": 7964,
+      "triangles": 4310,
+      "bounds": [
+        -4.03000020980835,
+        -4.25,
+        -0.2199999988079071,
+        4.03000020980835,
+        4.03000020980835,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_NeighborhoodShop": {
+      "vertices": 10780,
+      "triangles": 7026,
+      "bounds": [
+        -3.2250001430511475,
+        -4.25,
+        -0.2199999988079071,
+        3.2250001430511475,
+        3.2250001430511475,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_PostOffice": {
+      "vertices": 8836,
+      "triangles": 5188,
+      "bounds": [
+        -3.2250001430511475,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        3.6600000858306885,
+        3.2250001430511475,
+        4.900000095367432
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_RowHouse": {
+      "vertices": 19868,
+      "triangles": 10560,
+      "bounds": [
+        -5.224999904632568,
+        -3.9549999237060547,
+        -0.2199999988079071,
+        6.224999904632568,
+        3.2250001430511475,
+        5.980000019073486
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_WaterOffice": {
+      "vertices": 8340,
+      "triangles": 4640,
+      "bounds": [
+        -3.2250001430511475,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        3.6600000858306885,
+        3.2250001430511475,
+        4.699999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Sinhang_Workshop": {
+      "vertices": 10844,
+      "triangles": 6160,
+      "bounds": [
+        -6.650000095367432,
+        -3.2249999046325684,
+        -0.2199999988079071,
+        5.224999904632568,
+        3.2250001430511475,
+        3.180000066757202
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "V_Checkpoint_Barrier": {
+      "vertices": 1248,
+      "triangles": 572,
+      "bounds": [
+        -0.20000000298023224,
+        -0.20999999344348907,
+        0.0,
+        3.0250000953674316,
+        0.20999999344348907,
+        4.024459085162009
+      ],
+      "bones": 2,
+      "animation_source": null,
+      "clips": {
+        "V_BarrierOpen": {
+          "seconds": 1.0,
+          "frames": 31
+        }
+      }
+    },
+    "V_PhoneRelay": {
+      "vertices": 432,
+      "triangles": 204,
+      "bounds": [
+        -0.5934448141203212,
+        -0.7458569400415993,
+        0.0,
+        0.3400000035762787,
+        0.26499998569488525,
+        3.0
+      ],
+      "bones": 2,
+      "animation_source": null,
+      "clips": {
+        "V_RelayOpen": {
+          "seconds": 0.800000011920929,
+          "frames": 25
+        }
+      }
+    },
+    "R_Resident_0_0": {
+      "vertices": 3304,
+      "triangles": 1648,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_1": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_2": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_3": {
+      "vertices": 3556,
+      "triangles": 1772,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_4": {
+      "vertices": 3196,
+      "triangles": 1596,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_5": {
+      "vertices": 3484,
+      "triangles": 1740,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_6": {
+      "vertices": 3172,
+      "triangles": 1584,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_7": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_8": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_9": {
+      "vertices": 3556,
+      "triangles": 1772,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_10": {
+      "vertices": 3328,
+      "triangles": 1660,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_11": {
+      "vertices": 3484,
+      "triangles": 1740,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_12": {
+      "vertices": 3172,
+      "triangles": 1584,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_13": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_14": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_15": {
+      "vertices": 3556,
+      "triangles": 1772,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_16": {
+      "vertices": 3196,
+      "triangles": 1596,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_17": {
+      "vertices": 3484,
+      "triangles": 1740,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_18": {
+      "vertices": 3172,
+      "triangles": 1584,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_0_19": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_1_0": {
+      "vertices": 3820,
+      "triangles": 1896,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_1_1": {
+      "vertices": 3724,
+      "triangles": 1852,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_1_2": {
+      "vertices": 3748,
+      "triangles": 1864,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_1_3": {
+      "vertices": 3820,
+      "triangles": 1896,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_0": {
+      "vertices": 4144,
+      "triangles": 2036,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_1": {
+      "vertices": 4240,
+      "triangles": 2080,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_2": {
+      "vertices": 4168,
+      "triangles": 2048,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_3": {
+      "vertices": 4144,
+      "triangles": 2036,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_4": {
+      "vertices": 4240,
+      "triangles": 2080,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_1_5": {
+      "vertices": 4168,
+      "triangles": 2048,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_0": {
+      "vertices": 3616,
+      "triangles": 1800,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_1": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_2": {
+      "vertices": 3580,
+      "triangles": 1780,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_3": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_4": {
+      "vertices": 3508,
+      "triangles": 1748,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_5": {
+      "vertices": 3700,
+      "triangles": 1836,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_6": {
+      "vertices": 3484,
+      "triangles": 1736,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_7": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_8": {
+      "vertices": 3580,
+      "triangles": 1780,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_9": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_10": {
+      "vertices": 3640,
+      "triangles": 1812,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_11": {
+      "vertices": 3700,
+      "triangles": 1836,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_12": {
+      "vertices": 3484,
+      "triangles": 1736,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_13": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_14": {
+      "vertices": 3580,
+      "triangles": 1780,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_15": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_16": {
+      "vertices": 3508,
+      "triangles": 1748,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_17": {
+      "vertices": 3700,
+      "triangles": 1836,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_18": {
+      "vertices": 3484,
+      "triangles": 1736,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_1_19": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_2_0": {
+      "vertices": 3796,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_2_1": {
+      "vertices": 3700,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_2_2": {
+      "vertices": 3724,
+      "triangles": 1852,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_2_3": {
+      "vertices": 3796,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_0": {
+      "vertices": 4180,
+      "triangles": 2060,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_1": {
+      "vertices": 4276,
+      "triangles": 2104,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_2": {
+      "vertices": 4204,
+      "triangles": 2072,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_3": {
+      "vertices": 4180,
+      "triangles": 2060,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_4": {
+      "vertices": 4276,
+      "triangles": 2104,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_2_5": {
+      "vertices": 4204,
+      "triangles": 2072,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_0": {
+      "vertices": 3460,
+      "triangles": 1728,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_1": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_2": {
+      "vertices": 3524,
+      "triangles": 1754,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_3": {
+      "vertices": 3364,
+      "triangles": 1672,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_4": {
+      "vertices": 3452,
+      "triangles": 1722,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_5": {
+      "vertices": 3292,
+      "triangles": 1640,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_6": {
+      "vertices": 3428,
+      "triangles": 1710,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_7": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_8": {
+      "vertices": 3524,
+      "triangles": 1754,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_9": {
+      "vertices": 3364,
+      "triangles": 1672,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_10": {
+      "vertices": 3484,
+      "triangles": 1740,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_11": {
+      "vertices": 3292,
+      "triangles": 1640,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_12": {
+      "vertices": 3428,
+      "triangles": 1710,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_13": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_14": {
+      "vertices": 3524,
+      "triangles": 1754,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_15": {
+      "vertices": 3364,
+      "triangles": 1672,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_16": {
+      "vertices": 3452,
+      "triangles": 1722,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_17": {
+      "vertices": 3292,
+      "triangles": 1640,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_18": {
+      "vertices": 3428,
+      "triangles": 1710,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_2_19": {
+      "vertices": 3268,
+      "triangles": 1628,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_3_0": {
+      "vertices": 3772,
+      "triangles": 1872,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_3_1": {
+      "vertices": 3676,
+      "triangles": 1828,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_3_2": {
+      "vertices": 3700,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_3_3": {
+      "vertices": 3772,
+      "triangles": 1872,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_0": {
+      "vertices": 4156,
+      "triangles": 2048,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_1": {
+      "vertices": 4252,
+      "triangles": 2092,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_2": {
+      "vertices": 4180,
+      "triangles": 2060,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_3": {
+      "vertices": 4156,
+      "triangles": 2048,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_4": {
+      "vertices": 4252,
+      "triangles": 2092,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_3_5": {
+      "vertices": 4180,
+      "triangles": 2060,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_0": {
+      "vertices": 3808,
+      "triangles": 1888,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_1": {
+      "vertices": 3476,
+      "triangles": 1734,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_2": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_3": {
+      "vertices": 3572,
+      "triangles": 1778,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_4": {
+      "vertices": 3700,
+      "triangles": 1836,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_5": {
+      "vertices": 3500,
+      "triangles": 1746,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_6": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_7": {
+      "vertices": 3476,
+      "triangles": 1734,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_8": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_9": {
+      "vertices": 3572,
+      "triangles": 1778,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_10": {
+      "vertices": 3832,
+      "triangles": 1900,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_11": {
+      "vertices": 3500,
+      "triangles": 1746,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_12": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_13": {
+      "vertices": 3476,
+      "triangles": 1734,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_14": {
+      "vertices": 3772,
+      "triangles": 1868,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_15": {
+      "vertices": 3572,
+      "triangles": 1778,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_16": {
+      "vertices": 3700,
+      "triangles": 1836,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_17": {
+      "vertices": 3500,
+      "triangles": 1746,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_18": {
+      "vertices": 3676,
+      "triangles": 1824,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_3_19": {
+      "vertices": 3476,
+      "triangles": 1734,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_4_0": {
+      "vertices": 3844,
+      "triangles": 1908,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_4_1": {
+      "vertices": 3748,
+      "triangles": 1864,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_4_2": {
+      "vertices": 3772,
+      "triangles": 1876,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_4_3": {
+      "vertices": 3844,
+      "triangles": 1908,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_0": {
+      "vertices": 4228,
+      "triangles": 2084,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_1": {
+      "vertices": 4324,
+      "triangles": 2128,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_2": {
+      "vertices": 4252,
+      "triangles": 2096,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_3": {
+      "vertices": 4228,
+      "triangles": 2084,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_4": {
+      "vertices": 4324,
+      "triangles": 2128,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_4_5": {
+      "vertices": 4252,
+      "triangles": 2096,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_0": {
+      "vertices": 3544,
+      "triangles": 1764,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_1": {
+      "vertices": 3712,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_2": {
+      "vertices": 3508,
+      "triangles": 1744,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_3": {
+      "vertices": 3808,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_4": {
+      "vertices": 3436,
+      "triangles": 1712,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_5": {
+      "vertices": 3736,
+      "triangles": 1852,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_6": {
+      "vertices": 3412,
+      "triangles": 1700,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_7": {
+      "vertices": 3712,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_8": {
+      "vertices": 3508,
+      "triangles": 1744,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_9": {
+      "vertices": 3808,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_10": {
+      "vertices": 3568,
+      "triangles": 1776,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_11": {
+      "vertices": 3736,
+      "triangles": 1852,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_12": {
+      "vertices": 3412,
+      "triangles": 1700,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_13": {
+      "vertices": 3712,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_14": {
+      "vertices": 3508,
+      "triangles": 1744,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_15": {
+      "vertices": 3808,
+      "triangles": 1884,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_16": {
+      "vertices": 3436,
+      "triangles": 1712,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_17": {
+      "vertices": 3736,
+      "triangles": 1852,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_18": {
+      "vertices": 3412,
+      "triangles": 1700,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Resident_4_19": {
+      "vertices": 3712,
+      "triangles": 1840,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_5_0": {
+      "vertices": 3868,
+      "triangles": 1920,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_5_1": {
+      "vertices": 3772,
+      "triangles": 1876,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_5_2": {
+      "vertices": 3796,
+      "triangles": 1888,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Garrison_5_3": {
+      "vertices": 3868,
+      "triangles": 1920,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_0": {
+      "vertices": 4252,
+      "triangles": 2096,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_1": {
+      "vertices": 4348,
+      "triangles": 2140,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_2": {
+      "vertices": 4276,
+      "triangles": 2108,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_3": {
+      "vertices": 4252,
+      "triangles": 2096,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_4": {
+      "vertices": 4348,
+      "triangles": 2140,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Field_5_5": {
+      "vertices": 4276,
+      "triangles": 2108,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_Handset": {
+      "vertices": 24,
+      "triangles": 12,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "R_CarryBox": {
+      "vertices": 144,
+      "triangles": 68,
+      "bounds": [
+        -1.8,
+        -1.8,
+        -0.35,
+        1.8,
+        1.8,
+        2.5
+      ],
+      "bones": 24,
+      "animation_source": "NPC_Sinhang_Resident",
+      "clips": {}
+    },
+    "G_Bench": {
+      "vertices": 864,
+      "triangles": 408,
+      "bounds": [
+        -1.4249999523162842,
+        -0.42500001192092896,
+        0.0,
+        1.4249999523162842,
+        0.42500001192092896,
+        1.2999999523162842
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_FieldQuarters": {
+      "vertices": 9244,
+      "triangles": 4668,
+      "bounds": [
+        -4.300000190734863,
+        -2.0,
+        0.0,
+        4.300000190734863,
+        2.0,
+        3.200000047683716
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Cargo": {
+      "vertices": 2520,
+      "triangles": 1176,
+      "bounds": [
+        -1.899999976158142,
+        -0.5,
+        0.0,
+        1.899999976158142,
+        0.5,
+        2.325000047683716
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Camera": {
+      "vertices": 816,
+      "triangles": 420,
+      "bounds": [
+        -0.32499998807907104,
+        -0.9750000238418579,
+        0.0,
+        0.32499998807907104,
+        0.25,
+        5.300000190734863
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Bag": {
+      "vertices": 348,
+      "triangles": 128,
+      "bounds": [
+        -0.800000011920929,
+        -0.44999998807907104,
+        0.0,
+        0.800000011920929,
+        0.44999998807907104,
+        0.800000011920929
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Medicine": {
+      "vertices": 452,
+      "triangles": 232,
+      "bounds": [
+        -0.42500001192092896,
+        -0.4350000023841858,
+        0.0,
+        0.42500001192092896,
+        0.30000001192092896,
+        0.800000011920929
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Ammunition": {
+      "vertices": 332,
+      "triangles": 172,
+      "bounds": [
+        -0.4000000059604645,
+        -0.30000001192092896,
+        0.0,
+        0.4000000059604645,
+        0.30000001192092896,
+        0.800000011920929
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Crystal": {
+      "vertices": 60,
+      "triangles": 20,
+      "bounds": [
+        -0.32499998807907104,
+        -0.32499998807907104,
+        0.0,
+        0.32499998807907104,
+        0.32499998807907104,
+        1.100000023841858
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Planter": {
+      "vertices": 120,
+      "triangles": 44,
+      "bounds": [
+        -1.5,
+        -0.699999988079071,
+        0.0,
+        1.5,
+        0.699999988079071,
+        1.4500000476837158
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Chimney": {
+      "vertices": 504,
+      "triangles": 268,
+      "bounds": [
+        -1.2000000476837158,
+        -1.2000000476837158,
+        0.0,
+        1.2000000476837158,
+        1.2000000476837158,
+        12.0
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Wall": {
+      "vertices": 288,
+      "triangles": 132,
+      "bounds": [
+        -1.0,
+        -0.10999999940395355,
+        -2.220446049250313e-16,
+        1.0,
+        0.10999999940395355,
+        2.799999952316284
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Pistol": {
+      "vertices": 288,
+      "triangles": 144,
+      "bounds": [
+        -0.06499999761581421,
+        -0.5199999809265137,
+        -0.23999999463558197,
+        0.06499999761581421,
+        0.09000000357627869,
+        0.12999999523162842
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Baton": {
+      "vertices": 144,
+      "triangles": 72,
+      "bounds": [
+        -0.05999999865889549,
+        -0.8500000238418579,
+        -0.05999999865889549,
+        0.05999999865889549,
+        0.05000000074505806,
+        0.05999999865889549
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    },
+    "G_Car": {
+      "vertices": 1944,
+      "triangles": 1056,
+      "bounds": [
+        -2.0999999046325684,
+        -0.9900000095367432,
+        0.03999999910593033,
+        2.0999999046325684,
+        0.9900000095367432,
+        1.6449999809265137
+      ],
+      "bones": 0,
+      "animation_source": null,
+      "clips": {}
+    }
+  },
+  "texture_layers": [
+    "white",
+    "concrete_BaseColor",
+    "rust_BaseColor",
+    "steel_BaseColor",
+    "wood_BaseColor",
+    "plaster_BaseColor",
+    "brick_BaseColor",
+    "asphalt_BaseColor",
+    "canvas_BaseColor",
+    "bark_BaseColor",
+    "leaf_BaseColor",
+    "water_BaseColor",
+    "soil_BaseColor",
+    "grass_BaseColor",
+    "mud_BaseColor"
+  ],
+  "building_bindings": [
+    {
+      "district": 0,
+      "label": "ROW HOUSE",
+      "model": "V_Sinhang_RowHouse"
+    },
+    {
+      "district": 0,
+      "label": "LAUNDRY",
+      "model": "V_Sinhang_Laundry"
+    },
+    {
+      "district": 0,
+      "label": "NEIGHBORHOOD SHOP",
+      "model": "V_Sinhang_NeighborhoodShop"
+    },
+    {
+      "district": 0,
+      "label": "HOUSING",
+      "model": "V_Sinhang_Housing"
+    },
+    {
+      "district": 0,
+      "label": "BAKERY",
+      "model": "V_Sinhang_Bakery"
+    },
+    {
+      "district": 0,
+      "label": "WORKSHOP",
+      "model": "V_Sinhang_Workshop"
+    },
+    {
+      "district": 0,
+      "label": "POST OFFICE",
+      "model": "V_Sinhang_PostOffice"
+    },
+    {
+      "district": 0,
+      "label": "GROCERY",
+      "model": "V_Sinhang_Grocery"
+    },
+    {
+      "district": 0,
+      "label": "COMMUNITY HALL",
+      "model": "V_Sinhang_CommunityHall"
+    },
+    {
+      "district": 0,
+      "label": "CLINIC",
+      "model": "V_Sinhang_Clinic"
+    },
+    {
+      "district": 0,
+      "label": "WATER OFFICE",
+      "model": "V_Sinhang_WaterOffice"
+    },
+    {
+      "district": 1,
+      "label": "FOUNDRY",
+      "model": "V_Ironworks_Foundry"
+    },
+    {
+      "district": 1,
+      "label": "MACHINE SHOP",
+      "model": "V_Ironworks_MachineShop"
+    },
+    {
+      "district": 1,
+      "label": "TOOL DEPOT",
+      "model": "V_Ironworks_ToolDepot"
+    },
+    {
+      "district": 1,
+      "label": "WORKERS CANTEEN",
+      "model": "V_Ironworks_WorkersCanteen"
+    },
+    {
+      "district": 1,
+      "label": "OLD MILL",
+      "model": "V_Ironworks_OldMill"
+    },
+    {
+      "district": 1,
+      "label": "REPAIR YARD",
+      "model": "V_Ironworks_RepairYard"
+    },
+    {
+      "district": 1,
+      "label": "WORKERS HOUSING",
+      "model": "V_Ironworks_WorkersHousing"
+    },
+    {
+      "district": 1,
+      "label": "UNION OFFICE",
+      "model": "V_Ironworks_UnionOffice"
+    },
+    {
+      "district": 2,
+      "label": "MARKET HALL",
+      "model": "V_Market_MarketHall"
+    },
+    {
+      "district": 2,
+      "label": "GROCER",
+      "model": "V_Market_Grocer"
+    },
+    {
+      "district": 2,
+      "label": "CAFE",
+      "model": "V_Market_Cafe"
+    },
+    {
+      "district": 2,
+      "label": "PHARMACY",
+      "model": "V_Market_Pharmacy"
+    },
+    {
+      "district": 2,
+      "label": "TAILOR",
+      "model": "V_Market_Tailor"
+    },
+    {
+      "district": 2,
+      "label": "TRADING HOUSE",
+      "model": "V_Market_TradingHouse"
+    },
+    {
+      "district": 2,
+      "label": "APARTMENTS",
+      "model": "V_Market_Apartments"
+    },
+    {
+      "district": 2,
+      "label": "POST OFFICE",
+      "model": "V_Market_PostOffice"
+    },
+    {
+      "district": 3,
+      "label": "CARGO TERMINAL",
+      "model": "V_Harbor_CargoTerminal"
+    },
+    {
+      "district": 3,
+      "label": "BONDED WAREHOUSE",
+      "model": "V_Harbor_BondedWarehouse"
+    },
+    {
+      "district": 3,
+      "label": "FISH MARKET",
+      "model": "V_Harbor_FishMarket"
+    },
+    {
+      "district": 3,
+      "label": "DOCK OFFICE",
+      "model": "V_Harbor_DockOffice"
+    },
+    {
+      "district": 3,
+      "label": "COLD STORAGE",
+      "model": "V_Harbor_ColdStorage"
+    },
+    {
+      "district": 3,
+      "label": "SHIP CHANDLER",
+      "model": "V_Harbor_ShipChandler"
+    },
+    {
+      "district": 3,
+      "label": "DOCK HOUSING",
+      "model": "V_Harbor_DockHousing"
+    },
+    {
+      "district": 3,
+      "label": "DISPATCH OFFICE",
+      "model": "V_Harbor_DispatchOffice"
+    },
+    {
+      "district": 4,
+      "label": "CLINIC",
+      "model": "V_Highland_Clinic"
+    },
+    {
+      "district": 4,
+      "label": "COOPERATIVE",
+      "model": "V_Highland_Cooperative"
+    },
+    {
+      "district": 4,
+      "label": "SCHOOL",
+      "model": "V_Highland_School"
+    },
+    {
+      "district": 4,
+      "label": "COMMUNITY HALL",
+      "model": "V_Highland_CommunityHall"
+    },
+    {
+      "district": 4,
+      "label": "BAKERY",
+      "model": "V_Highland_Bakery"
+    },
+    {
+      "district": 4,
+      "label": "WORKSHOP",
+      "model": "V_Highland_Workshop"
+    },
+    {
+      "district": 4,
+      "label": "FAMILY HOMES",
+      "model": "V_Highland_FamilyHomes"
+    },
+    {
+      "district": 4,
+      "label": "LIBRARY",
+      "model": "V_Highland_Library"
+    }
+  ],
+  "audit": {
+    "export_count": 338,
+    "triangles": 450860,
+    "files": {
+      "Exports/Architecture/A_Column_Corner.glb": {
+        "triangles": 88,
+        "animations": []
+      },
+      "Exports/Architecture/A_Curb_2m.glb": {
+        "triangles": 44,
+        "animations": []
+      },
+      "Exports/Architecture/A_Door_Steel.glb": {
+        "triangles": 136,
+        "animations": [
+          "A_Door_Open"
+        ]
+      },
+      "Exports/Architecture/A_Fence_Board_2m.glb": {
+        "triangles": 464,
+        "animations": []
+      },
+      "Exports/Architecture/A_Fence_Metal_2m.glb": {
+        "triangles": 204,
+        "animations": []
+      },
+      "Exports/Architecture/A_Floor_Concrete_2x2.glb": {
+        "triangles": 44,
+        "animations": []
+      },
+      "Exports/Architecture/A_Floor_Wood_2x2.glb": {
+        "triangles": 452,
+        "animations": []
+      },
+      "Exports/Architecture/A_Foundation_2x2.glb": {
+        "triangles": 44,
+        "animations": []
+      },
+      "Exports/Architecture/A_Gate_Sliding.glb": {
+        "triangles": 68,
+        "animations": [
+          "A_Gate_Open"
+        ]
+      },
+      "Exports/Architecture/A_House_GuardBooth.glb": {
+        "triangles": 1543,
+        "animations": []
+      },
+      "Exports/Architecture/A_House_Rowhouse.glb": {
+        "triangles": 3646,
+        "animations": []
+      },
+      "Exports/Architecture/A_House_WorkerShack.glb": {
+        "triangles": 2334,
+        "animations": []
+      },
+      "Exports/Architecture/A_Pipe_Drain_2p8m.glb": {
+        "triangles": 64,
+        "animations": []
+      },
+      "Exports/Architecture/A_Road_Asphalt_2x2.glb": {
+        "triangles": 12,
+        "animations": []
+      },
+      "Exports/Architecture/A_Roof_Corrugated_2x2.glb": {
+        "triangles": 384,
+        "animations": []
+      },
+      "Exports/Architecture/A_Roof_GableEnd_2m.glb": {
+        "triangles": 8,
+        "animations": []
+      },
+      "Exports/Architecture/A_Roof_Ridge_2m.glb": {
+        "triangles": 12,
+        "animations": []
+      },
+      "Exports/Architecture/A_Roof_Slope_2x2.glb": {
+        "triangles": 144,
+        "animations": []
+      },
+      "Exports/Architecture/A_Stairs_2p8m.glb": {
+        "triangles": 840,
+        "animations": []
+      },
+      "Exports/Architecture/A_Wall_Brick_2m.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Architecture/A_Wall_Concrete_2m.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Architecture/A_Wall_Door_2m.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Architecture/A_Wall_Plaster_2m.glb": {
+        "triangles": 135,
+        "animations": []
+      },
+      "Exports/Architecture/A_Wall_Window_2m.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/Architecture/A_Window_Hinged.glb": {
+        "triangles": 72,
+        "animations": [
+          "A_Window_Open"
+        ]
+      },
+      "Exports/Dogs/Parts/D_Accessory_Collar.glb": {
+        "triangles": 140,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Accessory_Harness.glb": {
+        "triangles": 280,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Ears_Rottweiler.glb": {
+        "triangles": 20,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Ears_Shepherd.glb": {
+        "triangles": 12,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Head_Rottweiler.glb": {
+        "triangles": 140,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Head_Shepherd.glb": {
+        "triangles": 128,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb": {
+        "triangles": 36,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Jaw_Rottweiler.glb": {
+        "triangles": 100,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Jaw_Shepherd.glb": {
+        "triangles": 100,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb": {
+        "triangles": 168,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Muzzle_Shepherd.glb": {
+        "triangles": 168,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Neck_Rottweiler.glb": {
+        "triangles": 64,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Neck_Shepherd.glb": {
+        "triangles": 64,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Tail_Rottweiler.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Tail_Shepherd.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Torso_Rottweiler.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Parts/D_Torso_Shepherd.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Dogs/Presets/D_Rottweiler.glb": {
+        "triangles": 2116,
+        "animations": [
+          "D_Attack",
+          "D_Idle",
+          "D_Jump",
+          "D_JumpAir",
+          "D_JumpLand",
+          "D_JumpStart",
+          "D_ReferencePose",
+          "D_Run",
+          "D_RunToWalk",
+          "D_TurnBase",
+          "D_TurnLeft",
+          "D_TurnRight",
+          "D_Walk",
+          "D_WalkToRun"
+        ]
+      },
+      "Exports/Dogs/Presets/D_Rottweiler_Working.glb": {
+        "triangles": 2396,
+        "animations": [
+          "D_Attack",
+          "D_Idle",
+          "D_Jump",
+          "D_JumpAir",
+          "D_JumpLand",
+          "D_JumpStart",
+          "D_ReferencePose",
+          "D_Run",
+          "D_RunToWalk",
+          "D_TurnBase",
+          "D_TurnLeft",
+          "D_TurnRight",
+          "D_Walk",
+          "D_WalkToRun"
+        ]
+      },
+      "Exports/Dogs/Presets/D_Shepherd.glb": {
+        "triangles": 2096,
+        "animations": [
+          "D_Attack",
+          "D_Idle",
+          "D_Jump",
+          "D_JumpAir",
+          "D_JumpLand",
+          "D_JumpStart",
+          "D_ReferencePose",
+          "D_Run",
+          "D_RunToWalk",
+          "D_TurnBase",
+          "D_TurnLeft",
+          "D_TurnRight",
+          "D_Walk",
+          "D_WalkToRun"
+        ]
+      },
+      "Exports/Dogs/Presets/D_Shepherd_Working.glb": {
+        "triangles": 2376,
+        "animations": [
+          "D_Attack",
+          "D_Idle",
+          "D_Jump",
+          "D_JumpAir",
+          "D_JumpLand",
+          "D_JumpStart",
+          "D_ReferencePose",
+          "D_Run",
+          "D_RunToWalk",
+          "D_TurnBase",
+          "D_TurnLeft",
+          "D_TurnRight",
+          "D_Walk",
+          "D_WalkToRun"
+        ]
+      },
+      "Exports/Humans/Parts/H_Accessory_Backpack.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Accessory_UtilityPouch.glb": {
+        "triangles": 44,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Face_Neutral.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Face_Scarred.glb": {
+        "triangles": 188,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Face_Stern.glb": {
+        "triangles": 220,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Foot_Boot_L.glb": {
+        "triangles": 152,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Foot_Boot_R.glb": {
+        "triangles": 152,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Foot_HeavyBoot_L.glb": {
+        "triangles": 152,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Foot_HeavyBoot_R.glb": {
+        "triangles": 152,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Bare_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Bare_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Jacket_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Jacket_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Security_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Security_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Worker_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Forearm_Worker_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hair_Cropped.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hair_Swept.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hand_Glove_L.glb": {
+        "triangles": 48,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hand_Glove_R.glb": {
+        "triangles": 48,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hand_Skin_L.glb": {
+        "triangles": 48,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Hand_Skin_R.glb": {
+        "triangles": 48,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Head_Broad.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Head_Gaunt.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Head_Standard.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Headwear_Beanie.glb": {
+        "triangles": 92,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Headwear_Hardhat.glb": {
+        "triangles": 144,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb": {
+        "triangles": 100,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Neck.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Pelvis_Dark.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Pelvis_Work.glb": {
+        "triangles": 116,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Shin_Dark_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Shin_Dark_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Shin_Work_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Shin_Work_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Thigh_Dark_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Thigh_Dark_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Thigh_Work_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Thigh_Work_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Torso_Body.glb": {
+        "triangles": 96,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Torso_CivilianJacket.glb": {
+        "triangles": 372,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Torso_SecurityVest.glb": {
+        "triangles": 460,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_Torso_WorkerCoat.glb": {
+        "triangles": 396,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Bare_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Bare_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Jacket_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Jacket_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Security_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Security_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Worker_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Parts/H_UpperArm_Worker_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/Humans/Presets/H_Civilian.glb": {
+        "triangles": 1760,
+        "animations": [
+          "H_Attack",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun"
+        ]
+      },
+      "Exports/Humans/Presets/H_Security.glb": {
+        "triangles": 1760,
+        "animations": [
+          "H_Attack",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun"
+        ]
+      },
+      "Exports/Humans/Presets/H_Survivor.glb": {
+        "triangles": 1808,
+        "animations": [
+          "H_Attack",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun"
+        ]
+      },
+      "Exports/Humans/Presets/H_Worker.glb": {
+        "triangles": 1708,
+        "animations": [
+          "H_Attack",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun"
+        ]
+      },
+      "Exports/NPCs/Parts/H_Accessory_Apron.glb": {
+        "triangles": 46,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Accessory_CourierSatchel.glb": {
+        "triangles": 64,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Accessory_Handset.glb": {
+        "triangles": 12,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Accessory_MedicBag.glb": {
+        "triangles": 68,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Accessory_Radio.glb": {
+        "triangles": 64,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Accessory_ToolBelt.glb": {
+        "triangles": 128,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Neutral_Dark.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Neutral_Pale.glb": {
+        "triangles": 176,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Scarred_Dark.glb": {
+        "triangles": 188,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Scarred_Pale.glb": {
+        "triangles": 188,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Stern_Dark.glb": {
+        "triangles": 220,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Face_Stern_Pale.glb": {
+        "triangles": 220,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Harbor_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Harbor_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Highland_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Highland_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Ironworks_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Ironworks_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Market_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Market_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Medic_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Medic_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Organization_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Organization_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Rangers_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Rangers_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Security_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Security_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Sinhang_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Sinhang_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Smugglers_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Smugglers_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Union_L.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Forearm_Union_R.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Broad_Dark.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Broad_Pale.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Gaunt_Dark.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Gaunt_Pale.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Standard_Dark.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Head_Standard_Pale.glb": {
+        "triangles": 156,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_HarborCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_HighlandCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_MarketCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_OrganizationCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_RangersCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_SecurityCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_SinhangCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_SmugglersCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Headwear_UnionCap.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Harbor.glb": {
+        "triangles": 396,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Highland.glb": {
+        "triangles": 372,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Ironworks.glb": {
+        "triangles": 396,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Market.glb": {
+        "triangles": 372,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Medic.glb": {
+        "triangles": 420,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Organization.glb": {
+        "triangles": 484,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Rangers.glb": {
+        "triangles": 508,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Security.glb": {
+        "triangles": 496,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Sinhang.glb": {
+        "triangles": 372,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Smugglers.glb": {
+        "triangles": 472,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_Torso_Union.glb": {
+        "triangles": 520,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Harbor_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Harbor_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Highland_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Highland_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Ironworks_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Ironworks_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Market_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Market_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Medic_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Medic_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Organization_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Organization_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Rangers_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Rangers_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Security_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Security_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Sinhang_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Sinhang_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Smugglers_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Smugglers_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Union_L.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Parts/H_UpperArm_Union_R.glb": {
+        "triangles": 28,
+        "animations": []
+      },
+      "Exports/NPCs/Presets/NPC_Harbor_Dockworker.glb": {
+        "triangles": 1824,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Harbor_Fisher.glb": {
+        "triangles": 1778,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Highland_CooperativeWorker.glb": {
+        "triangles": 1840,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Highland_Medic.glb": {
+        "triangles": 1700,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Ironworks_FoundryWorker.glb": {
+        "triangles": 1824,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Ironworks_Mechanic.glb": {
+        "triangles": 1748,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Market_Shopkeeper.glb": {
+        "triangles": 1628,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Market_Vendor.glb": {
+        "triangles": 1710,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Organization_Field.glb": {
+        "triangles": 2072,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Organization_Garrison.glb": {
+        "triangles": 1884,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Rangers_Field.glb": {
+        "triangles": 2096,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Rangers_Garrison.glb": {
+        "triangles": 1908,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Security_Field.glb": {
+        "triangles": 2048,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Security_Garrison.glb": {
+        "triangles": 1896,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Sinhang_Courier.glb": {
+        "triangles": 1728,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Sinhang_Resident.glb": {
+        "triangles": 1584,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Smugglers_Field.glb": {
+        "triangles": 2060,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Smugglers_Garrison.glb": {
+        "triangles": 1872,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Union_Field.glb": {
+        "triangles": 2108,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/NPCs/Presets/NPC_Union_Garrison.glb": {
+        "triangles": 1920,
+        "animations": [
+          "H_Attack",
+          "H_CarryWalk",
+          "H_GuardIdle",
+          "H_Idle",
+          "H_Jump",
+          "H_JumpAir",
+          "H_JumpLand",
+          "H_JumpStart",
+          "H_PhoneCall",
+          "H_ReferencePose",
+          "H_Run",
+          "H_RunToWalk",
+          "H_Shelter",
+          "H_Talk",
+          "H_TurnBase",
+          "H_TurnLeft",
+          "H_TurnRight",
+          "H_Walk",
+          "H_WalkToRun",
+          "H_WorkIdle"
+        ]
+      },
+      "Exports/Nature/N_AshTree.glb": {
+        "triangles": 408,
+        "animations": [
+          "N_AshTree_Wind"
+        ]
+      },
+      "Exports/Nature/N_CanalWater_2x2.glb": {
+        "triangles": 32,
+        "animations": [
+          "N_CanalWater_Ripple"
+        ]
+      },
+      "Exports/Nature/N_DeadTree.glb": {
+        "triangles": 264,
+        "animations": [
+          "N_DeadTree_Wind"
+        ]
+      },
+      "Exports/Nature/N_DryGrass.glb": {
+        "triangles": 30,
+        "animations": [
+          "N_DryGrass_Wind"
+        ]
+      },
+      "Exports/Nature/N_Embankment_2x2.glb": {
+        "triangles": 2,
+        "animations": []
+      },
+      "Exports/Nature/N_GrassClump.glb": {
+        "triangles": 36,
+        "animations": [
+          "N_GrassClump_Wind"
+        ]
+      },
+      "Exports/Nature/N_Ground_Asphalt_2x2.glb": {
+        "triangles": 2,
+        "animations": []
+      },
+      "Exports/Nature/N_Ground_Grass_2x2.glb": {
+        "triangles": 2,
+        "animations": []
+      },
+      "Exports/Nature/N_Ground_Mud_2x2.glb": {
+        "triangles": 2,
+        "animations": []
+      },
+      "Exports/Nature/N_Ground_Soil_2x2.glb": {
+        "triangles": 2,
+        "animations": []
+      },
+      "Exports/Nature/N_Log.glb": {
+        "triangles": 56,
+        "animations": []
+      },
+      "Exports/Nature/N_PineTree.glb": {
+        "triangles": 264,
+        "animations": [
+          "N_PineTree_Wind"
+        ]
+      },
+      "Exports/Nature/N_Reeds.glb": {
+        "triangles": 234,
+        "animations": [
+          "N_Reeds_Wind"
+        ]
+      },
+      "Exports/Nature/N_Rock_1.glb": {
+        "triangles": 20,
+        "animations": []
+      },
+      "Exports/Nature/N_Rock_2.glb": {
+        "triangles": 20,
+        "animations": []
+      },
+      "Exports/Nature/N_Rock_3.glb": {
+        "triangles": 20,
+        "animations": []
+      },
+      "Exports/Nature/N_Rubble.glb": {
+        "triangles": 220,
+        "animations": []
+      },
+      "Exports/Nature/N_Shrub.glb": {
+        "triangles": 32,
+        "animations": [
+          "N_Shrub_Wind"
+        ]
+      },
+      "Exports/Nature/N_Water_2x2.glb": {
+        "triangles": 32,
+        "animations": [
+          "N_Water_Ripple"
+        ]
+      },
+      "Exports/Props/P_Barrel_Rusted.glb": {
+        "triangles": 180,
+        "animations": []
+      },
+      "Exports/Props/P_Bed_Industrial.glb": {
+        "triangles": 224,
+        "animations": []
+      },
+      "Exports/Props/P_Bottle.glb": {
+        "triangles": 104,
+        "animations": []
+      },
+      "Exports/Props/P_Broom.glb": {
+        "triangles": 72,
+        "animations": []
+      },
+      "Exports/Props/P_Bucket.glb": {
+        "triangles": 160,
+        "animations": []
+      },
+      "Exports/Props/P_Cabinet.glb": {
+        "triangles": 128,
+        "animations": [
+          "P_Cabinet_Open"
+        ]
+      },
+      "Exports/Props/P_Chair_Metal.glb": {
+        "triangles": 136,
+        "animations": []
+      },
+      "Exports/Props/P_ConcreteBarrier.glb": {
+        "triangles": 12,
+        "animations": []
+      },
+      "Exports/Props/P_Crate_Wood.glb": {
+        "triangles": 68,
+        "animations": []
+      },
+      "Exports/Props/P_Cup.glb": {
+        "triangles": 104,
+        "animations": []
+      },
+      "Exports/Props/P_Hammer.glb": {
+        "triangles": 72,
+        "animations": []
+      },
+      "Exports/Props/P_Lantern.glb": {
+        "triangles": 244,
+        "animations": []
+      },
+      "Exports/Props/P_Locker.glb": {
+        "triangles": 208,
+        "animations": [
+          "P_Locker_Open"
+        ]
+      },
+      "Exports/Props/P_Pallet.glb": {
+        "triangles": 256,
+        "animations": []
+      },
+      "Exports/Props/P_Pot_Cooking.glb": {
+        "triangles": 180,
+        "animations": []
+      },
+      "Exports/Props/P_Sandbag.glb": {
+        "triangles": 80,
+        "animations": []
+      },
+      "Exports/Props/P_Shared_Bowl.glb": {
+        "triangles": 92,
+        "animations": []
+      },
+      "Exports/Props/P_Shelf_Open.glb": {
+        "triangles": 224,
+        "animations": []
+      },
+      "Exports/Props/P_Shovel.glb": {
+        "triangles": 76,
+        "animations": []
+      },
+      "Exports/Props/P_Streetlight.glb": {
+        "triangles": 112,
+        "animations": []
+      },
+      "Exports/Props/P_Table_Wood.glb": {
+        "triangles": 220,
+        "animations": []
+      },
+      "Exports/Props/P_TrashBag.glb": {
+        "triangles": 48,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb": {
+        "triangles": 14372,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb": {
+        "triangles": 8156,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_ColdStorage.glb": {
+        "triangles": 7692,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb": {
+        "triangles": 9060,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_DockHousing.glb": {
+        "triangles": 16508,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_DockOffice.glb": {
+        "triangles": 8592,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_FishMarket.glb": {
+        "triangles": 6506,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Harbor_ShipChandler.glb": {
+        "triangles": 6006,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_Bakery.glb": {
+        "triangles": 3932,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_Clinic.glb": {
+        "triangles": 4388,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_CommunityHall.glb": {
+        "triangles": 6244,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_Cooperative.glb": {
+        "triangles": 7194,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_FamilyHomes.glb": {
+        "triangles": 10820,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_Library.glb": {
+        "triangles": 8206,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_School.glb": {
+        "triangles": 10576,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Highland_Workshop.glb": {
+        "triangles": 6000,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_Foundry.glb": {
+        "triangles": 12396,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_MachineShop.glb": {
+        "triangles": 6332,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_OldMill.glb": {
+        "triangles": 9376,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_RepairYard.glb": {
+        "triangles": 6380,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb": {
+        "triangles": 6384,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb": {
+        "triangles": 10356,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb": {
+        "triangles": 7170,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb": {
+        "triangles": 20256,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_Apartments.glb": {
+        "triangles": 14556,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_Cafe.glb": {
+        "triangles": 6326,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_Grocer.glb": {
+        "triangles": 5574,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_MarketHall.glb": {
+        "triangles": 6974,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_Pharmacy.glb": {
+        "triangles": 4474,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_PostOffice.glb": {
+        "triangles": 8740,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_Tailor.glb": {
+        "triangles": 6650,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Market_TradingHouse.glb": {
+        "triangles": 15572,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Bakery.glb": {
+        "triangles": 3932,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Clinic.glb": {
+        "triangles": 4548,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb": {
+        "triangles": 6244,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Grocery.glb": {
+        "triangles": 5606,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Housing.glb": {
+        "triangles": 15480,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Laundry.glb": {
+        "triangles": 4310,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb": {
+        "triangles": 7026,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_PostOffice.glb": {
+        "triangles": 5188,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_RowHouse.glb": {
+        "triangles": 10560,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb": {
+        "triangles": 4640,
+        "animations": []
+      },
+      "Exports/Villages/Buildings/V_Sinhang_Workshop.glb": {
+        "triangles": 6160,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Harbor_Door.glb": {
+        "triangles": 300,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Harbor_Garage.glb": {
+        "triangles": 232,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Harbor_Shop.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Harbor_Solid.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Harbor_Window.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Highland_Door.glb": {
+        "triangles": 300,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Highland_Garage.glb": {
+        "triangles": 232,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Highland_Shop.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Highland_Solid.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Highland_Window.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Ironworks_Door.glb": {
+        "triangles": 300,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Ironworks_Garage.glb": {
+        "triangles": 232,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Ironworks_Shop.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Ironworks_Solid.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Ironworks_Window.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Market_Door.glb": {
+        "triangles": 300,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Market_Garage.glb": {
+        "triangles": 232,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Market_Shop.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Market_Solid.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Market_Window.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Sinhang_Door.glb": {
+        "triangles": 300,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Sinhang_Garage.glb": {
+        "triangles": 232,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Sinhang_Shop.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Sinhang_Solid.glb": {
+        "triangles": 132,
+        "animations": []
+      },
+      "Exports/Villages/Modules/VM_Sinhang_Window.glb": {
+        "triangles": 252,
+        "animations": []
+      },
+      "Exports/Villages/Props/V_Checkpoint_Barrier.glb": {
+        "triangles": 572,
+        "animations": [
+          "V_BarrierOpen"
+        ]
+      },
+      "Exports/Villages/Props/V_PhoneRelay.glb": {
+        "triangles": 204,
+        "animations": [
+          "V_RelayOpen"
+        ]
+      }
+    },
+    "dogs": "All four revised presets and their parts audited; no dog actor exists in the current game.",
+    "screen_review": false
+  },
+  "pack_sha256": "efb5a1e912b1d080024970da5a91b27b7fc86189fa8d4c02f08558aa0d99c443"
+}

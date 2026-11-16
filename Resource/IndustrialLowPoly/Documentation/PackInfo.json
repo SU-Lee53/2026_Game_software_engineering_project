@@ -1,0 +1,31 @@
+﻿{
+  "name": "Ash District / Industrial Low Poly",
+  "version": "0.4",
+  "created_local_date": "2026-10-21",
+  "blender_version": "5.2.2 LTS",
+  "art_direction": "Modern declining industrial neighbourhood; cold muted concrete, rusty metal, worn wood and fabric",
+  "categories": {
+    "Dogs": 44,
+    "Architecture": 25,
+    "Props": 22,
+    "Humans": 56,
+    "Nature": 19,
+    "NPCs": 102,
+    "Villages": 70,
+    "City": 138
+  },
+  "glb_count": 476,
+  "source_blend_count": 8,
+  "texture_map_count": 43,
+  "preview_count": 114,
+  "unique_animation_count": 50,
+  "source_scope": "Resource/IndustrialLowPoly only; no game code modified",
+  "validation_status": "pass",
+  "visual_review_performed": true,
+  "external_assets_used": false,
+  "visual_review_scope": "Selected Blender model previews only; no game screenshots or runtime evaluation.",
+  "texture_revision": "Flat terrain, isotropic low-contrast other surfaces, uniform roughness and flat normals",
+  "city_models": 69,
+  "city_delivery_status": "Authored and structurally validated; not runtime-bound.",
+  "integration_validation_status": "Pending runtime manifest inventory and source hash regeneration; see CityIntegrationChecks.json."
+}

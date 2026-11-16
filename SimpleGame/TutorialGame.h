@@ -2,38 +2,40 @@
 
 #include <string>
 #include <vector>
+#include <array>
+#include <cstdint>
+#include "Actor.h"
 
-struct Vec2
+struct Obstacle : Actor
 {
-	float x = 0;
-	float y = 0;
-	Vec2() = default;
-	Vec2(float px, float py) : x(px), y(py) {}
-};
-
-struct Obstacle
-{
-	Vec2 m_Position;
+	Obstacle(Vec2 position, Vec2 size, float height, int style, const char* name)
+		: m_Size(size), m_Height(height), m_Style(style)
+	{
+		m_Position = position;
+		m_Name = name;
+	}
 	Vec2 m_Size;
 	float m_Height;
 	int m_Style;
-	const char* m_Name;
+	float m_ArtScale = 0;
+	float m_Yaw = 0;
+	float m_ArtElevation = 0;
+	int m_ArtDistrict = -1;
+	std::string m_ResourceModel;
 };
 
 enum class EffectKind { Shot, Swing, Impact, Hit };
 
-struct CombatEffect
+struct CombatEffect : Actor
 {
 	EffectKind m_Kind;
-	Vec2 m_Start;
 	Vec2 m_End;
 	float m_Age = 0;
 	float m_Lifetime = 0.35f;
 };
 
-struct Actor
+struct Character : Actor
 {
-	Vec2 m_Position;
 	Vec2 m_Home;
 	Vec2 m_Facing = Vec2(0, -1);
 	int m_Health = 100;
@@ -44,14 +46,17 @@ struct Actor
 	bool m_Alert = false;
 	bool m_Surrender = false;
 	bool m_Reported = false;
-	const char* m_Name = "";
+	bool m_PhoneCall = false;
 };
 
 enum class LootKind { Medicine, Ammunition, Crystal };
 
-struct Loot
+struct Loot : Actor
 {
-	Vec2 m_Position;
+	Loot(Vec2 position, LootKind kind) : m_Kind(kind)
+	{
+		m_Position = position;
+	}
 	LootKind m_Kind;
 };
 
@@ -68,8 +73,11 @@ class TutorialGame
 {
 public:
 	TutorialGame();
+	virtual ~TutorialGame() = default;
 	static constexpr float WorldWidth = 360;
 	static constexpr float WorldHeight = 280;
+	virtual float MapWidth() const { return WorldWidth; }
+	virtual float MapHeight() const { return WorldHeight; }
 	static Vec2 CameraPosition() { return Vec2(240, 160); }
 	static Vec2 BagPosition() { return Vec2(290, 222); }
 	void Reset();
@@ -79,21 +87,32 @@ public:
 	int DamageBonus() const;
 	bool m_FirstLevel = false;
 	unsigned int m_MapSeed = 0;
+	unsigned int m_WorldVersion = 0;
 	int m_Wave = 1;
 	int m_SpentPoints = 0;
 	float m_WaveDelay = 0;
 	std::vector<Loot> m_Loot;
-	void Update(float dt, const GameInput& input);
-	void Press(unsigned char key);
-	std::string Objective() const;
-	std::string Interaction() const;
+	virtual void Update(float dt, const GameInput& input);
+	virtual void Press(unsigned char key);
+	virtual std::string Objective() const;
+	virtual std::string Interaction() const;
+	virtual bool IsStoryMode() const { return false; }
 	bool IsBlocked(Vec2 point, float radius = 0.65f) const;
 	bool ClearSight(Vec2 start, Vec2 end) const;
-	Vec2 Target() const;
+	virtual Vec2 Target() const;
 
-	Actor m_Player;
-	std::vector<Actor> m_Residents;
-	std::vector<Actor> m_Enemies;
+	// Persistent render controls; frame graphs copy these roots and their children.
+	Actor m_WorldRoot;
+	Actor m_TerrainActor;
+	Actor m_OverlayRoot;
+	Actor m_HudActor;
+	Actor m_CrosshairActor;
+	Actor m_CameraActor;
+	Actor m_BagActor;
+	Actor m_CampfireActor;
+	Character m_Player;
+	std::vector<Character> m_Residents;
+	std::vector<Character> m_Enemies;
 	std::vector<Obstacle> m_Obstacles;
 	std::vector<CombatEffect> m_Effects;
 	float m_HitMarker = 0;
@@ -133,8 +152,15 @@ private:
 	void CollectLoot();
 	void SpawnWave();
 	void BuildWorld();
+
+protected:
+	void BuildRegionWorld();
+	void RebuildObstacleIndex();
+
 	void AddEffect(EffectKind kind, Vec2 start, Vec2 end, float lifetime);
-	void Move(Actor& actor, Vec2 delta);
+	void Move(Character& actor, Vec2 delta);
+
+private:
 	void Interact();
 	void Attack(bool nonlethal);
 	void Reward(int xp);
@@ -142,9 +168,16 @@ private:
 	void Respawn();
 	int NearestResident() const;
 	GameInput m_Input;
+	static const int ObstacleGridWidth = 35;
+	static const int ObstacleGridHeight = 22;
+	static const int ObstacleCellSize = 40;
+	std::array<std::vector<unsigned int>, ObstacleGridWidth * ObstacleGridHeight> m_ObstacleGrid;
+	mutable std::vector<std::uint32_t> m_QueryStamps;
+	mutable std::uint32_t m_QuerySerial = 0;
+	bool m_ObstacleIndexReady = false;
 	Vec2 m_SavedPosition;
-	std::vector<Actor> m_SavedEnemies;
-	std::vector<Actor> m_SavedResidents;
+	std::vector<Character> m_SavedEnemies;
+	std::vector<Character> m_SavedResidents;
 	int m_SavedMedicine = 0;
 	int m_SavedCamera = 0;
 	int m_SavedDefeated = 0;

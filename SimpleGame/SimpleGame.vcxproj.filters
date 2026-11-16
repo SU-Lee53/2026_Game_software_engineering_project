@@ -30,6 +30,26 @@
     <ClInclude Include="TutorialGame.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+	<ClInclude Include="StoryWorld.h">
+		<Filter>헤더 파일</Filter>
+	</ClInclude>
+	<ClInclude Include="StoryGame.h">
+		<Filter>헤더 파일</Filter>
+	</ClInclude>
+    <ClInclude Include="Actor.h" />
+    <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="ProfileLog.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="WorldMonitor.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="CityLayout.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="WorldAssets.h" />
+    <ClInclude Include="ResourceBindings.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="ResourcePack.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="KoreanText.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="TextFont.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClInclude Include="Renderer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -38,12 +58,24 @@
     <ClCompile Include="stdafx.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="WorldMonitor.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
     <ClCompile Include="SimpleGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="TutorialGame.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+	<ClCompile Include="StoryRegion.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
+	<ClCompile Include="StoryWorld.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
+	<ClCompile Include="StoryGame.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
     <ClCompile Include="RendererResources.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
@@ -57,17 +89,32 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="FirstLevel.cpp" />
+    <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="SceneGraph.cpp" />
+    <ClCompile Include="RendererScene.cpp" />
+    <ClCompile Include="KoreanText.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="TextFont.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="RendererText.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="RendererPipeline.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="RendererAssets.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="ResourcePack.cpp"><Filter>소스 파일</Filter></ClCompile>
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Fonts\NotoSansKR-Regular.otf"><Filter>리소스 파일</Filter></None>
+    <None Include="Fonts\OFL.txt"><Filter>리소스 파일</Filter></None>
     <None Include="Shaders\PostProcess.vs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
     <None Include="Shaders\PostProcess.fs">
       <Filter>소스 파일\Shaders</Filter>
     </None>
+    <None Include="Shaders\Resource.vs" />
+    <None Include="Shaders\Resource.fs" />
     <None Include="Shaders\Environment.vs" />
     <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs">

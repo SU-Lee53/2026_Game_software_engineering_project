@@ -83,8 +83,14 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
@@ -94,12 +100,11 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\Dependencies;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);opengl32.lib;freeglut.lib;glew32.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
@@ -109,12 +114,11 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\Dependencies\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>MaxSpeed</Optimization>
@@ -128,12 +132,11 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\Dependencies;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>MaxSpeed</Optimization>
@@ -141,34 +144,58 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies);freeglut.lib;glew32.lib;</AdditionalDependencies>
-      <AdditionalLibraryDirectories>.\Dependencies\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actor.h" />
+    <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="ProfileLog.h" />
+    <ClInclude Include="WorldMonitor.h" />
+    <ClInclude Include="KoreanText.h" />
+    <ClInclude Include="TextFont.h" />
     <ClInclude Include="Renderer.h" />
+    <ClInclude Include="ResourcePack.h" />
+    <ClInclude Include="CityLayout.h" />
+    <ClInclude Include="WorldAssets.h" />
+    <ClInclude Include="ResourceBindings.h" />
+    <ClInclude Include="StoryWorld.h" />
+    <ClInclude Include="StoryGame.h" />
     <ClInclude Include="TutorialGame.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="FirstLevel.cpp" />
+    <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="SceneGraph.cpp" />
+    <ClCompile Include="RendererScene.cpp" />
+    <ClCompile Include="KoreanText.cpp" />
+    <ClCompile Include="TextFont.cpp" />
+    <ClCompile Include="RendererText.cpp" />
+    <ClCompile Include="RendererPipeline.cpp" />
     <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="RendererAssets.cpp" />
+    <ClCompile Include="ResourcePack.cpp" />
     <ClCompile Include="TutorialWorld.cpp" />
     <ClCompile Include="RendererHud.cpp" />
     <ClCompile Include="RendererWorld.cpp" />
     <ClCompile Include="RendererResources.cpp" />
     <ClCompile Include="TutorialGame.cpp" />
+    <ClCompile Include="StoryWorld.cpp" />
+    <ClCompile Include="StoryRegion.cpp" />
+    <ClCompile Include="StoryGame.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
+    <ClCompile Include="WorldMonitor.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -177,6 +204,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Fonts\NotoSansKR-Regular.otf" />
+    <None Include="Fonts\OFL.txt" />
+    <None Include="Shaders\Resource.vs" />
+    <None Include="Shaders\Resource.fs" />
     <None Include="Shaders\Environment.vs" />
     <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs" />
@@ -184,6 +215,7 @@
     <None Include="Shaders\PostProcess.vs" />
     <None Include="Shaders\SolidRect.vs" />
   </ItemGroup>
+  <Import Project="Dependencies\Graphics.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
@@ -193,5 +225,30 @@
     </ItemGroup>
     <MakeDir Directories="$(OutDir)Shaders" />
     <Copy SourceFiles="@(TutorialShader)" DestinationFolder="$(OutDir)Shaders" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyGameFonts" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)Fonts\NotoSansKR-Regular.otf;$(ProjectDir)Fonts\OFL.txt" DestinationFolder="$(OutDir)Fonts" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyMonitorAssets" AfterTargets="Build">
+    <ItemGroup>
+      <MonitorAsset Include="$(ProjectDir)..\monitoring\server.py;$(ProjectDir)..\monitoring\index.html;$(ProjectDir)..\monitoring\app.js;$(ProjectDir)..\monitoring\styles.css" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)monitoring" />
+    <Copy SourceFiles="@(MonitorAsset)" DestinationFolder="$(OutDir)monitoring" SkipUnchangedFiles="true" />
+  </Target>
+  <PropertyGroup>
+    <GamePackDir>$(MSBuildThisFileDirectory)..\Resource\Runtime\</GamePackDir>
+  </PropertyGroup>
+  <Target Name="RestoreGameResourcePack" Inputs="$(GamePackDir)game-assets.zip" Outputs="$(GamePackDir)game-assets.sgr">
+    <Unzip SourceFiles="$(GamePackDir)game-assets.zip" DestinationFolder="$(GamePackDir)" SkipUnchangedFiles="false" />
+    <Touch Files="$(GamePackDir)game-assets.sgr" />
+  </Target>
+  <Target Name="CopyGameResources" AfterTargets="Build" DependsOnTargets="RestoreGameResourcePack">
+    <Error Condition="!Exists('$(ProjectDir)..\Resource\Runtime\game-assets.sgr')" Text="Prepared Resource pack is missing. Run python tools/prepare_resources.py from the repository root." />
+    <ItemGroup>
+      <GameResource Include="$(ProjectDir)..\Resource\Runtime\game-assets.sgr;$(ProjectDir)..\Resource\Runtime\manifest.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutDir)Resource\Runtime" />
+    <Copy SourceFiles="@(GameResource)" DestinationFolder="$(OutDir)Resource\Runtime" SkipUnchangedFiles="true" />
   </Target>
 </Project>

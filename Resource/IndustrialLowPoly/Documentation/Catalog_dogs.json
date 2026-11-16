@@ -1,0 +1,484 @@
+﻿[
+  {
+    "id": "D_Torso_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Torso_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Neck_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Neck_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "Neck",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Head_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Head_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 140,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Muzzle_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": true,
+    "slot": "Muzzle",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Jaw_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Jaw_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 100,
+    "skeletal": true,
+    "slot": "Jaw",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Ears_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Ears_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 20,
+    "skeletal": true,
+    "slot": "Ears",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Tail_Rottweiler",
+    "file": "Exports/Dogs/Parts/D_Tail_Rottweiler.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Tail",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Rottweiler_L",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Rottweiler_R",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Torso_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Torso_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "Torso",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Neck_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Neck_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": true,
+    "slot": "Neck",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Head_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Head_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 128,
+    "skeletal": true,
+    "slot": "Head",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Muzzle_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Muzzle_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 168,
+    "skeletal": true,
+    "slot": "Muzzle",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Jaw_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Jaw_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 100,
+    "skeletal": true,
+    "slot": "Jaw",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Ears_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Ears_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": true,
+    "slot": "Ears",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Tail_Shepherd",
+    "file": "Exports/Dogs/Parts/D_Tail_Shepherd.glb",
+    "meshes": 1,
+    "triangles": 56,
+    "skeletal": true,
+    "slot": "Tail",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontUpper_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "FrontUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontLower_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "FrontLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_FrontPaw_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "FrontPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Shepherd_L",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.L",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindUpper_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 116,
+    "skeletal": true,
+    "slot": "HindUpper.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindLower_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": true,
+    "slot": "HindLower.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_HindPaw_Shepherd_R",
+    "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb",
+    "meshes": 1,
+    "triangles": 176,
+    "skeletal": true,
+    "slot": "HindPaw.R",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Accessory_Collar",
+    "file": "Exports/Dogs/Parts/D_Accessory_Collar.glb",
+    "meshes": 1,
+    "triangles": 140,
+    "skeletal": true,
+    "slot": "Collar",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Accessory_Harness",
+    "file": "Exports/Dogs/Parts/D_Accessory_Harness.glb",
+    "meshes": 1,
+    "triangles": 280,
+    "skeletal": true,
+    "slot": "Harness",
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Rottweiler",
+    "file": "Exports/Dogs/Presets/D_Rottweiler.glb",
+    "meshes": 20,
+    "triangles": 2116,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Rottweiler_Working",
+    "file": "Exports/Dogs/Presets/D_Rottweiler_Working.glb",
+    "meshes": 21,
+    "triangles": 2396,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Shepherd",
+    "file": "Exports/Dogs/Presets/D_Shepherd.glb",
+    "meshes": 20,
+    "triangles": 2096,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  },
+  {
+    "id": "D_Shepherd_Working",
+    "file": "Exports/Dogs/Presets/D_Shepherd_Working.glb",
+    "meshes": 21,
+    "triangles": 2376,
+    "skeletal": true,
+    "parts": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ],
+    "skeleton_id": "AD_DOG_V1"
+  }
+]

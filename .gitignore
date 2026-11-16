@@ -35,6 +35,7 @@ ipch/
 # Generated executables and logs
 *.exe
 *.log
+*.sav
 
 # Test and analysis output
 TestResults/
@@ -49,5 +50,15 @@ Desktop.ini
 # AI generated markdown docs
 *.md
 !README.md
+!/Resource/**/*.md
 # Generated primitive mesh cache
 Cache/
+
+# Temporary files from resource authoring
+/Resource/IndustrialLowPoly/_Temp/
+
+# Python bytecode cache
+__pycache__/
+
+# Restored from the tracked runtime archive
+/Resource/Runtime/game-assets.sgr

@@ -1,0 +1,7657 @@
+﻿{
+  "status": "pass",
+  "scope": "file and numeric structural validation only; no screen or visual evaluation",
+  "errors": [],
+  "warnings": [],
+  "files": [
+    {
+      "file": "Exports/Architecture/A_Column_Corner.glb",
+      "bytes": 14180,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 88,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Curb_2m.glb",
+      "bytes": 10768,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 44,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Door_Steel.glb",
+      "bytes": 59636,
+      "nodes": 9,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 6,
+      "animations": [
+        {
+          "name": "A_Door_Open",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Fence_Board_2m.glb",
+      "bytes": 59600,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 464,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Fence_Metal_2m.glb",
+      "bytes": 48660,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 204,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Floor_Concrete_2x2.glb",
+      "bytes": 10772,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 44,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Floor_Wood_2x2.glb",
+      "bytes": 58720,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 452,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Foundation_2x2.glb",
+      "bytes": 10772,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 44,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Gate_Sliding.glb",
+      "bytes": 39952,
+      "nodes": 6,
+      "skins": 1,
+      "triangles": 68,
+      "skinned_primitives": 3,
+      "animations": [
+        {
+          "name": "A_Gate_Open",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_House_GuardBooth.glb",
+      "bytes": 160104,
+      "nodes": 28,
+      "skins": 0,
+      "triangles": 1051,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_House_Rowhouse.glb",
+      "bytes": 166320,
+      "nodes": 56,
+      "skins": 0,
+      "triangles": 1051,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_House_WorkerShack.glb",
+      "bytes": 162588,
+      "nodes": 38,
+      "skins": 0,
+      "triangles": 1051,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Pipe_Drain_2p8m.glb",
+      "bytes": 38648,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 64,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Road_Asphalt_2x2.glb",
+      "bytes": 8264,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 12,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Corrugated_2x2.glb",
+      "bytes": 46784,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 384,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_GableEnd_2m.glb",
+      "bytes": 8060,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 8,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Ridge_2m.glb",
+      "bytes": 15876,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 12,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Roof_Slope_2x2.glb",
+      "bytes": 44436,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 144,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Stairs_2p8m.glb",
+      "bytes": 101636,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 840,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Brick_2m.glb",
+      "bytes": 38576,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Concrete_2m.glb",
+      "bytes": 17484,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Door_2m.glb",
+      "bytes": 9976,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Plaster_2m.glb",
+      "bytes": 45664,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 135,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Wall_Window_2m.glb",
+      "bytes": 26072,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 156,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Architecture/A_Window_Hinged.glb",
+      "bytes": 33092,
+      "nodes": 9,
+      "skins": 1,
+      "triangles": 72,
+      "skinned_primitives": 6,
+      "animations": [
+        {
+          "name": "A_Window_Open",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BikeRack_A.glb",
+      "bytes": 31128,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 248,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BikeRack_A_LOD1.glb",
+      "bytes": 26816,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 168,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BikeRack_B.glb",
+      "bytes": 41728,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 412,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BikeRack_B_LOD1.glb",
+      "bytes": 34388,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 276,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_A.glb",
+      "bytes": 112900,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 98,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_A_LOD1.glb",
+      "bytes": 112908,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 98,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_B.glb",
+      "bytes": 131692,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 98,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_B_LOD1.glb",
+      "bytes": 131700,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 98,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_C.glb",
+      "bytes": 85540,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 46,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_BusStop_C_LOD1.glb",
+      "bytes": 85544,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 46,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Cargo_HandPalletJack.glb",
+      "bytes": 38360,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 292,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Cargo_HandPalletJack_LOD1.glb",
+      "bytes": 27784,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 136,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CentralExchange.glb",
+      "bytes": 185560,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 846,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CentralExchange_LOD1.glb",
+      "bytes": 167536,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 574,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ConvertedWarehouse_A.glb",
+      "bytes": 137080,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 442,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ConvertedWarehouse_A_LOD1.glb",
+      "bytes": 122836,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 258,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ConvertedWarehouse_B.glb",
+      "bytes": 138132,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 388,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ConvertedWarehouse_B_LOD1.glb",
+      "bytes": 123872,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 204,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_A.glb",
+      "bytes": 23272,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 92,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_A_LOD1.glb",
+      "bytes": 21592,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 68,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_B.glb",
+      "bytes": 24100,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 104,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_B_LOD1.glb",
+      "bytes": 22424,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 80,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_C.glb",
+      "bytes": 23808,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 92,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_CrossingSignal_C_LOD1.glb",
+      "bytes": 22128,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 68,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Corner_45.glb",
+      "bytes": 10292,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 46,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Corner_45_LOD1.glb",
+      "bytes": 9152,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 26,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Corner_90.glb",
+      "bytes": 11440,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 66,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Corner_90_LOD1.glb",
+      "bytes": 9724,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Curve_R4_22p5.glb",
+      "bytes": 10312,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 46,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Curve_R4_22p5_LOD1.glb",
+      "bytes": 9172,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 26,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Curve_R8_15.glb",
+      "bytes": 10300,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 46,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Curve_R8_15_LOD1.glb",
+      "bytes": 9160,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 26,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Diagonal_2m.glb",
+      "bytes": 8580,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Diagonal_2m_LOD1.glb",
+      "bytes": 8584,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Driveway_2m.glb",
+      "bytes": 9312,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Driveway_2m_LOD1.glb",
+      "bytes": 9320,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_EndCap.glb",
+      "bytes": 9544,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_EndCap_LOD1.glb",
+      "bytes": 9552,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Straight_2m.glb",
+      "bytes": 8548,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Straight_2m_LOD1.glb",
+      "bytes": 8552,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_TJunction_Left.glb",
+      "bytes": 11464,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 66,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_TJunction_Left_LOD1.glb",
+      "bytes": 9748,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_TJunction_Right.glb",
+      "bytes": 11468,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 66,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_TJunction_Right_LOD1.glb",
+      "bytes": 9752,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Transition_Left.glb",
+      "bytes": 9592,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Transition_Left_LOD1.glb",
+      "bytes": 9596,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Transition_Right.glb",
+      "bytes": 9596,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Curb_Transition_Right_LOD1.glb",
+      "bytes": 9600,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 36,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Exchange_ClockTower.glb",
+      "bytes": 75132,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 270,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Exchange_ClockTower_LOD1.glb",
+      "bytes": 67192,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 142,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_HandCart_A.glb",
+      "bytes": 35444,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 276,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_HandCart_A_LOD1.glb",
+      "bytes": 28172,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 172,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_HandCart_B.glb",
+      "bytes": 41316,
+      "nodes": 6,
+      "skins": 0,
+      "triangles": 360,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_HandCart_B_LOD1.glb",
+      "bytes": 27720,
+      "nodes": 6,
+      "skins": 0,
+      "triangles": 152,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Harbor_QuayCrane.glb",
+      "bytes": 134588,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 718,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Harbor_QuayCrane_LOD1.glb",
+      "bytes": 108264,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 326,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Highland_CivicSchool.glb",
+      "bytes": 158112,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 624,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Highland_CivicSchool_LOD1.glb",
+      "bytes": 139956,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 368,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Ironworks_Foundry.glb",
+      "bytes": 160024,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 424,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Ironworks_Foundry_LOD1.glb",
+      "bytes": 137452,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 108,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Ironworks_Stack.glb",
+      "bytes": 60560,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 286,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Ironworks_Stack_LOD1.glb",
+      "bytes": 34396,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 74,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Market_Office_A.glb",
+      "bytes": 162920,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 820,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Market_Office_A_LOD1.glb",
+      "bytes": 134456,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 424,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Market_Office_B.glb",
+      "bytes": 168912,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 1108,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Market_Office_B_LOD1.glb",
+      "bytes": 130356,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 568,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MarketStall_A.glb",
+      "bytes": 115136,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 340,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MarketStall_A_LOD1.glb",
+      "bytes": 98184,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 76,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MarketStall_B.glb",
+      "bytes": 124068,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 244,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MarketStall_B_LOD1.glb",
+      "bytes": 88656,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 76,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Corner_A.glb",
+      "bytes": 155548,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 716,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Corner_A_LOD1.glb",
+      "bytes": 135496,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 440,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Corner_B.glb",
+      "bytes": 133280,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 588,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Corner_B_LOD1.glb",
+      "bytes": 117196,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 372,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Shop_A.glb",
+      "bytes": 144968,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 564,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Shop_A_LOD1.glb",
+      "bytes": 126596,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 312,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Shop_B.glb",
+      "bytes": 119992,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 398,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_MixedUse_Shop_B_LOD1.glb",
+      "bytes": 108140,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 242,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_PedestrianGuide_A.glb",
+      "bytes": 89100,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 86,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_PedestrianGuide_A_LOD1.glb",
+      "bytes": 89104,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 86,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_PedestrianGuide_B.glb",
+      "bytes": 107972,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 40,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_PedestrianGuide_B_LOD1.glb",
+      "bytes": 107976,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 40,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Promenade_4x4.glb",
+      "bytes": 10876,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Promenade_4x4_Corner.glb",
+      "bytes": 8532,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Promenade_4x4_Corner_LOD1.glb",
+      "bytes": 8536,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 16,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Promenade_4x4_LOD1.glb",
+      "bytes": 10880,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_QuayEdge_4m.glb",
+      "bytes": 28180,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 88,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_QuayEdge_4m_Corner.glb",
+      "bytes": 29756,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 112,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_QuayEdge_4m_Corner_LOD1.glb",
+      "bytes": 29760,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 112,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_QuayEdge_4m_LOD1.glb",
+      "bytes": 28184,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 88,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Railing_4m.glb",
+      "bytes": 20068,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Railing_4m_Corner.glb",
+      "bytes": 25124,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 144,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Railing_4m_Corner_LOD1.glb",
+      "bytes": 25128,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 144,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Railing_4m_LOD1.glb",
+      "bytes": 20072,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RepairTools_Set.glb",
+      "bytes": 50008,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RepairTools_Set_LOD1.glb",
+      "bytes": 50012,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_A.glb",
+      "bytes": 133576,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 140,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_A_LOD1.glb",
+      "bytes": 115416,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 92,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_B.glb",
+      "bytes": 129796,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 254,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_B_LOD1.glb",
+      "bytes": 103232,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 182,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_C.glb",
+      "bytes": 138536,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 200,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_RowHouse_C_LOD1.glb",
+      "bytes": 118884,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 128,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Service_DistributionPanel.glb",
+      "bytes": 28540,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Service_DistributionPanel_LOD1.glb",
+      "bytes": 28544,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Service_MeterBox.glb",
+      "bytes": 23396,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 86,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Service_MeterBox_LOD1.glb",
+      "bytes": 23248,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 82,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceWorkbench_A.glb",
+      "bytes": 45852,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 168,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceWorkbench_A_LOD1.glb",
+      "bytes": 40816,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 96,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceWorkbench_B.glb",
+      "bytes": 44580,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 84,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceWorkbench_B_LOD1.glb",
+      "bytes": 43744,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_A.glb",
+      "bytes": 67392,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 144,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_A_LOD1.glb",
+      "bytes": 64008,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 92,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_B.glb",
+      "bytes": 48276,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 144,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_B_LOD1.glb",
+      "bytes": 29684,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_C.glb",
+      "bytes": 43876,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ServiceYard_Dressing_C_LOD1.glb",
+      "bytes": 39580,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 84,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Sinhang_GardenPavilion.glb",
+      "bytes": 75820,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 254,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Sinhang_GardenPavilion_LOD1.glb",
+      "bytes": 75824,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 254,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_A.glb",
+      "bytes": 84736,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_A_LOD1.glb",
+      "bytes": 84744,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_B.glb",
+      "bytes": 85120,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 38,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_B_LOD1.glb",
+      "bytes": 85128,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 38,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_C.glb",
+      "bytes": 84736,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_StreetSign_C_LOD1.glb",
+      "bytes": 84744,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Toolbox_Closed.glb",
+      "bytes": 39784,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Toolbox_Closed_LOD1.glb",
+      "bytes": 39788,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Toolbox_Open.glb",
+      "bytes": 68336,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Toolbox_Open_LOD1.glb",
+      "bytes": 42176,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 96,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ToolChest.glb",
+      "bytes": 51148,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_ToolChest_LOD1.glb",
+      "bytes": 47692,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 168,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Unloading_PalletStack.glb",
+      "bytes": 44768,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 288,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Unloading_PalletStack_LOD1.glb",
+      "bytes": 44776,
+      "nodes": 2,
+      "skins": 0,
+      "triangles": 288,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Unloading_SackPile.glb",
+      "bytes": 45860,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 296,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_Unloading_SackPile_LOD1.glb",
+      "bytes": 40928,
+      "nodes": 3,
+      "skins": 0,
+      "triangles": 236,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_WorkshopResidence_A.glb",
+      "bytes": 134472,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 404,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_WorkshopResidence_A_LOD1.glb",
+      "bytes": 121888,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 244,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_WorkshopResidence_B.glb",
+      "bytes": 137404,
+      "nodes": 5,
+      "skins": 0,
+      "triangles": 388,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/City/C_WorkshopResidence_B_LOD1.glb",
+      "bytes": 109752,
+      "nodes": 4,
+      "skins": 0,
+      "triangles": 204,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Accessory_Collar.glb",
+      "bytes": 36920,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 140,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Accessory_Harness.glb",
+      "bytes": 42068,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 280,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Ears_Rottweiler.glb",
+      "bytes": 11732,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 20,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Ears_Shepherd.glb",
+      "bytes": 10852,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 12,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_L.glb",
+      "bytes": 11480,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontLower_Rottweiler_R.glb",
+      "bytes": 11488,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_L.glb",
+      "bytes": 11484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontLower_Shepherd_R.glb",
+      "bytes": 11484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_L.glb",
+      "bytes": 35396,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Rottweiler_R.glb",
+      "bytes": 35404,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_L.glb",
+      "bytes": 35400,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontPaw_Shepherd_R.glb",
+      "bytes": 35404,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_L.glb",
+      "bytes": 24460,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Rottweiler_R.glb",
+      "bytes": 24464,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_L.glb",
+      "bytes": 24456,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_FrontUpper_Shepherd_R.glb",
+      "bytes": 24460,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Head_Rottweiler.glb",
+      "bytes": 24496,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 140,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Head_Shepherd.glb",
+      "bytes": 22572,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 128,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_L.glb",
+      "bytes": 11484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindLower_Rottweiler_R.glb",
+      "bytes": 11488,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_L.glb",
+      "bytes": 11484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindLower_Shepherd_R.glb",
+      "bytes": 11484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_L.glb",
+      "bytes": 35408,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindPaw_Rottweiler_R.glb",
+      "bytes": 35412,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_L.glb",
+      "bytes": 35404,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindPaw_Shepherd_R.glb",
+      "bytes": 35408,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_L.glb",
+      "bytes": 24464,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindUpper_Rottweiler_R.glb",
+      "bytes": 24464,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_L.glb",
+      "bytes": 24460,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_HindUpper_Shepherd_R.glb",
+      "bytes": 24460,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Jaw_Rottweiler.glb",
+      "bytes": 20140,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 100,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Jaw_Shepherd.glb",
+      "bytes": 20144,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 100,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Muzzle_Rottweiler.glb",
+      "bytes": 31168,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 168,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Muzzle_Shepherd.glb",
+      "bytes": 31176,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 168,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Neck_Rottweiler.glb",
+      "bytes": 16584,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 64,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Neck_Shepherd.glb",
+      "bytes": 16584,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 64,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Tail_Rottweiler.glb",
+      "bytes": 13464,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Tail_Shepherd.glb",
+      "bytes": 13464,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Torso_Rottweiler.glb",
+      "bytes": 20088,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Parts/D_Torso_Shepherd.glb",
+      "bytes": 21300,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Rottweiler.glb",
+      "bytes": 770672,
+      "nodes": 45,
+      "skins": 1,
+      "triangles": 2116,
+      "skinned_primitives": 32,
+      "animations": [
+        {
+          "name": "D_Attack",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "D_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "D_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_Run",
+          "seconds": 0.6,
+          "channels": 72
+        },
+        {
+          "name": "D_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "D_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Rottweiler_Working.glb",
+      "bytes": 805416,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2396,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "D_Attack",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "D_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "D_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_Run",
+          "seconds": 0.6,
+          "channels": 72
+        },
+        {
+          "name": "D_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "D_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Shepherd.glb",
+      "bytes": 768480,
+      "nodes": 45,
+      "skins": 1,
+      "triangles": 2096,
+      "skinned_primitives": 32,
+      "animations": [
+        {
+          "name": "D_Attack",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "D_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "D_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_Run",
+          "seconds": 0.6,
+          "channels": 72
+        },
+        {
+          "name": "D_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "D_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Dogs/Presets/D_Shepherd_Working.glb",
+      "bytes": 803224,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2376,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "D_Attack",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "D_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "D_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "D_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_Run",
+          "seconds": 0.6,
+          "channels": 72
+        },
+        {
+          "name": "D_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "D_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "D_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Accessory_Backpack.glb",
+      "bytes": 36156,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Accessory_UtilityPouch.glb",
+      "bytes": 13140,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 44,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Face_Neutral.glb",
+      "bytes": 32856,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Face_Scarred.glb",
+      "bytes": 34180,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 188,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Face_Stern.glb",
+      "bytes": 38116,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 220,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Foot_Boot_L.glb",
+      "bytes": 27456,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 152,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Foot_Boot_R.glb",
+      "bytes": 27468,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 152,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_L.glb",
+      "bytes": 27468,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 152,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Foot_HeavyBoot_R.glb",
+      "bytes": 27472,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 152,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Bare_L.glb",
+      "bytes": 10540,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Bare_R.glb",
+      "bytes": 10544,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Jacket_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Jacket_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Security_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Security_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_L.glb",
+      "bytes": 20176,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Forearm_Worker_R.glb",
+      "bytes": 20180,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hair_Cropped.glb",
+      "bytes": 13412,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hair_Swept.glb",
+      "bytes": 13416,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hand_Glove_L.glb",
+      "bytes": 13784,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 48,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hand_Glove_R.glb",
+      "bytes": 13784,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 48,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hand_Skin_L.glb",
+      "bytes": 13776,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 48,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Hand_Skin_R.glb",
+      "bytes": 13784,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 48,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Head_Broad.glb",
+      "bytes": 26264,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Head_Gaunt.glb",
+      "bytes": 26264,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Head_Standard.glb",
+      "bytes": 26264,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Headwear_Beanie.glb",
+      "bytes": 24028,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 92,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Headwear_Hardhat.glb",
+      "bytes": 23940,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 144,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Headwear_SecurityHelmet.glb",
+      "bytes": 32308,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 100,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Neck.glb",
+      "bytes": 10524,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Pelvis_Dark.glb",
+      "bytes": 35504,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Pelvis_Work.glb",
+      "bytes": 41484,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 116,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Dark_L.glb",
+      "bytes": 10548,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Dark_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Work_L.glb",
+      "bytes": 16592,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Shin_Work_R.glb",
+      "bytes": 16600,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Dark_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Dark_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Work_L.glb",
+      "bytes": 16592,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Thigh_Work_R.glb",
+      "bytes": 16600,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_Body.glb",
+      "bytes": 17812,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 96,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_CivilianJacket.glb",
+      "bytes": 66760,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 372,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_SecurityVest.glb",
+      "bytes": 78500,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 460,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_Torso_WorkerCoat.glb",
+      "bytes": 76592,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 396,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Bare_L.glb",
+      "bytes": 10540,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Bare_R.glb",
+      "bytes": 10544,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Jacket_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Jacket_R.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Security_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Security_R.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_L.glb",
+      "bytes": 16600,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Parts/H_UpperArm_Worker_R.glb",
+      "bytes": 16600,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Civilian.glb",
+      "bytes": 692720,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1760,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Security.glb",
+      "bytes": 685540,
+      "nodes": 43,
+      "skins": 1,
+      "triangles": 1760,
+      "skinned_primitives": 33,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Survivor.glb",
+      "bytes": 698272,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1808,
+      "skinned_primitives": 35,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Humans/Presets/H_Worker.glb",
+      "bytes": 685032,
+      "nodes": 43,
+      "skins": 1,
+      "triangles": 1708,
+      "skinned_primitives": 33,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_AshTree.glb",
+      "bytes": 129932,
+      "nodes": 7,
+      "skins": 1,
+      "triangles": 408,
+      "skinned_primitives": 3,
+      "animations": [
+        {
+          "name": "N_AshTree_Wind",
+          "seconds": 4.0,
+          "channels": 15
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_CanalWater_2x2.glb",
+      "bytes": 56724,
+      "nodes": 28,
+      "skins": 1,
+      "triangles": 32,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_CanalWater_Ripple",
+          "seconds": 2.0,
+          "channels": 78
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_DeadTree.glb",
+      "bytes": 79120,
+      "nodes": 7,
+      "skins": 1,
+      "triangles": 264,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_DeadTree_Wind",
+          "seconds": 4.0,
+          "channels": 15
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_DryGrass.glb",
+      "bytes": 20696,
+      "nodes": 5,
+      "skins": 1,
+      "triangles": 30,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_DryGrass_Wind",
+          "seconds": 3.0,
+          "channels": 9
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Embankment_2x2.glb",
+      "bytes": 7452,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 2,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_GrassClump.glb",
+      "bytes": 27740,
+      "nodes": 5,
+      "skins": 1,
+      "triangles": 36,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_GrassClump_Wind",
+          "seconds": 3.0,
+          "channels": 9
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Asphalt_2x2.glb",
+      "bytes": 7456,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 2,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Grass_2x2.glb",
+      "bytes": 7448,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 2,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Mud_2x2.glb",
+      "bytes": 7436,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 2,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Ground_Soil_2x2.glb",
+      "bytes": 7440,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 2,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Log.glb",
+      "bytes": 49596,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 56,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_PineTree.glb",
+      "bytes": 99916,
+      "nodes": 7,
+      "skins": 1,
+      "triangles": 264,
+      "skinned_primitives": 3,
+      "animations": [
+        {
+          "name": "N_PineTree_Wind",
+          "seconds": 4.0,
+          "channels": 15
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Reeds.glb",
+      "bytes": 69944,
+      "nodes": 5,
+      "skins": 1,
+      "triangles": 234,
+      "skinned_primitives": 2,
+      "animations": [
+        {
+          "name": "N_Reeds_Wind",
+          "seconds": 3.0,
+          "channels": 9
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_1.glb",
+      "bytes": 9444,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 20,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_2.glb",
+      "bytes": 9444,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 20,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Rock_3.glb",
+      "bytes": 9440,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 20,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Rubble.glb",
+      "bytes": 51024,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 220,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Shrub.glb",
+      "bytes": 40472,
+      "nodes": 5,
+      "skins": 1,
+      "triangles": 32,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_Shrub_Wind",
+          "seconds": 3.0,
+          "channels": 9
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Nature/N_Water_2x2.glb",
+      "bytes": 56692,
+      "nodes": 28,
+      "skins": 1,
+      "triangles": 32,
+      "skinned_primitives": 1,
+      "animations": [
+        {
+          "name": "N_Water_Ripple",
+          "seconds": 2.0,
+          "channels": 78
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_Apron.glb",
+      "bytes": 19400,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 46,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_CourierSatchel.glb",
+      "bytes": 15136,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 64,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_Handset.glb",
+      "bytes": 9196,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 12,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_MedicBag.glb",
+      "bytes": 16956,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 68,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_Radio.glb",
+      "bytes": 15132,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 64,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Accessory_ToolBelt.glb",
+      "bytes": 37220,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 128,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Neutral_Dark.glb",
+      "bytes": 32868,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Neutral_Pale.glb",
+      "bytes": 32852,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 176,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Scarred_Dark.glb",
+      "bytes": 34192,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 188,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Scarred_Pale.glb",
+      "bytes": 34172,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 188,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Stern_Dark.glb",
+      "bytes": 38128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 220,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Face_Stern_Pale.glb",
+      "bytes": 38108,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 220,
+      "skinned_primitives": 5,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Harbor_L.glb",
+      "bytes": 14120,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Harbor_R.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Highland_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Highland_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Ironworks_L.glb",
+      "bytes": 14112,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Ironworks_R.glb",
+      "bytes": 14116,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Market_L.glb",
+      "bytes": 14120,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Market_R.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Medic_L.glb",
+      "bytes": 14104,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Medic_R.glb",
+      "bytes": 14108,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Organization_L.glb",
+      "bytes": 14132,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Organization_R.glb",
+      "bytes": 14136,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Rangers_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Rangers_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Security_L.glb",
+      "bytes": 14132,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Security_R.glb",
+      "bytes": 14136,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Sinhang_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Sinhang_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Smugglers_L.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Smugglers_R.glb",
+      "bytes": 14132,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Union_L.glb",
+      "bytes": 14124,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Forearm_Union_R.glb",
+      "bytes": 14128,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 56,
+      "skinned_primitives": 2,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Broad_Dark.glb",
+      "bytes": 26272,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Broad_Pale.glb",
+      "bytes": 26256,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Gaunt_Dark.glb",
+      "bytes": 26272,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Gaunt_Pale.glb",
+      "bytes": 26256,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Standard_Dark.glb",
+      "bytes": 26276,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Head_Standard_Pale.glb",
+      "bytes": 26260,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 156,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_HarborCap.glb",
+      "bytes": 22024,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_HighlandCap.glb",
+      "bytes": 22028,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_MarketCap.glb",
+      "bytes": 22024,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_OrganizationCap.glb",
+      "bytes": 22036,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_RangersCap.glb",
+      "bytes": 22012,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_SecurityCap.glb",
+      "bytes": 22028,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_SinhangCap.glb",
+      "bytes": 22024,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_SmugglersCap.glb",
+      "bytes": 22016,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Headwear_UnionCap.glb",
+      "bytes": 22024,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 136,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Harbor.glb",
+      "bytes": 56788,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 396,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Highland.glb",
+      "bytes": 52932,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 372,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Ironworks.glb",
+      "bytes": 56780,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 396,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Market.glb",
+      "bytes": 52928,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 372,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Medic.glb",
+      "bytes": 58392,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 420,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Organization.glb",
+      "bytes": 67520,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 484,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Rangers.glb",
+      "bytes": 70136,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 508,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Security.glb",
+      "bytes": 68832,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 496,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Sinhang.glb",
+      "bytes": 52932,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 372,
+      "skinned_primitives": 3,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Smugglers.glb",
+      "bytes": 66176,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 472,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_Torso_Union.glb",
+      "bytes": 71472,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 520,
+      "skinned_primitives": 4,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Harbor_L.glb",
+      "bytes": 10548,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Harbor_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Highland_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Highland_R.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Ironworks_L.glb",
+      "bytes": 10540,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Ironworks_R.glb",
+      "bytes": 10544,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Market_L.glb",
+      "bytes": 10548,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Market_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Medic_L.glb",
+      "bytes": 10532,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Medic_R.glb",
+      "bytes": 10532,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Organization_L.glb",
+      "bytes": 10560,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Organization_R.glb",
+      "bytes": 10560,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Rangers_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Rangers_R.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Security_L.glb",
+      "bytes": 10560,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Security_R.glb",
+      "bytes": 10560,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Sinhang_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Sinhang_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Smugglers_L.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Smugglers_R.glb",
+      "bytes": 10556,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Union_L.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Parts/H_UpperArm_Union_R.glb",
+      "bytes": 10552,
+      "nodes": 26,
+      "skins": 1,
+      "triangles": 28,
+      "skinned_primitives": 1,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Harbor_Dockworker.glb",
+      "bytes": 910788,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1824,
+      "skinned_primitives": 35,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Harbor_Fisher.glb",
+      "bytes": 910692,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1778,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Highland_CooperativeWorker.glb",
+      "bytes": 917992,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1840,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Highland_Medic.glb",
+      "bytes": 901428,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1700,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Ironworks_FoundryWorker.glb",
+      "bytes": 916768,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1824,
+      "skinned_primitives": 35,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Ironworks_Mechanic.glb",
+      "bytes": 907568,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1748,
+      "skinned_primitives": 35,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Market_Shopkeeper.glb",
+      "bytes": 886596,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1628,
+      "skinned_primitives": 33,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Market_Vendor.glb",
+      "bytes": 902016,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1710,
+      "skinned_primitives": 33,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Organization_Field.glb",
+      "bytes": 948216,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2072,
+      "skinned_primitives": 37,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Organization_Garrison.glb",
+      "bytes": 923052,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1884,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Rangers_Field.glb",
+      "bytes": 951312,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2096,
+      "skinned_primitives": 37,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Rangers_Garrison.glb",
+      "bytes": 919944,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1908,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Security_Field.glb",
+      "bytes": 946136,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2048,
+      "skinned_primitives": 37,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Security_Garrison.glb",
+      "bytes": 918100,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1896,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Sinhang_Courier.glb",
+      "bytes": 897616,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1728,
+      "skinned_primitives": 33,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Sinhang_Resident.glb",
+      "bytes": 880460,
+      "nodes": 43,
+      "skins": 1,
+      "triangles": 1584,
+      "skinned_primitives": 32,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Smugglers_Field.glb",
+      "bytes": 947360,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2060,
+      "skinned_primitives": 37,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Smugglers_Garrison.glb",
+      "bytes": 915788,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1872,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Union_Field.glb",
+      "bytes": 952416,
+      "nodes": 46,
+      "skins": 1,
+      "triangles": 2108,
+      "skinned_primitives": 37,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/NPCs/Presets/NPC_Union_Garrison.glb",
+      "bytes": 927248,
+      "nodes": 44,
+      "skins": 1,
+      "triangles": 1920,
+      "skinned_primitives": 34,
+      "animations": [
+        {
+          "name": "H_Attack",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_CarryWalk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_GuardIdle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Idle",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Jump",
+          "seconds": 1.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpAir",
+          "seconds": 0.733333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpLand",
+          "seconds": 0.333333,
+          "channels": 72
+        },
+        {
+          "name": "H_JumpStart",
+          "seconds": 0.266667,
+          "channels": 72
+        },
+        {
+          "name": "H_PhoneCall",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_ReferencePose",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_Run",
+          "seconds": 0.666667,
+          "channels": 72
+        },
+        {
+          "name": "H_RunToWalk",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Shelter",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_Talk",
+          "seconds": 2.0,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnBase",
+          "seconds": 0.033333,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnLeft",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_TurnRight",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_Walk",
+          "seconds": 1.0,
+          "channels": 72
+        },
+        {
+          "name": "H_WalkToRun",
+          "seconds": 0.8,
+          "channels": 72
+        },
+        {
+          "name": "H_WorkIdle",
+          "seconds": 2.0,
+          "channels": 72
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Barrel_Rusted.glb",
+      "bytes": 45484,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 180,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Bed_Industrial.glb",
+      "bytes": 45724,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 224,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Bottle.glb",
+      "bytes": 22624,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 104,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Broom.glb",
+      "bytes": 30528,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Bucket.glb",
+      "bytes": 44464,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 160,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Cabinet.glb",
+      "bytes": 64952,
+      "nodes": 11,
+      "skins": 1,
+      "triangles": 128,
+      "skinned_primitives": 8,
+      "animations": [
+        {
+          "name": "P_Cabinet_Open",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Chair_Metal.glb",
+      "bytes": 49032,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 136,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_ConcreteBarrier.glb",
+      "bytes": 8300,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 12,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Crate_Wood.glb",
+      "bytes": 44064,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 68,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Cup.glb",
+      "bytes": 14132,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 104,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Hammer.glb",
+      "bytes": 44096,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 72,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Lantern.glb",
+      "bytes": 33016,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 244,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Locker.glb",
+      "bytes": 73604,
+      "nodes": 15,
+      "skins": 1,
+      "triangles": 208,
+      "skinned_primitives": 12,
+      "animations": [
+        {
+          "name": "P_Locker_Open",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Pallet.glb",
+      "bytes": 43748,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 256,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Pot_Cooking.glb",
+      "bytes": 28600,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 180,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Sandbag.glb",
+      "bytes": 15672,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 80,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Shared_Bowl.glb",
+      "bytes": 20988,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 92,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Shelf_Open.glb",
+      "bytes": 55760,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 224,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Shovel.glb",
+      "bytes": 44468,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 76,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Streetlight.glb",
+      "bytes": 23764,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 112,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_Table_Wood.glb",
+      "bytes": 41204,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 220,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Props/P_TrashBag.glb",
+      "bytes": 5208,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 48,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_BondedWarehouse.glb",
+      "bytes": 311788,
+      "nodes": 69,
+      "skins": 0,
+      "triangles": 4392,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_CargoTerminal.glb",
+      "bytes": 271796,
+      "nodes": 45,
+      "skins": 0,
+      "triangles": 3504,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_ColdStorage.glb",
+      "bytes": 315552,
+      "nodes": 43,
+      "skins": 0,
+      "triangles": 4312,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DispatchOffice.glb",
+      "bytes": 251108,
+      "nodes": 46,
+      "skins": 0,
+      "triangles": 3600,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DockHousing.glb",
+      "bytes": 365780,
+      "nodes": 114,
+      "skins": 0,
+      "triangles": 4976,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_DockOffice.glb",
+      "bytes": 226736,
+      "nodes": 44,
+      "skins": 0,
+      "triangles": 3132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_FishMarket.glb",
+      "bytes": 317512,
+      "nodes": 81,
+      "skins": 0,
+      "triangles": 3086,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Harbor_ShipChandler.glb",
+      "bytes": 298100,
+      "nodes": 49,
+      "skins": 0,
+      "triangles": 3594,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Bakery.glb",
+      "bytes": 206596,
+      "nodes": 27,
+      "skins": 0,
+      "triangles": 2024,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Clinic.glb",
+      "bytes": 187268,
+      "nodes": 30,
+      "skins": 0,
+      "triangles": 1976,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_CommunityHall.glb",
+      "bytes": 274820,
+      "nodes": 49,
+      "skins": 0,
+      "triangles": 2824,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Cooperative.glb",
+      "bytes": 362312,
+      "nodes": 85,
+      "skins": 0,
+      "triangles": 3774,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_FamilyHomes.glb",
+      "bytes": 337048,
+      "nodes": 91,
+      "skins": 0,
+      "triangles": 3344,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Library.glb",
+      "bytes": 257944,
+      "nodes": 76,
+      "skins": 0,
+      "triangles": 2746,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_School.glb",
+      "bytes": 283188,
+      "nodes": 67,
+      "skins": 0,
+      "triangles": 3100,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Highland_Workshop.glb",
+      "bytes": 231772,
+      "nodes": 33,
+      "skins": 0,
+      "triangles": 3084,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_Foundry.glb",
+      "bytes": 214948,
+      "nodes": 64,
+      "skins": 0,
+      "triangles": 2416,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_MachineShop.glb",
+      "bytes": 264980,
+      "nodes": 36,
+      "skins": 0,
+      "triangles": 2952,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_OldMill.glb",
+      "bytes": 223932,
+      "nodes": 55,
+      "skins": 0,
+      "triangles": 1900,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_RepairYard.glb",
+      "bytes": 270156,
+      "nodes": 40,
+      "skins": 0,
+      "triangles": 3000,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_ToolDepot.glb",
+      "bytes": 269344,
+      "nodes": 39,
+      "skins": 0,
+      "triangles": 3004,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_UnionOffice.glb",
+      "bytes": 240324,
+      "nodes": 52,
+      "skins": 0,
+      "triangles": 2880,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_WorkersCanteen.glb",
+      "bytes": 326172,
+      "nodes": 59,
+      "skins": 0,
+      "triangles": 3750,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Ironworks_WorkersHousing.glb",
+      "bytes": 421012,
+      "nodes": 126,
+      "skins": 0,
+      "triangles": 5700,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Apartments.glb",
+      "bytes": 269908,
+      "nodes": 100,
+      "skins": 0,
+      "triangles": 3276,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Cafe.glb",
+      "bytes": 227948,
+      "nodes": 57,
+      "skins": 0,
+      "triangles": 2126,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Grocer.glb",
+      "bytes": 325756,
+      "nodes": 60,
+      "skins": 0,
+      "triangles": 3918,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_MarketHall.glb",
+      "bytes": 284420,
+      "nodes": 87,
+      "skins": 0,
+      "triangles": 2534,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Pharmacy.glb",
+      "bytes": 230688,
+      "nodes": 42,
+      "skins": 0,
+      "triangles": 2818,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_PostOffice.glb",
+      "bytes": 243984,
+      "nodes": 46,
+      "skins": 0,
+      "triangles": 3532,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_Tailor.glb",
+      "bytes": 214020,
+      "nodes": 54,
+      "skins": 0,
+      "triangles": 2450,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Market_TradingHouse.glb",
+      "bytes": 309728,
+      "nodes": 100,
+      "skins": 0,
+      "triangles": 4292,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Bakery.glb",
+      "bytes": 201856,
+      "nodes": 27,
+      "skins": 0,
+      "triangles": 2024,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Clinic.glb",
+      "bytes": 194036,
+      "nodes": 31,
+      "skins": 0,
+      "triangles": 2136,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_CommunityHall.glb",
+      "bytes": 293336,
+      "nodes": 49,
+      "skins": 0,
+      "triangles": 2824,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Grocery.glb",
+      "bytes": 326980,
+      "nodes": 60,
+      "skins": 0,
+      "triangles": 3698,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Housing.glb",
+      "bytes": 330968,
+      "nodes": 114,
+      "skins": 0,
+      "triangles": 3948,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Laundry.glb",
+      "bytes": 224936,
+      "nodes": 47,
+      "skins": 0,
+      "triangles": 2402,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_NeighborhoodShop.glb",
+      "bytes": 326248,
+      "nodes": 39,
+      "skins": 0,
+      "triangles": 5118,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_PostOffice.glb",
+      "bytes": 240576,
+      "nodes": 30,
+      "skins": 0,
+      "triangles": 3280,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_RowHouse.glb",
+      "bytes": 315508,
+      "nodes": 76,
+      "skins": 0,
+      "triangles": 4092,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_WaterOffice.glb",
+      "bytes": 221256,
+      "nodes": 30,
+      "skins": 0,
+      "triangles": 2732,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Buildings/V_Sinhang_Workshop.glb",
+      "bytes": 261804,
+      "nodes": 34,
+      "skins": 0,
+      "triangles": 3244,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Door.glb",
+      "bytes": 45320,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 300,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Garage.glb",
+      "bytes": 39052,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Shop.glb",
+      "bytes": 27668,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Solid.glb",
+      "bytes": 18336,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Harbor_Window.glb",
+      "bytes": 27660,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Door.glb",
+      "bytes": 52192,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 300,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Garage.glb",
+      "bytes": 46436,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Shop.glb",
+      "bytes": 34536,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Solid.glb",
+      "bytes": 24412,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Highland_Window.glb",
+      "bytes": 34524,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Door.glb",
+      "bytes": 84844,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 300,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Garage.glb",
+      "bytes": 79084,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Shop.glb",
+      "bytes": 67188,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Solid.glb",
+      "bytes": 57060,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Ironworks_Window.glb",
+      "bytes": 67180,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Door.glb",
+      "bytes": 52172,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 300,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Garage.glb",
+      "bytes": 46420,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Shop.glb",
+      "bytes": 34516,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Solid.glb",
+      "bytes": 24392,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Market_Window.glb",
+      "bytes": 34508,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Door.glb",
+      "bytes": 52188,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 300,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Garage.glb",
+      "bytes": 46436,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 232,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Shop.glb",
+      "bytes": 34532,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Solid.glb",
+      "bytes": 24404,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 132,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Modules/VM_Sinhang_Window.glb",
+      "bytes": 34520,
+      "nodes": 1,
+      "skins": 0,
+      "triangles": 252,
+      "skinned_primitives": 0,
+      "animations": [],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Props/V_Checkpoint_Barrier.glb",
+      "bytes": 107656,
+      "nodes": 5,
+      "skins": 1,
+      "triangles": 572,
+      "skinned_primitives": 3,
+      "animations": [
+        {
+          "name": "V_BarrierOpen",
+          "seconds": 1.0,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "file": "Exports/Villages/Props/V_PhoneRelay.glb",
+      "bytes": 53260,
+      "nodes": 8,
+      "skins": 1,
+      "triangles": 204,
+      "skinned_primitives": 5,
+      "animations": [
+        {
+          "name": "V_RelayOpen",
+          "seconds": 0.8,
+          "channels": 6
+        }
+      ],
+      "result": "pass"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Source/Architecture_And_Props.blend",
+      "objects": 201,
+      "meshes": 196,
+      "armatures": 5,
+      "actions": 5,
+      "packed_images": 24,
+      "result": "pass"
+    },
+    {
+      "file": "Source/City/City_AssetLibrary.blend",
+      "objects": 234,
+      "meshes": 154,
+      "armatures": 0,
+      "actions": 0,
+      "packed_images": 25,
+      "result": "pass"
+    },
+    {
+      "file": "Source/City/City_StreetAndDutyLibrary.blend",
+      "objects": 146,
+      "meshes": 88,
+      "armatures": 0,
+      "actions": 0,
+      "packed_images": 25,
+      "result": "pass"
+    },
+    {
+      "file": "Source/Dogs_Modular.blend",
+      "objects": 41,
+      "meshes": 40,
+      "armatures": 1,
+      "actions": 14,
+      "packed_images": 6,
+      "result": "pass"
+    },
+    {
+      "file": "Source/Humans_Modular.blend",
+      "objects": 53,
+      "meshes": 52,
+      "armatures": 1,
+      "actions": 14,
+      "packed_images": 6,
+      "human_height_m": 1.75,
+      "head_height_m": 0.25,
+      "head_units": 7,
+      "result": "pass"
+    },
+    {
+      "file": "Source/Nature_And_Water.blend",
+      "objects": 28,
+      "meshes": 19,
+      "armatures": 9,
+      "actions": 9,
+      "packed_images": 30,
+      "result": "pass"
+    },
+    {
+      "file": "Source/NPC_Districts.blend",
+      "objects": 135,
+      "meshes": 134,
+      "armatures": 1,
+      "actions": 20,
+      "packed_images": 6,
+      "result": "pass"
+    },
+    {
+      "file": "Source/Village_Expansion.blend",
+      "objects": 2537,
+      "meshes": 2492,
+      "armatures": 2,
+      "actions": 2,
+      "packed_images": 27,
+      "result": "pass"
+    }
+  ],
+  "imports": [
+    {
+      "file": "Humans/Presets/H_Civilian.glb",
+      "bones": 24,
+      "actions": 14,
+      "result": "pass"
+    },
+    {
+      "file": "Humans/Presets/H_Security.glb",
+      "bones": 24,
+      "actions": 14,
+      "result": "pass"
+    },
+    {
+      "file": "Dogs/Presets/D_Rottweiler.glb",
+      "bones": 24,
+      "actions": 14,
+      "result": "pass"
+    },
+    {
+      "file": "Dogs/Presets/D_Shepherd.glb",
+      "bones": 24,
+      "actions": 14,
+      "result": "pass"
+    },
+    {
+      "file": "Architecture/A_Door_Steel.glb",
+      "bones": 2,
+      "actions": 1,
+      "result": "pass"
+    },
+    {
+      "file": "Props/P_Cabinet.glb",
+      "bones": 2,
+      "actions": 1,
+      "result": "pass"
+    },
+    {
+      "file": "Nature/N_AshTree.glb",
+      "bones": 5,
+      "actions": 1,
+      "result": "pass"
+    },
+    {
+      "file": "Nature/N_Water_2x2.glb",
+      "bones": 26,
+      "actions": 1,
+      "result": "pass"
+    },
+    {
+      "file": "NPCs/Presets/NPC_Sinhang_Courier.glb",
+      "bones": 24,
+      "actions": 20,
+      "result": "pass"
+    },
+    {
+      "file": "NPCs/Presets/NPC_Rangers_Field.glb",
+      "bones": 24,
+      "actions": 20,
+      "result": "pass"
+    },
+    {
+      "file": "Villages/Props/V_Checkpoint_Barrier.glb",
+      "bones": 2,
+      "actions": 1,
+      "result": "pass"
+    },
+    {
+      "file": "Villages/Props/V_PhoneRelay.glb",
+      "bones": 2,
+      "actions": 1,
+      "result": "pass"
+    }
+  ],
+  "asset_count": 476,
+  "total_exported_triangles": 256124,
+  "unique_animation_names": [
+    "A_Door_Open",
+    "A_Gate_Open",
+    "A_Window_Open",
+    "D_Attack",
+    "D_Idle",
+    "D_Jump",
+    "D_JumpAir",
+    "D_JumpLand",
+    "D_JumpStart",
+    "D_ReferencePose",
+    "D_Run",
+    "D_RunToWalk",
+    "D_TurnBase",
+    "D_TurnLeft",
+    "D_TurnRight",
+    "D_Walk",
+    "D_WalkToRun",
+    "H_Attack",
+    "H_CarryWalk",
+    "H_GuardIdle",
+    "H_Idle",
+    "H_Jump",
+    "H_JumpAir",
+    "H_JumpLand",
+    "H_JumpStart",
+    "H_PhoneCall",
+    "H_ReferencePose",
+    "H_Run",
+    "H_RunToWalk",
+    "H_Shelter",
+    "H_Talk",
+    "H_TurnBase",
+    "H_TurnLeft",
+    "H_TurnRight",
+    "H_Walk",
+    "H_WalkToRun",
+    "H_WorkIdle",
+    "N_AshTree_Wind",
+    "N_CanalWater_Ripple",
+    "N_DeadTree_Wind",
+    "N_DryGrass_Wind",
+    "N_GrassClump_Wind",
+    "N_PineTree_Wind",
+    "N_Reeds_Wind",
+    "N_Shrub_Wind",
+    "N_Water_Ripple",
+    "P_Cabinet_Open",
+    "P_Locker_Open",
+    "V_BarrierOpen",
+    "V_RelayOpen"
+  ]
+}

@@ -1,0 +1,810 @@
+﻿{
+  "schema_version": 1,
+  "fps": 30,
+  "blending": {
+    "rotations": "shortest-path quaternion slerp",
+    "translations": "lerp",
+    "clips_are_additive": false,
+    "additive_conversion_reference": "TurnBase or ReferencePose; subtract base transforms before adding deltas"
+  },
+  "profiles": [
+    {
+      "skeleton_id": "AD_HUMAN_V1",
+      "prefix": "H_",
+      "example_glb": "Exports/Humans/Presets/H_Civilian.glb",
+      "clips": [
+        {
+          "name": "H_Attack",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "seconds": 2.0,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_Jump",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.333333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "H_JumpAir",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.733333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "H_JumpLand",
+          "frames": [
+            1,
+            11
+          ],
+          "seconds": 0.333333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "H_JumpStart",
+          "frames": [
+            1,
+            9
+          ],
+          "seconds": 0.266667,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "H_ReferencePose",
+          "frames": [
+            1,
+            2
+          ],
+          "seconds": 0.033333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_Run",
+          "frames": [
+            1,
+            21
+          ],
+          "seconds": 0.666667,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_RunToWalk",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_TurnBase",
+          "frames": [
+            1,
+            2
+          ],
+          "seconds": 0.033333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_TurnLeft",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 90,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_TurnRight",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": -90,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "H_WalkToRun",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        }
+      ],
+      "speed_blend": {
+        "units": "metres_per_second",
+        "values_are_unmeasured_starting_points": true,
+        "idle_below": 0.1,
+        "walk_at": 1.4,
+        "run_at": 4.2,
+        "between_walk_and_run": "clamp((speed-walk_at)/(run_at-walk_at),0,1)",
+        "phase_sync": "sample Walk and Run at the same normalised cycle phase; do not use equal raw frame numbers"
+      },
+      "transitions": [
+        {
+          "from": "Idle",
+          "to": "Walk",
+          "blend_seconds": 0.18
+        },
+        {
+          "from": "Walk",
+          "to": "Run",
+          "blend_seconds": 0.18,
+          "sync_phase": true
+        },
+        {
+          "from": "Run",
+          "to": "Walk",
+          "blend_seconds": 0.18,
+          "sync_phase": true
+        },
+        {
+          "from": "Locomotion",
+          "to": "Idle",
+          "blend_seconds": 0.2
+        },
+        {
+          "from": "Idle",
+          "to": "TurnLeft|TurnRight",
+          "blend_seconds": 0.12,
+          "reference_pose": "H_TurnBase"
+        },
+        {
+          "from": "Locomotion",
+          "to": "Attack",
+          "blend_seconds": 0.08
+        },
+        {
+          "from": "Attack",
+          "to": "Locomotion",
+          "blend_seconds": 0.16
+        },
+        {
+          "from": "Locomotion",
+          "to": "JumpStart",
+          "blend_seconds": 0.08
+        },
+        {
+          "from": "JumpStart",
+          "to": "JumpAir",
+          "blend_seconds": 0,
+          "matching_boundary_pose": true
+        },
+        {
+          "from": "JumpAir",
+          "to": "JumpLand",
+          "blend_seconds": 0,
+          "matching_boundary_pose": true
+        },
+        {
+          "from": "JumpLand",
+          "to": "Locomotion",
+          "blend_seconds": 0.16
+        }
+      ],
+      "turn": {
+        "yaw_degrees": 90,
+        "seconds": 0.8,
+        "use_when_speed_below": 0.2,
+        "world_rotation_policy": "consume root yaw once, then preserve resulting actor world heading; alternatively remove root yaw and rotate actor in code"
+      },
+      "jump": {
+        "total_seconds": 1.3333333333333333,
+        "start_seconds": 0.26666666666666666,
+        "air_seconds": 0.7333333333333333,
+        "land_seconds": 0.3333333333333333,
+        "takeoff_seconds": 0.26666666666666666,
+        "landing_seconds": 1.0,
+        "peak_pelvis_height_m": 0.48,
+        "air_loop": false,
+        "physics_policy": "choose animated pelvis trajectory OR remove/compensate it when physics drives height"
+      },
+      "masks": {
+        "upper_body": [
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "clavicle.L",
+          "upperarm.L",
+          "forearm.L",
+          "hand.L",
+          "clavicle.R",
+          "upperarm.R",
+          "forearm.R",
+          "hand.R"
+        ],
+        "full_body": "all bones",
+        "upper_body_attack_default": true
+      },
+      "transition_clips": {
+        "entry_phase": 0,
+        "exit_phase": 1,
+        "walk_to_run": "H_WalkToRun",
+        "run_to_walk": "H_RunToWalk",
+        "arbitrary_phase_transition": "prefer direct phase-synchronised blend"
+      }
+    },
+    {
+      "skeleton_id": "AD_DOG_V1",
+      "prefix": "D_",
+      "example_glb": "Exports/Dogs/Presets/D_Rottweiler.glb",
+      "clips": [
+        {
+          "name": "D_Attack",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "seconds": 2.0,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_Jump",
+          "frames": [
+            1,
+            41
+          ],
+          "seconds": 1.333333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "D_JumpAir",
+          "frames": [
+            1,
+            23
+          ],
+          "seconds": 0.733333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "D_JumpLand",
+          "frames": [
+            1,
+            11
+          ],
+          "seconds": 0.333333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "D_JumpStart",
+          "frames": [
+            1,
+            9
+          ],
+          "seconds": 0.266667,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "pelvis animation; optional extraction/replacement for physics"
+        },
+        {
+          "name": "D_ReferencePose",
+          "frames": [
+            1,
+            2
+          ],
+          "seconds": 0.033333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_Run",
+          "frames": [
+            1,
+            19
+          ],
+          "seconds": 0.6,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_RunToWalk",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_TurnBase",
+          "frames": [
+            1,
+            2
+          ],
+          "seconds": 0.033333,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_TurnLeft",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 90,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_TurnRight",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": -90,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "seconds": 1.0,
+          "loop": true,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        },
+        {
+          "name": "D_WalkToRun",
+          "frames": [
+            1,
+            25
+          ],
+          "seconds": 0.8,
+          "loop": false,
+          "space": "absolute local bone transforms",
+          "horizontal_root_translation_m": [
+            0,
+            0,
+            0
+          ],
+          "root_yaw_degrees": 0,
+          "vertical_motion": "minor pose/breath/bob only"
+        }
+      ],
+      "speed_blend": {
+        "units": "metres_per_second",
+        "values_are_unmeasured_starting_points": true,
+        "idle_below": 0.1,
+        "walk_at": 1.8,
+        "run_at": 6.2,
+        "between_walk_and_run": "clamp((speed-walk_at)/(run_at-walk_at),0,1)",
+        "phase_sync": "sample Walk and Run at the same normalised cycle phase; do not use equal raw frame numbers"
+      },
+      "transitions": [
+        {
+          "from": "Idle",
+          "to": "Walk",
+          "blend_seconds": 0.18
+        },
+        {
+          "from": "Walk",
+          "to": "Run",
+          "blend_seconds": 0.18,
+          "sync_phase": true
+        },
+        {
+          "from": "Run",
+          "to": "Walk",
+          "blend_seconds": 0.18,
+          "sync_phase": true
+        },
+        {
+          "from": "Locomotion",
+          "to": "Idle",
+          "blend_seconds": 0.2
+        },
+        {
+          "from": "Idle",
+          "to": "TurnLeft|TurnRight",
+          "blend_seconds": 0.12,
+          "reference_pose": "D_TurnBase"
+        },
+        {
+          "from": "Locomotion",
+          "to": "Attack",
+          "blend_seconds": 0.08
+        },
+        {
+          "from": "Attack",
+          "to": "Locomotion",
+          "blend_seconds": 0.16
+        },
+        {
+          "from": "Locomotion",
+          "to": "JumpStart",
+          "blend_seconds": 0.08
+        },
+        {
+          "from": "JumpStart",
+          "to": "JumpAir",
+          "blend_seconds": 0,
+          "matching_boundary_pose": true
+        },
+        {
+          "from": "JumpAir",
+          "to": "JumpLand",
+          "blend_seconds": 0,
+          "matching_boundary_pose": true
+        },
+        {
+          "from": "JumpLand",
+          "to": "Locomotion",
+          "blend_seconds": 0.16
+        }
+      ],
+      "turn": {
+        "yaw_degrees": 90,
+        "seconds": 0.8,
+        "use_when_speed_below": 0.2,
+        "world_rotation_policy": "consume root yaw once, then preserve resulting actor world heading; alternatively remove root yaw and rotate actor in code"
+      },
+      "jump": {
+        "total_seconds": 1.3333333333333333,
+        "start_seconds": 0.26666666666666666,
+        "air_seconds": 0.7333333333333333,
+        "land_seconds": 0.3333333333333333,
+        "takeoff_seconds": 0.26666666666666666,
+        "landing_seconds": 1.0,
+        "peak_pelvis_height_m": 0.4,
+        "air_loop": false,
+        "physics_policy": "choose animated pelvis trajectory OR remove/compensate it when physics drives height"
+      },
+      "masks": {
+        "upper_body": [
+          "chest",
+          "neck",
+          "head",
+          "jaw",
+          "ear.L",
+          "ear.R"
+        ],
+        "full_body": "all bones",
+        "upper_body_attack_default": false
+      },
+      "transition_clips": {
+        "entry_phase": 0,
+        "exit_phase": 1,
+        "walk_to_run": "D_WalkToRun",
+        "run_to_walk": "D_RunToWalk",
+        "arbitrary_phase_transition": "prefer direct phase-synchronised blend"
+      }
+    }
+  ],
+  "environment_loops": [
+    {
+      "id": "N_AshTree",
+      "action": "N_AshTree_Wind",
+      "loop": true,
+      "skeleton": "AD_ASHTREE_V1"
+    },
+    {
+      "id": "N_PineTree",
+      "action": "N_PineTree_Wind",
+      "loop": true,
+      "skeleton": "AD_PINETREE_V1"
+    },
+    {
+      "id": "N_DeadTree",
+      "action": "N_DeadTree_Wind",
+      "loop": true,
+      "skeleton": "AD_DEADTREE_V1"
+    },
+    {
+      "id": "N_GrassClump",
+      "action": "N_GrassClump_Wind",
+      "loop": true,
+      "skeleton": "AD_GRASSCLUMP_V1"
+    },
+    {
+      "id": "N_DryGrass",
+      "action": "N_DryGrass_Wind",
+      "loop": true,
+      "skeleton": "AD_DRYGRASS_V1"
+    },
+    {
+      "id": "N_Reeds",
+      "action": "N_Reeds_Wind",
+      "loop": true,
+      "skeleton": "AD_REEDS_V1"
+    },
+    {
+      "id": "N_Shrub",
+      "action": "N_Shrub_Wind",
+      "loop": true,
+      "skeleton": "AD_SHRUB_V1"
+    },
+    {
+      "id": "N_Water_2x2",
+      "action": "N_Water_Ripple",
+      "loop": true,
+      "skeleton": "AD_WATER_V1"
+    },
+    {
+      "id": "N_CanalWater_2x2",
+      "action": "N_CanalWater_Ripple",
+      "loop": true,
+      "skeleton": "AD_CANALWATER_V1"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "A_Door_Steel",
+      "action": "A_Door_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "A_Window_Hinged",
+      "action": "A_Window_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "A_Gate_Sliding",
+      "action": "A_Gate_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "P_Cabinet",
+      "action": "P_Cabinet_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    },
+    {
+      "id": "P_Locker",
+      "action": "P_Locker_Open",
+      "close": "play action backwards",
+      "seconds": 1.0
+    }
+  ]
+}

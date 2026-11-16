@@ -1,0 +1,52 @@
+﻿{
+  "fps": 30,
+  "skeleton": "AD_HUMAN_V1",
+  "clips": {
+    "H_WorkIdle": {
+      "duration_s": 2,
+      "loop": true
+    },
+    "H_Talk": {
+      "duration_s": 2,
+      "loop": true
+    },
+    "H_PhoneCall": {
+      "duration_s": 2,
+      "loop": true
+    },
+    "H_GuardIdle": {
+      "duration_s": 2,
+      "loop": true
+    },
+    "H_Shelter": {
+      "duration_s": 2,
+      "loop": true
+    },
+    "H_CarryWalk": {
+      "duration_s": 1,
+      "loop": true
+    }
+  },
+  "routine_to_clip": {
+    "home": "H_Idle",
+    "work": "H_WorkIdle",
+    "errand": "H_CarryWalk",
+    "social": "H_Talk",
+    "guard_post": "H_GuardIdle",
+    "local_patrol": "H_Walk",
+    "courier": "H_Walk",
+    "sheltering": "H_Shelter",
+    "phone": "H_PhoneCall"
+  },
+  "crossfade_s": {
+    "idle_to_routine": 0.18,
+    "routine_to_walk": 0.2,
+    "walk_to_carry_walk": 0.18,
+    "urgent_interrupt": 0.1,
+    "shelter_enter_exit": 0.25
+  },
+  "walk_run": "Use original AnimationGraph.json; H_CarryWalk shares H_Walk cycle duration and left/right phase. Phase sync is needed when switching.",
+  "mixing": "Absolute local transforms. Full-body crossfades by default; use upper-body masks only after separating locomotion and routine channels. These files do not install an animation controller.",
+  "phone": "Add H_Accessory_Handset to HandItem.R during H_PhoneCall; remove after call.",
+  "work": "Generic task loop; does not constrain hands to every workstation. Fit task-specific props and contacts in the consuming game."
+}

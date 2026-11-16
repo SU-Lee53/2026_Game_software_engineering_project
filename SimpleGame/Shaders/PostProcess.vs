@@ -1,7 +1,9 @@
-﻿#version 120
-varying vec2 v_UV;
+﻿#version 330 core
+layout(location = 0) in vec3 a_Position;
+layout(location = 1) in vec2 a_Uv;
+out vec2 v_UV;
 void main()
 {
-	gl_Position = gl_Vertex;
-	v_UV = gl_MultiTexCoord0.xy;
+	gl_Position = vec4(a_Position, 1.0);
+	v_UV = a_Uv;
 }

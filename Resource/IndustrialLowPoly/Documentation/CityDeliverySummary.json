@@ -1,0 +1,44 @@
+﻿{
+  "version": "0.4",
+  "models": 69,
+  "glbs_with_lods": 138,
+  "original_city_order": {
+    "models": 40,
+    "glbs": 80,
+    "complete": true
+  },
+  "additional_streets_and_duties_order": {
+    "models": 29,
+    "glbs": 58,
+    "coverage": {
+      "curbs_and_driveway": 12,
+      "service_and_delivery_and_wayfinding_props": 17
+    },
+    "reused_models": [
+      "C_BusStop_A",
+      "C_BusStop_B",
+      "C_BusStop_C",
+      "C_StreetSign_A",
+      "C_StreetSign_B",
+      "C_StreetSign_C"
+    ]
+  },
+  "sources": [
+    "Source/City/City_AssetLibrary.blend",
+    "Source/City/City_StreetAndDutyLibrary.blend"
+  ],
+  "catalog": "Documentation/CityAssetCatalog.json",
+  "connections": "Documentation/CityStreetModuleConnections.json",
+  "validation": {
+    "all_pack_glbs": 476,
+    "all_pack_status": "pass",
+    "city_glbs": 138,
+    "city_status": "pass",
+    "city_report": "Documentation/CityAssetValidation.json",
+    "integration_report": "Documentation/CityIntegrationChecks.json"
+  },
+  "limits": "Triangle budgets and all exterior extents checked for both LODs. No skins/actions on static City assets.",
+  "runtime_binding_complete": false,
+  "modified_game_code": false,
+  "game_build_or_execution": false
+}

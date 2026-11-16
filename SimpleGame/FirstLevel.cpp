@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "TutorialGame.h"
+#include "ProfileLog.h"
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -28,7 +29,8 @@ void TutorialGame::StartLevel()
 	m_Residents.clear();
 	m_Enemies.clear();
 	m_Obstacles.clear();
-	m_Player = Actor();
+	m_ObstacleIndexReady = false;
+	m_Player = Character();
 	m_Player.m_Position = Vec2(16, 16);
 	m_Player.m_Home = m_Player.m_Position;
 	m_Quest = 1;
@@ -41,29 +43,71 @@ void TutorialGame::StartLevel()
 	m_Wave = 1;
 	m_SpentPoints = 0;
 	m_WaveDelay = 0;
-	// One inset obstacle per 24-unit cell. Even after actor-radius expansion,
-	// each rectangle is isolated by >= 10 units of connected walkable space.
-	// No obstacle touches the boundary, so no placement can enclose a pocket.
+	// Keep all dressing inside each cell's 18-unit inset. The remaining
+	// connected lanes include the spawn intersections at (12 + 24n).
+	m_Obstacles.reserve(800);
 	for (int row = 0; row < 10; ++row)
 	{
 		for (int column = 0; column < 14; ++column)
 		{
-			if ((column < 2 && row < 2) || random() % 4 == 0)
+			float x = 24.0f + column * 24;
+			float y = 24.0f + row * 24;
+			if (column < 2 && row < 2)
 			{
+				// Open arrival plaza around the player, campfire and supplies.
+				m_Obstacles.push_back({ Vec2(x + 7, y + 7), Vec2(1, 1), 6, 5, "" });
+				m_Obstacles.push_back({ Vec2(x, y + 7), Vec2(3, 1), 1.5f, 6, "" });
 				continue;
 			}
-			float x = 24.0f + column * 24 + static_cast<int>(random() % 5) - 2;
-			float y = 24.0f + row * 24 + static_cast<int>(random() % 5) - 2;
-			int style = static_cast<int>(random() % 5);
-			float size = style == 3 ? 2.0f : 6.0f + random() % 3;
-			float height = style == 2 ? 0.0f : style == 3 ? 7.0f : style == 4 ? 2.0f : 6.0f;
-			m_Obstacles.push_back({ Vec2(x, y), Vec2(size, size), height, style, "" });
+			int district = static_cast<int>(random() % 10);
+			if (district < 6)
+			{
+				float width = 9.0f + random() % 4;
+				float depth = 8.0f + random() % 3;
+				float height = 6.0f + random() % 6;
+				int style = (row + column) % 2;
+				const char* name = district == 0 ? "MARKET" : district == 1 ? "WORKSHOP" : "";
+				m_Obstacles.push_back({ Vec2(x, y), Vec2(width, depth), height, style, name });
+				m_Obstacles.push_back({ Vec2(x - 6, y + 7), Vec2(2, 2), 1.6f, 7, "" });
+				m_Obstacles.push_back({ Vec2(x + 5, y + 7), Vec2(4, 1.6f), 1.3f, 9, "" });
+				if ((row + column) % 3 == 0)
+				{
+					m_Obstacles.push_back({ Vec2(x, y - 7), Vec2(4.5f, 2), 1.7f, 8, "" });
+				}
+			}
+			else if (district < 9)
+			{
+				// Small groves with a central clearing and seating.
+				m_Obstacles.push_back({ Vec2(x - 5, y - 4), Vec2(1.2f, 1.2f), 7.0f + random() % 3, 3, "" });
+				m_Obstacles.push_back({ Vec2(x + 5, y + 4), Vec2(1.2f, 1.2f), 8, 3, "" });
+				m_Obstacles.push_back({ Vec2(x - 5, y + 5), Vec2(1.2f, 1.2f), 6.5f, 3, "" });
+				m_Obstacles.push_back({ Vec2(x + 4, y - 5), Vec2(3, 1), 1.5f, 6, "" });
+				m_Obstacles.push_back({ Vec2(x, y + 6), Vec2(2, 1.6f), 1, 4, "" });
+			}
+			else
+			{
+				m_Obstacles.push_back({ Vec2(x - 4, y), Vec2(4.5f, 2), 1.7f, 8, "" });
+				m_Obstacles.push_back({ Vec2(x + 3, y + 3), Vec2(3, 3), 2.5f, 7, "" });
+				m_Obstacles.push_back({ Vec2(x + 5, y - 3), Vec2(2, 2), 1.5f, 7, "" });
+				m_Obstacles.push_back({ Vec2(x - 4, y + 6), Vec2(4, 1.6f), 1.3f, 9, "" });
+			}
+			if ((row + column) % 2 == 0)
+			{
+				m_Obstacles.push_back({ Vec2(x + 8, y - 8), Vec2(0.7f, 0.7f), 6, 5, "" });
+			}
 		}
 	}
+	// Trees sit between the northbound roads, leaving the perimeter open.
+	for (int i = 0; i < 14; ++i)
+	{
+		m_Obstacles.push_back({ Vec2(24.0f + i * 24, 268), Vec2(1.2f, 1.2f), 7.0f + i % 4, 3, "" });
+	}
+	RebuildObstacleIndex();
+	++m_WorldVersion;
 	m_Loot.push_back({ Vec2(20, 16), LootKind::Crystal });
 	m_Loot.push_back({ Vec2(16, 21), LootKind::Medicine });
 	SpawnWave();
-	m_Message = "Hunt, collect loot with E, then allocate stats with Tab. WASD / Shift / Space.";
+	m_Message = "적을 사냥하고 E로 전리품을 주운 뒤 Tab에서 능력치를 올리세요. 이동 WASD / 달리기 Shift / 회피 Space.";
 }
 
 void TutorialGame::SpawnWave()
@@ -90,14 +134,14 @@ void TutorialGame::SpawnWave()
 	int count = (std::min)(8, static_cast<int>(positions.size()));
 	for (int i = 0; i < count; ++i)
 	{
-		Actor enemy;
+		Character enemy;
 		enemy.m_Position = positions[i];
 		enemy.m_Home = positions[i];
 		enemy.m_Health = 65 + (std::min)(m_Wave - 1, 5) * 5;
 		enemy.m_Name = "Raider";
 		m_Enemies.push_back(enemy);
 	}
-	m_Message = "New hunting wave. Gold marker points to the nearest enemy.";
+	m_Message = "새 웨이브가 시작됐습니다. 금색 표식이 가장 가까운 적을 가리킵니다.";
 }
 
 void TutorialGame::CollectLoot()
@@ -114,16 +158,16 @@ void TutorialGame::CollectLoot()
 		if (item->m_Kind == LootKind::Medicine)
 		{
 			m_Heals = (std::min)(99, m_Heals + 1);
-			m_Message = "Medkit acquired (+10 XP). Q: restore 45 HP.";
+			m_Message = "구급약 획득 (경험치 +10). Q: 체력 45 회복.";
 		}
 		else if (item->m_Kind == LootKind::Ammunition)
 		{
 			m_Reserve = (std::min)(999, m_Reserve + 18);
-			m_Message = "18 rounds acquired (+10 XP). R: reload.";
+			m_Message = "탄약 18발 획득 (경험치 +10). R: 재장전.";
 		}
 		else
 		{
-			m_Message = "Experience crystal acquired (+30 XP). Tab: allocate stats.";
+			m_Message = "경험치 결정 획득 (경험치 +30). Tab: 능력치 배분.";
 		}
 		Reward(item->m_Kind == LootKind::Crystal ? 30 : 10);
 		item = m_Loot.erase(item);
@@ -132,8 +176,9 @@ void TutorialGame::CollectLoot()
 
 void TutorialGame::UpdateLevel(float dt)
 {
+	ProfileLog::Scope profile("game.enemy_ai");
 	int alive = 0;
-	for (Actor& enemy : m_Enemies)
+	for (Character& enemy : m_Enemies)
 	{
 		if (enemy.m_Health <= 0)
 		{
@@ -169,7 +214,7 @@ void TutorialGame::UpdateLevel(float dt)
 	if (alive == 0)
 	{
 		m_WaveDelay += dt;
-		m_Message = "Wave cleared. Collect loot; another wave arrives in 8 seconds.";
+		m_Message = "웨이브를 막아냈습니다. 전리품을 주우세요. 8초 뒤 다음 웨이브가 시작됩니다.";
 		if (m_WaveDelay >= 8)
 		{
 			m_WaveDelay = 0;

@@ -1,86 +1,84 @@
 ﻿#include "stdafx.h"
 #include "Renderer.h"
-#include "Dependencies/freeglut.h"
+#include "KoreanText.h"
+#include "ProfileLog.h"
+#include "StoryWorld.h"
+#include "WorldAssets.h"
+#include "StoryGame.h"
+#include "CityLayout.h"
 #include <algorithm>
 #include <cmath>
 
-namespace
+float Renderer::BaseCameraScale() const
 {
-	const float Pi = 3.14159265f;
+	return (std::max)(4.0f, m_WindowSizeY / 82.0f);
+}
+
+float Renderer::CameraScale() const
+{
+	return BaseCameraScale() * m_CameraZoom;
+}
+
+void Renderer::ZoomCamera(double steps)
+{
+	if (!std::isfinite(steps))
+	{
+		return;
+	}
+	double zoom = m_CameraZoom * std::pow(1.1, steps);
+	m_CameraZoom = static_cast<float>((std::max)(double(MinimumZoom), (std::min)(double(MaximumZoom), zoom)));
 }
 
 Vec2 Renderer::ScreenToWorld(int x, int y, Vec2 center) const
 {
-	float horizontal = (x - m_WindowSizeX * 0.5f) / m_Scale;
-	float vertical = (m_WindowSizeY * 0.5f - y) / (m_Scale * 0.5373f);
+	float scale = CameraScale();
+	float horizontal = (x - m_WindowSizeX * 0.5f) / scale;
+	float vertical = (m_WindowSizeY * 0.5f - y) / (scale * 0.5373f);
 	return Vec2(center.x + (horizontal + vertical) * 0.7071068f, center.y + (vertical - horizontal) * 0.7071068f);
 }
 
 void Renderer::UseMaterial(int material)
 {
-	if (material < 0)
-	{
-		glDisable(GL_TEXTURE_2D);
-		return;
-	}
-	glEnable(GL_TEXTURE_2D);
-	glBindTexture(GL_TEXTURE_2D, m_Materials[material]);
-	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+	m_CurrentMaterial = material;
+	m_Texture = material < 0 ? 0 : m_Materials[material];
 }
 
 void Renderer::Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha, float z)
 {
-	float left = x - width / 2;
-	float right = x + width / 2;
-	float front = y - depth / 2;
-	float back = y + depth / 2;
-	glColor4f(r, g, b, alpha);
-	glBegin(GL_QUADS);
-	glTexCoord2f(left / 6, front / 6);
-	glVertex3f(left, front, z);
-	glTexCoord2f(right / 6, front / 6);
-	glVertex3f(right, front, z);
-	glTexCoord2f(right / 6, back / 6);
-	glVertex3f(right, back, z);
-	glTexCoord2f(left / 6, back / 6);
-	glVertex3f(left, back, z);
-	glEnd();
-}
-
-void Renderer::Box(float x, float y, float width, float depth, float height, float r, float g, float b, float alpha)
-{
-	glBegin(GL_QUADS);
-	for (int i = 0; i < 20; ++i)
+	m_Triangles.clear();
+	for (MeshVertex vertex : m_GroundTile)
 	{
-		int face = i / 4;
-		float shade = face < 2 ? 0.76f : face < 4 ? 0.9f : 1.0f;
-		glColor4f(r * shade, g * shade, b * shade, alpha);
-		float px = m_ModelVertices[i * 3];
-		float py = m_ModelVertices[i * 3 + 1];
-		float pz = m_ModelVertices[i * 3 + 2];
-		float u = face < 2 ? (px + 0.5f) * width / 5 : (py + 0.5f) * depth / 5;
-		glTexCoord2f(face == 4 ? (x + px * width) / 6 : u, face == 4 ? (y + py * depth) / 6 : pz * height / 5);
-		glVertex3f(x + px * width, y + py * depth, pz * height);
+		vertex.x = x + vertex.x * width;
+		vertex.y = y + vertex.y * depth;
+		vertex.z = z;
+		vertex.u = vertex.x / 6;
+		vertex.v = vertex.y / 6;
+		vertex.r = r * (m_CurrentMaterial < 0 ? 1 : m_MaterialScale[m_CurrentMaterial][0]);
+		vertex.g = g * (m_CurrentMaterial < 0 ? 1 : m_MaterialScale[m_CurrentMaterial][1]);
+		vertex.b = b * (m_CurrentMaterial < 0 ? 1 : m_MaterialScale[m_CurrentMaterial][2]);
+		vertex.a = alpha;
+		m_Triangles.push_back(vertex);
 	}
-	glEnd();
+	SubmitVertices(m_Triangles, Multiply(m_Projection, m_Transform));
 }
 
 void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha)
 {
 	UseMaterial(-1);
-	glBegin(GL_TRIANGLE_FAN);
-	glColor4f(r, g, b, alpha);
-	glVertex3f(x, y, z);
-	glColor4f(r, g, b, 0);
+	BeginMesh(Primitive::Fan);
+	Tint(r, g, b, alpha);
+	Vertex(x, y, z);
+	Tint(r, g, b, 0);
 	for (int i = 0; i <= 32; ++i)
 	{
-		glVertex3f(x + m_ModelVertices[60 + i * 3] * rx, y + m_ModelVertices[61 + i * 3] * ry, z);
+		Vertex(x + m_CircleVertices[i * 2] * rx, y + m_CircleVertices[i * 2 + 1] * ry, z);
 	}
-	glEnd();
+	SubmitMesh();
 }
 
 void Renderer::Shadow(float x, float y, float width, float depth, float height)
 {
+	ProfileLog::Get().Count("render.shadow_objects");
 	UseMaterial(-1);
 	glDepthMask(GL_FALSE);
 	// Layered projected silhouettes give the overcast sun a soft penumbra.
@@ -93,192 +91,202 @@ void Renderer::Shadow(float x, float y, float width, float depth, float height)
 		float right = x + width / 2 + spread;
 		float front = y - depth / 2 - spread;
 		float back = y + depth / 2 + spread;
-		glColor4f(0.025f, 0.045f, 0.06f, layer == 0 ? 0.16f : 0.055f);
-		glBegin(GL_POLYGON);
-		glVertex3f(left, front, 0.18f);
-		glVertex3f(right, front, 0.18f);
-		glVertex3f(right + dx, front + dy, 0.18f);
-		glVertex3f(right + dx, back + dy, 0.18f);
-		glVertex3f(left + dx, back + dy, 0.18f);
-		glVertex3f(left, back, 0.18f);
-		glEnd();
+		Tint(0.025f, 0.045f, 0.06f, layer == 0 ? 0.16f : 0.055f);
+		BeginMesh(Primitive::Fan);
+		Vertex(left, front, 0.18f);
+		Vertex(right, front, 0.18f);
+		Vertex(right + dx, front + dy, 0.18f);
+		Vertex(right + dx, back + dy, 0.18f);
+		Vertex(left + dx, back + dy, 0.18f);
+		Vertex(left, back, 0.18f);
+		SubmitMesh();
 	}
 	Ellipse(x, y, 0.19f, width * 0.65f + 0.3f, depth * 0.65f + 0.3f, 0.015f, 0.025f, 0.035f, 0.35f);
 	glDepthMask(GL_TRUE);
 }
 
+const char* Renderer::BuildingModel(const Obstacle& obstacle) const
+{
+	return WorldAssets::ModelName(obstacle);
+}
+
+float Renderer::BuildingScale(const Obstacle& obstacle) const
+{
+	return WorldAssets::FitScale(obstacle);
+}
+
+float Renderer::VisualHeight(const Obstacle& obstacle) const
+{
+	if (!obstacle.m_ResourceModel.empty())
+	{
+		const auto* binding = WorldAssets::Definition(obstacle);
+		return binding ? binding->m_Height * obstacle.m_ArtScale + obstacle.m_ArtElevation : obstacle.m_Height;
+	}
+	const char* name = obstacle.m_Style < 2 && obstacle.m_Height >= 4 ? BuildingModel(obstacle) :
+		obstacle.m_Style == 10 ? "V_PhoneRelay" : obstacle.m_Style == 11 ? "V_Checkpoint_Barrier" : nullptr;
+	const ResourcePack::Model* model = name ? m_Resources.Find(name) : nullptr;
+	if (!model || obstacle.m_Name == "FIELD QUARTERS")
+	{
+		return obstacle.m_Height;
+	}
+	return obstacle.m_Style < 2 ? model->m_Bounds[5] * BuildingScale(obstacle) : (std::max)(obstacle.m_Height, model->m_Bounds[5] * 1.4f);
+}
+
 void Renderer::Building(const Obstacle& obstacle, float alpha)
 {
+	ProfileLog::Get().Count("render.building_objects");
+	float x = obstacle.m_Position.x;
+	float y = obstacle.m_Position.y;
+	if (obstacle.m_Height < 4)
+	{
+		Resource("P_ConcreteBarrier", x, y, 0, obstacle.m_Size.x, obstacle.m_Size.y, obstacle.m_Height, 0, alpha);
+		return;
+	}
+	if (obstacle.m_Name == "FIELD QUARTERS")
+	{
+		Resource("G_FieldQuarters", x, y, 0, obstacle.m_Size.x, obstacle.m_Size.y, obstacle.m_Height, 0, alpha);
+		return;
+	}
+	const ResourcePack::Model* model = CityModel(BuildingModel(obstacle), BuildingScale(obstacle));
+	if (!model)
+	{
+		return;
+	}
+	float yaw = obstacle.m_Yaw;
+	// Preserve the author's origin and door centre. Include asymmetric awnings,
+	// outside crates and signs in the parcel envelope, without recentering them.
+	float scale = BuildingScale(obstacle);
+	float height = VisualHeight(obstacle);
+	PushTransform();
+	Translate(x, y, 0);
+	Rotate(yaw, 0, 0, 1);
+	Scale(scale, scale, scale);
+	SubmitResource(*model, nullptr, alpha);
+	PopTransform();
+	UseMaterial(-1);
+	Tint(0.93f, 0.8f, 0.53f, alpha);
+	const auto* binding = WorldAssets::Definition(obstacle);
+	float depth = binding ? binding->m_Depth * scale : obstacle.m_Size.y;
+	float angle = yaw * 0.0174532925f;
+	DrawLabel(x + std::sin(angle) * (depth * 0.5f + 0.1f),
+		y - std::cos(angle) * (depth * 0.5f + 0.1f), height * 0.7f, KoreanLabel(obstacle.m_Name));
+}
+
+void Renderer::Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game)
+{
+	ProfileLog::Get().Count("render.prop_objects");
 	float x = obstacle.m_Position.x;
 	float y = obstacle.m_Position.y;
 	float width = obstacle.m_Size.x;
 	float depth = obstacle.m_Size.y;
 	float height = obstacle.m_Height;
-	bool brick = obstacle.m_Style == 1;
-	UseMaterial(brick ? Brick : Concrete);
-	Box(x, y, width, depth, height, brick ? 0.56f : 0.49f, brick ? 0.39f : 0.52f, brick ? 0.3f : 0.52f, alpha);
-	if (height < 4)
+	if (!obstacle.m_ResourceModel.empty())
 	{
+		const auto* model = CityModel(obstacle.m_ResourceModel, obstacle.m_ArtScale);
+		if (model)
+		{
+			PushTransform();
+			Translate(x, y, obstacle.m_ArtElevation);
+			Rotate(obstacle.m_Yaw, 0, 0, 1);
+			Scale(obstacle.m_ArtScale, obstacle.m_ArtScale, obstacle.m_ArtScale);
+			SubmitResource(*model, nullptr, alpha);
+			PopTransform();
+		}
 		return;
 	}
-	UseMaterial(Roof);
-	glPushMatrix();
-	glTranslatef(0, 0, height);
-	Box(x, y, width + 0.9f, depth + 0.9f, 0.55f, 0.27f, 0.33f, 0.36f, alpha);
-	glTranslatef(0, 0, 0.55f);
-	Box(x + width * 0.25f, y + depth * 0.2f, 2, 2.5f, 1, 0.36f, 0.39f, 0.4f, alpha);
-	glPopMatrix();
-	UseMaterial(-1);
-	// Window panes, mullions, door and a weathered sign break up each facade.
-	for (float offset = -width * 0.5f + 3; offset < width * 0.5f - 1; offset += 4)
+	if (obstacle.m_Style == 10 || obstacle.m_Style == 11)
 	{
-		bool lit = static_cast<int>(x + offset) % 3 != 0;
-		float paneY = y - depth / 2 - 0.025f;
-		glColor4f(lit ? 1.0f : 0.2f, lit ? 0.7f : 0.32f, lit ? 0.33f : 0.39f, alpha);
-		glBegin(GL_QUADS);
-		glVertex3f(x + offset - 1, paneY, 3);
-		glVertex3f(x + offset + 1, paneY, 3);
-		glVertex3f(x + offset + 1, paneY, 5.4f);
-		glVertex3f(x + offset - 1, paneY, 5.4f);
-		glEnd();
-		glColor4f(0.13f, 0.17f, 0.19f, alpha);
-		glBegin(GL_LINES);
-		glVertex3f(x + offset, paneY - 0.01f, 3);
-		glVertex3f(x + offset, paneY - 0.01f, 5.4f);
-		glVertex3f(x + offset - 1, paneY - 0.01f, 4.2f);
-		glVertex3f(x + offset + 1, paneY - 0.01f, 4.2f);
-		glEnd();
-	}
-	UseMaterial(Wood);
-	Box(x - width * 0.3f, y - depth / 2 - 0.12f, 1.8f, 0.2f, 2.9f, 0.32f, 0.26f, 0.2f, alpha);
-	UseMaterial(-1);
-	glColor4f(0.93f, 0.8f, 0.53f, alpha);
-	glRasterPos3f(x - width * 0.35f, y - depth / 2 - 0.15f, height - 1);
-	for (const char* letter = obstacle.m_Name; *letter; ++letter)
-	{
-		glutBitmapCharacter(GLUT_BITMAP_8_BY_13, *letter);
-	}
-}
-
-void Renderer::Prop(const Obstacle& obstacle, float alpha)
-{
-	float x = obstacle.m_Position.x;
-	float y = obstacle.m_Position.y;
-	float height = obstacle.m_Height;
-	if (obstacle.m_Style == 3)
-	{
-		UseMaterial(Wood);
-		Box(x, y, 0.7f, 0.7f, height * 0.7f, 0.37f, 0.28f, 0.2f, alpha);
-		UseMaterial(-1);
-		for (int layer = 0; layer < 3; ++layer)
+		bool open = false;
+		float yaw = 0;
+		if (game.IsStoryMode())
 		{
-			float z = height * 0.4f + layer * 1.4f;
-			float radius = 3.1f - layer * 0.55f;
-			glBegin(GL_TRIANGLE_FAN);
-			glColor4f(0.43f, 0.46f, 0.28f, alpha);
-			glVertex3f(x, y, z + 2.7f);
-			for (int i = 0; i <= 8; ++i)
+			const StoryWorld& world = static_cast<const StoryGame&>(game).World();
+			if (obstacle.m_Style == 10)
 			{
-
-				glColor4f(0.26f + (i % 3) * 0.04f, 0.34f + (i % 2) * 0.06f, 0.22f, alpha);
-				glVertex3f(x + m_ModelVertices[60 + i * 12] * radius, y + m_ModelVertices[61 + i * 12] * radius, z);
+				for (int town = 0; town < StoryWorld::VillageCount; ++town)
+				{
+					Vec2 point = StoryWorld::RelayPosition(town);
+					if (std::abs(x - point.x) < 1 && std::abs(y - point.y) < 1)
+					{
+						open = !world.Villages()[town].m_PhoneEnabled;
+					}
+				}
 			}
-			glEnd();
+			else
+			{
+				for (size_t route = 0; route < world.Routes().size(); ++route)
+				{
+					Vec2 point = StoryWorld::RoutePosition(static_cast<int>(route));
+					if (std::abs(x - point.x - 10) < 1 && std::abs(y - point.y - 10) < 1)
+					{
+						const StoryRoute& road = world.Routes()[route];
+						open = !road.m_Blocked;
+						const CityLayout::Route& path = CityLayout::Routes[route];
+						float nearest = 1e12f;
+						for (int i = 1; i < path.m_PointCount; ++i)
+						{
+							Vec2 a = path.m_Points[i - 1];
+							Vec2 b = path.m_Points[i];
+							float dx = b.x - a.x;
+							float dy = b.y - a.y;
+							float t = ((point.x - a.x) * dx + (point.y - a.y) * dy) / (dx * dx + dy * dy);
+							t = (std::max)(0.0f, (std::min)(1.0f, t));
+							float ex = point.x - a.x - t * dx;
+							float ey = point.y - a.y - t * dy;
+							if (ex * ex + ey * ey < nearest)
+							{
+								nearest = ex * ex + ey * ey;
+								yaw = std::atan2(dy, dx) * 57.2957795f - 90;
+							}
+						}
+					}
+				}
+			}
 		}
-	}
-	else if (obstacle.m_Style == 4)
-	{
-		UseMaterial(Concrete);
-		Box(x, y, obstacle.m_Size.x, obstacle.m_Size.y, height, 0.42f, 0.44f, 0.42f, alpha);
-	}
-	else if (obstacle.m_Style == 5)
-	{
+		Mechanism(obstacle, open, yaw, alpha);
 		UseMaterial(-1);
-		Box(x, y, 0.35f, 0.35f, height, 0.22f, 0.26f, 0.28f, alpha);
-		glPushMatrix();
-		glTranslatef(0, 0, height);
-		Box(x - 1, y, 2.3f, 0.45f, 0.25f, 0.42f, 0.42f, 0.36f, alpha);
-		Ground(x - 1.4f, y, 1, 0.8f, 1, 0.83f, 0.46f, alpha, 0.28f);
-		glPopMatrix();
+		Tint(open ? 0.7f : 0.95f, open ? 0.85f : 0.65f, 0.45f, alpha);
+		DrawLabel(x, y, VisualHeight(obstacle) + 1, KoreanLabel(obstacle.m_Name));
+		return;
 	}
-	else
+	int variation = static_cast<int>(std::abs(x * 17 + y * 7)) % 3;
+	std::string model;
+	switch (obstacle.m_Style)
 	{
-		UseMaterial(Wood);
-		glPushMatrix();
-		glTranslatef(0, 0, 0.7f);
-		Box(x, y, 3, 1, 0.2f, 0.45f, 0.3f, 0.17f, alpha);
-		Box(x, y + 0.4f, 3, 0.18f, 0.8f, 0.45f, 0.3f, 0.17f, alpha);
-		glPopMatrix();
+	case 3:
+		model = variation == 0 ? "N_AshTree" : variation == 1 ? "N_PineTree" : "N_DeadTree";
+		width = height * (variation == 1 ? 0.48f : 0.65f);
+		depth = width;
+		break;
+	case 4:
+		model = height > 10 && width < 10 ? "G_Chimney" : width > 20 || depth > 20 ? "G_Wall" :
+			"N_Rock_" + std::to_string(variation + 1);
+		break;
+	case 5:
+		model = "P_Streetlight";
+		width = 0.5f;
+		depth = 1.5f;
+		break;
+	case 7:
+		model = width > 4 ? "G_Cargo" : "P_Crate_Wood";
+		break;
+	case 8:
+		model = "G_Car";
+		break;
+	case 9:
+		model = "G_Planter";
+		break;
+	default:
+		model = "G_Bench";
+		break;
 	}
-}
+	Resource(model, x, y, 0, width, depth, height, 0, alpha, x * 0.173f + y * 0.071f);
 
-void Renderer::Person(const Actor& actor, float r, float g, float b, int weapon)
-{
-	UseMaterial(-1);
-	if (actor.m_HitFlash > 0)
-	{
-		r = 1;
-		g = 0.8f;
-		b = 0.65f;
-	}
-	glPushMatrix();
-	glTranslatef(actor.m_Position.x, actor.m_Position.y, 0.2f);
-	glRotatef(std::atan2(actor.m_Facing.y, actor.m_Facing.x) * 180 / Pi + 90, 0, 0, 1);
-	if (actor.m_Health <= 0)
-	{
-		glTranslatef(0, 0, 0.3f);
-		glRotatef(90, 1, 0, 0);
-	}
-	float walk = std::sin(actor.m_WalkPhase) * 28 * actor.m_Moving;
-	for (int side = -1; side <= 1; side += 2)
-	{
-		glPushMatrix();
-		glTranslatef(side * 0.28f, 0, 1.15f);
-		glRotatef(walk * side, 1, 0, 0);
-		glTranslatef(0, 0, -1.05f);
-		Box(0, 0, 0.4f, 0.45f, 1.05f, 0.16f, 0.21f, 0.26f);
-		Box(0, -0.12f, 0.44f, 0.7f, 0.22f, 0.09f, 0.12f, 0.14f);
-		glPopMatrix();
-	}
-	glPushMatrix();
-	glTranslatef(0, 0, 1.15f);
-	Box(0, 0, 1.1f, 0.64f, 1.05f, r, g, b);
-	Box(0, -0.34f, 0.55f, 0.12f, 0.75f, r * 0.65f, g * 0.65f, b * 0.65f);
-	glTranslatef(0, 0, 1.15f);
-	Box(0, -0.06f, 0.65f, 0.63f, 0.65f, 0.78f, 0.64f, 0.5f);
-	glTranslatef(0, 0, 0.54f);
-	Box(0, 0, 0.7f, 0.68f, 0.18f, 0.14f, 0.16f, 0.17f);
-	glPopMatrix();
-	for (int side = -1; side <= 1; side += 2)
-	{
-		glPushMatrix();
-		glTranslatef(side * 0.7f, 0, 2.05f);
-		float attack = weapon == 1 ? -78.0f : actor.m_Cooldown > 0.35f ? -65.0f : -walk * side;
-		glRotatef(actor.m_Surrender ? -165.0f : attack, 1, 0, 0);
-		glTranslatef(0, 0, -0.9f);
-		Box(0, 0, 0.3f, 0.35f, 0.9f, r * 0.9f, g * 0.9f, b * 0.9f);
-		Box(0, 0, 0.32f, 0.37f, 0.25f, 0.78f, 0.64f, 0.5f);
-		if (side == 1 && weapon > 0 && !actor.m_Surrender)
-		{
-			Box(0, -0.12f, 0.2f, weapon == 1 ? 0.8f : 1.6f, 0.2f, 0.12f, 0.15f, 0.17f);
-		}
-		glPopMatrix();
-	}
-	glPopMatrix();
-}
-
-bool Renderer::Visible(const Obstacle& obstacle, Vec2 player) const
-{
-	float dx = obstacle.m_Position.x - player.x;
-	float dy = obstacle.m_Position.y - player.y;
-	float extent = (obstacle.m_Size.x + obstacle.m_Size.y) * 0.71f + obstacle.m_Height + 15;
-	return std::abs((dx - dy) * 0.7071f) < m_WindowSizeX / (2 * m_Scale) + extent &&
-		std::abs((dx + dy) * 0.38f) < m_WindowSizeY / (2 * m_Scale) + extent;
 }
 
 bool Renderer::OccludesPlayer(const Obstacle& obstacle, Vec2 player) const
 {
-	if (obstacle.m_Height < 4)
+	if (VisualHeight(obstacle) < 4)
 	{
 		return false;
 	}
@@ -289,140 +297,112 @@ bool Renderer::OccludesPlayer(const Obstacle& obstacle, Vec2 player) const
 	float vertical = (dx + dy) * 0.38f;
 	float extent = width * 0.19f;
 	return dx + dy < width * 0.5f && std::abs(horizontal) < width * 0.36f + 1.5f &&
-		vertical - extent < 2.7f && vertical + extent + obstacle.m_Height * 0.843f > 0.2f;
+		vertical - extent < 2.7f && vertical + extent + VisualHeight(obstacle) * 0.843f > 0.2f;
 }
 
 void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouseY)
 {
+	auto now = std::chrono::steady_clock::now();
+	PollGpuTimers();
+	m_FrameTimings = FrameTimings();
+	if (!m_HasFrame)
+	{
+		m_FpsStart = now;
+	}
+	else
+	{
+		// Frame-start intervals include buffer swap and event-loop waiting.
+		++m_FpsFrames;
+		double seconds = std::chrono::duration<double>(now - m_FpsStart).count();
+		if (seconds >= 0.5)
+		{
+			m_Fps = m_FpsFrames / seconds;
+			m_FpsFrames = 0;
+			m_FpsStart = now;
+		}
+	}
+	m_DrawCalls = 0;
+	m_TextDrawCalls = 0;
+	m_StreamUsedBytes = 0;
+	m_ResourceDelta = (std::max)(0.0f, (std::min)(0.1f, game.m_Elapsed - m_ResourceTime));
+	m_ResourceTime = game.m_Elapsed;
+	glActiveTexture(GL_TEXTURE0);
 	glBindFramebuffer(GL_FRAMEBUFFER, m_PostReady ? m_Framebuffer : 0);
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
 	glClearColor(0.19f, 0.24f, 0.27f, 1);
 	glDepthMask(GL_TRUE);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	glUseProgram(0);
+	UseShader(0);
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	glOrtho(-m_WindowSizeX / (2 * m_Scale), m_WindowSizeX / (2 * m_Scale), -m_WindowSizeY / (2 * m_Scale), m_WindowSizeY / (2 * m_Scale), -800, 800);
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-	glRotatef(-57.5f, 1, 0, 0);
-	glRotatef(45, 0, 0, 1);
-	glTranslatef(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
-	Terrain(game);
-	for (const Obstacle& obstacle : game.m_Obstacles)
-	{
-		if (obstacle.m_Style != 2 && Visible(obstacle, game.m_Player.m_Position))
-		{
-			Shadow(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, obstacle.m_Height);
-		}
-	}
-	for (const Actor& actor : game.m_Residents)
-	{
-		Shadow(actor.m_Position.x, actor.m_Position.y, 1, 0.8f, 2.9f);
-	}
-	for (const Actor& actor : game.m_Enemies)
-	{
-		Shadow(actor.m_Position.x, actor.m_Position.y, 1, 0.8f, 2.9f);
-	}
-	Shadow(game.m_Player.m_Position.x, game.m_Player.m_Position.y, 1, 0.8f, 2.9f);
-	if (m_Opacity.size() != game.m_Obstacles.size() || game.m_Elapsed < m_LastSceneTime)
-	{
-		m_Opacity.assign(game.m_Obstacles.size(), 1);
-	}
-	float fadeStep = (std::min)(0.1f, (std::max)(0.0f, game.m_Elapsed - m_LastSceneTime)) * 4;
-	m_LastSceneTime = game.m_Elapsed;
-	std::vector<size_t> transparent;
-	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
-	{
-		const Obstacle& obstacle = game.m_Obstacles[i];
-		float target = OccludesPlayer(obstacle, game.m_Player.m_Position) ? 0.23f : 1;
-		m_Opacity[i] += (std::max)(-fadeStep, (std::min)(fadeStep, target - m_Opacity[i]));
-		if (obstacle.m_Style == 2 || !Visible(obstacle, game.m_Player.m_Position))
-		{
-			continue;
-		}
-		if (m_Opacity[i] < 0.995f)
-		{
-			transparent.push_back(i);
-		}
-		else if (obstacle.m_Style < 2)
-		{
-			Building(obstacle, 1);
-		}
-		else
-		{
-			Prop(obstacle, 1);
-		}
-	}
-	UseMaterial(-1);
-	if (!game.m_FirstLevel)
-	{
-		Vec2 camera = TutorialGame::CameraPosition();
-		Box(camera.x, camera.y, 0.5f, 0.5f, 5, 0.5f, 0.56f, 0.59f);
-		Ground(camera.x, camera.y, 1.5f, 1, game.m_Camera ? 0.2f : 1, game.m_Camera ? 0.8f : 0.12f, 0.16f, 1, 5.2f);
-		if (game.m_Quest < 2)
-		{
-			Vec2 bag = TutorialGame::BagPosition();
-			Box(bag.x, bag.y, 1.8f, 1.1f, 0.8f, 0.07f, 0.09f, 0.12f);
-			Ground(bag.x, bag.y, 0.15f, 1.12f, 0.85f, 0.66f, 0.31f, 1, 0.82f);
-		}
-	}
-	for (const Loot& item : game.m_Loot)
-	{
-		bool medicine = item.m_Kind == LootKind::Medicine;
-		bool crystal = item.m_Kind == LootKind::Crystal;
-		Ellipse(item.m_Position.x, item.m_Position.y, 0.2f, 2, 2, crystal ? 0.3f : 1, medicine ? 0.3f : 0.8f, crystal ? 1 : 0.2f, 0.7f);
-		Box(item.m_Position.x, item.m_Position.y, 0.8f, 0.8f, 0.9f, crystal ? 0.3f : 1, medicine ? 0.2f : 0.8f, crystal ? 1 : 0.2f);
-	}
-
-	for (size_t i = 0; i < game.m_Residents.size(); ++i)
-	{
-		Person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f);
-	}
-	for (const Actor& enemy : game.m_Enemies)
-	{
-		Person(enemy, enemy.m_Surrender ? 0.7f : 0.55f, enemy.m_Surrender ? 0.62f : 0.26f, 0.22f, game.m_FirstLevel ? 2 : 1);
-		if (enemy.m_Health > 0)
-		{
-			glColor3f(1, 0.73f, 0.35f);
-			glRasterPos3f(enemy.m_Position.x, enemy.m_Position.y, 4);
-			const char* label = enemy.m_Surrender ? "F: SUBDUE" : enemy.m_Alert ? "!" : "PATROL";
-			while (*label)
-			{
-				glutBitmapCharacter(GLUT_BITMAP_8_BY_13, *label++);
-			}
-		}
-	}
-	Person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon);
-	std::sort(transparent.begin(), transparent.end(), [&](size_t a, size_t b)
-	{
-		const Vec2& first = game.m_Obstacles[a].m_Position;
-		const Vec2& second = game.m_Obstacles[b].m_Position;
-		return first.x + first.y > second.x + second.y;
-	});
-	glDepthMask(GL_FALSE);
-	for (size_t index : transparent)
-	{
-		const Obstacle& obstacle = game.m_Obstacles[index];
-		if (obstacle.m_Style < 2)
-		{
-			Building(obstacle, m_Opacity[index]);
-		}
-		else
-		{
-			Prop(obstacle, m_Opacity[index]);
-		}
-	}
-	Effects(game);
+	float scale = CameraScale();
+	float halfWidth = m_WindowSizeX / (2 * scale);
+	float halfHeight = m_WindowSizeY / (2 * scale);
+	SetProjection(-halfWidth, halfWidth, -halfHeight, halfHeight, -800, 800);
+	ResetTransform();
+	Rotate(-57.5f, 1, 0, 0);
+	Rotate(45, 0, 0, 1);
+	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
+	auto sectionStart = std::chrono::steady_clock::now();
+	BuildScene(game);
+	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+	SceneView view;
+	view.m_Center = game.m_Player.m_Position;
+	view.m_Scale = scale;
+	view.m_Width = m_WindowSizeX;
+	view.m_Height = m_WindowSizeY;
+	RenderScene(m_Scene, view);
 	glDepthMask(GL_TRUE);
 	UseMaterial(-1);
 	if (m_PostReady)
 	{
+		sectionStart = std::chrono::steady_clock::now();
+		bool gpuTiming = BeginGpuTimer(GpuPost);
 		PostProcess(game.m_Player.m_HitFlash);
+		if (gpuTiming)
+		{
+			EndGpuTimer(GpuPost);
+		}
+		m_FrameTimings.postProcessMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	}
-	Hud(game, aiming);
-	Crosshair(game, aiming, mouseX, mouseY);
+	sectionStart = std::chrono::steady_clock::now();
+	glDisable(GL_DEPTH_TEST);
+	SetProjection(0, m_WindowSizeX, m_WindowSizeY, 0, -1, 1);
+	ResetTransform();
+	m_Overlay.Clear();
+	m_Overlay.Root() = game.m_OverlayRoot;
+	SceneRect screen(0, 0, float(m_WindowSizeX), float(m_WindowSizeY));
+	AddDrawable(m_Overlay.Root(), game.m_HudActor, screen, 0, ScenePass::Overlay,
+		[this, &game, aiming]()
+		{
+			Translate(game.m_HudActor.m_Position.x, game.m_HudActor.m_Position.y, 0);
+			Hud(game, aiming);
+		});
+	AddDrawable(m_Overlay.Root(), game.m_CrosshairActor, screen, 0, ScenePass::Overlay,
+		[this, &game, aiming, mouseX, mouseY]()
+		{
+			Translate(game.m_CrosshairActor.m_Position.x, game.m_CrosshairActor.m_Position.y, 0);
+			Crosshair(game, aiming, mouseX, mouseY);
+		});
+	view.m_ScreenSpace = true;
+	RenderScene(m_Overlay, view);
+	m_FrameTimings.overlayMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+	// Snapshot after all passes, including the HUD and crosshair. Display this
+	// completed frame next time so the statistics also include their own text.
+	m_LastDrawCalls = m_DrawCalls;
+	m_LastTextDrawCalls = m_TextDrawCalls;
+	m_HasFrame = true;
+	// Dynamic callbacks borrow the game only for this synchronous draw.
+	sectionStart = std::chrono::steady_clock::now();
+	for (Actor* cell : m_DynamicCells)
+	{
+		if (cell)
+		{
+			cell->ClearChildren();
+		}
+	}
+	m_Overlay.Clear();
+	m_FrameTimings.cleanupMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
+	++m_GpuFrame;
 }

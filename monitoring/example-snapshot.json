@@ -1,0 +1,58 @@
+﻿{
+  "schema_version": 1,
+  "type": "world.snapshot",
+  "world": {
+    "id": "classroom-example",
+    "name": "규격 예제 월드"
+  },
+  "session_id": "example-session-1",
+  "sequence": 1,
+  "sent_at_ms": 1791763200000,
+  "simulation": {
+    "minutes_of_day": 480,
+    "paused": false
+  },
+  "villages": [
+    {
+      "id": "village-1",
+      "name": "예제 마을"
+    }
+  ],
+  "entities": [
+    {
+      "id": "person-1",
+      "village_id": "village-1",
+      "name": "예제 주민",
+      "kind": "npc",
+      "role": "resident",
+      "faction": "residents",
+      "task": "work",
+      "alert": "routine",
+      "health": 100,
+      "max_health": 100,
+      "position": {
+        "x": 20,
+        "y": 30
+      },
+      "destination": {
+        "x": 35,
+        "y": 40
+      },
+      "active": true,
+      "detained": false,
+      "departed": false,
+      "affinity": 0,
+      "trust": 0
+    }
+  ],
+  "relations": {
+    "karma": 0,
+    "organization": 0,
+    "residents": 0,
+    "security": 0,
+    "police": 0
+  },
+  "news": [
+    "이 파일은 JSON 규격 설명용 예제입니다. 실제 게임 데이터가 아닙니다."
+  ]
+}

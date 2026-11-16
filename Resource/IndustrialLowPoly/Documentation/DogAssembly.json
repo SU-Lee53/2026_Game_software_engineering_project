@@ -1,0 +1,201 @@
+﻿{
+  "skeleton": "AD_DOG_V1",
+  "slots": {
+    "Torso": [
+      "D_Torso_Rottweiler",
+      "D_Torso_Shepherd"
+    ],
+    "Neck": [
+      "D_Neck_Rottweiler",
+      "D_Neck_Shepherd"
+    ],
+    "Head": [
+      "D_Head_Rottweiler",
+      "D_Head_Shepherd"
+    ],
+    "Muzzle": [
+      "D_Muzzle_Rottweiler",
+      "D_Muzzle_Shepherd"
+    ],
+    "Jaw": [
+      "D_Jaw_Rottweiler",
+      "D_Jaw_Shepherd"
+    ],
+    "Ears": [
+      "D_Ears_Rottweiler",
+      "D_Ears_Shepherd"
+    ],
+    "Tail": [
+      "D_Tail_Rottweiler",
+      "D_Tail_Shepherd"
+    ],
+    "FrontUpper.L": [
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Shepherd_L"
+    ],
+    "FrontLower.L": [
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Shepherd_L"
+    ],
+    "FrontPaw.L": [
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Shepherd_L"
+    ],
+    "FrontUpper.R": [
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontUpper_Shepherd_R"
+    ],
+    "FrontLower.R": [
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontLower_Shepherd_R"
+    ],
+    "FrontPaw.R": [
+      "D_FrontPaw_Rottweiler_R",
+      "D_FrontPaw_Shepherd_R"
+    ],
+    "HindUpper.L": [
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Shepherd_L"
+    ],
+    "HindLower.L": [
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Shepherd_L"
+    ],
+    "HindPaw.L": [
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Shepherd_L"
+    ],
+    "HindUpper.R": [
+      "D_HindUpper_Rottweiler_R",
+      "D_HindUpper_Shepherd_R"
+    ],
+    "HindLower.R": [
+      "D_HindLower_Rottweiler_R",
+      "D_HindLower_Shepherd_R"
+    ],
+    "HindPaw.R": [
+      "D_HindPaw_Rottweiler_R",
+      "D_HindPaw_Shepherd_R"
+    ],
+    "Collar": [
+      "D_Accessory_Collar"
+    ],
+    "Harness": [
+      "D_Accessory_Harness"
+    ]
+  },
+  "presets": {
+    "D_Rottweiler": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar"
+    ],
+    "D_Rottweiler_Working": [
+      "D_Torso_Rottweiler",
+      "D_Neck_Rottweiler",
+      "D_Head_Rottweiler",
+      "D_Muzzle_Rottweiler",
+      "D_Jaw_Rottweiler",
+      "D_Ears_Rottweiler",
+      "D_Tail_Rottweiler",
+      "D_FrontUpper_Rottweiler_L",
+      "D_FrontUpper_Rottweiler_R",
+      "D_FrontLower_Rottweiler_L",
+      "D_FrontLower_Rottweiler_R",
+      "D_FrontPaw_Rottweiler_L",
+      "D_FrontPaw_Rottweiler_R",
+      "D_HindUpper_Rottweiler_L",
+      "D_HindUpper_Rottweiler_R",
+      "D_HindLower_Rottweiler_L",
+      "D_HindLower_Rottweiler_R",
+      "D_HindPaw_Rottweiler_L",
+      "D_HindPaw_Rottweiler_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ],
+    "D_Shepherd": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar"
+    ],
+    "D_Shepherd_Working": [
+      "D_Torso_Shepherd",
+      "D_Neck_Shepherd",
+      "D_Head_Shepherd",
+      "D_Muzzle_Shepherd",
+      "D_Jaw_Shepherd",
+      "D_Ears_Shepherd",
+      "D_Tail_Shepherd",
+      "D_FrontUpper_Shepherd_L",
+      "D_FrontUpper_Shepherd_R",
+      "D_FrontLower_Shepherd_L",
+      "D_FrontLower_Shepherd_R",
+      "D_FrontPaw_Shepherd_L",
+      "D_FrontPaw_Shepherd_R",
+      "D_HindUpper_Shepherd_L",
+      "D_HindUpper_Shepherd_R",
+      "D_HindLower_Shepherd_L",
+      "D_HindLower_Shepherd_R",
+      "D_HindPaw_Shepherd_L",
+      "D_HindPaw_Shepherd_R",
+      "D_Accessory_Collar",
+      "D_Accessory_Harness"
+    ]
+  },
+  "rules": [
+    "Head/Muzzle/Jaw/Ears should use the same breed to avoid a silhouette mismatch",
+    "Torso/limbs/tail may be cross-combined on the shared skeleton",
+    "Keep part rest transforms; rebind imported duplicate skins to shared bone names",
+    "Leash attaches to socket_leash; no rope physics is included"
+  ],
+  "actions": [
+    "D_ReferencePose",
+    "D_TurnBase",
+    "D_Idle",
+    "D_Walk",
+    "D_Run",
+    "D_WalkToRun",
+    "D_RunToWalk",
+    "D_TurnLeft",
+    "D_TurnRight",
+    "D_Attack",
+    "D_Jump",
+    "D_JumpStart",
+    "D_JumpAir",
+    "D_JumpLand"
+  ]
+}

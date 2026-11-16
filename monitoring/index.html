@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>월드 관측소 · 게임 모니터링</title>
+	<link rel="stylesheet" href="styles.css">
+	<script src="app.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#entity-section">개체 목록으로 이동</a>
+	<div class="dashboard">
+		<header class="topbar">
+			<div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><p class="eyebrow">LOCAL WORLD MONITOR</p><h1>월드 관측소</h1></div></div>
+			<div class="connection-tools"><div class="connection-block"><span id="connection-status" class="connection waiting" role="status">서버 연결 중</span><span id="last-received" class="muted small">JSON 수신을 기다립니다</span></div><button id="refresh-button" type="button">지금 새로고침</button></div>
+		</header>
+		<main>
+			<section class="intro"><div><p class="eyebrow">WORLD TELEMETRY</p><h2>게임 속 지금을 한눈에.</h2><p class="muted">구역별 상황과 모든 NPC · 몹의 상태를 JSON 메시지로 확인합니다.</p></div><span class="poll-note"><span class="pulse-dot" aria-hidden="true"></span>1초 간격 자동 수신</span></section>
+			<div id="notice" class="notice" role="status" hidden></div>
+			<section class="metrics" aria-label="현재 수신 현황">
+				<article class="metric"><div class="metric-label">연결된 월드 <span class="tag">실시간</span></div><div class="metric-number" id="metric-worlds">0</div><div class="metric-detail" id="metric-worlds-detail">알려진 월드 0 · 수신 지연 0</div></article>
+				<article class="metric"><div class="metric-label">활동 NPC <span class="tag">실시간</span></div><div class="metric-number" id="metric-npcs">0</div><div class="metric-detail" id="metric-npcs-detail">실시간 월드의 등록 NPC 0</div></article>
+				<article class="metric"><div class="metric-label">활동 몹 <span class="tag">실시간</span></div><div class="metric-number" id="metric-mobs">0</div><div class="metric-detail" id="metric-mobs-detail">실시간 월드의 등록 몹 0</div></article>
+				<article class="metric"><div class="metric-label">경계 중인 개체 <span class="tag">실시간</span></div><div class="metric-number accent" id="metric-alerts">0</div><div class="metric-detail" id="metric-alerts-detail">쓰러짐 0 · 구금 0 · 이탈 0</div></article>
+			</section>
+			<p class="scope-note" id="metric-scope">상단 수치는 선택한 월드 중 최신 메시지를 수신한 월드만 집계합니다. 활동 수는 쓰러짐·구금·이탈을 제외합니다.</p>
+			<section class="filter-bar" aria-label="표시 필터">
+				<div class="field"><label for="world-filter">월드</label><select id="world-filter"><option value="">전체 월드</option></select></div>
+				<div class="field"><label for="village-filter">구역</label><select id="village-filter"><option value="">전체 구역</option></select></div>
+				<div class="field compact"><label for="kind-filter">종류</label><select id="kind-filter"><option value="">전체 종류</option><option value="npc">NPC</option><option value="mob">몹</option></select></div>
+				<div class="field compact"><label for="state-filter">상태</label><select id="state-filter"><option value="">전체 상태</option><option value="active">활동 중</option><option value="alerted">경계 중</option><option value="down">쓰러짐</option><option value="detained">구금</option><option value="departed">이탈</option><option value="inactive">비활동</option></select></div>
+				<div class="field search-field"><label for="search-input">개체 검색</label><input id="search-input" type="search" placeholder="이름, ID, 역할, 행동, 소속" autocomplete="off"></div>
+				<button id="reset-filters" class="quiet-button" type="button">필터 초기화</button>
+			</section>
+			<section class="section" aria-labelledby="villages-title"><div class="section-heading"><div><p class="eyebrow">CITY DISTRICTS</p><h2 id="villages-title">도시 구역별 현황</h2></div><span class="muted small">NPC·몹·경계 상태를 함께 확인</span></div><div id="village-grid" class="village-grid"></div></section>
+			<section id="empty-state" class="empty-state" hidden><span class="empty-symbol" aria-hidden="true">◇</span><h2 id="empty-title">첫 번째 월드 메시지를 기다립니다</h2><p id="empty-description">모니터 서버를 실행한 뒤 게임을 시작하면 이곳에 현재 상태가 표시됩니다.</p><code>python monitoring/server.py</code><p class="muted small">서버가 제공하는 로컬 주소에서 이 페이지를 여세요. JSON 수신 전에는 예시 데이터를 표시하지 않습니다.</p></section>
+			<section id="entity-section" class="section" aria-labelledby="entities-title"><div class="section-heading"><div><p class="eyebrow">ENTITY ROSTER</p><h2 id="entities-title">개체 상태 <span id="entity-count" class="count-badge">0</span></h2></div><span class="muted small">이름을 선택하면 상세 정보가 표시됩니다</span></div><div class="entity-layout"><div class="table-panel"><div class="table-scroll" tabindex="0" role="region" aria-label="NPC와 몹 상태 목록. 가로 및 세로 스크롤 가능"><table><caption class="sr-only">각 개체의 현재 상태. 수신 지연 월드는 마지막으로 받은 상태를 표시합니다.</caption><thead><tr><th scope="col">이름 / ID</th><th scope="col">종류</th><th scope="col">월드 / 구역</th><th scope="col">상태</th><th scope="col">체력</th><th scope="col">행동</th><th scope="col">경계</th><th scope="col">소속</th><th scope="col">위치</th></tr></thead><tbody id="entity-table-body"></tbody></table></div><p id="table-empty" class="table-empty">아직 수신한 개체가 없습니다.</p><div class="table-footer">몹은 게임에서 분류한 전투 개체를 포함합니다. 등록 수는 비활동·쓰러짐·구금·이탈 개체도 포함합니다.</div></div><aside id="entity-detail" class="detail-panel" aria-labelledby="detail-title"><p class="eyebrow">ENTITY DETAIL</p><h3 id="detail-title">개체 상세</h3><p class="muted">목록에서 이름을 선택해 상태, 목적지와 관계 정보를 확인하세요.</p></aside></div></section>
+			<section class="section" aria-labelledby="worlds-title"><div class="section-heading"><div><p class="eyebrow">WORLD FEED</p><h2 id="worlds-title">월드 상황판</h2></div><span class="muted small">월드별 관계 수치 · 최근 소식</span></div><div id="world-feed" class="world-feed"></div></section>
+		</main>
+		<footer class="footer"><span>월드 관측소 <span class="muted">/ JSON snapshot v1</span></span><span class="muted">수신 지연 표시는 마지막 관측값입니다. 상태 변경은 게임에서 이루어집니다.</span></footer>
+	</div>
+</body>
+</html>

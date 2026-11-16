@@ -1,0 +1,423 @@
+﻿[
+  {
+    "id": "A_Wall_Concrete_2m",
+    "file": "Exports/Architecture/A_Wall_Concrete_2m.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Plaster_2m",
+    "file": "Exports/Architecture/A_Wall_Plaster_2m.glb",
+    "meshes": 1,
+    "triangles": 135,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Brick_2m",
+    "file": "Exports/Architecture/A_Wall_Brick_2m.glb",
+    "meshes": 1,
+    "triangles": 132,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Wall_Window_2m",
+    "file": "Exports/Architecture/A_Wall_Window_2m.glb",
+    "meshes": 1,
+    "triangles": 156,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "opening_m": [
+        1.02,
+        0.2,
+        1.0
+      ],
+      "opening_bottom_m": 1.0
+    }
+  },
+  {
+    "id": "A_Wall_Door_2m",
+    "file": "Exports/Architecture/A_Wall_Door_2m.glb",
+    "meshes": 1,
+    "triangles": 36,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "opening_m": [
+        0.98,
+        0.2,
+        2.15
+      ]
+    }
+  },
+  {
+    "id": "A_Column_Corner",
+    "file": "Exports/Architecture/A_Column_Corner.glb",
+    "meshes": 1,
+    "triangles": 88,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Floor_Concrete_2x2",
+    "file": "Exports/Architecture/A_Floor_Concrete_2x2.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Floor_Wood_2x2",
+    "file": "Exports/Architecture/A_Floor_Wood_2x2.glb",
+    "meshes": 1,
+    "triangles": 452,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Corrugated_2x2",
+    "file": "Exports/Architecture/A_Roof_Corrugated_2x2.glb",
+    "meshes": 1,
+    "triangles": 384,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Slope_2x2",
+    "file": "Exports/Architecture/A_Roof_Slope_2x2.glb",
+    "meshes": 1,
+    "triangles": 144,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_GableEnd_2m",
+    "file": "Exports/Architecture/A_Roof_GableEnd_2m.glb",
+    "meshes": 1,
+    "triangles": 8,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Roof_Ridge_2m",
+    "file": "Exports/Architecture/A_Roof_Ridge_2m.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Foundation_2x2",
+    "file": "Exports/Architecture/A_Foundation_2x2.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Fence_Metal_2m",
+    "file": "Exports/Architecture/A_Fence_Metal_2m.glb",
+    "meshes": 1,
+    "triangles": 204,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Fence_Board_2m",
+    "file": "Exports/Architecture/A_Fence_Board_2m.glb",
+    "meshes": 1,
+    "triangles": 464,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Pipe_Drain_2p8m",
+    "file": "Exports/Architecture/A_Pipe_Drain_2p8m.glb",
+    "meshes": 1,
+    "triangles": 64,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Stairs_2p8m",
+    "file": "Exports/Architecture/A_Stairs_2p8m.glb",
+    "meshes": 1,
+    "triangles": 840,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y",
+    "snap": {
+      "rise_m": 2.8,
+      "run_m": 3.08,
+      "width_m": 1.0
+    }
+  },
+  {
+    "id": "A_Road_Asphalt_2x2",
+    "file": "Exports/Architecture/A_Road_Asphalt_2x2.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Curb_2m",
+    "file": "Exports/Architecture/A_Curb_2m.glb",
+    "meshes": 1,
+    "triangles": 44,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "A_Door_Steel",
+    "file": "Exports/Architecture/A_Door_Steel.glb",
+    "meshes": 6,
+    "triangles": 136,
+    "skeletal": true,
+    "mechanism": "A_Door_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Door_Steel_V1"
+  },
+  {
+    "id": "A_Window_Hinged",
+    "file": "Exports/Architecture/A_Window_Hinged.glb",
+    "meshes": 6,
+    "triangles": 72,
+    "skeletal": true,
+    "mechanism": "A_Window_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Window_Hinged_V1"
+  },
+  {
+    "id": "A_Gate_Sliding",
+    "file": "Exports/Architecture/A_Gate_Sliding.glb",
+    "meshes": 3,
+    "triangles": 68,
+    "skeletal": true,
+    "mechanism": "A_Gate_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_A_Gate_Sliding_V1"
+  },
+  {
+    "id": "P_Table_Wood",
+    "file": "Exports/Props/P_Table_Wood.glb",
+    "meshes": 1,
+    "triangles": 220,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Chair_Metal",
+    "file": "Exports/Props/P_Chair_Metal.glb",
+    "meshes": 1,
+    "triangles": 136,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bed_Industrial",
+    "file": "Exports/Props/P_Bed_Industrial.glb",
+    "meshes": 1,
+    "triangles": 224,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shelf_Open",
+    "file": "Exports/Props/P_Shelf_Open.glb",
+    "meshes": 1,
+    "triangles": 224,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Crate_Wood",
+    "file": "Exports/Props/P_Crate_Wood.glb",
+    "meshes": 1,
+    "triangles": 68,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Pallet",
+    "file": "Exports/Props/P_Pallet.glb",
+    "meshes": 1,
+    "triangles": 256,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Barrel_Rusted",
+    "file": "Exports/Props/P_Barrel_Rusted.glb",
+    "meshes": 1,
+    "triangles": 180,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bucket",
+    "file": "Exports/Props/P_Bucket.glb",
+    "meshes": 1,
+    "triangles": 160,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shared_Bowl",
+    "file": "Exports/Props/P_Shared_Bowl.glb",
+    "meshes": 1,
+    "triangles": 92,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Pot_Cooking",
+    "file": "Exports/Props/P_Pot_Cooking.glb",
+    "meshes": 1,
+    "triangles": 180,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Cup",
+    "file": "Exports/Props/P_Cup.glb",
+    "meshes": 1,
+    "triangles": 104,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Bottle",
+    "file": "Exports/Props/P_Bottle.glb",
+    "meshes": 1,
+    "triangles": 104,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Lantern",
+    "file": "Exports/Props/P_Lantern.glb",
+    "meshes": 1,
+    "triangles": 244,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Streetlight",
+    "file": "Exports/Props/P_Streetlight.glb",
+    "meshes": 1,
+    "triangles": 112,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Shovel",
+    "file": "Exports/Props/P_Shovel.glb",
+    "meshes": 1,
+    "triangles": 76,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Hammer",
+    "file": "Exports/Props/P_Hammer.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Broom",
+    "file": "Exports/Props/P_Broom.glb",
+    "meshes": 1,
+    "triangles": 72,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Sandbag",
+    "file": "Exports/Props/P_Sandbag.glb",
+    "meshes": 1,
+    "triangles": 80,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_TrashBag",
+    "file": "Exports/Props/P_TrashBag.glb",
+    "meshes": 1,
+    "triangles": 48,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_ConcreteBarrier",
+    "file": "Exports/Props/P_ConcreteBarrier.glb",
+    "meshes": 1,
+    "triangles": 12,
+    "skeletal": false,
+    "pivot": "ground-centre; wall endpoints x=-1,+1; local front=-Y"
+  },
+  {
+    "id": "P_Cabinet",
+    "file": "Exports/Props/P_Cabinet.glb",
+    "meshes": 8,
+    "triangles": 128,
+    "skeletal": true,
+    "mechanism": "P_Cabinet_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_P_Cabinet_V1"
+  },
+  {
+    "id": "P_Locker",
+    "file": "Exports/Props/P_Locker.glb",
+    "meshes": 12,
+    "triangles": 208,
+    "skeletal": true,
+    "mechanism": "P_Locker_Open",
+    "reverse_action_for_close": true,
+    "skeleton_id": "AD_P_Locker_V1"
+  },
+  {
+    "id": "A_House_Rowhouse",
+    "file": "Exports/Architecture/A_House_Rowhouse.glb",
+    "meshes": 56,
+    "triangles": 3646,
+    "skeletal": false,
+    "footprint_m": [
+      4,
+      4
+    ],
+    "module_instances": 56,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  },
+  {
+    "id": "A_House_GuardBooth",
+    "file": "Exports/Architecture/A_House_GuardBooth.glb",
+    "meshes": 28,
+    "triangles": 1543,
+    "skeletal": false,
+    "footprint_m": [
+      2,
+      2
+    ],
+    "module_instances": 28,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  },
+  {
+    "id": "A_House_WorkerShack",
+    "file": "Exports/Architecture/A_House_WorkerShack.glb",
+    "meshes": 38,
+    "triangles": 2334,
+    "skeletal": false,
+    "footprint_m": [
+      2,
+      4
+    ],
+    "module_instances": 38,
+    "door_in_prefab": "static closed example; use A_Door_Steel for animation"
+  }
+]

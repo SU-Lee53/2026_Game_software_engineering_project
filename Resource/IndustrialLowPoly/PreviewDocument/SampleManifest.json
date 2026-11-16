@@ -1,0 +1,43 @@
+﻿{
+  "assets": [],
+  "motions": [
+    {
+      "id": "H_Walk",
+      "action": "H_Walk",
+      "category": "Humans",
+      "subjects": [
+        "H_Civilian",
+        "H_Worker",
+        "H_Security",
+        "H_Survivor"
+      ],
+      "source": null,
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/H_Walk",
+      "gif": "Animations/H_Walk.gif",
+      "strip": "MotionSheets/H_Walk.png",
+      "loop_action": true
+    },
+    {
+      "id": "D_Walk",
+      "action": "D_Walk",
+      "category": "Dogs",
+      "subjects": [
+        "D_Rottweiler",
+        "D_Shepherd"
+      ],
+      "source": null,
+      "seconds": 1.0,
+      "fps": 12,
+      "frame_count": 13,
+      "frames": "_Frames/D_Walk",
+      "gif": "Animations/D_Walk.gif",
+      "strip": "MotionSheets/D_Walk.png",
+      "loop_action": true
+    }
+  ],
+  "render_engine": "Blender Workbench studio material colours",
+  "screen_review_authorized": true
+}
