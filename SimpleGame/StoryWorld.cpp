@@ -5,12 +5,23 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <iterator>
 #include <limits>
 #include <queue>
 #include <sstream>
 
 namespace
 {
+	const Vec2 PumpHouse(290, 222);
+	const Vec2 VillageHall(176, 95);
+	constexpr char MechanicHidBag[] = "The mechanic hid the bag near the village hall.";
+	constexpr char MechanicCollectedBag[] = "The mechanic collected the bag before anyone else.";
+	constexpr char SecurityRecoveredBag[] = "Security recovered the evidence bag.";
+	constexpr char SecurityFoundEmpty[] = "Security found an empty pump house and began asking witnesses.";
+	constexpr char ResidentWarnedMechanic[] = "A resident warned the mechanic about the security search.";
+	constexpr char CustomerWarnedMechanic[] = "A customer warned the mechanic that security was watching the pump house.";
+	constexpr char SecurityReceivedLead[] = "Security received a lead pointing toward the pump house.";
+
 	float Distance(Vec2 a, Vec2 b)
 	{
 		float x = a.x - b.x;
@@ -378,7 +389,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_News.clear();
 	m_NewsSerial = 0;
 	m_Bag = BagHolder::PumpHouse;
-	m_BagPosition = Vec2(290, 222);
+	m_BagPosition = PumpHouse;
 	m_GameSeconds = 8 * 60 * 60;
 	m_RealSeconds = 0;
 	m_Karma = -10;
@@ -386,8 +397,8 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_Residents = 0;
 	m_Security = -10;
 	m_Police = -35;
-	m_PlayerKnowsBag = false;
-	m_PlayerKnowsMove = false;
+	m_BagLead = BagLead::Unknown;
+	m_BagLeadPosition = Vec2();
 	m_PlayerKnowsDriver = false;
 	m_PlayerKnowsCamera = false;
 	m_PlayerKnowsLedger = false;
@@ -519,6 +530,44 @@ void StoryWorld::Log(const std::string& message)
 	if (m_News.size() > 24)
 	{
 		m_News.erase(m_News.begin());
+	}
+}
+
+std::vector<std::string> StoryWorld::RecentPlayerNews(size_t limit, unsigned int newestCount) const
+{
+	// The monitor retains simulation reports. The journal only shows confirmed bag leads.
+	static const char* const privateReports[] = { MechanicHidBag, MechanicCollectedBag, SecurityRecoveredBag,
+		SecurityFoundEmpty, ResidentWarnedMechanic, CustomerWarnedMechanic, SecurityReceivedLead };
+	std::vector<std::string> result;
+	for (auto line = m_News.rbegin(); line != m_News.rend() && newestCount > 0 && result.size() < limit; ++line, --newestCount)
+	{
+		size_t start = line->find("  ");
+		if (start == std::string::npos || std::none_of(std::begin(privateReports), std::end(privateReports),
+			[&](const char* report) { return line->compare(start + 2, std::string::npos, report) == 0; }))
+		{
+			result.push_back(*line);
+		}
+	}
+	std::reverse(result.begin(), result.end());
+	return result;
+}
+
+void StoryWorld::RememberBagLead(BagLead lead, Vec2 position)
+{
+	bool changed = lead != m_BagLead;
+	m_BagLead = lead;
+	m_BagLeadPosition = position;
+	if (changed && lead != BagLead::Player)
+	{
+		Log(Lead());
+	}
+}
+
+void StoryWorld::ObserveBagTransfer(BagLead lead, Vec2 position, Vec2 playerPosition)
+{
+	if (Distance(playerPosition, position) < 12 && m_Sight(playerPosition, position))
+	{
+		RememberBagLead(lead, position);
 	}
 }
 
@@ -671,12 +720,13 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 	{
 		if (m_Bag == BagHolder::Mechanic)
 		{
-			SetDestination(npc, Vec2(176, 95), StoryTask::HideBag, true);
+			SetDestination(npc, VillageHall, StoryTask::HideBag, true);
 			if (AtDestination(npc))
 			{
 				m_Bag = BagHolder::Hidden;
 				m_BagPosition = npc.m_Position;
-				Log("The mechanic hid the bag near the village hall.");
+				Log(MechanicHidBag);
+				ObserveBagTransfer(BagLead::VillageHall, npc.m_Position, playerPosition);
 			}
 		}
 		else if (m_MechanicWarned && m_Bag == BagHolder::PumpHouse)
@@ -685,7 +735,8 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 			if (AtDestination(npc))
 			{
 				m_Bag = BagHolder::Mechanic;
-				Log("The mechanic collected the bag before anyone else.");
+				Log(MechanicCollectedBag);
+				ObserveBagTransfer(BagLead::Mechanic, npc.m_Position, playerPosition);
 			}
 		}
 		else
@@ -739,18 +790,19 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 	}
 	if (npc.m_Role == StoryRole::SecurityChief && m_SecurityKnowsBag && BagVisible())
 	{
-		Vec2 believedPosition = m_Bag == BagHolder::Hidden && !m_SecurityKnowsMove ? Vec2(290, 222) : m_BagPosition;
+		Vec2 believedPosition = m_Bag == BagHolder::Hidden && !m_SecurityKnowsMove ? PumpHouse : m_BagPosition;
 		SetDestination(npc, believedPosition, StoryTask::RecoverBag, false);
 		if (AtDestination(npc) && Distance(npc.m_Position, m_BagPosition) < 3)
 		{
 			m_Bag = BagHolder::Security;
-			Log("Security recovered the evidence bag.");
+			Log(SecurityRecoveredBag);
+			ObserveBagTransfer(BagLead::Security, npc.m_Position, playerPosition);
 		}
 		else if (AtDestination(npc) && m_Bag == BagHolder::Hidden && !m_SecurityFoundEmpty)
 		{
 			m_SecurityFoundEmpty = true;
 			m_SecurityKnowsBag = false;
-			Log("Security found an empty pump house and began asking witnesses.");
+			Log(SecurityFoundEmpty);
 		}
 		return;
 	}
@@ -1048,7 +1100,7 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		Distance(representative->m_Position, mechanic->m_Position) < 45)
 	{
 		m_MechanicWarned = true;
-		Log("A resident warned the mechanic about the security search.");
+		Log(ResidentWarnedMechanic);
 	}
 	if (mechanic && chief && m_Bag == BagHolder::Mechanic && m_SecurityKnowsBag &&
 		Distance(mechanic->m_Position, chief->m_Position) < 18 && m_Sight(chief->m_Position, mechanic->m_Position))
@@ -1058,6 +1110,12 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 	if (m_Bag == BagHolder::Mechanic && mechanic)
 	{
 		m_BagPosition = mechanic->m_Position;
+	}
+	if (BagVisible() && Distance(playerPosition, m_BagPosition) < 4 && m_Sight(playerPosition, m_BagPosition))
+	{
+		BagLead lead = m_Bag == BagHolder::PumpHouse ? BagLead::PumpHouse :
+			Distance(m_BagPosition, VillageHall) < 4 ? BagLead::VillageHall : BagLead::Dropped;
+		RememberBagLead(lead, m_BagPosition);
 	}
 	if (cameraActive && Distance(playerPosition, Vec2(240, 160)) < 14 && m_Sight(Vec2(240, 160), playerPosition))
 	{
@@ -1087,7 +1145,7 @@ void StoryWorld::RemoteEvents()
 		{
 			m_MechanicWarned = true;
 			customer->m_Reported = true;
-			Log("A customer warned the mechanic that security was watching the pump house.");
+			Log(CustomerWarnedMechanic);
 		}
 	}
 	if (!m_SecurityLeadDelivered && minute >= 8 * 60 + 18)
@@ -1099,7 +1157,7 @@ void StoryWorld::RemoteEvents()
 		{
 			chief->m_KnowsBag = true;
 		}
-		Log("Security received a lead pointing toward the pump house.");
+		Log(SecurityReceivedLead);
 	}
 	if (!m_HarborLedgerCopied && minute >= 9 * 60)
 	{
@@ -1163,7 +1221,7 @@ bool StoryWorld::TakeBag(Vec2 playerPosition)
 		return false;
 	}
 	m_Bag = BagHolder::Player;
-	m_PlayerKnowsBag = true;
+	RememberBagLead(BagLead::Player, playerPosition);
 	AddRumor(0, RumorEvidence);
 	Log("The player took the evidence bag.");
 	return true;
@@ -1214,15 +1272,12 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 	}
 	if (npc->m_Health <= 0)
 	{
-		if (npc->m_Role == StoryRole::Mechanic && m_Bag == BagHolder::Mechanic)
+		if ((npc->m_Role == StoryRole::Mechanic && m_Bag == BagHolder::Mechanic) ||
+			(npc->m_Role == StoryRole::SecurityChief && m_Bag == BagHolder::Security))
 		{
 			m_Bag = BagHolder::Hidden;
 			m_BagPosition = npc->m_Position;
-		}
-		if (npc->m_Role == StoryRole::SecurityChief && m_Bag == BagHolder::Security)
-		{
-			m_Bag = BagHolder::Hidden;
-			m_BagPosition = npc->m_Position;
+			RememberBagLead(BagLead::Dropped, npc->m_Position);
 		}
 		Log(guard ? (nonlethal ? "A field combatant was incapacitated." : "A field combatant was killed.") :
 			"A resident was injured or killed.");
@@ -1293,6 +1348,7 @@ bool StoryWorld::SubdueGuard(int visualIndex)
 	{
 		m_Bag = BagHolder::Hidden;
 		m_BagPosition = npc->m_Position;
+		RememberBagLead(BagLead::Dropped, npc->m_Position);
 	}
 	m_Karma += 2;
 	Log("A surrendering guard was restrained without lethal force.");
@@ -1344,7 +1400,7 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 		break;
 	case StoryRole::SecurityChief:
 		options = { { '1', "누가 수색을 지시했는지 묻기" }, { '2', "물러나겠다고 하기" },
-			{ '3', m_Bag == BagHolder::Security ? "가방을 넘겨 달라고 하기" : "증거 가방 보여주기" }, { '4', "대화 끝내기" } };
+			{ '3', PlayerHasEvidence() ? "증거 가방 인계하기" : "증거 가방의 행방 묻기" }, { '4', "대화 끝내기" } };
 		break;
 	case StoryRole::GateGuard:
 	case StoryRole::PumpGuard:
@@ -1401,7 +1457,7 @@ std::string StoryWorld::Greeting(int npcId) const
 	switch (npc->m_Role)
 	{
 	case StoryRole::Mechanic:
-		return m_Bag == BagHolder::PumpHouse ? "그 가방 때문에 정비소가 곤란해지고 있어." : "가방이 사라졌어. 아는 거 있으면 말해 봐.";
+		return "그 가방 때문에 정비소가 곤란해지고 있어.";
 	case StoryRole::Representative:
 		return "여긴 사람들이 사는 곳이에요. 시에서는 개발 부지라고 부르지만요.";
 	case StoryRole::Debtor:
@@ -1503,14 +1559,21 @@ std::string StoryWorld::Choose(int npcId, char option)
 	case StoryRole::Mechanic:
 		if (option == '1')
 		{
-			m_PlayerKnowsBag = true;
-			if (m_Bag == BagHolder::Hidden)
+			if (m_Bag == BagHolder::Mechanic)
 			{
-				m_PlayerKnowsMove = true;
+				RememberBagLead(BagLead::Mechanic, npc->m_Position);
+				return "내가 챙겼어. 여기 두긴 어려워서 옮길 참이야.";
 			}
-			return m_Bag == BagHolder::PumpHouse ? "펌프장 남쪽 담장에서 마지막으로 봤어. 경비가 오기 전 얘기지만." :
-				m_Bag == BagHolder::Hidden ? "마을회관 쪽으로 옮겼어. 저수지에 두기엔 불안해서." :
-				"이젠 나한테 없어. 누가 펌프장에 들렀는지 알아봐.";
+			if (m_Bag == BagHolder::Hidden && Distance(m_BagPosition, VillageHall) < 4)
+			{
+				RememberBagLead(BagLead::VillageHall, VillageHall);
+				return "마을회관 쪽으로 옮겼어. 저수지에 두기엔 불안해서.";
+			}
+			if (!PlayerKnowsBag())
+			{
+				RememberBagLead(BagLead::PumpHouse, PumpHouse);
+			}
+			return "펌프장 남쪽 담장부터 알아봐. 지금도 있는지는 모르겠어.";
 		}
 		if (option == '2')
 		{
@@ -1629,17 +1692,19 @@ std::string StoryWorld::Choose(int npcId, char option)
 			if (m_Bag == BagHolder::Security && (m_Police > -20 || npc->m_Trust > 10))
 			{
 				m_Bag = BagHolder::Player;
-				m_PlayerKnowsBag = true;
+				RememberBagLead(BagLead::Player, npc->m_Position);
 				Log("The security chief released the bag after a formal challenge.");
 				return "공식 권한이 확인됐습니다. 인계 사실을 기록하겠습니다.";
 			}
 			if (m_Bag == BagHolder::Security)
 			{
+				RememberBagLead(BagLead::Security, npc->m_Position);
 				return "감찰팀 권한을 증명해 주세요. 그전까지는 우리가 가방을 보관합니다.";
 			}
 			if (m_Bag == BagHolder::Player)
 			{
 				m_Bag = BagHolder::Security;
+				RememberBagLead(BagLead::Security, npc->m_Position);
 				m_Security += 10;
 				Log("The player handed the evidence bag to security.");
 				return "인계 사실을 기록하겠습니다. 회사에서 더 캐묻기 전에 떠나시죠.";
@@ -1730,6 +1795,10 @@ std::string StoryWorld::Choose(int npcId, char option)
 				}
 				if (option == '2')
 				{
+					if (profile->m_Lead == 'b' && npc->m_KnowsBag && !PlayerKnowsBag())
+					{
+						RememberBagLead(BagLead::PumpHouse, PumpHouse);
+					}
 					return profile->m_RumorLine;
 				}
 				if (option == '3')
@@ -1742,10 +1811,9 @@ std::string StoryWorld::Choose(int npcId, char option)
 					{
 						npc->m_Trust += 2;
 					}
-					if (profile->m_Lead == 'b' && npc->m_KnowsBag && !m_PlayerKnowsBag)
+					if (profile->m_Lead == 'b' && npc->m_KnowsBag && !PlayerKnowsBag())
 					{
-						m_PlayerKnowsBag = true;
-						Log("A local witness gave the player a pump house lead.");
+						RememberBagLead(BagLead::PumpHouse, PumpHouse);
 					}
 					else if (profile->m_Lead == 'd' && !m_PlayerKnowsDriver)
 					{
@@ -1812,11 +1880,13 @@ std::string StoryWorld::Phone(char option)
 		Log(m_Villages[m_PlayerVillage].m_Name + " agreed to a player truce by phone.");
 		return "휴전이 성사됐습니다. 지역 세력 순찰대가 물러납니다.";
 	}
-	if (option == '2' && m_Bag == BagHolder::Security && m_PlayerKnowsBag && m_Police <= -20)
+	if (option == '2' && m_Bag == BagHolder::Security && PlayerKnowsBag() && m_Police <= -20)
 	{
 		m_Police += 20;
+		const StoryNpc* chief = Find(103);
+		RememberBagLead(BagLead::Security, chief ? chief->m_Home : Vec2(334, 190));
 		Log("Internal affairs requested the security team's evidence custody record.");
-		return "감찰관: 경비대장에게 가방을 달라고 하세요. 증거 보관 기록은 제가 요청해 뒀습니다.";
+		return "감찰관: 경비대 초소에서 대장을 찾아 가방을 요청하세요. 증거 보관 기록은 제가 요청해 뒀습니다.";
 	}
 	if (m_Bag != BagHolder::Player)
 	{
@@ -1848,32 +1918,24 @@ std::string StoryWorld::Phone(char option)
 
 std::string StoryWorld::Lead() const
 {
-	if (m_Bag == BagHolder::Player)
+	switch (m_BagLead)
 	{
-		return "증거를 확보했습니다. C로 세력에 연락하거나 주변 사람과 대화하세요.";
+	case BagLead::PumpHouse: return "가방의 마지막 단서 · 저수지 펌프장 남쪽 담장";
+	case BagLead::VillageHall: return "가방의 마지막 단서 · 마을회관 근처";
+	case BagLead::Mechanic: return "가방의 마지막 단서 · 정비공이 들고 있었습니다.";
+	case BagLead::Security: return "가방의 마지막 단서 · 경비대 보관. 경비대장에게 문의하세요.";
+	case BagLead::Dropped: return "가방의 마지막 단서 · 바닥에 떨어진 곳을 지도에 표시했습니다.";
+	case BagLead::Player: return "증거 가방을 확보했습니다. C로 세력에 연락할 수 있습니다.";
+	default: return "정비소에서 가방의 행방을 물어보세요. 실종된 운전사도 근처에 숨어 있습니다.";
 	}
-	if (m_Bag == BagHolder::Security)
-	{
-		return "경비대가 가방을 가지고 있습니다. 경비대장에게 묻거나 빈 펌프장을 조사하세요.";
-	}
-	if (m_Bag == BagHolder::Mechanic)
-	{
-		return "정비공이 가방을 옮겼습니다. 수색대보다 먼저 정비공을 찾으세요.";
-	}
-	if (m_PlayerKnowsBag)
-	{
-		return m_Bag == BagHolder::Hidden && m_PlayerKnowsMove ? "가방이 마을회관 쪽으로 옮겨졌습니다." :
-			"마지막으로 확인된 단서: 저수지 옆 펌프장.";
-	}
-	return "주변에 물어보세요. 정비공이 가방에 대해 알고 있고, 운전사 한 명이 근처에 숨어 있습니다.";
 }
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 11\n";
+	output << "STORYWORLD 12\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
-	output << m_PlayerKnowsBag << ' ' << m_PlayerKnowsMove << ' ' << m_PlayerKnowsDriver << ' '
+	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
 		<< m_PlayerKnowsCamera << ' ' << m_PlayerKnowsLedger << ' ' << m_MechanicWarned << ' ' << m_SecurityKnowsBag << ' '
 		<< m_SecurityKnowsMove << ' ' << m_SecurityFoundEmpty << ' ' << m_ReporterContact << ' '
 		<< m_OrganizationHasCopy << ' ' << m_PoliceHasCopy << ' ' << m_ReporterHasCopy << ' ' << m_DebtorSafe << ' '
@@ -1926,6 +1988,7 @@ bool StoryWorld::Save(std::ostream& output) const
 	{
 		output << line << '\n';
 	}
+	output << int(m_BagLead) << ' ' << m_BagLeadPosition.x << ' ' << m_BagLeadPosition.y << '\n';
 	return bool(output);
 }
 
@@ -1933,7 +1996,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 11))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 12))
 	{
 		return false;
 	}
@@ -1947,7 +2010,9 @@ bool StoryWorld::Load(std::istream& input)
 		return false;
 	}
 	m_Bag = BagHolder(holder);
-	if (!(input >> m_Karma >> m_Organization >> m_Residents >> m_Security >> m_Police >> m_PlayerKnowsBag >> m_PlayerKnowsMove
+	bool knewBag = false;
+	bool knewMove = false;
+	if (!(input >> m_Karma >> m_Organization >> m_Residents >> m_Security >> m_Police >> knewBag >> knewMove
 		>> m_PlayerKnowsDriver >> m_PlayerKnowsCamera >> m_PlayerKnowsLedger
 		>> m_MechanicWarned >> m_SecurityKnowsBag >> m_SecurityKnowsMove >> m_SecurityFoundEmpty
 		>> m_ReporterContact >> m_OrganizationHasCopy >> m_PoliceHasCopy >> m_ReporterHasCopy
@@ -2205,6 +2270,36 @@ bool StoryWorld::Load(std::istream& input)
 			return false;
 		}
 		news.push_back(line);
+	}
+	if (version >= 12)
+	{
+		int lead = 0;
+		if (!(input >> lead >> m_BagLeadPosition.x >> m_BagLeadPosition.y) ||
+			lead < int(BagLead::Unknown) || lead > int(BagLead::Player) ||
+			!std::isfinite(m_BagLeadPosition.x) || !std::isfinite(m_BagLeadPosition.y) ||
+			m_BagLeadPosition.x < 0 || m_BagLeadPosition.x > MapWidth ||
+			m_BagLeadPosition.y < 0 || m_BagLeadPosition.y > MapHeight ||
+			(lead == int(BagLead::Player)) != PlayerHasEvidence())
+		{
+			return false;
+		}
+		m_BagLead = BagLead(lead);
+	}
+	else
+	{
+		m_BagLead = PlayerHasEvidence() ? BagLead::Player : knewMove ? BagLead::VillageHall :
+			knewBag ? BagLead::PumpHouse : BagLead::Unknown;
+		m_BagLeadPosition = knewMove ? VillageHall : PumpHouse;
+		// Old saves recorded some firsthand confirmations only in the event history.
+		if (m_Bag == BagHolder::Security && std::any_of(news.begin(), news.end(), [](const std::string& line)
+		{
+			return line.find("  The player handed the evidence bag to security.") != std::string::npos ||
+				line.find("  Internal affairs requested the security team's evidence custody record.") != std::string::npos;
+		}))
+		{
+			m_BagLead = BagLead::Security;
+			m_BagLeadPosition = Vec2(334, 190);
+		}
 	}
 	m_Npcs.swap(loaded);
 	m_News.swap(news);

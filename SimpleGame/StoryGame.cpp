@@ -227,10 +227,14 @@ void StoryGame::Update(float dt, const GameInput& input)
 			AddEffect(EffectKind::Hit, m_Player.m_Position, m_Player.m_Position, 0.4f);
 		}
 	}
-	if (m_World.NewsSerial() != m_LastNewsSerial && !m_World.News().empty())
+	if (m_World.NewsSerial() != m_LastNewsSerial)
 	{
+		const auto news = m_World.RecentPlayerNews(1, m_World.NewsSerial() - m_LastNewsSerial);
 		m_LastNewsSerial = m_World.NewsSerial();
-		m_Message = KoreanEvent(m_World.News().back());
+		if (!news.empty())
+		{
+			m_Message = KoreanEvent(news.back());
+		}
 	}
 	if (m_Player.m_Health <= 0)
 	{
@@ -598,23 +602,11 @@ std::string StoryGame::Interaction() const
 
 Vec2 StoryGame::Target() const
 {
-	if (m_World.Bag() == BagHolder::Security)
-	{
-		return m_Enemies.size() > 3 ? m_Enemies[3].m_Position : Vec2(290, 222);
-	}
 	if (m_World.PlayerHasEvidence())
 	{
 		return m_Residents[24].m_Position;
 	}
-	if (!m_World.PlayerKnowsBag())
-	{
-		return m_Residents[0].m_Position;
-	}
-	if (m_World.Bag() == BagHolder::Hidden && !m_World.PlayerKnowsMove())
-	{
-		return Vec2(290, 222);
-	}
-	return m_World.BagVisible() ? m_World.BagPosition() : m_Residents[0].m_Position;
+	return m_World.PlayerKnowsBag() ? m_World.BagLeadPosition() : m_Residents[0].m_Home;
 }
 
 std::string StoryGame::TimeAndRelations() const
@@ -670,11 +662,7 @@ std::string StoryGame::JournalText() const
 	text << "도시 현황 / " << TimeAndRelations() << "\n" << m_World.Lead() << "\n"
 		<< "활동 인원: 주민 " << residents << ", 경비대 " << security << ", 조직 "
 		<< organization << ", 밀수단 " << smugglers << ", 순찰대 " << rangers << ", 노동조합 " << unionMembers << "\n"
-		<< "가방: " << (m_World.Bag() == BagHolder::Player ? "내가 보관 중" :
-			m_World.Bag() == BagHolder::Security ? "경비대가 보관 중" :
-			m_World.Bag() == BagHolder::Mechanic ? "정비공이 보관 중" :
-			m_World.Bag() == BagHolder::Hidden ? "펌프장에서 옮겨짐" : "펌프장에서 마지막으로 목격됨")
-		<< "   카메라: " << (m_Camera == 0 ? "작동 중" : m_Camera == 1 ? "정지됨" : "파괴됨")
+		<< "카메라: " << (m_Camera == 0 ? "작동 중" : m_Camera == 1 ? "정지됨" : "파괴됨")
 		<< "\n약 배달: " << (m_World.MedicineDelivered() ? "완료" : m_World.MedicineStarted() ? "어부에게 전달" : "상점 주인과 대화")
 		<< "\n확보한 단서: " << (m_World.PlayerKnowsDriver() ? "모텔의 운전사 / " : "")
 		<< (m_World.PlayerKnowsCamera() ? "도로변 카메라 / " : "")
@@ -683,11 +671,9 @@ std::string StoryGame::JournalText() const
 		<< "\n전화 중계기와 도로 검문소에서 E를 눌러 통신과 통행을 제어할 수 있습니다."
 		<< "\n지역 순찰대와 대화해 휴전이나 세력 간 협정을 맺을 수 있습니다."
 		<< "\n최근 사건";
-	const std::vector<std::string>& news = m_World.News();
-	size_t start = news.size() > 5 ? news.size() - 5 : 0;
-	for (size_t i = start; i < news.size(); ++i)
+	for (const std::string& event : m_World.RecentPlayerNews(5))
 	{
-		text << "\n" << KoreanEvent(news[i]);
+		text << "\n" << KoreanEvent(event);
 	}
 	return text.str();
 }

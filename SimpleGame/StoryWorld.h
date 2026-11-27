@@ -259,12 +259,13 @@ public:
 	const std::vector<StoryNpc>& Npcs() const { return m_Npcs; }
 	const std::vector<StoryShot>& Shots() const { return m_Shots; }
 	const std::vector<std::string>& News() const { return m_News; }
+	std::vector<std::string> RecentPlayerNews(size_t limit, unsigned int newestCount = 24) const;
 	unsigned int NewsSerial() const { return m_NewsSerial; }
 	BagHolder Bag() const { return m_Bag; }
 	Vec2 BagPosition() const { return m_BagPosition; }
 	bool BagVisible() const { return m_Bag == BagHolder::PumpHouse || m_Bag == BagHolder::Hidden; }
-	bool PlayerKnowsBag() const { return m_PlayerKnowsBag; }
-	bool PlayerKnowsMove() const { return m_PlayerKnowsMove; }
+	bool PlayerKnowsBag() const { return m_BagLead != BagLead::Unknown; }
+	Vec2 BagLeadPosition() const { return m_BagLeadPosition; }
 	bool PlayerKnowsDriver() const { return m_PlayerKnowsDriver; }
 	bool PlayerKnowsCamera() const { return m_PlayerKnowsCamera; }
 	bool PlayerKnowsLedger() const { return m_PlayerKnowsLedger; }
@@ -283,7 +284,10 @@ public:
 	bool Load(std::istream& input);
 
 private:
+	enum class BagLead { Unknown, PumpHouse, VillageHall, Mechanic, Security, Dropped, Player };
 	struct Navigation;
+	void RememberBagLead(BagLead lead, Vec2 position);
+	void ObserveBagTransfer(BagLead lead, Vec2 position, Vec2 playerPosition);
 	void Log(const std::string& message);
 	void SetDestination(StoryNpc& npc, Vec2 destination, StoryTask task, bool cautious);
 	void Move(StoryNpc& npc, float dt, bool cautious);
@@ -330,8 +334,8 @@ private:
 	int m_Residents = 0;
 	int m_Security = -10;
 	int m_Police = -35;
-	bool m_PlayerKnowsBag = false;
-	bool m_PlayerKnowsMove = false;
+	BagLead m_BagLead = BagLead::Unknown;
+	Vec2 m_BagLeadPosition;
 	bool m_PlayerKnowsDriver = false;
 	bool m_PlayerKnowsCamera = false;
 	bool m_PlayerKnowsLedger = false;

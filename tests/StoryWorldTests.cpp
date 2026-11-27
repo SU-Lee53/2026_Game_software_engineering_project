@@ -42,6 +42,73 @@ namespace
 			world.Tick(1, Vec2(196, 30), false, 0, true);
 		}
 		assert(world.Bag() == BagHolder::Security);
+		assert(!world.PlayerKnowsBag());
+		world.Choose(103, '3');
+		assert(world.PlayerKnowsBag() && world.Lead().find("경비대 보관") != std::string::npos);
+		world.Phone('2');
+		world.Choose(103, '3');
+		assert(world.PlayerHasEvidence());
+		world.Choose(103, '3');
+		assert(world.Bag() == BagHolder::Security && world.Lead().find("경비대 보관") != std::string::npos);
+	}
+
+	void BagLeadStaysAtPumpHouseUntilConfirmed()
+	{
+		const Vec2 pump(290, 222);
+		const Vec2 hall(176, 95);
+		const Vec2 distantPlayer(196, 30);
+		StoryWorld world;
+		world.Reset(Walkable, [](Vec2, Vec2) { return false; });
+		world.AddResident(0, pump, StoryRole::Mechanic);
+		world.Choose(1, '1');
+		const std::string firstLead = world.Lead();
+		world.Choose(1, '2');
+		world.Tick(0.1f, pump, false, 0, false);
+		assert(world.Bag() == BagHolder::Mechanic);
+		// The player was nearby at pickup, but had no line of sight.
+		assert(world.Lead() == firstLead);
+		world.FindByVisual(false, 0)->m_Position = hall;
+		world.Tick(0.1f, distantPlayer, false, 0, false);
+		assert(world.Bag() == BagHolder::Hidden);
+		assert(world.Lead() == firstLead);
+		assert(world.BagLeadPosition().x == pump.x && world.BagLeadPosition().y == pump.y);
+		assert(world.RecentPlayerNews(1, 1).empty());
+		for (const auto& line : world.RecentPlayerNews(24))
+		{
+			assert(line.find("The mechanic collected") == std::string::npos);
+			assert(line.find("The mechanic hid") == std::string::npos);
+		}
+
+		std::stringstream save;
+		assert(world.Save(save));
+		StoryWorld restored;
+		restored.Reset(Walkable, Sight());
+		assert(restored.Load(save));
+		assert(restored.BagLeadPosition().x == pump.x && restored.Lead() == firstLead);
+		restored.Choose(1, '1');
+		assert(restored.Lead() != firstLead);
+		assert(restored.BagLeadPosition().x == hall.x && restored.BagLeadPosition().y == hall.y);
+		const auto news = restored.RecentPlayerNews(1);
+		assert(news.size() == 1 && news.front().find(restored.Lead()) != std::string::npos);
+	}
+
+	void WitnessedBagPickupRecordsThePlace()
+	{
+		const Vec2 pump(290, 222);
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(0, pump, StoryRole::Mechanic);
+		world.Choose(1, '2');
+		world.Tick(0.1f, pump, false, 0, false);
+		assert(world.PlayerKnowsBag());
+		assert(world.Lead().find("정비공이 들고") != std::string::npos);
+		const Vec2 lastSeen = world.BagLeadPosition();
+		world.FindByVisual(false, 0)->m_Position = Vec2(176, 95);
+		world.Tick(0.1f, Vec2(196, 30), false, 0, false);
+		assert(world.Bag() == BagHolder::Hidden);
+		assert(world.BagLeadPosition().x == lastSeen.x && world.BagLeadPosition().y == lastSeen.y);
+		world.Tick(0.1f, world.BagPosition(), false, 0, false);
+		assert(world.Lead().find("마을회관") != std::string::npos);
 	}
 
 	void ReportedDriverCanBeCaught()
@@ -631,6 +698,8 @@ int main()
 {
 	BagTakenBeforeSecuritySearch();
 	SecurityCanRecoverUnclaimedBag();
+	BagLeadStaysAtPumpHouseUntilConfirmed();
+	WitnessedBagPickupRecordsThePlace();
 	ReportedDriverCanBeCaught();
 	DriverIsNotCapturedWithoutACollector();
 	CombatantCanCallNearbyFactionSupport();
