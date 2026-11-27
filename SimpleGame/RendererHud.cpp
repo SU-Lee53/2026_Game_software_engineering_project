@@ -21,6 +21,53 @@ void Renderer::Panel(float x, float y, float width, float height)
 	SubmitMesh();
 }
 
+void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
+{
+	const Vec2 center(m_WindowSizeX * 0.5f, m_WindowSizeY * 0.5f);
+	// Leave room for the marker beside the window edges and between the HUD panels.
+	const Vec2 halfExtent(center.x - 12, center.y - 158);
+	if (halfExtent.x <= 0 || halfExtent.y <= 0)
+	{
+		return;
+	}
+
+	const Vec2 delta(target.x - player.x, target.y - player.y);
+	const float scale = CameraScale() * 0.7071068f;
+	const Vec2 offset((delta.x - delta.y) * scale, -(delta.x + delta.y) * 0.5373f * scale);
+	const float edgeRatio = (std::max)(std::abs(offset.x) / halfExtent.x, std::abs(offset.y) / halfExtent.y);
+	Vec2 tip(center.x + offset.x, center.y + offset.y);
+	Vec2 direction(0, 1);
+	if (edgeRatio > 1)
+	{
+		// Intersect the ray from the player with the marker bounds.
+		tip = Vec2(center.x + offset.x / edgeRatio, center.y + offset.y / edgeRatio);
+		const float length = std::hypot(offset.x, offset.y);
+		direction = Vec2(offset.x / length, offset.y / length);
+	}
+
+	const Vec2 base(tip.x - 11 * direction.x, tip.y - 11 * direction.y);
+	const Vec2 side(-5 * direction.y, 5 * direction.x);
+	UseMaterial(-1);
+	Tint(1, 0.8f, 0.3f);
+	BeginMesh(Primitive::Fan);
+	Vertex(tip.x, tip.y);
+	Vertex(base.x + side.x, base.y + side.y);
+	Vertex(base.x - side.x, base.y - side.y);
+	SubmitMesh();
+
+	const std::string label = "마지막 단서";
+	const float labelWidth = m_TextFont.Measure(label);
+	float labelX = tip.x + 14;
+	if (labelX + labelWidth > m_WindowSizeX - 4)
+	{
+		labelX = tip.x - 14 - labelWidth;
+	}
+	if (labelX >= 4)
+	{
+		DrawLabel(labelX, tip.y, 0, label);
+	}
+}
+
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
 	ProfileLog::Scope profile("render.hud");
@@ -62,19 +109,13 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
 		Text(26, float(m_WindowSizeY - 90), story.Interaction(), 1, 0.8f, 0.4f);
 		Text(26, float(m_WindowSizeY - 62), story.m_Message);
-		if (!story.World().PlayerHasEvidence())
-		{
-			Vec2 target = story.Target();
-			Vec2 delta(target.x - story.m_Player.m_Position.x, target.y - story.m_Player.m_Position.y);
-			float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * scale;
-			float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * scale;
-			sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
-			sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
-			Text(sx, sy, "▼ 마지막 단서", 1, 0.8f, 0.3f);
-		}
 		if (story.m_MinimapMode && !story.m_Journal && !story.m_Paused && !story.m_Choice && !story.m_Finished && story.m_Dialogue.empty())
 		{
 			Minimap(game);
+		}
+		if (!story.World().PlayerHasEvidence())
+		{
+			DrawClueMarker(story.m_Player.m_Position, story.Target());
 		}
 		if (story.m_Journal || story.m_Paused || story.m_Choice || story.m_Finished || !story.m_Dialogue.empty())
 		{

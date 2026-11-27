@@ -237,6 +237,7 @@ private:
 	void Text(float x, float y, const std::string& text, float r = 0.87f, float g = 0.9f, float b = 0.92f);
 	void Panel(float x, float y, float width, float height);
 	void Hud(const TutorialGame& game, bool aiming);
+	void DrawClueMarker(Vec2 player, Vec2 target);
 	void Minimap(const TutorialGame& game);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
