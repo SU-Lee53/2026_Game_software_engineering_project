@@ -279,10 +279,19 @@ public:
 	int Security() const { return m_Security; }
 	int Police() const { return m_Police; }
 	std::string Lead() const;
+	const char* ParcelJournalEntry() const;
 	bool Save(std::ostream& output) const;
 	bool Load(std::istream& input);
 
 private:
+	enum class ParcelStatus
+	{
+		Available,
+		Carrying,
+		Delivered
+	};
+
+	bool CanExchangeParcel(const StoryNpc& npc) const;
 	struct Navigation;
 	void Log(const std::string& message);
 	void SetDestination(StoryNpc& npc, Vec2 destination, StoryTask task, bool cautious);
@@ -354,6 +363,7 @@ private:
 	bool m_CameraDisabled = false;
 	bool m_SecurityLeadDelivered = false;
 	bool m_GunIssued = false;
+	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;
 	bool m_MedicineDelivered = false;
 };

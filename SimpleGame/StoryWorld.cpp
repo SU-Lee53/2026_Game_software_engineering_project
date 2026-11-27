@@ -11,6 +11,9 @@
 
 namespace
 {
+	constexpr int ParcelCourierIndex = 4;
+	constexpr int ParcelRecipientIndex = 22;
+
 	float Distance(Vec2 a, Vec2 b)
 	{
 		float x = a.x - b.x;
@@ -410,6 +413,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CameraDisabled = false;
 	m_SecurityLeadDelivered = false;
 	m_GunIssued = false;
+	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
 	m_MedicineDelivered = false;
 	Log("The day begins. People are already at work.");
@@ -441,6 +445,10 @@ void StoryWorld::AddResident(int visualIndex, Vec2 position, StoryRole role)
 
 const char* StoryWorld::ResidentName(int visualIndex)
 {
+	if (visualIndex == ParcelRecipientIndex)
+	{
+		return "한유진 / 제철소 직원";
+	}
 	const ResidentProfile* profile = Profile(visualIndex);
 	return profile ? profile->m_Name : nullptr;
 }
@@ -1299,6 +1307,24 @@ bool StoryWorld::SubdueGuard(int visualIndex)
 	return true;
 }
 
+bool StoryWorld::CanExchangeParcel(const StoryNpc& npc) const
+{
+	return !npc.m_Guard &&
+		((npc.m_VisualIndex == ParcelCourierIndex && m_ParcelStatus == ParcelStatus::Available) ||
+		 (npc.m_VisualIndex == ParcelRecipientIndex && m_ParcelStatus == ParcelStatus::Carrying));
+}
+
+const char* StoryWorld::ParcelJournalEntry() const
+{
+	switch (m_ParcelStatus)
+	{
+	case ParcelStatus::Available: return "구시가지 배달원 김대호와 대화";
+	case ParcelStatus::Carrying: return "제철 지구의 한유진에게 소포 전달";
+	case ParcelStatus::Delivered: return "배달 완료 — 한유진에게 부두 화물 장부 소문을 들음";
+	}
+	return "";
+}
+
 std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 {
 	std::vector<StoryDialogueOption> options;
@@ -1375,6 +1401,11 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 		}
 		break;
 	}
+	if (CanExchangeParcel(*npc))
+	{
+		options.insert(options.end() - 1, { '5', m_ParcelStatus == ParcelStatus::Available ?
+			"제가 한 건 배달할게요" : "김대호가 보낸 소포 건네기" });
+	}
 	return options;
 }
 
@@ -1436,6 +1467,17 @@ std::string StoryWorld::Choose(int npcId, char option)
 		npc->m_Alert == StoryAlert::CallingSupport || npc->m_Alert == StoryAlert::Retreating)
 	{
 		return "더 이상 대화할 수 없습니다.";
+	}
+	if (option == '5' && CanExchangeParcel(*npc))
+	{
+		if (m_ParcelStatus == ParcelStatus::Available)
+		{
+			m_ParcelStatus = ParcelStatus::Carrying;
+			return "마침 잘됐네요. 제철 지구에 사는 한유진 씨에게 이 소포 좀 부탁해요. 안에 주문한 부품이 들었어요.";
+		}
+		m_ParcelStatus = ParcelStatus::Delivered;
+		m_PlayerKnowsLedger = true;
+		return "기다리던 부품이에요. 고마워요! 요즘 제철소에 들어오는 상자 수가 장부랑 다르대요. 부두 노동자 임하늘 씨한테 물어보세요.";
 	}
 	if (option == '4')
 	{
@@ -1870,7 +1912,7 @@ std::string StoryWorld::Lead() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 11\n";
+	output << "STORYWORLD 12\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << m_PlayerKnowsBag << ' ' << m_PlayerKnowsMove << ' ' << m_PlayerKnowsDriver << ' '
@@ -1926,6 +1968,7 @@ bool StoryWorld::Save(std::ostream& output) const
 	{
 		output << line << '\n';
 	}
+	output << static_cast<int>(m_ParcelStatus) << '\n';
 	return bool(output);
 }
 
@@ -1933,7 +1976,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 11))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 12))
 	{
 		return false;
 	}
@@ -2206,6 +2249,12 @@ bool StoryWorld::Load(std::istream& input)
 		}
 		news.push_back(line);
 	}
+	int parcelStatus = static_cast<int>(ParcelStatus::Available);
+	if (version >= 12 && (!(input >> parcelStatus) || parcelStatus < 0 || parcelStatus > static_cast<int>(ParcelStatus::Delivered)))
+	{
+		return false;
+	}
+	m_ParcelStatus = static_cast<ParcelStatus>(parcelStatus);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);
 	m_Shots.clear();

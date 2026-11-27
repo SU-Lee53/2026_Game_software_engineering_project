@@ -650,6 +650,7 @@ std::string StoryGame::JournalText() const
 			m_World.Bag() == BagHolder::Mechanic ? "정비공이 보관 중" :
 			m_World.Bag() == BagHolder::Hidden ? "펌프장에서 옮겨짐" : "펌프장에서 마지막으로 목격됨")
 		<< "   카메라: " << (m_Camera == 0 ? "작동 중" : m_Camera == 1 ? "정지됨" : "파괴됨")
+		<< "\n소포 배달: " << m_World.ParcelJournalEntry()
 		<< "\n약 배달: " << (m_World.MedicineDelivered() ? "완료" : m_World.MedicineStarted() ? "어부에게 전달" : "상점 주인과 대화")
 		<< "\n확보한 단서: " << (m_World.PlayerKnowsDriver() ? "모텔의 운전사 / " : "")
 		<< (m_World.PlayerKnowsCamera() ? "도로변 카메라 / " : "")

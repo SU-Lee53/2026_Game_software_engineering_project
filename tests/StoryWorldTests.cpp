@@ -191,6 +191,53 @@ namespace
 		}
 	}
 
+	void ParcelDeliverySurvivesLoadingAndPaysOutOnce()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		const int courier = world.FindByVisual(false, 4)->m_Id;
+		const int recipient = world.FindByVisual(false, 22)->m_Id;
+		auto offersParcel = [&](int npcId)
+		{
+			for (const StoryDialogueOption& option : world.Options(npcId))
+			{
+				if (option.m_Key == '5')
+				{
+					return true;
+				}
+			}
+			return false;
+		};
+
+		assert(offersParcel(courier) && !offersParcel(recipient));
+		world.Choose(recipient, '5');
+		assert(!world.PlayerKnowsLedger());
+		world.Choose(courier, '5');
+		std::stringstream carrying;
+		assert(world.Save(carrying));
+		world.Reset(RegionalBlocked, Sight());
+		assert(world.Load(carrying));
+		assert(!offersParcel(courier) && offersParcel(recipient));
+		assert(!offersParcel(world.FindByVisual(false, 21)->m_Id));
+		world.Choose(recipient, '5');
+		assert(world.PlayerKnowsLedger());
+		std::stringstream completed;
+		assert(world.Save(completed));
+		world.Reset(RegionalBlocked, Sight());
+		assert(world.Load(completed));
+		assert(!offersParcel(courier) && !offersParcel(recipient));
+		assert(world.PlayerKnowsLedger());
+
+		// Version 11 ends after the news entries, before the parcel status.
+		std::string legacy = carrying.str();
+		legacy.erase(legacy.rfind('\n', legacy.size() - 2) + 1);
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 11");
+		std::stringstream oldSave(legacy);
+		assert(world.Load(oldSave));
+		assert(offersParcel(courier) && !offersParcel(recipient));
+		assert(!world.PlayerKnowsLedger());
+	}
+
 	void CityHasFiveDistrictPopulationsAndContinuousRoutes()
 	{
 		StoryWorld world;
@@ -639,6 +686,7 @@ int main()
 	CautiousResidentFleesAnArmedVisitor();
 	WitnessedResidentHarmChangesCooperation();
 	SaveRestoresIndependentWorldState();
+	ParcelDeliverySurvivesLoadingAndPaysOutOnce();
 	CityHasFiveDistrictPopulationsAndContinuousRoutes();
 	DistrictsHaveFullBlocksAndClearEntrances();
 	ResidentsHaveIndividualAddressesAndDwellAfterArrival();
