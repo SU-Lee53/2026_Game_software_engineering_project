@@ -280,10 +280,14 @@ public:
 	int Security() const { return m_Security; }
 	int Police() const { return m_Police; }
 	std::string Lead() const;
+	bool CanInspectCargoReceipt(Vec2 position) const;
+	std::string InspectCargoReceipt(Vec2 position);
+	std::string CargoJournal() const;
 	bool Save(std::ostream& output) const;
 	bool Load(std::istream& input);
 
 private:
+	enum class CargoInquiry { NotStarted, HasCopy, ReadReceipt, Reported };
 	enum class BagLead { Unknown, PumpHouse, VillageHall, Mechanic, Security, Dropped, Player };
 	struct Navigation;
 	void RememberBagLead(BagLead lead, Vec2 position);
@@ -352,6 +356,7 @@ private:
 	bool m_DebtorCaptured = false;
 	bool m_OrganizationAlerted = false;
 	bool m_HarborLedgerCopied = false;
+	CargoInquiry m_CargoInquiry = CargoInquiry::NotStarted;
 	bool m_AuditStarted = false;
 	bool m_AnnouncementDelayed = false;
 	bool m_CameraDestroyed = false;

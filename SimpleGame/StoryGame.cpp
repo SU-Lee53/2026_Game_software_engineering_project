@@ -344,6 +344,11 @@ void StoryGame::Attack(bool nonlethal)
 
 void StoryGame::Interact()
 {
+	m_Dialogue = m_World.InspectCargoReceipt(m_Player.m_Position);
+	if (!m_Dialogue.empty())
+	{
+		return;
+	}
 	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
 	{
 		m_Dialogue = KoreanEvent(m_Dialogue);
@@ -570,6 +575,10 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
+	if (m_World.CanInspectCargoReceipt(m_Player.m_Position))
+	{
+		return "E: 야간 하역 인수표 조사";
+	}
 	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
 	if (!network.empty())
 	{
@@ -666,8 +675,12 @@ std::string StoryGame::JournalText() const
 		<< "\n약 배달: " << (m_World.MedicineDelivered() ? "완료" : m_World.MedicineStarted() ? "어부에게 전달" : "상점 주인과 대화")
 		<< "\n확보한 단서: " << (m_World.PlayerKnowsDriver() ? "모텔의 운전사 / " : "")
 		<< (m_World.PlayerKnowsCamera() ? "도로변 카메라 / " : "")
-		<< (m_World.PlayerKnowsLedger() ? "부두 화물 장부 / " : "")
-		<< "\n도시에는 5개 지구에 주민이 20명씩 있고, 세력 인원 100명이 돌아다닙니다."
+		<< (m_World.PlayerKnowsLedger() ? "부두 화물 장부 / " : "");
+	if (m_World.PlayerKnowsLedger())
+	{
+		text << "\n" << m_World.CargoJournal();
+	}
+	text << "\n도시에는 5개 지구에 주민이 20명씩 있고, 세력 인원 100명이 돌아다닙니다."
 		<< "\n전화 중계기와 도로 검문소에서 E를 눌러 통신과 통행을 제어할 수 있습니다."
 		<< "\n지역 순찰대와 대화해 휴전이나 세력 간 협정을 맺을 수 있습니다."
 		<< "\n최근 사건";

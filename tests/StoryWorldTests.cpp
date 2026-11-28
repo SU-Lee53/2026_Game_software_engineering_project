@@ -238,6 +238,78 @@ namespace
 			point.y < 3 + radius || point.y > StoryWorld::MapHeight - 3 - radius;
 	}
 
+	void MissingCratesRequireBothRecordsAndOneCorrectReport()
+	{
+		const Vec2 quay = CityLayout::Landmarks[3].m_Stop;
+		const Vec2 town(210, 124);
+		bool clearSight = true;
+		StoryWorld world;
+		world.Reset(RegionalBlocked, [&](Vec2, Vec2) { return clearSight; });
+		world.AddResident(6, town, StoryRole::Resident);
+		auto hasOption = [](const StoryWorld& state, char key)
+		{
+			for (const StoryDialogueOption& option : state.Options(7))
+			{
+				if (option.m_Key == key)
+				{
+					return true;
+				}
+			}
+			return false;
+		};
+
+		world.Choose(7, '3');
+		assert(world.PlayerKnowsLedger() && !world.CanInspectCargoReceipt(quay));
+		world.Tick(359, town, false, 0, true);
+		world.Choose(7, '3');
+		assert(!world.CanInspectCargoReceipt(quay));
+		world.Tick(1, town, false, 0, true);
+		assert(!world.CanInspectCargoReceipt(quay));
+		assert(world.Choose(7, '3').find("펌프 부품 8상자") != std::string::npos);
+		assert(world.CanInspectCargoReceipt(quay));
+		assert(world.InspectCargoReceipt(town).empty());
+		clearSight = false;
+		assert(world.InspectCargoReceipt(quay).empty());
+		clearSight = true;
+		assert(!hasOption(world, '6'));
+		world.Choose(7, '6');
+		std::stringstream accepted;
+		assert(world.Save(accepted));
+
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, Sight());
+		assert(restored.Load(accepted));
+		assert(restored.CanInspectCargoReceipt(quay));
+		assert(restored.InspectCargoReceipt(quay).find("펌프 부품 6상자") != std::string::npos);
+		assert(restored.InspectCargoReceipt(quay).empty());
+		std::stringstream inspected;
+		assert(restored.Save(inspected));
+		assert(world.Load(inspected));
+		assert(hasOption(world, '5') && hasOption(world, '6') && hasOption(world, '7'));
+		world.Choose(7, '5');
+		assert(hasOption(world, '6'));
+		world.Choose(7, '6');
+		assert(world.CargoJournal().find("재정산") != std::string::npos);
+		assert(!hasOption(world, '6'));
+		unsigned int afterReport = world.NewsSerial();
+		world.Choose(7, '6');
+		assert(afterReport == world.NewsSerial());
+		std::stringstream completed;
+		assert(world.Save(completed));
+		assert(restored.Load(completed));
+		assert(restored.CargoJournal() == world.CargoJournal());
+
+		// Version 12 stored the original ledger clue, before the inquiry had stages.
+		std::string legacy = accepted.str();
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 12");
+		legacy.erase(legacy.rfind('\n', legacy.size() - 2) + 1);
+		std::istringstream oldSave(legacy);
+		assert(restored.Load(oldSave));
+		assert(restored.PlayerKnowsLedger() && !restored.CanInspectCargoReceipt(quay));
+		restored.Choose(7, '3');
+		assert(restored.CanInspectCargoReceipt(quay));
+	}
+
 	void SetupRegion(StoryWorld& world)
 	{
 		world.Reset(RegionalBlocked, Sight());
@@ -705,6 +777,7 @@ int main()
 	CombatantCanCallNearbyFactionSupport();
 	WoundedEnforcerRetreats();
 	NamedResidentSharesAnIndividualLead();
+	MissingCratesRequireBothRecordsAndOneCorrectReport();
 	CautiousResidentFleesAnArmedVisitor();
 	WitnessedResidentHarmChangesCooperation();
 	SaveRestoresIndependentWorldState();

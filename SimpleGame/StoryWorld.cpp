@@ -12,6 +12,33 @@
 
 namespace
 {
+	struct CargoEntry
+	{
+		char m_Key;
+		const char* m_Name;
+		int m_Ledger;
+		int m_Receipt;
+	};
+
+	const CargoEntry NightCargo[] = {
+		{ '5', "배관", 4, 4 },
+		{ '6', "펌프 부품", 8, 6 },
+		{ '7', "전선", 3, 3 }
+	};
+
+	enum class CargoDocument { Ledger, Receipt };
+
+	std::string CargoCounts(CargoDocument document)
+	{
+		std::ostringstream text;
+		text << (document == CargoDocument::Ledger ? "장부" : "인수표");
+		for (const CargoEntry& cargo : NightCargo)
+		{
+			text << "   " << cargo.m_Name << ' ' << (document == CargoDocument::Ledger ? cargo.m_Ledger : cargo.m_Receipt) << "상자";
+		}
+		return text.str();
+	}
+
 	const Vec2 PumpHouse(290, 222);
 	const Vec2 VillageHall(176, 95);
 	constexpr char MechanicHidBag[] = "The mechanic hid the bag near the village hall.";
@@ -415,6 +442,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_DebtorCaptured = false;
 	m_OrganizationAlerted = false;
 	m_HarborLedgerCopied = false;
+	m_CargoInquiry = CargoInquiry::NotStarted;
 	m_AuditStarted = false;
 	m_AnnouncementDelayed = false;
 	m_CameraDestroyed = false;
@@ -1424,10 +1452,19 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 	default:
 		{
 			const ResidentProfile* profile = Profile(npc->m_VisualIndex);
+			const bool isDockWorker = profile && profile->m_Lead == 'l';
+			const bool canCollectLedger = isDockWorker && m_HarborLedgerCopied && m_CargoInquiry == CargoInquiry::NotStarted;
 			options = profile ? std::vector<StoryDialogueOption>{ { '1', "하는 일에 관해 묻기" },
-				{ '2', "들은 소문 묻기" }, { '3', profile->m_LeadLabel }, { '4', "대화 끝내기" } } :
+				{ '2', "들은 소문 묻기" }, { '3', canCollectLedger ? "야간 하역 장부 사본 받기" : profile->m_LeadLabel }, { '4', "대화 끝내기" } } :
 				std::vector<StoryDialogueOption>{ { '1', "오늘 무슨 일이 있었는지 묻기" },
 				{ '2', "저수지에 관해 묻기" }, { '4', "대화 끝내기" } };
+			if (isDockWorker && m_CargoInquiry == CargoInquiry::ReadReceipt)
+			{
+				for (const CargoEntry& cargo : NightCargo)
+				{
+					options.push_back({ cargo.m_Key, std::string(cargo.m_Name) + " 수량 차이 보고하기" });
+				}
+			}
 		}
 		break;
 	}
@@ -1789,6 +1826,22 @@ std::string StoryWorld::Choose(int npcId, char option)
 			const ResidentProfile* profile = Profile(npc->m_VisualIndex);
 			if (profile)
 			{
+				if (profile->m_Lead == 'l' && m_CargoInquiry == CargoInquiry::ReadReceipt)
+				{
+					for (const CargoEntry& cargo : NightCargo)
+					{
+						if (cargo.m_Key == option)
+						{
+							if (cargo.m_Ledger == cargo.m_Receipt)
+							{
+								return "그 화물은 두 기록의 수량이 같아요. 일지에서 다른 품목도 대조해 주세요.";
+							}
+							m_CargoInquiry = CargoInquiry::Reported;
+							Log("임하늘이 두 상자의 기록 차이를 근거로 야간 하역조의 임금 재정산을 요청했습니다.");
+							return "펌프 부품이군요. 우리가 내린 건 여덟 상자인데 여섯 상자 값만 쳐줬어요. 이 두 기록으로 야간조 임금을 다시 청구할게요.";
+						}
+					}
+				}
 				if (option == '1')
 				{
 					return profile->m_WorkLine;
@@ -1825,10 +1878,23 @@ std::string StoryWorld::Choose(int npcId, char option)
 						m_PlayerKnowsCamera = true;
 						Log("A resident described the roadside camera and its faulty reports.");
 					}
-					else if (profile->m_Lead == 'l' && !m_PlayerKnowsLedger)
+					else if (profile->m_Lead == 'l')
 					{
-						m_PlayerKnowsLedger = true;
-						Log("A dock worker described a discrepancy in the cargo ledger.");
+						if (!m_PlayerKnowsLedger)
+						{
+							m_PlayerKnowsLedger = true;
+							Log("A dock worker described a discrepancy in the cargo ledger.");
+						}
+						if (!m_HarborLedgerCopied)
+						{
+							return "야간 하역분이 임금에서 빠진 것 같아요. 아침 아홉 시에 장부 사본이 나오면 다시 와 주세요.";
+						}
+						if (m_CargoInquiry == CargoInquiry::NotStarted)
+						{
+							m_CargoInquiry = CargoInquiry::HasCopy;
+							return "이게 야간조 장부 사본이에요. 항만 동쪽 화물 부두 창고 앞에 있는 인수표와 대조해 주세요.\n" + CargoCounts(CargoDocument::Ledger);
+						}
+						return CargoJournal();
 					}
 					else if (profile->m_Lead == 'r' && !m_ReporterContact)
 					{
@@ -1930,9 +1996,43 @@ std::string StoryWorld::Lead() const
 	}
 }
 
+bool StoryWorld::CanInspectCargoReceipt(Vec2 position) const
+{
+	const Vec2 quayEntrance = CityLayout::Landmarks[3].m_Stop;
+	return m_CargoInquiry == CargoInquiry::HasCopy && Distance(position, quayEntrance) < 5 &&
+		m_Sight(position, quayEntrance);
+}
+
+std::string StoryWorld::InspectCargoReceipt(Vec2 position)
+{
+	if (!CanInspectCargoReceipt(position))
+	{
+		return {};
+	}
+	m_CargoInquiry = CargoInquiry::ReadReceipt;
+	return "야간 하역 인수표를 일지에 옮겨 적었습니다.\n" + CargoCounts(CargoDocument::Receipt) +
+		"\n" + CargoCounts(CargoDocument::Ledger) + "\n임하늘에게 수량이 다른 화물을 알려주세요.";
+}
+
+std::string StoryWorld::CargoJournal() const
+{
+	switch (m_CargoInquiry)
+	{
+	case CargoInquiry::HasCopy:
+		return "사라진 두 상자 · 항만 동쪽 화물 부두 창고 앞에서 인수표 조사\n" + CargoCounts(CargoDocument::Ledger);
+	case CargoInquiry::ReadReceipt:
+		return "사라진 두 상자 · 수량이 다른 화물을 구시가지의 임하늘에게 보고\n" + CargoCounts(CargoDocument::Ledger) +
+			"\n" + CargoCounts(CargoDocument::Receipt);
+	case CargoInquiry::Reported:
+		return "사라진 두 상자 · 완료. 임하늘이 야간 하역조 임금 재정산을 요청했다.";
+	default:
+		return m_PlayerKnowsLedger ? "사라진 두 상자 · 오전 9시 이후 임하늘에게 장부 사본 받기" : "";
+	}
+}
+
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 12\n";
+	output << "STORYWORLD 13\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -1989,6 +2089,7 @@ bool StoryWorld::Save(std::ostream& output) const
 		output << line << '\n';
 	}
 	output << int(m_BagLead) << ' ' << m_BagLeadPosition.x << ' ' << m_BagLeadPosition.y << '\n';
+	output << int(m_CargoInquiry) << '\n';
 	return bool(output);
 }
 
@@ -1996,7 +2097,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 12))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 13))
 	{
 		return false;
 	}
@@ -2301,6 +2402,14 @@ bool StoryWorld::Load(std::istream& input)
 			m_BagLeadPosition = Vec2(334, 190);
 		}
 	}
+	int cargoStage = int(CargoInquiry::NotStarted);
+	if (version >= 13 && (!(input >> cargoStage) || cargoStage < int(CargoInquiry::NotStarted) ||
+		cargoStage > int(CargoInquiry::Reported) || (cargoStage != int(CargoInquiry::NotStarted) &&
+		(!m_PlayerKnowsLedger || !m_HarborLedgerCopied))))
+	{
+		return false;
+	}
+	m_CargoInquiry = CargoInquiry(cargoStage);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);
 	m_Shots.clear();
