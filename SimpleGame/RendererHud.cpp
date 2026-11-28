@@ -298,14 +298,14 @@ void Renderer::Minimap(const TutorialGame& game)
 		return;
 	}
 	float panelWidth = (std::min)(286.0f, (std::max)(220.0f, m_WindowSizeX * 0.3f));
-	float panelHeight = (std::min)(238.0f, float(m_WindowSizeY - 285));
+	float panelHeight = (std::min)(276.0f, float(m_WindowSizeY - 285));
 	float left = m_WindowSizeX - panelWidth - 12;
 	float top = 152;
 	UseMaterial(-1);
 	Panel(left, top, panelWidth, panelHeight);
 	Text(left + 10, top + 19, story.m_MinimapMode == 1 ? "주변 지도  [M: 도시 지도]" : "도시 지도  [M: 닫기]", 0.8f, 0.88f, 0.9f);
 	float areaWidth = panelWidth - 20;
-	float areaHeight = panelHeight - 64;
+	float areaHeight = panelHeight - 102;
 	bool local = story.m_MinimapMode == 1;
 	float worldWidth = local ? 380.0f : game.MapWidth();
 	float worldHeight = local ? 380.0f : game.MapHeight();
@@ -448,8 +448,6 @@ void Renderer::Minimap(const TutorialGame& game)
 	}
 	for (int village = 0; village < StoryWorld::VillageCount; ++village)
 	{
-		bool enabled = world.Villages()[village].m_PhoneEnabled;
-		marker(StoryWorld::RelayPosition(village), 2, enabled ? 0.2f : 0.5f, enabled ? 0.85f : 0.3f, enabled ? 1.0f : 0.3f);
 		Vec2 center = StoryWorld::VillageCenter(village);
 		if (inside(center))
 		{
@@ -472,11 +470,6 @@ void Renderer::Minimap(const TutorialGame& game)
 			if (label.x + m_TextFont.Measure(name) < mapRight && label.y > mapTop + 12)
 				labels.push_back({ label, name });
 		}
-	}
-	for (int route = 0; route < 5; ++route)
-	{
-		marker(StoryWorld::RoutePosition(route), 2, world.Routes()[route].m_Blocked ? 1.0f : 0.35f,
-			world.Routes()[route].m_Blocked ? 0.25f : 0.8f, 0.2f);
 	}
 	for (const StoryNpc& npc : world.Npcs())
 	{
@@ -504,15 +497,75 @@ void Renderer::Minimap(const TutorialGame& game)
 	Vec2 player = point(game.m_Player.m_Position);
 	Vec2 facing(player.x + game.m_Player.m_Facing.x * 9, player.y - game.m_Player.m_Facing.y * 9);
 	UseMaterial(-1);
-	Tint(0.5f, 0.95f, 1);
 	StrokeWidth(2);
 	BeginMesh(Primitive::Lines);
+	auto relayIcon = [&](Vec2 p, bool enabled)
+	{
+		Tint(0.3f, 0.85f, 1);
+		Vertex(p.x - 4, p.y - 5);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x + 4, p.y - 5);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x, p.y + 5);
+		if (!enabled)
+		{
+			Tint(1, 0.65f, 0.45f);
+			Vertex(p.x - 5, p.y + 5);
+			Vertex(p.x + 5, p.y - 5);
+		}
+	};
+	auto checkpointIcon = [&](Vec2 p, bool blocked)
+	{
+		Tint(blocked ? 1.0f : 0.45f, blocked ? 0.55f : 0.95f, 0.35f);
+		Vertex(p.x - 4, p.y + 5);
+		Vertex(p.x - 4, p.y);
+		Vertex(p.x - 4, p.y);
+		Vertex(p.x + (blocked ? 5 : 1), p.y - (blocked ? 0 : 6));
+	};
+	// Keep the full symbol inside the map when its location is on the edge.
+	auto iconCenter = [&](Vec2 position)
+	{
+		Vec2 p = point(position);
+		p.x = (std::max)(mapLeft + 7, (std::min)(p.x, mapRight - 7));
+		p.y = (std::max)(mapTop + 7, (std::min)(p.y, mapBottom - 7));
+		return p;
+	};
+	for (int village = 0; village < StoryWorld::VillageCount; ++village)
+	{
+		Vec2 position = StoryWorld::RelayPosition(village);
+		if (inside(position))
+		{
+			relayIcon(iconCenter(position), world.Villages()[village].m_PhoneEnabled);
+		}
+	}
+	for (int route = 0; route < static_cast<int>(world.Routes().size()); ++route)
+	{
+		Vec2 position = StoryWorld::RoutePosition(route);
+		if (inside(position))
+		{
+			checkpointIcon(iconCenter(position), world.Routes()[route].m_Blocked);
+		}
+	}
+	const float relayRow = top + panelHeight - 31;
+	const float checkpointRow = top + panelHeight - 12;
+	relayIcon(Vec2(left + 75, relayRow - 5), true);
+	relayIcon(Vec2(left + 144, relayRow - 5), false);
+	checkpointIcon(Vec2(left + 75, checkpointRow - 5), false);
+	checkpointIcon(Vec2(left + 144, checkpointRow - 5), true);
+	Tint(0.5f, 0.95f, 1);
 	Vertex(player.x, player.y);
 	Vertex((std::max)(mapLeft, (std::min)(mapRight, facing.x)), (std::max)(mapTop, (std::min)(mapBottom, facing.y)));
 	SubmitMesh();
 	StrokeWidth(1);
 	Text(mapRight - m_TextFont.Measure("북") - 2, mapTop + 12, "북", 0.85f, 0.9f, 0.85f);
-	Text(left + 10, top + panelHeight - 18, "내 위치", 0.25f, 0.85f, 1);
-	Text(left + 76, top + panelHeight - 18, "단서", 1, 0.85f, 0.2f);
-	Text(left + 148, top + panelHeight - 18, "명소", 0.8f, 0.65f, 1);
+	Text(left + 10, relayRow - 19, "내 위치", 0.25f, 0.85f, 1);
+	Text(left + 76, relayRow - 19, "단서", 1, 0.85f, 0.2f);
+	Text(left + 148, relayRow - 19, "명소", 0.8f, 0.65f, 1);
+	Text(left + 10, relayRow, "중계기");
+	Text(left + 86, relayRow, "작동");
+	Text(left + 155, relayRow, "차단");
+	Text(left + 10, checkpointRow, "검문소");
+	Text(left + 86, checkpointRow, "열림");
+	Text(left + 155, checkpointRow, "닫힘");
 }
