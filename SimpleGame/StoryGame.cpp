@@ -199,7 +199,13 @@ void StoryGame::Update(float dt, const GameInput& input)
 	{
 		Attack(false);
 	}
+	bool canInFlight = m_World.ThrownCan().m_TimeLeft > 0;
 	m_World.Tick(dt, m_Player.m_Position, IsFirearm(m_Weapon), m_Noise, m_Camera == 0);
+	if (canInFlight && m_World.ThrownCan().m_TimeLeft == 0)
+	{
+		Vec2 landing = m_World.ThrownCan().m_Landing;
+		AddEffect(EffectKind::Impact, landing, landing, 0.45f);
+	}
 	m_Noise = (std::max)(0.0f, m_Noise - dt);
 	SyncWorldVisuals();
 	for (const StoryShot& shot : m_World.Shots())
@@ -331,6 +337,11 @@ void StoryGame::ClaimBagContents()
 
 void StoryGame::Interact()
 {
+	if (m_World.PickUpCan(m_Player.m_Position))
+	{
+		m_Message = "빈 캔을 주웠습니다. 소리를 낼 바닥을 마우스로 가리키고 G를 누르세요.";
+		return;
+	}
 	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
 	{
 		m_Dialogue = KoreanEvent(m_Dialogue);
@@ -514,6 +525,17 @@ void StoryGame::Press(unsigned char key)
 		}
 		Attack(true);
 	}
+	else if (key == 'g' && m_World.CarryingCan())
+	{
+		if (!m_World.ThrowCan(m_Player.m_Position, m_CurrentInput.m_Target))
+		{
+			m_Message = "빈 캔을 던질 수 있는 탁 트인 바닥을 가리키세요.";
+		}
+		else
+		{
+			m_Message = "빈 캔을 던졌습니다.";
+		}
+	}
 	else if (key == 'r')
 	{
 		BeginReload();
@@ -541,6 +563,10 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
+	if (m_World.NearbyCan(m_Player.m_Position) >= 0)
+	{
+		return "E: 빈 캔 줍기";
+	}
 	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
 	if (!network.empty())
 	{

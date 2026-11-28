@@ -144,6 +144,24 @@ namespace
 	}
 }
 
+// Save files identify a pickup by its index. Append future sites at the end.
+const std::array<Vec2, 14> StoryWorld::CanSites = {{
+	Vec2(197, 32),   // Old Town bus stop
+	Vec2(165, 61),   // Cafe side wall
+	Vec2(243, 105),  // Store service alley
+	Vec2(159, 196),  // Reservoir bench
+	Vec2(266, 209),  // Approach to the pump house
+	Vec2(246, 296),  // Workshop entrance
+	Vec2(78, 523),   // Ironworks workers' canteen
+	Vec2(38, 514),   // Ironworks bus shelter
+	Vec2(649, 343),  // Central Market cafe
+	Vec2(695, 466),  // Market bus shelter
+	Vec2(1232, 391), // Harbor fish market
+	Vec2(1209, 119), // Harbor dock office
+	Vec2(1126, 713), // Highland bus stop
+	Vec2(1304, 797)  // Highland cooperative
+}};
+
 struct StoryWorld::Navigation
 {
 	static const int CellSize = 4;
@@ -413,6 +431,9 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CameraDisabled = false;
 	m_SecurityLeadDelivered = false;
 	m_GunIssued = false;
+	m_CollectedCans = 0;
+	m_CarryingCan = false;
+	m_CanThrow = CanThrow();
 	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
 	m_MedicineDelivered = false;
@@ -664,6 +685,14 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 	if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Surrendered)
 	{
 		return;
+	}
+	if (npc.m_Task == StoryTask::InspectNoise)
+	{
+		if (npc.m_TravelTime > 0)
+		{
+			return;
+		}
+		SetDestination(npc, npc.m_Home, StoryTask::Return, false);
 	}
 	if (!npc.m_Guard && npc.m_Task == StoryTask::Flee && npc.m_TravelTime > 0)
 	{
@@ -988,6 +1017,14 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 	m_RealSeconds += dt;
 	m_GameSeconds += dt * 10;
 	m_Shots.clear();
+	if (m_CanThrow.m_TimeLeft > 0)
+	{
+		m_CanThrow.m_TimeLeft = (std::max)(0.0f, m_CanThrow.m_TimeLeft - dt);
+		if (m_CanThrow.m_TimeLeft == 0)
+		{
+			InvestigateCan(m_CanThrow.m_Landing);
+		}
+	}
 	RemoteEvents();
 	TickRegion(dt, playerPosition);
 	for (StoryNpc& npc : m_Npcs)
@@ -1123,6 +1160,99 @@ void StoryWorld::RemoteEvents()
 	{
 		m_AnnouncementDelayed = true;
 		Log("The redevelopment announcement was delayed after a reporter asked for records.");
+	}
+}
+
+int StoryWorld::NearbyCan(Vec2 position) const
+{
+	if (!m_CarryingCan)
+	{
+		for (size_t i = 0; i < CanSites.size(); ++i)
+		{
+			if (CanAtSite(i) && Distance(position, CanSites[i]) <= 2.8f && m_Sight(position, CanSites[i]))
+			{
+				return static_cast<int>(i);
+			}
+		}
+	}
+	return -1;
+}
+
+bool StoryWorld::PickUpCan(Vec2 position)
+{
+	int site = NearbyCan(position);
+	if (site < 0)
+	{
+		return false;
+	}
+	m_CollectedCans |= 1u << site;
+	m_CarryingCan = true;
+	return true;
+}
+
+bool StoryWorld::ThrowCan(Vec2 from, Vec2 target)
+{
+	if (!m_CarryingCan || m_CanThrow.m_TimeLeft > 0 || !std::isfinite(target.x) || !std::isfinite(target.y))
+	{
+		return false;
+	}
+	float range = (std::min)(Distance(from, target), 22.0f);
+	Vec2 direction = Direction(from, target);
+	Vec2 landing(from.x + direction.x * range, from.y + direction.y * range);
+	if (range < 1 || m_Blocked(landing, 0.8f) || !m_Sight(from, landing))
+	{
+		return false;
+	}
+	m_CarryingCan = false;
+	m_CanThrow.m_From = from;
+	m_CanThrow.m_Landing = landing;
+	m_CanThrow.m_TimeLeft = CanThrow::Duration;
+	return true;
+}
+
+void StoryWorld::InvestigateCan(Vec2 position)
+{
+	StoryNpc* listener = nullptr;
+	std::vector<Vec2> path;
+	float nearest = 20;
+	for (StoryNpc& npc : m_Npcs)
+	{
+		if (!npc.m_Guard || npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed ||
+			npc.m_Alert != StoryAlert::Routine || npc.m_TravelRoute >= 0 ||
+			(npc.m_Task != StoryTask::Patrol && npc.m_Task != StoryTask::Work &&
+			 npc.m_Task != StoryTask::Return && npc.m_Task != StoryTask::Visit))
+		{
+			continue;
+		}
+		float distance = Distance(npc.m_Position, position);
+		if (distance >= nearest)
+		{
+			continue;
+		}
+		int territory = npc.m_Regional && VillageAt(npc.m_Position) == npc.m_HomeVillage ? npc.m_HomeVillage : -1;
+		std::vector<Vec2> route = m_Navigation->Find(npc.m_Position, position, false, false, territory);
+		if (!route.empty() && Distance(route.back(), position) <= 1)
+		{
+			listener = &npc;
+			nearest = distance;
+			path.swap(route);
+		}
+	}
+	if (listener)
+	{
+		listener->m_Task = StoryTask::InspectNoise;
+		listener->m_Destination = position;
+		listener->m_Path.swap(path);
+		listener->m_PathIndex = 0;
+		listener->m_RoutineArrived = false;
+		float walkDistance = 0;
+		Vec2 previous = listener->m_Position;
+		for (Vec2 waypoint : listener->m_Path)
+		{
+			walkDistance += Distance(previous, waypoint);
+			previous = waypoint;
+		}
+		listener->m_TravelTime = walkDistance / 2.8f + 4;
 	}
 }
 
@@ -1912,7 +2042,7 @@ std::string StoryWorld::Lead() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 12\n";
+	output << "STORYWORLD 13\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << m_PlayerKnowsBag << ' ' << m_PlayerKnowsMove << ' ' << m_PlayerKnowsDriver << ' '
@@ -1968,7 +2098,9 @@ bool StoryWorld::Save(std::ostream& output) const
 	{
 		output << line << '\n';
 	}
-	output << static_cast<int>(m_ParcelStatus) << '\n';
+	output << static_cast<int>(m_ParcelStatus) << ' ' << m_CollectedCans << ' ' << m_CarryingCan << ' '
+		<< m_CanThrow.m_TimeLeft << ' ' << m_CanThrow.m_From.x << ' ' << m_CanThrow.m_From.y << ' '
+		<< m_CanThrow.m_Landing.x << ' ' << m_CanThrow.m_Landing.y << '\n';
 	return bool(output);
 }
 
@@ -1976,7 +2108,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 12))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 13))
 	{
 		return false;
 	}
@@ -2021,7 +2153,8 @@ bool StoryWorld::Load(std::istream& input)
 			>> npc.m_SupportCooldown >> npc.m_Affinity >> npc.m_Trust >> npc.m_Caution >> npc.m_Courage
 			>> npc.m_Loyalty >> npc.m_ShiftStart >> npc.m_ShiftEnd >> npc.m_PatrolStep >> npc.m_KnowsBag >> npc.m_Reported
 			>> npc.m_Detained >> npc.m_Departed >> npc.m_Nonlethal >> npc.m_SupportRequested) ||
-			faction < 0 || faction >= FactionCount || role < 0 || role > 14 || task < 0 || task > 10 || alert < 0 || alert > 7 ||
+			faction < 0 || faction >= FactionCount || role < 0 || role > 14 || alert < 0 || alert > 7 ||
+			task < 0 || task > static_cast<int>(version >= 13 ? StoryTask::InspectNoise : StoryTask::Pursue) ||
 			!std::isfinite(npc.m_Position.x) || !std::isfinite(npc.m_Position.y) ||
 			!std::isfinite(npc.m_Visit.x) || !std::isfinite(npc.m_Visit.y) ||
 			!std::isfinite(npc.m_Home.x) || !std::isfinite(npc.m_Home.y) ||
@@ -2254,6 +2387,30 @@ bool StoryWorld::Load(std::istream& input)
 	{
 		return false;
 	}
+	unsigned int collectedCans = 0;
+	bool carryingCan = false;
+	CanThrow flight;
+	if (version >= 13)
+	{
+		if (!(input >> collectedCans >> carryingCan >> flight.m_TimeLeft >> flight.m_From.x >> flight.m_From.y
+			>> flight.m_Landing.x >> flight.m_Landing.y) || (collectedCans >> CanSites.size()) != 0 ||
+			(!collectedCans && (carryingCan || flight.m_TimeLeft > 0)) ||
+			!std::isfinite(flight.m_TimeLeft) || flight.m_TimeLeft < 0 || flight.m_TimeLeft > CanThrow::Duration)
+		{
+			return false;
+		}
+		for (Vec2 point : { flight.m_From, flight.m_Landing })
+		{
+			if (!std::isfinite(point.x) || !std::isfinite(point.y) || point.x < 0 || point.y < 0 ||
+				point.x > MapWidth || point.y > MapHeight)
+			{
+				return false;
+			}
+		}
+	}
+	m_CollectedCans = collectedCans;
+	m_CarryingCan = carryingCan;
+	m_CanThrow = flight;
 	m_ParcelStatus = static_cast<ParcelStatus>(parcelStatus);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);

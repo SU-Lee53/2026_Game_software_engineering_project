@@ -185,6 +185,10 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		std::ostringstream status;
 		status << "체력 " << story.m_Player.m_Health << "/" << story.MaxHealth() << "   "
 			<< GetWeaponInfo(weapon).m_Name << ammoText << "   구급약 " << story.m_Heals;
+		if (story.World().CarryingCan())
+		{
+			status << "   빈 캔 1개 [G 던지기]";
+		}
 		if (story.m_Reload > 0)
 		{
 			status << "   재장전 중…";

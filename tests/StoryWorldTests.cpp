@@ -18,6 +18,68 @@ namespace
 		return [](Vec2, Vec2) { return true; };
 	}
 
+	void ThrownCanDrawsOneGuardToItsLanding()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		Vec2 site = StoryWorld::CanSites.front();
+		assert(world.PickUpCan(site));
+		assert(!world.CanAtSite(0));
+		assert(!world.PickUpCan(StoryWorld::CanSites[1]));
+		assert(!world.ThrowCan(site, site));
+		assert(world.CarryingCan());
+		std::stringstream inventory;
+		assert(world.Save(inventory));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(inventory));
+		assert(world.CarryingCan() && !world.CanAtSite(0));
+
+		Vec2 landing(site.x + 10, site.y);
+		world.AddGuard(1, Vec2(landing.x + 5, landing.y), StoryRole::PumpGuard);
+		world.AddGuard(2, Vec2(landing.x + 13, landing.y), StoryRole::TrailGuard);
+		world.AddGuard(4, landing, StoryRole::RovingGuard);
+		world.FindByVisual(true, 4)->m_Alert = StoryAlert::Hostile;
+
+		assert(world.ThrowCan(site, landing));
+		assert(!world.CarryingCan());
+		std::stringstream saved;
+		assert(world.Save(saved));
+		StoryWorld restored;
+		restored.Reset(Walkable, Sight());
+		assert(restored.Load(saved));
+		assert(!restored.PickUpCan(site));
+		// The closest guard was already hostile when the can landed.
+		Vec2 player(10, 10);
+		restored.Tick(CanThrow::Duration, player, false, 0, false);
+		const StoryNpc* listener = restored.FindByVisual(true, 1);
+		assert(listener->m_Task == StoryTask::InspectNoise);
+		assert(listener->m_Destination.x == landing.x && listener->m_Destination.y == landing.y);
+		assert(listener->m_Position.x < landing.x + 5);
+		assert(restored.FindByVisual(true, 2)->m_Task != StoryTask::InspectNoise);
+		assert(restored.FindByVisual(true, 4)->m_Task != StoryTask::InspectNoise);
+		for (int i = 0; i < 4; ++i)
+		{
+			restored.Tick(0.5f, Vec2(10, 10), false, 0, false);
+		}
+		assert(std::abs(listener->m_Position.x - landing.x) < 0.4f);
+		for (int i = 0; i < 10; ++i)
+		{
+			restored.Tick(0.5f, Vec2(10, 10), false, 0, false);
+		}
+		assert(listener->m_Task != StoryTask::InspectNoise);
+		assert(restored.PickUpCan(StoryWorld::CanSites[1]));
+
+		// Version 12 stored only the parcel status on the final line.
+		std::string legacy = saved.str();
+		size_t lastLine = legacy.rfind('\n', legacy.size() - 2) + 1;
+		legacy.erase(legacy.find(' ', lastLine));
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 12");
+		std::stringstream oldSave(legacy + '\n');
+		assert(restored.Load(oldSave));
+		assert(!restored.CarryingCan() && restored.ThrownCan().m_TimeLeft == 0);
+		assert(restored.PickUpCan(site));
+	}
+
 	void BagTakenBeforeSecuritySearch()
 	{
 		StoryWorld world;
@@ -676,6 +738,7 @@ namespace
 
 int main()
 {
+	ThrownCanDrawsOneGuardToItsLanding();
 	BagTakenBeforeSecuritySearch();
 	SecurityCanRecoverUnclaimedBag();
 	ReportedDriverCanBeCaught();

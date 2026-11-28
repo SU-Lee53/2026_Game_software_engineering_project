@@ -503,6 +503,10 @@ void Renderer::BuildScene(const TutorialGame& game)
 		float green = enemy.m_Surrender ? 0.62f : colors[faction][1];
 		float blue = colors[faction][2];
 		const char* label = npc ? StoryWorld::FactionLabel(npc->m_Faction) : "경비";
+		if (npc && npc->m_Task == StoryTask::InspectNoise)
+		{
+			label = "소리 확인 중";
+		}
 		int appearance = npc ? npc->m_FieldUnit ? npc->m_DutySlot % 6 : npc->m_Regional ? npc->m_DutySlot % 4 : int(index) % 4 : 0;
 		std::string model = std::string(npc && npc->m_FieldUnit ? "R_Field_" : "R_Garrison_") +
 			std::to_string((std::max)(1, (std::min)(5, faction))) + "_" + std::to_string(appearance);
@@ -532,6 +536,32 @@ void Renderer::BuildScene(const TutorialGame& game)
 			Resource(medicine ? "G_Medicine" : crystal ? "G_Crystal" : "G_Ammunition",
 				item.m_Position.x, item.m_Position.y, 0.22f, 0.9f, 0.7f, crystal ? 1.1f : 0.8f);
 		});
+	}
+	if (game.IsStoryMode())
+	{
+		const StoryWorld& world = static_cast<const StoryGame&>(game).World();
+		auto addCan = [&](Vec2 position, float height)
+		{
+			Actor can;
+			can.m_Position = position;
+			AddDrawable(cellFor(position), can, SceneRect(-1, -1, 1, 1), height + 1, ScenePass::Opaque,
+				[this, position, height]() { DrawCan(position, height); });
+		};
+		for (size_t i = 0; i < StoryWorld::CanSites.size(); ++i)
+		{
+			if (world.CanAtSite(i))
+			{
+				addCan(StoryWorld::CanSites[i], 0.06f);
+			}
+		}
+		const CanThrow& flight = world.ThrownCan();
+		if (flight.m_TimeLeft > 0)
+		{
+			float t = 1 - flight.m_TimeLeft / CanThrow::Duration;
+			Vec2 position(flight.m_From.x + (flight.m_Landing.x - flight.m_From.x) * t,
+				flight.m_From.y + (flight.m_Landing.y - flight.m_From.y) * t);
+			addCan(position, (1 - t) * (1.3f + 10 * t));
+		}
 	}
 	for (const CombatEffect& effect : game.m_Effects)
 	{

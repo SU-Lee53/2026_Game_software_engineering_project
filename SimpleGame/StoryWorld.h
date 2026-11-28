@@ -40,7 +40,8 @@ enum class StoryTask
 	Return,
 	Support,
 	Retreat,
-	Pursue
+	Pursue,
+	InspectNoise
 };
 
 enum class StoryAlert
@@ -178,6 +179,14 @@ struct StoryNpc
 	int m_FactionTarget = -1;
 };
 
+struct CanThrow
+{
+	static constexpr float Duration = 0.55f;
+	Vec2 m_From;
+	Vec2 m_Landing;
+	float m_TimeLeft = 0;
+};
+
 struct StoryShot
 {
 	int m_GuardIndex = -1;
@@ -244,6 +253,13 @@ public:
 	void AddGuard(int visualIndex, Vec2 position, StoryRole role);
 	static const char* ResidentName(int visualIndex);
 	void Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive);
+	static const std::array<Vec2, 14> CanSites;
+	bool CanAtSite(size_t index) const { return index < CanSites.size() && (m_CollectedCans & (1u << index)) == 0; }
+	bool CarryingCan() const { return m_CarryingCan; }
+	const CanThrow& ThrownCan() const { return m_CanThrow; }
+	int NearbyCan(Vec2 position) const;
+	bool PickUpCan(Vec2 position);
+	bool ThrowCan(Vec2 from, Vec2 target);
 	void HearGunshot(Vec2 position);
 	void CameraChanged(bool destroyed);
 	bool TakeBag(Vec2 playerPosition);
@@ -300,6 +316,7 @@ private:
 	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
 	void CallSupport(StoryNpc& npc);
 	void ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerArmed);
+	void InvestigateCan(Vec2 position);
 	void RemoteEvents();
 	void ResetRegion();
 	void ScheduleRegional(StoryNpc& npc);
@@ -363,6 +380,9 @@ private:
 	bool m_CameraDisabled = false;
 	bool m_SecurityLeadDelivered = false;
 	bool m_GunIssued = false;
+	unsigned int m_CollectedCans = 0;
+	bool m_CarryingCan = false;
+	CanThrow m_CanThrow;
 	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;
 	bool m_MedicineDelivered = false;

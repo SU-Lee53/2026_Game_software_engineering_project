@@ -223,6 +223,7 @@ private:
 		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
 	void Terrain(const TutorialGame& game);
 	void Reservoir(const Obstacle& lake, float time);
+	void DrawCan(Vec2 position, float z);
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
 	void EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time);
