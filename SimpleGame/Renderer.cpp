@@ -359,7 +359,9 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	{
 		sectionStart = std::chrono::steady_clock::now();
 		bool gpuTiming = BeginGpuTimer(GpuPost);
-		PostProcess(game.m_Player.m_HitFlash);
+		// Other modes keep the daytime grade.
+		const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
+		PostProcess(game.m_Player.m_HitFlash, minutesOfDay);
 		if (gpuTiming)
 		{
 			EndGpuTimer(GpuPost);

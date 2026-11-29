@@ -210,7 +210,7 @@ private:
 	std::vector<float> m_CircleVertices;
 	GLuint m_EnvironmentShader = 0;
 	void ReleaseTarget();
-	void PostProcess(float damage);
+	void PostProcess(float damage, int minutesOfDay);
 	void UseMaterial(int material);
 	void Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
 	void Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
@@ -255,6 +255,7 @@ private:
 	GLint m_SceneUniform = -1;
 	GLint m_TexelUniform = -1;
 	GLint m_DamageUniform = -1;
+	GLint m_HourUniform = -1;
 	bool m_PostReady = false;
 	std::vector<float> m_Opacity;
 	float m_LastSceneTime = 0;
