@@ -80,6 +80,67 @@ namespace
 		assert(restored.PickUpCan(site));
 	}
 
+	void LedgerFollowUpRequiresConsentAndPublishesOnce()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(3, Vec2(180, 88), StoryRole::Representative);
+		world.AddResident(6, Vec2(214, 124), StoryRole::Resident);
+		const int witness = world.FindByVisual(false, 6)->m_Id;
+		auto canRequestInterview = [&]()
+		{
+			for (const StoryDialogueOption& option : world.Options(witness))
+			{
+				if (option.m_Key == '5')
+				{
+					return true;
+				}
+			}
+			return false;
+		};
+
+		assert(world.TakeBag(world.BagPosition()));
+		world.Choose(world.FindByVisual(false, 3)->m_Id, '3');
+		world.Phone('3');
+		assert(!canRequestInterview());
+		world.Choose(witness, '3');
+		assert(canRequestInterview());
+
+		std::stringstream saved;
+		assert(world.Save(saved));
+		std::string legacy = saved.str();
+		legacy.erase(legacy.rfind(' '));
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 13");
+		std::stringstream oldSave(legacy + '\n');
+		assert(world.Load(oldSave));
+		assert(canRequestInterview());
+
+		world.Choose(witness, '5');
+		assert(!canRequestInterview());
+		std::stringstream consent;
+		assert(world.Save(consent));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(consent));
+		std::string message;
+		assert(world.InteractNetwork(world.RelayPosition(0), message));
+		unsigned int serial = world.NewsSerial();
+		world.Phone('3');
+		assert(world.NewsSerial() == serial);
+		assert(world.InteractNetwork(world.RelayPosition(0), message));
+		serial = world.NewsSerial();
+		world.Phone('3');
+		assert(world.NewsSerial() == serial + 1);
+		assert(world.News().back().find("Ironworks deliveries") != std::string::npos);
+
+		std::stringstream published;
+		assert(world.Save(published));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(published));
+		assert(!canRequestInterview());
+		world.Phone('3');
+		assert(world.NewsSerial() == serial + 1);
+	}
+
 	void BagTakenBeforeSecuritySearch()
 	{
 		StoryWorld world;
@@ -739,6 +800,7 @@ namespace
 int main()
 {
 	ThrownCanDrawsOneGuardToItsLanding();
+	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();
 	SecurityCanRecoverUnclaimedBag();
 	ReportedDriverCanBeCaught();

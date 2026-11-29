@@ -11,6 +11,7 @@
 
 namespace
 {
+	constexpr int DockWorkerIndex = 6;
 	constexpr int ParcelCourierIndex = 4;
 	constexpr int ParcelRecipientIndex = 22;
 
@@ -420,6 +421,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_OrganizationHasCopy = false;
 	m_PoliceHasCopy = false;
 	m_ReporterHasCopy = false;
+	m_LedgerReport = LedgerReport::AwaitingSource;
 	m_DebtorSafe = false;
 	m_DebtorReportActive = false;
 	m_DebtorCaptured = false;
@@ -1437,6 +1439,12 @@ bool StoryWorld::SubdueGuard(int visualIndex)
 	return true;
 }
 
+bool StoryWorld::CanRequestLedgerInterview(const StoryNpc& npc) const
+{
+	return !npc.m_Guard && npc.m_VisualIndex == DockWorkerIndex && m_ReporterHasCopy &&
+		m_PlayerKnowsLedger && m_LedgerReport == LedgerReport::AwaitingSource;
+}
+
 bool StoryWorld::CanExchangeParcel(const StoryNpc& npc) const
 {
 	return !npc.m_Guard &&
@@ -1531,6 +1539,10 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 		}
 		break;
 	}
+	if (CanRequestLedgerInterview(*npc))
+	{
+		options.insert(options.end() - 1, { '5', "장부에서 확인한 차이를 기자에게 증언해 주시겠어요?" });
+	}
 	if (CanExchangeParcel(*npc))
 	{
 		options.insert(options.end() - 1, { '5', m_ParcelStatus == ParcelStatus::Available ?
@@ -1597,6 +1609,11 @@ std::string StoryWorld::Choose(int npcId, char option)
 		npc->m_Alert == StoryAlert::CallingSupport || npc->m_Alert == StoryAlert::Retreating)
 	{
 		return "더 이상 대화할 수 없습니다.";
+	}
+	if (option == '5' && CanRequestLedgerInterview(*npc))
+	{
+		m_LedgerReport = LedgerReport::SourceConsented;
+		return "제가 인수증이랑 대조했어요. 제철소에 들어간 상자 수가 장부랑 달라요. 윤서진 기자에게 제 번호를 주세요.";
 	}
 	if (option == '5' && CanExchangeParcel(*npc))
 	{
@@ -1961,7 +1978,8 @@ std::vector<StoryDialogueOption> StoryWorld::PhoneOptions() const
 	std::vector<StoryDialogueOption> options = { { '1', "조직 연락책에게 전화" }, { '2', "경찰 감찰팀에 연락" } };
 	if (m_ReporterContact)
 	{
-		options.push_back({ '3', "윤서진 기자에게 연락" });
+		options.push_back({ '3', m_LedgerReport == LedgerReport::SourceConsented ?
+			"윤서진에게 취재원 임하늘 연결" : "윤서진 기자에게 연락" });
 	}
 	options.push_back({ '4', "전화기 넣기" });
 	options.push_back({ '5', "현재 지구의 지배 세력에 전화 / 휴전 협상" });
@@ -1983,6 +2001,12 @@ std::string StoryWorld::Phone(char option)
 		SetPlayerRelation(m_Villages[m_PlayerVillage].m_Ruler, 40);
 		Log(m_Villages[m_PlayerVillage].m_Name + " agreed to a player truce by phone.");
 		return "휴전이 성사됐습니다. 지역 세력 순찰대가 물러납니다.";
+	}
+	if (option == '3' && m_LedgerReport == LedgerReport::SourceConsented)
+	{
+		m_LedgerReport = LedgerReport::Published;
+		Log("Follow-up: Ironworks deliveries differ from the dock ledger.");
+		return "윤서진: 임하늘 씨 증언을 인수증과 대조했어요. 장부에 적힌 수량과 실제 반입 수량이 달랐습니다. 후속 기사에 실었어요.";
 	}
 	if (option == '2' && m_Bag == BagHolder::Security && m_PlayerKnowsBag && m_Police <= -20)
 	{
@@ -2013,7 +2037,12 @@ std::string StoryWorld::Phone(char option)
 		m_ReporterHasCopy = true;
 		m_Residents += 5;
 		Log("A reporter received a copy of the police evidence.");
-		return "기자: 기사를 내기 전에 다른 취재원이 필요해요. 결말은 아직 장담하지 마세요.";
+		return "윤서진: 사본 받았어요. 부두에서 장부와 인수증을 직접 대조한 사람이 있으면, 제게 얘기해 줄 수 있는지 물어봐 주세요.";
+	}
+	if (option == '3' && m_ReporterHasCopy)
+	{
+		return m_LedgerReport == LedgerReport::Published ? "윤서진: 후속 기사는 나갔어요. 취재원 연결해 주셔서 고맙습니다." :
+			"윤서진: 부두 장부를 직접 확인한 분을 찾고 있어요. 그분이 동의하면 다시 전화 주세요.";
 	}
 	return "그 연락처에는 보낼 수 있는 자료를 이미 전달했습니다.";
 }
@@ -2042,7 +2071,7 @@ std::string StoryWorld::Lead() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 13\n";
+	output << "STORYWORLD 14\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << m_PlayerKnowsBag << ' ' << m_PlayerKnowsMove << ' ' << m_PlayerKnowsDriver << ' '
@@ -2100,7 +2129,7 @@ bool StoryWorld::Save(std::ostream& output) const
 	}
 	output << static_cast<int>(m_ParcelStatus) << ' ' << m_CollectedCans << ' ' << m_CarryingCan << ' '
 		<< m_CanThrow.m_TimeLeft << ' ' << m_CanThrow.m_From.x << ' ' << m_CanThrow.m_From.y << ' '
-		<< m_CanThrow.m_Landing.x << ' ' << m_CanThrow.m_Landing.y << '\n';
+		<< m_CanThrow.m_Landing.x << ' ' << m_CanThrow.m_Landing.y << ' ' << static_cast<int>(m_LedgerReport) << '\n';
 	return bool(output);
 }
 
@@ -2108,7 +2137,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 13))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 14))
 	{
 		return false;
 	}
@@ -2408,6 +2437,14 @@ bool StoryWorld::Load(std::istream& input)
 			}
 		}
 	}
+	int ledgerReport = static_cast<int>(LedgerReport::AwaitingSource);
+	if (version >= 14 && (!(input >> ledgerReport) || ledgerReport < 0 ||
+		ledgerReport > static_cast<int>(LedgerReport::Published) ||
+		(ledgerReport != 0 && (!m_PlayerKnowsLedger || !m_ReporterContact || !m_ReporterHasCopy))))
+	{
+		return false;
+	}
+	m_LedgerReport = static_cast<LedgerReport>(ledgerReport);
 	m_CollectedCans = collectedCans;
 	m_CarryingCan = carryingCan;
 	m_CanThrow = flight;

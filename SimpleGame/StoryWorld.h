@@ -307,6 +307,14 @@ private:
 		Delivered
 	};
 
+	enum class LedgerReport
+	{
+		AwaitingSource,
+		SourceConsented,
+		Published
+	};
+
+	bool CanRequestLedgerInterview(const StoryNpc& npc) const;
 	bool CanExchangeParcel(const StoryNpc& npc) const;
 	struct Navigation;
 	void Log(const std::string& message);
@@ -369,6 +377,7 @@ private:
 	bool m_OrganizationHasCopy = false;
 	bool m_PoliceHasCopy = false;
 	bool m_ReporterHasCopy = false;
+	LedgerReport m_LedgerReport = LedgerReport::AwaitingSource;
 	bool m_DebtorSafe = false;
 	bool m_DebtorReportActive = false;
 	bool m_DebtorCaptured = false;
