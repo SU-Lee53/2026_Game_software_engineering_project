@@ -1058,7 +1058,7 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		return;
 	}
 	m_RealSeconds += dt;
-	m_GameSeconds += dt * 10;
+	m_GameSeconds += dt * GameSecondsPerSecond;
 	m_Shots.clear();
 	RemoteEvents();
 	TickRegion(dt, playerPosition);

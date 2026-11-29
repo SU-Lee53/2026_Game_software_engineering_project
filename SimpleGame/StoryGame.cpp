@@ -9,6 +9,22 @@
 
 namespace
 {
+	constexpr int BusStopMenu = -2;
+	constexpr int ShortWaitMinutes = 15;
+	constexpr int LongWaitMinutes = 60;
+
+	std::string ClockText(int minute)
+	{
+		std::ostringstream text;
+		if (minute >= 24 * 60)
+		{
+			text << "다음 날 ";
+			minute %= 24 * 60;
+		}
+		text << std::setfill('0') << std::setw(2) << minute / 60 << ':' << std::setw(2) << minute % 60;
+		return text.str();
+	}
+
 	float Distance(Vec2 a, Vec2 b)
 	{
 		float x = a.x - b.x;
@@ -116,6 +132,7 @@ void StoryGame::StartNewGame()
 	m_Dialogue.clear();
 	m_Options.clear();
 	m_TalkTarget = -1;
+	m_WaitSecondsRemaining = 0;
 	m_MedicineRewarded = false;
 	m_BagContentsClaimed = false;
 	m_LastNewsSerial = m_World.NewsSerial();
@@ -187,16 +204,8 @@ void StoryGame::UpdateEffects(float dt)
 	}
 }
 
-void StoryGame::Update(float dt, const GameInput& input)
+void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 {
-	m_CurrentInput = input;
-	if (m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty())
-	{
-		return;
-	}
-	m_Elapsed += dt;
-	UpdateEffects(dt);
-	m_Player.m_Moving = 0;
 	float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
 	float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
 	Vec2 movement(horizontal + vertical, vertical - horizontal);
@@ -211,13 +220,42 @@ void StoryGame::Update(float dt, const GameInput& input)
 	{
 		Attack(false);
 	}
+}
+
+void StoryGame::Update(float dt, const GameInput& input)
+{
+	m_CurrentInput = input;
+	if (m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty())
+	{
+		return;
+	}
+	bool waiting = m_WaitSecondsRemaining > 0;
+	if (waiting)
+	{
+		// Advance one simulation second per update so input and attacks can interrupt the wait.
+		dt = 1.0f;
+		--m_WaitSecondsRemaining;
+	}
+	m_Elapsed += dt;
+	UpdateEffects(dt);
+	m_Player.m_Moving = 0;
+	if (!waiting)
+	{
+		UpdatePlayer(dt, input);
+	}
 	m_World.Tick(dt, m_Player.m_Position, m_Weapon == 1, m_Noise, m_Camera == 0);
 	m_Noise = (std::max)(0.0f, m_Noise - dt);
 	SyncWorldVisuals();
+	bool attacked = false;
 	for (const StoryShot& shot : m_World.Shots())
 	{
 		AddEffect(EffectKind::Shot, shot.m_From, shot.m_To, 0.18f);
-		if (m_Dodge <= 0 && shot.m_TargetNpc < 0)
+		if (shot.m_TargetNpc >= 0)
+		{
+			continue;
+		}
+		attacked = true;
+		if (m_Dodge <= 0)
 		{
 			const StoryNpc* attacker = m_World.Find(100 + shot.m_GuardIndex);
 			int power = attacker && attacker->m_Faction == StoryFaction::Smugglers ? 11 :
@@ -239,7 +277,17 @@ void StoryGame::Update(float dt, const GameInput& input)
 	if (m_Player.m_Health <= 0)
 	{
 		m_Finished = true;
+		m_WaitSecondsRemaining = 0;
 		m_Message = "부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.";
+	}
+	else if (waiting && attacked)
+	{
+		m_WaitSecondsRemaining = 0;
+		m_Message = "공격을 받아 대기를 중단했습니다.";
+	}
+	else if (waiting && m_WaitSecondsRemaining == 0)
+	{
+		m_Message = ClockText(m_World.MinutesOfDay()) + "에 대기를 마쳤습니다.";
 	}
 }
 
@@ -377,6 +425,19 @@ void StoryGame::Interact()
 		}
 		return;
 	}
+	if (m_World.AtBusStop(m_Player.m_Position))
+	{
+		int now = m_World.MinutesOfDay();
+		m_TalkTarget = BusStopMenu;
+		m_Options = {
+			{ '1', ClockText(now + ShortWaitMinutes) + "까지 기다리기 (15분)" },
+			{ '2', ClockText(now + LongWaitMinutes) + "까지 기다리기 (1시간)" },
+			{ '4', "그냥 떠나기" }
+		};
+		m_Choice = true;
+		m_Dialogue = "버스 정류장 · 현재 " + ClockText(now);
+		return;
+	}
 	int nearest = -1;
 	float distance = 5;
 	for (const StoryNpc& npc : m_World.Npcs())
@@ -446,6 +507,19 @@ void StoryGame::Press(unsigned char key)
 		}
 		return;
 	}
+	if (m_WaitSecondsRemaining > 0)
+	{
+		if (key == 'e' || key == 27)
+		{
+			m_WaitSecondsRemaining = 0;
+			m_Message = "정류장에서 대기를 중단했습니다.";
+		}
+		return;
+	}
+	if (key == 27 && m_Choice && m_TalkTarget == BusStopMenu)
+	{
+		key = '4';
+	}
 	if (key == 27)
 	{
 		m_Paused = !m_Paused;
@@ -471,6 +545,20 @@ void StoryGame::Press(unsigned char key)
 	{
 		if (IsNumbered(m_Options, key))
 		{
+			if (m_TalkTarget == BusStopMenu)
+			{
+				m_TalkTarget = -1;
+				m_Choice = false;
+				m_Options.clear();
+				m_Dialogue.clear();
+				if (key != '4')
+				{
+					int minutes = key == '1' ? ShortWaitMinutes : LongWaitMinutes;
+					m_WaitSecondsRemaining = minutes * 60 / StoryWorld::GameSecondsPerSecond;
+					m_Message = ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.";
+				}
+				return;
+			}
 			m_Dialogue = m_TalkTarget < 0 ? m_World.Phone(key) : m_World.Choose(m_TalkTarget, key);
 			m_Choice = false;
 			m_Options.clear();
@@ -575,6 +663,10 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
+	if (m_WaitSecondsRemaining > 0)
+	{
+		return "정류장에서 기다리는 중   E / Esc: 그만 기다리기";
+	}
 	if (m_World.CanInspectCargoReceipt(m_Player.m_Position))
 	{
 		return "E: 야간 하역 인수표 조사";
@@ -591,6 +683,10 @@ std::string StoryGame::Interaction() const
 	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
 	{
 		return "E: 카메라 끄기   왼쪽 클릭: 카메라에 사격";
+	}
+	if (m_World.AtBusStop(m_Player.m_Position))
+	{
+		return "E: 정류장에서 기다리기";
 	}
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
@@ -620,9 +716,8 @@ Vec2 StoryGame::Target() const
 
 std::string StoryGame::TimeAndRelations() const
 {
-	int minute = m_World.MinutesOfDay();
 	std::ostringstream text;
-	text << std::setfill('0') << std::setw(2) << minute / 60 << ':' << std::setw(2) << minute % 60
+	text << ClockText(m_World.MinutesOfDay())
 		<< "  카르마 " << m_World.Karma() << "  조직 " << m_World.Organization() << "  주민 " << m_World.Residents()
 		<< "  경비대 " << m_World.Security() << "  경찰 " << m_World.Police();
 	return text.str();

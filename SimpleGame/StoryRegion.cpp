@@ -4,6 +4,7 @@
 #include "CityLayout.h"
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 
 namespace
 {
@@ -25,6 +26,43 @@ namespace
 		int slot = npc.m_FieldUnit ? Limit(npc.m_DutySlot, 0, 19) : 20 + Limit(npc.m_DutySlot, 0, 3);
 		return CityLayout::Duties[district * 24 + slot];
 	}
+}
+
+bool StoryWorld::AtBusStop(Vec2 position) const
+{
+	static const std::vector<const CityLayout::Prop*> stops = []()
+	{
+		constexpr char busStopPrefix[] = "C_BusStop_";
+		std::vector<const CityLayout::Prop*> result;
+		for (const CityLayout::Prop& prop : CityLayout::Props)
+		{
+			if (std::strncmp(prop.m_Model, busStopPrefix, sizeof(busStopPrefix) - 1) == 0)
+			{
+				result.push_back(&prop);
+			}
+		}
+		return result;
+	}();
+
+	for (const CityLayout::Prop* stop : stops)
+	{
+		Vec2 half(stop->m_Size.x * 0.5f, stop->m_Size.y * 0.5f);
+		Vec2 face(
+			(std::max)(stop->m_Position.x - half.x, (std::min)(position.x, stop->m_Position.x + half.x)),
+			(std::max)(stop->m_Position.y - half.y, (std::min)(position.y, stop->m_Position.y + half.y)));
+		float distance = Distance(position, face);
+		if (distance > 0 && distance < 4)
+		{
+			// The shelter itself blocks sight. End the ray just outside its collision box.
+			float offset = (std::min)(0.05f / distance, 1.0f);
+			Vec2 approach(face.x + (position.x - face.x) * offset, face.y + (position.y - face.y) * offset);
+			if (m_Sight(position, approach))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 Vec2 StoryWorld::VillageCenter(int index)

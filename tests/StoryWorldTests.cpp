@@ -238,6 +238,35 @@ namespace
 			point.y < 3 + radius || point.y > StoryWorld::MapHeight - 3 - radius;
 	}
 
+	void BusStopsAreUsableFromTheirVisibleEdge()
+	{
+		StoryWorld world;
+		bool clear = true;
+		float edge = 0;
+		world.Reset(RegionalBlocked, [&](Vec2 from, Vec2 to)
+		{
+			// These approaches are from the east. A ray ending inside the stop hits the shelter.
+			return clear && to.x > edge && to.x <= from.x;
+		});
+		int stops = 0;
+		for (const CityLayout::Prop& prop : CityLayout::Props)
+		{
+			if (std::string(prop.m_Model).find("C_BusStop_") != 0)
+			{
+				continue;
+			}
+			++stops;
+			edge = prop.m_Position.x + prop.m_Size.x * 0.5f;
+			Vec2 nearStop(edge + 2, prop.m_Position.y);
+			clear = true;
+			assert(world.AtBusStop(nearStop));
+			assert(!world.AtBusStop(Vec2(edge + 6, prop.m_Position.y)));
+			clear = false;
+			assert(!world.AtBusStop(nearStop));
+		}
+		assert(stops > 0);
+	}
+
 	void MissingCratesRequireBothRecordsAndOneCorrectReport()
 	{
 		const Vec2 quay = CityLayout::Landmarks[3].m_Stop;
@@ -777,6 +806,7 @@ int main()
 	CombatantCanCallNearbyFactionSupport();
 	WoundedEnforcerRetreats();
 	NamedResidentSharesAnIndividualLead();
+	BusStopsAreUsableFromTheirVisibleEdge();
 	MissingCratesRequireBothRecordsAndOneCorrectReport();
 	CautiousResidentFleesAnArmedVisitor();
 	WitnessedResidentHarmChangesCooperation();

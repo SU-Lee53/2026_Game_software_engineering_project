@@ -199,6 +199,7 @@ public:
 	static constexpr int FactionCount = 6;
 	static constexpr float MapWidth = 1400;
 	static constexpr float MapHeight = 880;
+	static constexpr int GameSecondsPerSecond = 10;
 	static constexpr float WalkSpeed = 8.4f;
 	static constexpr std::uint32_t RumorViolence = 1;
 	static constexpr std::uint32_t RumorEvidence = 2;
@@ -274,6 +275,7 @@ public:
 	bool MedicineStarted() const { return m_MedicineStarted; }
 	bool MedicineDelivered() const { return m_MedicineDelivered; }
 	int MinutesOfDay() const;
+	bool AtBusStop(Vec2 position) const;
 	int Karma() const { return m_Karma; }
 	int Organization() const { return m_Organization; }
 	int Residents() const { return m_Residents; }

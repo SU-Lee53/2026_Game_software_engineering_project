@@ -29,12 +29,14 @@ private:
 	void Attack(bool nonlethal);
 	void SyncWorldVisuals();
 	void UpdateEffects(float dt);
+	void UpdatePlayer(float dt, const GameInput& input);
 	void ReturnFromInjury();
 	void OpenPhone();
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
+	int m_WaitSecondsRemaining = 0;
 	bool m_MedicineRewarded = false;
 	bool m_BagContentsClaimed = false;
 	unsigned int m_LastNewsSerial = 0;
