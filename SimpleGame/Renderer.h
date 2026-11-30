@@ -214,7 +214,7 @@ private:
 	void UseMaterial(int material);
 	void Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
 	void Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
-	void Shadow(float x, float y, float width, float depth, float height);
+	void Shadow(Vec2 center, Vec2 size, float height, float yaw = 0);
 	void Building(const Obstacle& obstacle, float alpha);
 	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
 	void Person(const Character& actor, float r, float g, float b, int weapon = 0,
