@@ -22,6 +22,15 @@ namespace
 		return distance > 0.001f ? Vec2((to.x - from.x) / distance, (to.y - from.y) / distance) : Vec2(0, -1);
 	}
 
+	Vec2 MovementDirection(const GameInput& input)
+	{
+		float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
+		float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
+		Vec2 movement(horizontal + vertical, vertical - horizontal);
+		float length = Distance(Vec2(), movement);
+		return length > 0 ? Vec2(movement.x / length, movement.y / length) : Vec2();
+	}
+
 	bool IsNumbered(const std::vector<StoryDialogueOption>& options, unsigned char key)
 	{
 		for (const StoryDialogueOption& option : options)
@@ -161,7 +170,6 @@ void StoryGame::UpdateEffects(float dt)
 	m_Player.m_Cooldown = (std::max)(0.0f, m_Player.m_Cooldown - dt);
 	m_Player.m_HitFlash = (std::max)(0.0f, m_Player.m_HitFlash - dt);
 	m_HitMarker = (std::max)(0.0f, m_HitMarker - dt);
-	m_Dodge = (std::max)(0.0f, m_Dodge - dt);
 	m_DodgeCooldown = (std::max)(0.0f, m_DodgeCooldown - dt);
 	m_TraceTime = (std::max)(0.0f, m_TraceTime - dt);
 	for (CombatEffect& effect : m_Effects)
@@ -185,14 +193,22 @@ void StoryGame::Update(float dt, const GameInput& input)
 	m_Elapsed += dt;
 	UpdateEffects(dt);
 	m_Player.m_Moving = 0;
-	float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
-	float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
-	Vec2 movement(horizontal + vertical, vertical - horizontal);
-	float magnitude = std::sqrt(movement.x * movement.x + movement.y * movement.y);
-	if (magnitude > 0.001f)
+	float dodgeTime = (std::min)(dt, m_Dodge);
+	if (dodgeTime > 0)
 	{
-		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
-		Move(m_Player, Vec2(movement.x / magnitude * speed * dt, movement.y / magnitude * speed * dt));
+		float distance = 25.0f * dodgeTime;
+		Move(m_Player, Vec2(m_DodgeDirection.x * distance, m_DodgeDirection.y * distance));
+		m_Dodge -= dodgeTime;
+	}
+	float walkTime = dt - dodgeTime;
+	if (walkTime > 0)
+	{
+		Vec2 movement = MovementDirection(input);
+		if (movement.x != 0 || movement.y != 0)
+		{
+			float speed = input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
+			Move(m_Player, Vec2(movement.x * speed * walkTime, movement.y * speed * walkTime));
+		}
 	}
 	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);
 	if (input.m_Fire)
@@ -425,6 +441,11 @@ void StoryGame::ReturnFromInjury()
 
 void StoryGame::Press(unsigned char key)
 {
+	Press(key, m_CurrentInput);
+}
+
+void StoryGame::Press(unsigned char key, const GameInput& input)
+{
 	if (WeaponWheelOpen())
 	{
 		return;
@@ -551,6 +572,13 @@ void StoryGame::Press(unsigned char key)
 	}
 	else if (key == ' ' && m_DodgeCooldown <= 0)
 	{
+		m_DodgeDirection = MovementDirection(input);
+		if (m_DodgeDirection.x == 0 && m_DodgeDirection.y == 0)
+		{
+			Vec2 aim = Distance(m_Player.m_Position, input.m_Target) > 0.001f ?
+				Direction(m_Player.m_Position, input.m_Target) : m_Player.m_Facing;
+			m_DodgeDirection = Vec2(-aim.x, -aim.y);
+		}
 		m_Dodge = 0.23f;
 		m_DodgeCooldown = 1.5f;
 	}

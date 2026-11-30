@@ -218,8 +218,13 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 		activeKey = GameKey(key);
 		if (activeKey && !g_Input.m_Keys[activeKey])
 		{
-			g_Game.Press(activeKey);
 			g_Input.m_Keys[activeKey] = true;
+			if (activeKey == ' ' && !g_Game.WeaponWheelOpen())
+			{
+				UpdateViewportAndPointer(window);
+				g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
+			}
+			g_Game.Press(activeKey, g_Input);
 		}
 	}
 	else if (activeKey)

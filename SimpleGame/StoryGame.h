@@ -13,6 +13,7 @@ public:
 	int m_MinimapMode = 1;
 	void Update(float dt, const GameInput& input) override;
 	void Press(unsigned char key) override;
+	void Press(unsigned char key, const GameInput& input);
 	std::string Objective() const override;
 	std::string Interaction() const override;
 	Vec2 Target() const override;
@@ -34,6 +35,7 @@ private:
 	void OpenPhone();
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
+	Vec2 m_DodgeDirection;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
 	bool m_MedicineRewarded = false;
