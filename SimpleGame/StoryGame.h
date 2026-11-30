@@ -15,6 +15,7 @@ public:
 	void Press(unsigned char key) override;
 	std::string Objective() const override;
 	std::string Interaction() const override;
+	std::string InteractionPrompt(const Character*& speaker) const;
 	Vec2 Target() const override;
 	bool IsStoryMode() const override { return true; }
 	std::string TimeAndRelations() const;
@@ -25,6 +26,9 @@ public:
 	const StoryWorld& World() const { return m_World; }
 
 private:
+	bool CanUseCamera() const;
+	bool CanReachBag() const;
+	const StoryNpc* NearestInteractionNpc() const;
 	void Interact();
 	void Attack(bool nonlethal);
 	void SyncWorldVisuals();

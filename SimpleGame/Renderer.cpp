@@ -345,7 +345,9 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	Rotate(45, 0, 0, 1);
 	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
 	auto sectionStart = std::chrono::steady_clock::now();
-	BuildScene(game);
+	const Character* speaker = nullptr;
+	const std::string interaction = game.IsStoryMode() ? static_cast<const StoryGame&>(game).InteractionPrompt(speaker) : game.Interaction();
+	BuildScene(game, speaker);
 	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SceneView view;
 	view.m_Center = game.m_Player.m_Position;
@@ -376,10 +378,10 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	m_Overlay.Root() = game.m_OverlayRoot;
 	SceneRect screen(0, 0, float(m_WindowSizeX), float(m_WindowSizeY));
 	AddDrawable(m_Overlay.Root(), game.m_HudActor, screen, 0, ScenePass::Overlay,
-		[this, &game, aiming]()
+		[this, &game, aiming, &interaction]()
 		{
 			Translate(game.m_HudActor.m_Position.x, game.m_HudActor.m_Position.y, 0);
-			Hud(game, aiming);
+			Hud(game, aiming, interaction);
 		});
 	AddDrawable(m_Overlay.Root(), game.m_CrosshairActor, screen, 0, ScenePass::Overlay,
 		[this, &game, aiming, mouseX, mouseY]()

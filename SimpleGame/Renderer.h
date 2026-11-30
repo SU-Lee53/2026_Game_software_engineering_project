@@ -224,7 +224,7 @@ private:
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
 	void EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time);
-	void BuildScene(const TutorialGame& game);
+	void BuildScene(const TutorialGame& game, const Character* speaker);
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
 	Actor& AddPart(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
@@ -236,7 +236,7 @@ private:
 	bool OccludesPlayer(const Obstacle& obstacle, Vec2 player) const;
 	void Text(float x, float y, const std::string& text, float r = 0.87f, float g = 0.9f, float b = 0.92f);
 	void Panel(float x, float y, float width, float height);
-	void Hud(const TutorialGame& game, bool aiming);
+	void Hud(const TutorialGame& game, bool aiming, const std::string& interaction);
 	void DrawClueMarker(Vec2 player, Vec2 target);
 	void Minimap(const TutorialGame& game);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);

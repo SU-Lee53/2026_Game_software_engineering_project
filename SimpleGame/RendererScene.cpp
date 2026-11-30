@@ -380,7 +380,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	m_BuiltWorldVersion = game.m_WorldVersion;
 }
 
-void Renderer::BuildScene(const TutorialGame& game)
+void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 {
 	if (m_BuiltGame != &game || m_BuiltWorldVersion != game.m_WorldVersion)
 	{
@@ -462,13 +462,18 @@ void Renderer::BuildScene(const TutorialGame& game)
 		{
 			Shadow(character.m_Position.x, character.m_Position.y, 1, 0.8f, 2.9f);
 		});
-		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label, idleLabel, model, routine]()
+		const bool showTalkKey = &character == speaker;
+		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, showTalkKey, r, g, b, weapon, label, idleLabel, model, routine]()
 		{
 			Person(character, r, g, b, weapon, model, routine);
-			if (label && character.m_Health > 0)
+			if (showTalkKey || (label && character.m_Health > 0))
 			{
 				Tint(1, 0.73f, 0.35f);
 				std::string text = character.m_Surrender ? "F: 제압" : character.m_Alert ? "!" : KoreanLabel(idleLabel);
+				if (showTalkKey)
+				{
+					text = label ? "E · " + text : "E";
+				}
 				DrawLabel(character.m_Position.x, character.m_Position.y, 4, text);
 			}
 		});

@@ -338,6 +338,39 @@ void StoryGame::Attack(bool nonlethal)
 	}
 }
 
+bool StoryGame::CanUseCamera() const
+{
+	return m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5;
+}
+
+bool StoryGame::CanReachBag() const
+{
+	return m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4;
+}
+
+const StoryNpc* StoryGame::NearestInteractionNpc() const
+{
+	const StoryNpc* nearest = nullptr;
+	float distance = 5;
+	for (const StoryNpc& npc : m_World.Npcs())
+	{
+		const auto& group = npc.m_Guard ? m_Enemies : m_Residents;
+		if (npc.m_VisualIndex < 0 || npc.m_VisualIndex >= int(group.size()) ||
+			npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
+			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
+		{
+			continue;
+		}
+		float candidate = Distance(m_Player.m_Position, npc.m_Position);
+		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
+		{
+			distance = candidate;
+			nearest = &npc;
+		}
+	}
+	return nearest;
+}
+
 void StoryGame::Interact()
 {
 	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
@@ -345,14 +378,14 @@ void StoryGame::Interact()
 		m_Dialogue = KoreanEvent(m_Dialogue);
 		return;
 	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
+	if (CanUseCamera())
 	{
 		m_Camera = 1;
 		m_World.CameraChanged(false);
 		m_Dialogue = "카메라 제어함을 조용히 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
 		return;
 	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
+	if (CanReachBag())
 	{
 		if (m_World.TakeBag(m_Player.m_Position))
 		{
@@ -368,38 +401,22 @@ void StoryGame::Interact()
 		}
 		return;
 	}
-	int nearest = -1;
-	float distance = 5;
-	for (const StoryNpc& npc : m_World.Npcs())
-	{
-		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
-			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
-		{
-			continue;
-		}
-		float candidate = Distance(m_Player.m_Position, npc.m_Position);
-		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
-		{
-			distance = candidate;
-			nearest = npc.m_Id;
-		}
-	}
-	if (nearest < 0)
+	const StoryNpc* npc = NearestInteractionNpc();
+	if (!npc)
 	{
 		return;
 	}
-	const StoryNpc* npc = m_World.Find(nearest);
-	if (npc && npc->m_Alert == StoryAlert::Surrendered)
+	if (npc->m_Alert == StoryAlert::Surrendered)
 	{
 		m_Message = "경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.";
 		return;
 	}
-	m_TalkTarget = nearest;
-	m_Options = m_World.Options(nearest);
+	m_TalkTarget = npc->m_Id;
+	m_Options = m_World.Options(m_TalkTarget);
 	if (!m_Options.empty())
 	{
 		m_Choice = true;
-		m_Dialogue = m_World.Greeting(nearest);
+		m_Dialogue = m_World.Greeting(m_TalkTarget);
 	}
 }
 
@@ -566,32 +583,40 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
+	const Character* speaker = nullptr;
+	return InteractionPrompt(speaker);
+}
+
+std::string StoryGame::InteractionPrompt(const Character*& speaker) const
+{
+	speaker = nullptr;
+	if (m_Paused || m_Journal || m_Finished || m_Choice || !m_Dialogue.empty())
+	{
+		return {};
+	}
 	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
 	if (!network.empty())
 	{
 		return network;
 	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
-	{
-		return "E: 증거 가방 회수   C: 전화   Tab: 일지";
-	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
+	if (CanUseCamera())
 	{
 		return "E: 카메라 끄기   왼쪽 클릭: 카메라에 사격";
 	}
-	for (const StoryNpc& npc : m_World.Npcs())
+	if (CanReachBag())
 	{
-		if (npc.m_Health > 0 && !npc.m_Departed && npc.m_Alert != StoryAlert::Hostile &&
-			npc.m_Alert != StoryAlert::CallingSupport && npc.m_Alert != StoryAlert::Retreating &&
-			Distance(m_Player.m_Position, npc.m_Position) < 5 && ClearSight(m_Player.m_Position, npc.m_Position))
+		return "E: 증거 가방 회수   C: 전화   Tab: 일지";
+	}
+	const StoryNpc* npc = NearestInteractionNpc();
+	if (npc)
+	{
+		if (npc->m_Alert == StoryAlert::Surrendered)
 		{
-			const std::vector<Character>& group = npc.m_Guard ? m_Enemies : m_Residents;
-			if (npc.m_VisualIndex >= 0 && npc.m_VisualIndex < int(group.size()))
-			{
-				return npc.m_Alert == StoryAlert::Surrendered ? "F: 항복한 경비 구속" :
-					"E: 대화 — " + group[npc.m_VisualIndex].m_Name;
-			}
+			return "F: 항복한 경비 구속";
 		}
+		const auto& group = npc->m_Guard ? m_Enemies : m_Residents;
+		speaker = &group[npc->m_VisualIndex];
+		return "E: 대화 — " + speaker->m_Name;
 	}
 	return "E: 상호작용   C: 전화   Tab: 일지   M: 지도   Esc: 저장·불러오기";
 }

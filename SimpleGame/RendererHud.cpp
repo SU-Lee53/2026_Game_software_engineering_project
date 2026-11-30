@@ -68,7 +68,7 @@ void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
 	}
 }
 
-void Renderer::Hud(const TutorialGame& game, bool aiming)
+void Renderer::Hud(const TutorialGame& game, bool aiming, const std::string& interaction)
 {
 	ProfileLog::Scope profile("render.hud");
 	float scale = CameraScale();
@@ -107,7 +107,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		}
 		Text(26, 128, performance.str(), 0.65f, 0.9f, 0.65f);
 		Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
-		Text(26, float(m_WindowSizeY - 90), story.Interaction(), 1, 0.8f, 0.4f);
+		Text(26, float(m_WindowSizeY - 90), interaction, 1, 0.8f, 0.4f);
 		Text(26, float(m_WindowSizeY - 62), story.m_Message);
 		if (story.m_MinimapMode && !story.m_Journal && !story.m_Paused && !story.m_Choice && !story.m_Finished && story.m_Dialogue.empty())
 		{
@@ -179,7 +179,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	}
 	Text(26, 128, performance.str(), 0.65f, 0.9f, 0.65f);
 	Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
-	Text(26, float(m_WindowSizeY - 90), game.Interaction(), 1, 0.8f, 0.4f);
+	Text(26, float(m_WindowSizeY - 90), interaction, 1, 0.8f, 0.4f);
 	Text(26, float(m_WindowSizeY - 62), game.m_Message);
 	Vec2 target = game.Target();
 	Vec2 delta(target.x - game.m_Player.m_Position.x, target.y - game.m_Player.m_Position.y);
