@@ -1982,17 +1982,17 @@ std::string StoryWorld::Phone(char option)
 	return "그 연락처에는 보낼 수 있는 자료를 이미 전달했습니다.";
 }
 
-std::string StoryWorld::Lead() const
+std::string StoryWorld::Lead(bool brief) const
 {
 	switch (m_BagLead)
 	{
-	case BagLead::PumpHouse: return "가방의 마지막 단서 · 저수지 펌프장 남쪽 담장";
-	case BagLead::VillageHall: return "가방의 마지막 단서 · 마을회관 근처";
-	case BagLead::Mechanic: return "가방의 마지막 단서 · 정비공이 들고 있었습니다.";
-	case BagLead::Security: return "가방의 마지막 단서 · 경비대 보관. 경비대장에게 문의하세요.";
-	case BagLead::Dropped: return "가방의 마지막 단서 · 바닥에 떨어진 곳을 지도에 표시했습니다.";
-	case BagLead::Player: return "증거 가방을 확보했습니다. C로 세력에 연락할 수 있습니다.";
-	default: return "정비소에서 가방의 행방을 물어보세요. 실종된 운전사도 근처에 숨어 있습니다.";
+	case BagLead::PumpHouse: return brief ? "펌프장 남쪽 담장 조사하기" : "가방의 마지막 단서 · 저수지 펌프장 남쪽 담장";
+	case BagLead::VillageHall: return brief ? "마을회관 근처 조사하기" : "가방의 마지막 단서 · 마을회관 근처";
+	case BagLead::Mechanic: return brief ? "정비공의 마지막 목격지 조사하기" : "가방의 마지막 단서 · 정비공이 들고 있었습니다.";
+	case BagLead::Security: return brief ? "경비대장에게 가방에 관해 묻기" : "가방의 마지막 단서 · 경비대 보관. 경비대장에게 문의하세요.";
+	case BagLead::Dropped: return brief ? "마지막 목격지에서 가방 찾기" : "가방의 마지막 단서 · 바닥에 떨어진 곳을 지도에 표시했습니다.";
+	case BagLead::Player: return brief ? "확보한 증거를 전할 곳 정하기" : "증거 가방을 확보했습니다. C로 세력에 연락할 수 있습니다.";
+	default: return brief ? "정비공에게 가방의 행방 묻기" : "정비소에서 가방의 행방을 물어보세요. 실종된 운전사도 근처에 숨어 있습니다.";
 	}
 }
 

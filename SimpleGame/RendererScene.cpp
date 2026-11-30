@@ -518,7 +518,8 @@ void Renderer::BuildScene(const TutorialGame& game)
 			(npc->m_Routine == StoryRoutine::Home || npc->m_Routine == StoryRoutine::Social ||
 			 npc->m_Routine == StoryRoutine::Work && (std::string(StoryWorld::DutyName(*npc)) == "maintenance" ||
 			 std::string(StoryWorld::DutyName(*npc)) == "logistics"));
-		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : holstered ? 0 : 1, true, label, model, routineFor(npc, enemy));
+		bool showLabel = !game.IsStoryMode() || (enemy.m_Alert && !enemy.m_Surrender);
+		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : holstered ? 0 : 1, showLabel, label, model, routineFor(npc, enemy));
 	}
 	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "", "H_Survivor", "H_Idle");
 	for (const Loot& item : game.m_Loot)

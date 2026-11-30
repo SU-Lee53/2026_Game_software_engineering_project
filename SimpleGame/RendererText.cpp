@@ -38,7 +38,7 @@ void Renderer::DrawLabel(float x, float y, float z, const std::string& text)
 	DrawLabel(x, y, z, text, std::numeric_limits<float>::infinity());
 }
 
-void Renderer::DrawLabel(float x, float y, float z, const std::string& text, float maxWidth)
+void Renderer::DrawLabel(float x, float y, float z, const std::string& text, float maxWidth, float glyphScale)
 {
 	if (text.empty() || maxWidth <= 0)
 	{
@@ -57,7 +57,9 @@ void Renderer::DrawLabel(float x, float y, float z, const std::string& text, flo
 	float pixelY = 2.0f / m_WindowSizeY;
 	sx = std::round((sx + 1) / pixelX) * pixelX - 1;
 	sy = std::round((sy + 1) / pixelY) * pixelY - 1;
-	m_TextFont.Layout(text, maxWidth, m_TextPlacements);
+	m_TextFont.Layout(text, maxWidth / glyphScale, m_TextPlacements);
+	pixelX *= glyphScale;
+	pixelY *= glyphScale;
 	if (m_TextPlacements.empty())
 	{
 		return;

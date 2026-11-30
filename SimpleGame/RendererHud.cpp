@@ -13,6 +13,11 @@
 void Renderer::Panel(float x, float y, float width, float height)
 {
 	Tint(0.035f, 0.055f, 0.075f, 0.94f);
+	HudRect(x, y, width, height);
+}
+
+void Renderer::HudRect(float x, float y, float width, float height)
+{
 	BeginMesh(Primitive::Quads);
 	Vertex(x, y);
 	Vertex(x + width, y);
@@ -28,82 +33,40 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	if (game.IsStoryMode())
 	{
 		const StoryGame& story = static_cast<const StoryGame&>(game);
-		Panel(12, 12, float(m_WindowSizeX - 24), 130);
-		int village = story.World().VillageAt(story.m_Player.m_Position);
-		std::string district = village >= 0 ? KoreanLabel(StoryWorld::VillageName(village)) : "도시 외곽 · 신항만";
-		Text(26, 34, "신항 / " + district, 0.95f, 0.72f, 0.36f);
-		Text(26, 58, story.Objective());
-		std::ostringstream status;
-		status << "체력 " << story.m_Player.m_Health << "/" << story.MaxHealth() << "   "
-			<< (story.m_Weapon == 1 ? "권총" : story.m_Weapon == 2 ? "진압봉" : "맨손")
-			<< "   탄약 " << story.m_Ammo << "/" << story.m_Reserve << "   구급약 " << story.m_Heals;
-		Text(26, 82, status.str());
-		Text(26, 104, story.TimeAndRelations(), 0.5f, 0.75f, 0.78f);
-		std::ostringstream performance;
-		performance << "FPS: ";
-		if (m_Fps > 0)
+		if (!story.m_Journal && !story.m_Paused && !story.m_Choice && !story.m_Finished && story.m_Dialogue.empty())
 		{
-			performance << std::fixed << std::setprecision(1) << m_Fps;
+			ExplorationHud(story);
+			return;
+		}
+		Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
+		if (story.m_Finished)
+		{
+			Text(44, 171, "부상", 1, 0.78f, 0.4f);
+			Text(44, 209, "Enter: 치료 후 구시가지로 돌아갑니다. 게임 시간으로 10분이 흐릅니다.");
+		}
+		else if (story.m_Paused)
+		{
+			Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   Tab: 일지\n왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준   F: 비살상 제압·구속\n1: 맨손   2: 권총   3: 진압봉   R: 재장전   Q: 치료\n마우스 휠: 화면 확대·축소   M: 주변 지도 / 도시 지도   Tab: 일지");
+			if (story.HasNotice())
+			{
+				Text(44, 370, story.m_Message);
+			}
+		}
+		else if (story.m_Choice)
+		{
+			Text(44, 171, story.m_Dialogue, 1, 0.78f, 0.4f);
+			Text(44, 255, story.OptionText());
+		}
+		else if (!story.m_Dialogue.empty())
+		{
+			Text(44, 178, story.m_Dialogue);
+			Text(44, 330, "E / Enter: 계속");
 		}
 		else
 		{
-			performance << "--";
-		}
-		performance << "   드로우 콜(직전 프레임) ";
-		if (m_HasFrame)
-		{
-			performance << m_LastDrawCalls + m_LastTextDrawCalls;
-		}
-		else
-		{
-			performance << "--";
-		}
-		Text(26, 128, performance.str(), 0.65f, 0.9f, 0.65f);
-		Panel(12, float(m_WindowSizeY - 113), float(m_WindowSizeX - 24), 101);
-		Text(26, float(m_WindowSizeY - 90), story.Interaction(), 1, 0.8f, 0.4f);
-		Text(26, float(m_WindowSizeY - 62), story.m_Message);
-		if (!story.World().PlayerHasEvidence())
-		{
-			Vec2 target = story.Target();
-			Vec2 delta(target.x - story.m_Player.m_Position.x, target.y - story.m_Player.m_Position.y);
-			float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * scale;
-			float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * scale;
-			sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
-			sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
-			Text(sx, sy, "▼ 마지막 단서", 1, 0.8f, 0.3f);
-		}
-		if (story.m_MinimapMode && !story.m_Journal && !story.m_Paused && !story.m_Choice && !story.m_Finished && story.m_Dialogue.empty())
-		{
-			Minimap(game);
-		}
-		if (story.m_Journal || story.m_Paused || story.m_Choice || story.m_Finished || !story.m_Dialogue.empty())
-		{
-			Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
-			if (story.m_Finished)
-			{
-				Text(44, 171, "부상", 1, 0.78f, 0.4f);
-				Text(44, 209, "Enter: 치료 후 구시가지로 돌아갑니다. 게임 시간으로 10분이 흐릅니다.");
-			}
-			else if (story.m_Paused)
-			{
-				Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-				Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   Tab: 일지\n왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준   F: 비살상 제압·구속\n1: 맨손   2: 권총   3: 진압봉   R: 재장전   Q: 치료\n마우스 휠: 화면 확대·축소");
-			}
-			else if (story.m_Choice)
-			{
-				Text(44, 171, story.m_Dialogue, 1, 0.78f, 0.4f);
-				Text(44, 255, story.OptionText());
-			}
-			else if (!story.m_Dialogue.empty())
-			{
-				Text(44, 178, story.m_Dialogue);
-				Text(44, 330, "E / Enter: 계속");
-			}
-			else
-			{
-				Text(44, 171, "일지 / Tab: 닫기", 1, 0.78f, 0.4f);
-				Text(44, 205, story.JournalText());
-			}
+			Text(44, 171, "일지 / Tab: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 205, story.JournalText());
 		}
 		return;
 	}
@@ -209,6 +172,178 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	}
 }
 
+void Renderer::HudPlate(float x, float y, float width, float height)
+{
+	const float radius = 6;
+	const Vec2 centers[] = { { x + width - radius, y + radius }, { x + width - radius, y + height - radius },
+		{ x + radius, y + height - radius }, { x + radius, y + radius } };
+	Tint(0.065f, 0.073f, 0.08f, 0.83f);
+	BeginMesh(Primitive::Fan);
+	for (int corner = 0; corner < 4; ++corner)
+	{
+		for (int i = 0; i <= 4; ++i)
+		{
+			float angle = (corner - 1 + i / 4.0f) * 1.5707963f;
+			Vertex(centers[corner].x + radius * std::cos(angle), centers[corner].y + radius * std::sin(angle));
+		}
+	}
+	SubmitMesh();
+}
+
+void Renderer::ExplorationHud(const StoryGame& story)
+{
+	const float unit = (std::max)(0.55f, (std::min)(m_WindowSizeX / 1672.0f, m_WindowSizeY / 941.0f));
+	const float width = m_WindowSizeX / unit;
+	const float height = m_WindowSizeY / unit;
+	const float margin = 24;
+	UseMaterial(-1);
+	if (story.m_MinimapMode)
+	{
+		Minimap(story, unit);
+	}
+
+	PushTransform();
+	Scale(unit, unit, 1);
+	auto label = [&](float x, float baseline, const std::string& value, float size, float available)
+	{
+		DrawLabel(x, baseline, 0, value, available * unit, size * unit / 15);
+	};
+	auto measure = [&](const std::string& value, float size) { return m_TextFont.Measure(value) * size / 15; };
+	auto ivory = [&]() { Tint(0.99f, 0.97f, 0.90f); };
+
+	int village = story.World().VillageAt(story.m_Player.m_Position);
+	std::string district = village >= 0 ? "신항 " + KoreanLabel(StoryWorld::VillageName(village)) : "신항만 외곽";
+	const std::string objective = story.Objective();
+	const float headerWidth = (std::min)(width - 2 * margin, (std::max)(405.0f, measure(objective, 25) + 100));
+	BeginMesh(Primitive::Quads);
+	Tint(0.035f, 0.047f, 0.06f, 0.82f);
+	Vertex(0, 0);
+	Tint(0.035f, 0.047f, 0.06f, 0);
+	Vertex(headerWidth + 80, 0);
+	Vertex(headerWidth + 80, 138);
+	Tint(0.035f, 0.047f, 0.06f, 0.65f);
+	Vertex(0, 138);
+	SubmitMesh();
+
+	ivory();
+	const float x = margin + 10;
+	// Location pin and clock share the district baseline.
+	BeginMesh(Primitive::Fan);
+	Vertex(x, 41); Vertex(x + 3, 34); Vertex(x + 10, 31); Vertex(x + 17, 34);
+	Vertex(x + 20, 41); Vertex(x + 10, 60);
+	SubmitMesh();
+	Tint(0.12f, 0.15f, 0.17f);
+	HudRect(x + 7, 38, 6, 6);
+	ivory();
+	label(x + 35, 56, district, 30, 260);
+	float clockX = x + 35 + measure(district, 30) + 28;
+	HudRect(clockX - 13, 32, 1, 27);
+	StrokeWidth((std::max)(1.0f, 2 * unit));
+	BeginMesh(Primitive::Lines);
+	for (int i = 0; i < 20; ++i)
+	{
+		float a = i * 0.31415927f;
+		float b = (i + 1) * 0.31415927f;
+		Vertex(clockX + 11 + 10 * std::cos(a), 46 + 10 * std::sin(a));
+		Vertex(clockX + 11 + 10 * std::cos(b), 46 + 10 * std::sin(b));
+	}
+	Vertex(clockX + 11, 39); Vertex(clockX + 11, 46);
+	Vertex(clockX + 11, 46); Vertex(clockX + 16, 49);
+	SubmitMesh();
+	StrokeWidth(1);
+	label(clockX + 32, 56, story.Clock(), 27, 110);
+	Tint(1, 0.74f, 0.25f);
+	HudRect(x, 89, 4, 30);
+	ivory();
+	label(x + 18, 114, objective, 25, headerWidth - x - 22);
+
+	const float healthWidth = (std::min)(355.0f, width * 0.32f);
+	const float healthX = width - margin - healthWidth;
+	const float healthY = width < 820 ? 142 : margin;
+	HudPlate(healthX, healthY, healthWidth, 48);
+	ivory();
+	HudRect(healthX + 23, healthY + 12, 9, 23);
+	HudRect(healthX + 16, healthY + 19, 23, 9);
+	std::string kits = std::to_string(story.m_Heals);
+	label(healthX + 49, healthY + 32, kits, 23, 60);
+	float barX = healthX + 74 + measure(kits, 23);
+	float barWidth = (std::max)(8.0f, width - margin - 16 - barX);
+	HudRect(barX - 13, healthY + 9, 1, 30);
+	Tint(0.63f, 0.64f, 0.63f);
+	HudRect(barX, healthY + 15, barWidth, 17);
+	Tint(0.10f, 0.11f, 0.12f);
+	HudRect(barX + 1, healthY + 16, barWidth - 2, 15);
+	ivory();
+	float health = (std::max)(0.0f, (std::min)(1.0f, float(story.m_Player.m_Health) / story.MaxHealth()));
+	HudRect(barX + 1, healthY + 16, (barWidth - 2) * health, 15);
+
+	if (story.m_Weapon != 0)
+	{
+		bool pistol = story.m_Weapon == 1;
+		std::ostringstream loaded;
+		loaded << std::setfill('0') << std::setw(2) << story.m_Ammo;
+		std::string reserve = "/ " + std::to_string(story.m_Reserve);
+		float plateWidth = pistol ? 155 + measure(loaded.str(), 34) + measure(reserve, 21) : 147;
+		float left = width - margin - plateWidth;
+		float top = height - margin - 52;
+		HudPlate(left, top, plateWidth, 52);
+		ivory();
+		BeginMesh(Primitive::Quads);
+		if (pistol)
+		{
+			Vertex(left + 19, top + 14); Vertex(left + 57, top + 14); Vertex(left + 56, top + 22); Vertex(left + 19, top + 22);
+			Vertex(left + 23, top + 20); Vertex(left + 32, top + 20); Vertex(left + 27, top + 39); Vertex(left + 17, top + 39);
+		}
+		else
+		{
+			Vertex(left + 18, top + 35); Vertex(left + 48, top + 11); Vertex(left + 52, top + 15); Vertex(left + 22, top + 40);
+		}
+		SubmitMesh();
+		label(left + 69, top + 33, pistol ? "권총" : "진압봉", 22, 78);
+		if (pistol)
+		{
+			float ammoX = width - margin - 16 - measure(reserve, 21) - 8 - measure(loaded.str(), 34);
+			label(ammoX, top + 37, loaded.str(), 34, 100);
+			Tint(0.76f, 0.76f, 0.74f);
+			label(ammoX + measure(loaded.str(), 34) + 8, top + 33, reserve, 21, 120);
+		}
+	}
+
+	const StoryGame::ActionHint hint = story.NearbyAction();
+	if (hint.m_Key)
+	{
+		Vec2 delta(hint.m_Position.x - story.m_Player.m_Position.x, hint.m_Position.y - story.m_Player.m_Position.y);
+		float camera = CameraScale() / unit;
+		float badgeWidth = measure(hint.m_Label, 22) + 62;
+		float center = width * 0.5f + (delta.x - delta.y) * 0.7071068f * camera;
+		center = (std::max)(margin + badgeWidth / 2, (std::min)(width - margin - badgeWidth / 2, center));
+		float top = height * 0.5f - ((delta.x + delta.y) * 0.7071068f * 0.5373f + 3.5f) * camera - 45;
+		float left = center - badgeWidth / 2;
+		HudPlate(left, top, badgeWidth, 42);
+		ivory();
+		HudRect(left + 9, top + 7, 27, 28);
+		BeginMesh(Primitive::Fan);
+		Vertex(center - 6, top + 46); Vertex(center + 6, top + 46); Vertex(center, top + 54);
+		SubmitMesh();
+		Tint(0.08f, 0.09f, 0.10f);
+		label(left + 16, top + 29, std::string(1, hint.m_Key), 22, 25);
+		ivory();
+		label(left + 47, top + 29, hint.m_Label, 22, badgeWidth - 50);
+	}
+	if (story.HasNotice())
+	{
+		float available = (std::max)(160.0f, (std::min)(590.0f, width * 0.48f));
+		float textWidth = (std::min)(available, measure(story.m_Message, 18) + 2);
+		float left = (width - textWidth) / 2;
+		float baseline = height - 108;
+		Tint(0.03f, 0.04f, 0.05f, 0.85f);
+		label(left + 1, baseline + 2, story.m_Message, 18, textWidth);
+		ivory();
+		label(left, baseline, story.m_Message, 18, textWidth);
+	}
+	PopTransform();
+}
+
 void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 {
 	if (game.m_Journal || game.m_Paused || game.m_Choice || game.m_Finished || !game.m_Dialogue.empty())
@@ -217,6 +352,19 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	}
 	UseMaterial(-1);
 	glDisable(GL_DEPTH_TEST);
+	if (game.IsStoryMode() && !aiming && game.m_HitMarker <= 0)
+	{
+		if (game.m_Weapon == 1)
+		{
+			Tint(0.98f, 0.97f, 0.93f, 0.85f);
+			PointSize(3);
+			BeginMesh(Primitive::Points);
+			Vertex(float(x), float(y));
+			SubmitMesh();
+			PointSize(1);
+		}
+		return;
+	}
 	float gap = (aiming ? 4.0f : 8.0f) + game.m_Player.m_Cooldown * 10;
 	StrokeWidth(2);
 	Tint(game.m_HitMarker > 0 ? 1 : 0.8f, game.m_HitMarker > 0 ? 0.5f : 0.95f, game.m_HitMarker > 0 ? 0.3f : 1, 0.95f);
@@ -248,31 +396,36 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	StrokeWidth(1);
 }
 
-void Renderer::Minimap(const TutorialGame& game)
+void Renderer::Minimap(const StoryGame& story, float hudScale)
 {
-	const StoryGame& story = static_cast<const StoryGame&>(game);
 	const StoryWorld& world = story.World();
-	if (m_WindowSizeX < 440 || m_WindowSizeY < 460)
+	bool local = story.m_MinimapMode == 1;
+	float margin = 32 * hudScale;
+	float panelWidth = local ? (std::min)(m_WindowSizeX * 0.16f, m_WindowSizeY * 0.285f) :
+		(std::min)(m_WindowSizeX * 0.44f, m_WindowSizeY * 0.69f);
+	float panelHeight = local ? panelWidth / 1.43f : panelWidth * story.MapHeight() / story.MapWidth();
+	float left = margin;
+	float top = m_WindowSizeY - margin - panelHeight;
+	float border = (std::max)(1.0f, hudScale);
+	float areaWidth = panelWidth - 2 * border;
+	float areaHeight = panelHeight - 2 * border;
+	if (areaWidth < 8 || areaHeight < 8)
 	{
 		return;
 	}
-	float panelWidth = (std::min)(286.0f, (std::max)(220.0f, m_WindowSizeX * 0.3f));
-	float panelHeight = (std::min)(238.0f, float(m_WindowSizeY - 285));
-	float left = m_WindowSizeX - panelWidth - 12;
-	float top = 152;
 	UseMaterial(-1);
-	Panel(left, top, panelWidth, panelHeight);
-	Text(left + 10, top + 19, story.m_MinimapMode == 1 ? "주변 지도  [M: 도시 지도]" : "도시 지도  [M: 닫기]", 0.8f, 0.88f, 0.9f);
-	float areaWidth = panelWidth - 20;
-	float areaHeight = panelHeight - 64;
-	bool local = story.m_MinimapMode == 1;
-	float worldWidth = local ? 380.0f : game.MapWidth();
-	float worldHeight = local ? 380.0f : game.MapHeight();
-	float originX = local ? (std::max)(0.0f, (std::min)(game.MapWidth() - worldWidth, game.m_Player.m_Position.x - worldWidth * 0.5f)) : 0;
-	float originY = local ? (std::max)(0.0f, (std::min)(game.MapHeight() - worldHeight, game.m_Player.m_Position.y - worldHeight * 0.5f)) : 0;
+	Tint(0.83f, 0.83f, 0.80f, 0.88f);
+	HudRect(left, top, panelWidth, border);
+	HudRect(left, top + panelHeight - border, panelWidth, border);
+	HudRect(left, top + border, border, areaHeight);
+	HudRect(left + panelWidth - border, top + border, border, areaHeight);
+	float worldHeight = local ? 120.0f : story.MapHeight();
+	float worldWidth = local ? worldHeight * areaWidth / areaHeight : story.MapWidth();
+	float originX = local ? (std::max)(0.0f, (std::min)(story.MapWidth() - worldWidth, story.m_Player.m_Position.x - worldWidth * 0.5f)) : 0;
+	float originY = local ? (std::max)(0.0f, (std::min)(story.MapHeight() - worldHeight, story.m_Player.m_Position.y - worldHeight * 0.5f)) : 0;
 	float scale = (std::min)(areaWidth / worldWidth, areaHeight / worldHeight);
-	float mapLeft = left + 10 + (areaWidth - worldWidth * scale) * 0.5f;
-	float mapTop = top + 28 + (areaHeight - worldHeight * scale) * 0.5f;
+	float mapLeft = left + border + (areaWidth - worldWidth * scale) * 0.5f;
+	float mapTop = top + border + (areaHeight - worldHeight * scale) * 0.5f;
 	float mapRight = mapLeft + worldWidth * scale;
 	float mapBottom = mapTop + worldHeight * scale;
 	auto point = [&](Vec2 position)
@@ -373,11 +526,11 @@ void Renderer::Minimap(const TutorialGame& game)
 			quad(pixel.x - size, pixel.y - size, size * 2, size * 2, r, g, b, 1);
 		}
 	};
-	quad(mapLeft, mapTop, worldWidth * scale, worldHeight * scale, 0.12f, 0.19f, 0.16f, 1);
-	worldRect(Vec2(679, 432), 1342, 848, 0.23f, 0.27f, 0.25f, 1);
+	quad(mapLeft, mapTop, worldWidth * scale, worldHeight * scale, 0.10f, 0.11f, 0.12f, 0.90f);
+	worldRect(Vec2(679, 432), 1342, 848, 0.16f, 0.17f, 0.18f, 0.78f);
 	for (const CityLayout::Park& park : CityLayout::Parks)
 	{
-		worldRect(park.m_Position, park.m_Size.x, park.m_Size.y, 0.22f, 0.40f, 0.27f, 1);
+		worldRect(park.m_Position, park.m_Size.x, park.m_Size.y, 0.22f, 0.25f, 0.23f, 0.85f);
 	}
 	for (const CityLayout::Street& street : CityLayout::Streets)
 	{
@@ -385,9 +538,9 @@ void Renderer::Minimap(const TutorialGame& game)
 		float dy = street.m_To.y - street.m_From.y;
 		worldShape(Vec2((street.m_From.x + street.m_To.x) * 0.5f, (street.m_From.y + street.m_To.y) * 0.5f),
 			std::sqrt(dx * dx + dy * dy), street.m_Width, std::atan2(dy, dx) * 57.2957795f, true,
-			street.m_Kind == 3 ? 0.4f : 0.52f, street.m_Kind == 3 ? 0.58f : 0.53f, 0.49f);
+			street.m_Kind == 3 ? 0.39f : 0.51f, street.m_Kind == 3 ? 0.40f : 0.52f, street.m_Kind == 3 ? 0.41f : 0.53f);
 	}
-	for (const Obstacle& obstacle : game.m_Obstacles)
+	for (const Obstacle& obstacle : story.m_Obstacles)
 	{
 		if (obstacle.m_Style <= 2 || (obstacle.m_Style == 12 && obstacle.m_Height >= 6))
 		{
@@ -396,82 +549,114 @@ void Renderer::Minimap(const TutorialGame& game)
 			if (binding)
 			{
 				worldShape(obstacle.m_Position, binding->m_Width * obstacle.m_ArtScale, binding->m_Depth * obstacle.m_ArtScale,
-					obstacle.m_Yaw, false, 0.4f, 0.42f, 0.43f);
+					obstacle.m_Yaw, false, 0.31f, 0.32f, 0.33f);
 			}
 			else
 			{
 				worldRect(obstacle.m_Position, obstacle.m_Size.x, obstacle.m_Size.y,
-					water ? 0.17f : 0.4f, water ? 0.4f : 0.42f, water ? 0.56f : 0.43f, 1);
+					water ? 0.14f : 0.31f, water ? 0.21f : 0.32f, water ? 0.25f : 0.33f, 1);
 			}
 		}
 	}
-	for (int village = 0; village < StoryWorld::VillageCount; ++village)
+	if (!local)
 	{
-		bool enabled = world.Villages()[village].m_PhoneEnabled;
-		marker(StoryWorld::RelayPosition(village), 2, enabled ? 0.2f : 0.5f, enabled ? 0.85f : 0.3f, enabled ? 1.0f : 0.3f);
-		Vec2 center = StoryWorld::VillageCenter(village);
-		if (inside(center))
+		for (int village = 0; village < StoryWorld::VillageCount; ++village)
 		{
-			Vec2 label = point(center);
-			if (label.x + 8 < mapRight && label.y > mapTop + 12)
+			bool enabled = world.Villages()[village].m_PhoneEnabled;
+			marker(StoryWorld::RelayPosition(village), 2, enabled ? 0.2f : 0.5f, enabled ? 0.85f : 0.3f, enabled ? 1.0f : 0.3f);
+			Vec2 center = StoryWorld::VillageCenter(village);
+			if (inside(center))
 			{
-				std::string name = KoreanLabel(StoryWorld::VillageName(village));
-				label.x = (std::max)(mapLeft + 2, (std::min)(label.x, mapRight - m_TextFont.Measure(name)));
-				labels.push_back({ label, name });
+				Vec2 label = point(center);
+				if (label.x + 8 < mapRight && label.y > mapTop + 12)
+				{
+					std::string name = KoreanLabel(StoryWorld::VillageName(village));
+					label.x = (std::max)(mapLeft + 2, (std::min)(label.x, mapRight - m_TextFont.Measure(name)));
+					labels.push_back({ label, name });
+				}
 			}
 		}
-	}
-	for (const CityLayout::Landmark& landmark : CityLayout::Landmarks)
-	{
-		marker(landmark.m_Position, 2.5f, 0.8f, 0.65f, 1.0f);
-		if (local && inside(landmark.m_Stop))
+		for (const CityLayout::Landmark& landmark : CityLayout::Landmarks)
 		{
-			Vec2 label = point(landmark.m_Stop);
-			std::string name = KoreanLabel(landmark.m_Name);
-			if (label.x + m_TextFont.Measure(name) < mapRight && label.y > mapTop + 12)
-				labels.push_back({ label, name });
+			marker(landmark.m_Position, 2.5f, 0.8f, 0.65f, 1.0f);
+			if (inside(landmark.m_Stop))
+			{
+				Vec2 label = point(landmark.m_Stop);
+				std::string name = KoreanLabel(landmark.m_Name);
+				if (label.x + m_TextFont.Measure(name) < mapRight && label.y > mapTop + 12)
+					labels.push_back({ label, name });
+			}
+		}
+		for (int route = 0; route < 5; ++route)
+		{
+			marker(StoryWorld::RoutePosition(route), 2, world.Routes()[route].m_Blocked ? 1.0f : 0.35f,
+				world.Routes()[route].m_Blocked ? 0.25f : 0.8f, 0.2f);
+		}
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			float x = npc.m_Position.x - story.m_Player.m_Position.x;
+			float y = npc.m_Position.y - story.m_Player.m_Position.y;
+			if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || x * x + y * y > 190 * 190)
+			{
+				continue;
+			}
+			int relation = world.PlayerRelation(npc.m_Faction);
+			marker(npc.m_Position, 1.4f, npc.m_Guard ? relation <= -30 ? 1.0f : relation >= 30 ? 0.3f : 0.95f : 0.75f,
+				npc.m_Guard ? relation <= -30 ? 0.2f : relation >= 30 ? 0.9f : 0.65f : 0.8f, npc.m_Guard ? 0.3f : 0.85f);
 		}
 	}
-	for (int route = 0; route < 5; ++route)
-	{
-		marker(StoryWorld::RoutePosition(route), 2, world.Routes()[route].m_Blocked ? 1.0f : 0.35f,
-			world.Routes()[route].m_Blocked ? 0.25f : 0.8f, 0.2f);
-	}
-	for (const StoryNpc& npc : world.Npcs())
-	{
-		float x = npc.m_Position.x - game.m_Player.m_Position.x;
-		float y = npc.m_Position.y - game.m_Player.m_Position.y;
-		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || x * x + y * y > 190 * 190)
-		{
-			continue;
-		}
-		int relation = world.PlayerRelation(npc.m_Faction);
-		marker(npc.m_Position, 1.4f, npc.m_Guard ? relation <= -30 ? 1.0f : relation >= 30 ? 0.3f : 0.95f : 0.75f,
-			npc.m_Guard ? relation <= -30 ? 0.2f : relation >= 30 ? 0.9f : 0.65f : 0.8f, npc.m_Guard ? 0.3f : 0.85f);
-	}
-	if (!world.PlayerHasEvidence())
-	{
-		marker(story.Target(), 2.5f, 1, 0.85f, 0.2f);
-	}
-	marker(game.m_Player.m_Position, 3, 0.25f, 0.85f, 1);
 	UseMaterial(-1);
 	SubmitVertices(mapVertices, Multiply(m_Projection, m_Transform));
 	for (const auto& label : labels)
 	{
-		Text(label.first.x, label.first.y, label.second, 0.95f, 0.88f, 0.67f);
+		Text(label.first.x, label.first.y, label.second, 0.92f, 0.92f, 0.88f);
 	}
-	Vec2 player = point(game.m_Player.m_Position);
-	Vec2 facing(player.x + game.m_Player.m_Facing.x * 9, player.y - game.m_Player.m_Facing.y * 9);
-	UseMaterial(-1);
-	Tint(0.5f, 0.95f, 1);
-	StrokeWidth(2);
-	BeginMesh(Primitive::Lines);
-	Vertex(player.x, player.y);
-	Vertex((std::max)(mapLeft, (std::min)(mapRight, facing.x)), (std::max)(mapTop, (std::min)(mapBottom, facing.y)));
+
+	Vec2 player = point(story.m_Player.m_Position);
+	float icon = (std::min)(8.0f * hudScale, areaHeight * 0.09f);
+	auto inset = [&](Vec2 p, float space)
+	{
+		return Vec2((std::max)(mapLeft + space, (std::min)(mapRight - space, p.x)),
+			(std::max)(mapTop + space, (std::min)(mapBottom - space, p.y)));
+	};
+	player = inset(player, icon);
+	if (!world.PlayerHasEvidence())
+	{
+		Vec2 target = point(story.Target());
+		// A distant lead stays on the map edge in its actual direction from the player.
+		float dx = target.x - player.x;
+		float dy = target.y - player.y;
+		float t = 1;
+		if (dx > 0) t = (std::min)(t, (mapRight - icon - player.x) / dx);
+		if (dx < 0) t = (std::min)(t, (mapLeft + icon - player.x) / dx);
+		if (dy > 0) t = (std::min)(t, (mapBottom - icon - player.y) / dy);
+		if (dy < 0) t = (std::min)(t, (mapTop + icon - player.y) / dy);
+		Vec2 center(player.x + dx * t, player.y + dy * t);
+		const Vec2 corners[] = { { 0, -icon }, { icon, 0 }, { 0, icon }, { -icon, 0 } };
+		Tint(1, 0.73f, 0.19f);
+		StrokeWidth((std::max)(1.5f, 2.5f * hudScale));
+		BeginMesh(Primitive::Lines);
+		for (int i = 0; i < 4; ++i)
+		{
+			Vertex(center.x + corners[i].x, center.y + corners[i].y);
+			Vertex(center.x + corners[(i + 1) % 4].x, center.y + corners[(i + 1) % 4].y);
+		}
+		SubmitMesh();
+		StrokeWidth(1);
+		BeginMesh(Primitive::Fan);
+		for (Vec2 corner : corners)
+		{
+			Vertex(center.x + corner.x * 0.42f, center.y + corner.y * 0.42f);
+		}
+		SubmitMesh();
+	}
+	Vec2 forward(story.m_Player.m_Facing.x, -story.m_Player.m_Facing.y);
+	Vec2 side(-forward.y, forward.x);
+	Tint(1, 0.99f, 0.95f);
+	BeginMesh(Primitive::Fan);
+	Vertex(player.x + forward.x * icon, player.y + forward.y * icon);
+	Vertex(player.x + (-forward.x + side.x) * icon * 0.68f, player.y + (-forward.y + side.y) * icon * 0.68f);
+	Vertex(player.x - forward.x * icon * 0.35f, player.y - forward.y * icon * 0.35f);
+	Vertex(player.x + (-forward.x - side.x) * icon * 0.68f, player.y + (-forward.y - side.y) * icon * 0.68f);
 	SubmitMesh();
-	StrokeWidth(1);
-	Text(mapRight - m_TextFont.Measure("북") - 2, mapTop + 12, "북", 0.85f, 0.9f, 0.85f);
-	Text(left + 10, top + panelHeight - 18, "내 위치", 0.25f, 0.85f, 1);
-	Text(left + 76, top + panelHeight - 18, "단서", 1, 0.85f, 0.2f);
-	Text(left + 148, top + panelHeight - 18, "명소", 0.8f, 0.65f, 1);
 }

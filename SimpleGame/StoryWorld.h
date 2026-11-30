@@ -281,7 +281,7 @@ public:
 	int Residents() const { return m_Residents; }
 	int Security() const { return m_Security; }
 	int Police() const { return m_Police; }
-	std::string Lead() const;
+	std::string Lead(bool brief = false) const;
 	bool CanInspectCargoReceipt(Vec2 position) const;
 	std::string InspectCargoReceipt(Vec2 position);
 	std::string CargoJournal() const;

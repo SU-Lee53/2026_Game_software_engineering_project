@@ -10,6 +10,8 @@
 #include <map>
 #include <tuple>
 
+class StoryGame;
+
 class Renderer
 {
 public:
@@ -65,7 +67,7 @@ private:
 	void SubmitMesh();
 	void SubmitVertices(const std::vector<MeshVertex>& vertices, const Matrix& transform, bool text = false);
 	void DrawLabel(float x, float y, float z, const std::string& text);
-	void DrawLabel(float x, float y, float z, const std::string& text, float maxWidth);
+	void DrawLabel(float x, float y, float z, const std::string& text, float maxWidth, float glyphScale = 1);
 	void UseShader(GLuint program);
 	void BindCurrentTexture();
 	void BindVertexStream(GLuint vertexArray, GLuint vertexBuffer);
@@ -237,7 +239,10 @@ private:
 	void Text(float x, float y, const std::string& text, float r = 0.87f, float g = 0.9f, float b = 0.92f);
 	void Panel(float x, float y, float width, float height);
 	void Hud(const TutorialGame& game, bool aiming);
-	void Minimap(const TutorialGame& game);
+	void ExplorationHud(const StoryGame& story);
+	void HudRect(float x, float y, float width, float height);
+	void HudPlate(float x, float y, float width, float height);
+	void Minimap(const StoryGame& game, float hudScale);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;

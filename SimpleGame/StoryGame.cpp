@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iomanip>
 #include <sstream>
+#include <utility>
 
 namespace
 {
@@ -136,7 +137,7 @@ void StoryGame::StartNewGame()
 	m_MedicineRewarded = false;
 	m_BagContentsClaimed = false;
 	m_LastNewsSerial = m_World.NewsSerial();
-	m_Message = "신항, 오전 8시. 사람들은 저마다의 일과를 시작합니다. E: 대화, C: 전화, Tab: 일지.";
+	ShowNotice("신항, 오전 8시. 사람들은 저마다의 일과를 시작합니다.");
 	SyncWorldVisuals();
 }
 
@@ -174,6 +175,12 @@ void StoryGame::SyncWorldVisuals()
 	m_Organization = m_World.Organization();
 	m_ResidentsRep = m_World.Residents();
 	m_Medicine = m_World.MedicineDelivered() ? 2 : m_World.MedicineStarted() ? 1 : 0;
+}
+
+void StoryGame::ShowNotice(std::string message)
+{
+	m_Message = std::move(message);
+	m_NoticeTime = 4.0f;
 }
 
 void StoryGame::UpdateEffects(float dt)
@@ -229,6 +236,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	{
 		return;
 	}
+	m_NoticeTime = (std::max)(0.0f, m_NoticeTime - dt);
 	bool waiting = m_WaitSecondsRemaining > 0;
 	if (waiting)
 	{
@@ -271,23 +279,23 @@ void StoryGame::Update(float dt, const GameInput& input)
 		m_LastNewsSerial = m_World.NewsSerial();
 		if (!news.empty())
 		{
-			m_Message = KoreanEvent(news.back());
+			ShowNotice(KoreanEvent(news.back()));
 		}
 	}
 	if (m_Player.m_Health <= 0)
 	{
 		m_Finished = true;
 		m_WaitSecondsRemaining = 0;
-		m_Message = "부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.";
+		ShowNotice("부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.");
 	}
 	else if (waiting && attacked)
 	{
 		m_WaitSecondsRemaining = 0;
-		m_Message = "공격을 받아 대기를 중단했습니다.";
+		ShowNotice("공격을 받아 대기를 중단했습니다.");
 	}
 	else if (waiting && m_WaitSecondsRemaining == 0)
 	{
-		m_Message = ClockText(m_World.MinutesOfDay()) + "에 대기를 마쳤습니다.";
+		ShowNotice(ClockText(m_World.MinutesOfDay()) + "에 대기를 마쳤습니다.");
 	}
 }
 
@@ -300,7 +308,7 @@ void StoryGame::Attack(bool nonlethal)
 	bool pistol = m_Weapon == 1 && !nonlethal;
 	if (pistol && m_Ammo == 0)
 	{
-		m_Message = "탄창이 비었습니다. R: 재장전, 1: 맨손, F: 비살상 공격.";
+		ShowNotice("탄창이 비었습니다. R: 재장전, 1: 맨손, F: 비살상 공격.");
 		return;
 	}
 	m_Player.m_Cooldown = pistol ? 0.42f : 0.65f;
@@ -356,7 +364,7 @@ void StoryGame::Attack(bool nonlethal)
 	{
 		m_Camera = 2;
 		m_World.CameraChanged(true);
-		m_Message = "카메라가 파괴됐습니다. 경비가 총성이 난 곳을 조사할 수 있습니다.";
+		ShowNotice("카메라가 파괴됐습니다. 경비가 총성이 난 곳을 조사할 수 있습니다.");
 		nearest = cameraAlong;
 		hit = -1;
 	}
@@ -380,9 +388,9 @@ void StoryGame::Attack(bool nonlethal)
 		{
 			++m_Defeated;
 		}
-		m_Message = guard ? (target.m_Surrender ? "경비가 항복했습니다. 가까이서 F를 눌러 구속하세요." :
+		ShowNotice(guard ? (target.m_Surrender ? "경비가 항복했습니다. 가까이서 F를 눌러 구속하세요." :
 			target.m_Health <= 0 ? target.m_Name + (m_World.FindByVisual(true, hit)->m_Regional ? ": 쓰러짐. 곧 증원 병력이 배치됩니다." : ": 쓰러짐.") :
-				target.m_Name + ": 피격.") : "주민이 공격당했습니다. 목격자가 신고할 수 있습니다.";
+				target.m_Name + ": 피격.") : "주민이 공격당했습니다. 목격자가 신고할 수 있습니다.");
 	}
 	if (pistol)
 	{
@@ -438,38 +446,22 @@ void StoryGame::Interact()
 		m_Dialogue = "버스 정류장 · 현재 " + ClockText(now);
 		return;
 	}
-	int nearest = -1;
-	float distance = 5;
-	for (const StoryNpc& npc : m_World.Npcs())
-	{
-		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
-			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
-		{
-			continue;
-		}
-		float candidate = Distance(m_Player.m_Position, npc.m_Position);
-		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
-		{
-			distance = candidate;
-			nearest = npc.m_Id;
-		}
-	}
-	if (nearest < 0)
+	const StoryNpc* npc = NearestSpeaker();
+	if (!npc)
 	{
 		return;
 	}
-	const StoryNpc* npc = m_World.Find(nearest);
-	if (npc && npc->m_Alert == StoryAlert::Surrendered)
+	if (npc->m_Alert == StoryAlert::Surrendered)
 	{
-		m_Message = "경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.";
+		ShowNotice("경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.");
 		return;
 	}
-	m_TalkTarget = nearest;
-	m_Options = m_World.Options(nearest);
+	m_TalkTarget = npc->m_Id;
+	m_Options = m_World.Options(m_TalkTarget);
 	if (!m_Options.empty())
 	{
 		m_Choice = true;
-		m_Dialogue = m_World.Greeting(nearest);
+		m_Dialogue = m_World.Greeting(m_TalkTarget);
 	}
 }
 
@@ -494,7 +486,7 @@ void StoryGame::ReturnFromInjury()
 		m_World.Tick(1, m_Player.m_Position, false, 0, m_Camera == 0);
 	}
 	SyncWorldVisuals();
-	m_Message = "치료를 받고 구시가지 정류장으로 돌아왔습니다. 그동안 게임 시간으로 10분이 흘렀습니다.";
+	ShowNotice("치료를 받고 구시가지 정류장으로 돌아왔습니다. 그동안 게임 시간으로 10분이 흘렀습니다.");
 }
 
 void StoryGame::Press(unsigned char key)
@@ -512,7 +504,7 @@ void StoryGame::Press(unsigned char key)
 		if (key == 'e' || key == 27)
 		{
 			m_WaitSecondsRemaining = 0;
-			m_Message = "정류장에서 대기를 중단했습니다.";
+			ShowNotice("정류장에서 대기를 중단했습니다.");
 		}
 		return;
 	}
@@ -529,11 +521,11 @@ void StoryGame::Press(unsigned char key)
 	{
 		if (key == 's')
 		{
-			m_Message = SaveGame("story-world.sav") ? "게임을 story-world.sav에 저장했습니다." : "게임을 저장하지 못했습니다.";
+			ShowNotice(SaveGame("story-world.sav") ? "게임을 story-world.sav에 저장했습니다." : "게임을 저장하지 못했습니다.");
 		}
 		else if (key == 'l')
 		{
-			m_Message = LoadGame("story-world.sav") ? "story-world.sav에서 게임을 불러왔습니다." : "불러올 수 있는 스토리 저장 파일이 없습니다.";
+			ShowNotice(LoadGame("story-world.sav") ? "story-world.sav에서 게임을 불러왔습니다." : "불러올 수 있는 스토리 저장 파일이 없습니다.");
 		}
 		else if (key == 'n')
 		{
@@ -555,7 +547,7 @@ void StoryGame::Press(unsigned char key)
 				{
 					int minutes = key == '1' ? ShortWaitMinutes : LongWaitMinutes;
 					m_WaitSecondsRemaining = minutes * 60 / StoryWorld::GameSecondsPerSecond;
-					m_Message = ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.";
+					ShowNotice(ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.");
 				}
 				return;
 			}
@@ -614,14 +606,12 @@ void StoryGame::Press(unsigned char key)
 	}
 	else if (key == 'f')
 	{
-		for (int i = 0; i < int(m_Enemies.size()); ++i)
+		int guard = SubduableGuard();
+		if (guard >= 0 && m_World.SubdueGuard(guard))
 		{
-			if (m_Enemies[i].m_Surrender && Distance(m_Player.m_Position, m_Enemies[i].m_Position) < 4 && m_World.SubdueGuard(i))
-			{
-				SyncWorldVisuals();
-				m_Message = "경비를 구속했습니다. 경비대가 빈 초소를 메워야 합니다.";
-				return;
-			}
+			SyncWorldVisuals();
+			ShowNotice("경비를 구속했습니다. 경비대가 빈 초소를 메워야 합니다.");
+			return;
 		}
 		Attack(true);
 	}
@@ -646,7 +636,7 @@ void StoryGame::Press(unsigned char key)
 		}
 		else
 		{
-			m_Message = "권총이 없습니다. 정비공에게 부탁하거나 가방을 회수하세요.";
+			ShowNotice("권총이 없습니다. 정비공에게 부탁하거나 가방을 회수하세요.");
 		}
 	}
 	else if (key == ' ' && m_DodgeCooldown <= 0)
@@ -658,51 +648,91 @@ void StoryGame::Press(unsigned char key)
 
 std::string StoryGame::Objective() const
 {
-	return m_World.Lead();
+	return m_World.Lead(true);
+}
+
+int StoryGame::SubduableGuard() const
+{
+	for (int i = 0; i < int(m_Enemies.size()); ++i)
+	{
+		if (m_Enemies[i].m_Surrender && Distance(m_Player.m_Position, m_Enemies[i].m_Position) < 4)
+		{
+			return i;
+		}
+	}
+	return -1;
+}
+
+const StoryNpc* StoryGame::NearestSpeaker() const
+{
+	const StoryNpc* nearest = nullptr;
+	float distance = 5;
+	for (const StoryNpc& npc : m_World.Npcs())
+	{
+		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
+			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
+		{
+			continue;
+		}
+		float candidate = Distance(m_Player.m_Position, npc.m_Position);
+		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
+		{
+			distance = candidate;
+			nearest = &npc;
+		}
+	}
+	return nearest;
+}
+
+StoryGame::ActionHint StoryGame::NearbyAction() const
+{
+	Vec2 position = m_Player.m_Position;
+	if (m_WaitSecondsRemaining > 0)
+	{
+		return { position, 'E', "대기 중단" };
+	}
+	if (m_World.CanInspectCargoReceipt(position))
+	{
+		return { position, 'E', "인수표 조사" };
+	}
+	const std::string network = m_World.NetworkPrompt(position);
+	if (!network.empty())
+	{
+		return { position, 'E', network };
+	}
+	if (m_Camera == 0 && Distance(position, m_CameraActor.m_Position) < 5)
+	{
+		return { m_CameraActor.m_Position, 'E', "카메라 끄기" };
+	}
+	if (m_World.BagVisible() && Distance(position, m_World.BagPosition()) < 4)
+	{
+		return { m_World.BagPosition(), 'E', "가방 회수" };
+	}
+	if (m_World.AtBusStop(position))
+	{
+		return { position, 'E', "정류장에서 대기" };
+	}
+	const StoryNpc* npc = NearestSpeaker();
+	if (npc)
+	{
+		if (npc->m_Alert == StoryAlert::Surrendered)
+		{
+			int guard = SubduableGuard();
+			if (guard >= 0)
+			{
+				return { m_Enemies[guard].m_Position, 'F', "구속" };
+			}
+			return { position, 0, "" };
+		}
+		return { npc->m_Position, 'E', "대화" };
+	}
+	return { position, 0, "" };
 }
 
 std::string StoryGame::Interaction() const
 {
-	if (m_WaitSecondsRemaining > 0)
-	{
-		return "정류장에서 기다리는 중   E / Esc: 그만 기다리기";
-	}
-	if (m_World.CanInspectCargoReceipt(m_Player.m_Position))
-	{
-		return "E: 야간 하역 인수표 조사";
-	}
-	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
-	if (!network.empty())
-	{
-		return network;
-	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
-	{
-		return "E: 증거 가방 회수   C: 전화   Tab: 일지";
-	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
-	{
-		return "E: 카메라 끄기   왼쪽 클릭: 카메라에 사격";
-	}
-	if (m_World.AtBusStop(m_Player.m_Position))
-	{
-		return "E: 정류장에서 기다리기";
-	}
-	for (const StoryNpc& npc : m_World.Npcs())
-	{
-		if (npc.m_Health > 0 && !npc.m_Departed && npc.m_Alert != StoryAlert::Hostile &&
-			npc.m_Alert != StoryAlert::CallingSupport && npc.m_Alert != StoryAlert::Retreating &&
-			Distance(m_Player.m_Position, npc.m_Position) < 5 && ClearSight(m_Player.m_Position, npc.m_Position))
-		{
-			const std::vector<Character>& group = npc.m_Guard ? m_Enemies : m_Residents;
-			if (npc.m_VisualIndex >= 0 && npc.m_VisualIndex < int(group.size()))
-			{
-				return npc.m_Alert == StoryAlert::Surrendered ? "F: 항복한 경비 구속" :
-					"E: 대화 — " + group[npc.m_VisualIndex].m_Name;
-			}
-		}
-	}
-	return "E: 상호작용   C: 전화   Tab: 일지   M: 지도   Esc: 저장·불러오기";
+	ActionHint hint = NearbyAction();
+	return hint.m_Key ? std::string(1, hint.m_Key) + ": " + hint.m_Label : "";
 }
 
 Vec2 StoryGame::Target() const
@@ -714,10 +744,15 @@ Vec2 StoryGame::Target() const
 	return m_World.PlayerKnowsBag() ? m_World.BagLeadPosition() : m_Residents[0].m_Home;
 }
 
+std::string StoryGame::Clock() const
+{
+	return ClockText(m_World.MinutesOfDay());
+}
+
 std::string StoryGame::TimeAndRelations() const
 {
 	std::ostringstream text;
-	text << ClockText(m_World.MinutesOfDay())
+	text << Clock()
 		<< "  카르마 " << m_World.Karma() << "  조직 " << m_World.Organization() << "  주민 " << m_World.Residents()
 		<< "  경비대 " << m_World.Security() << "  경찰 " << m_World.Police();
 	return text.str();
