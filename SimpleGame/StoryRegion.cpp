@@ -841,20 +841,30 @@ void StoryWorld::SpreadRumors()
 	}
 }
 
-std::string StoryWorld::NetworkPrompt(Vec2 position) const
+std::string StoryWorld::NetworkPrompt(Vec2 position, Vec2* site) const
 {
 	for (int village = 0; village < VillageCount; ++village)
 	{
-		if (Distance(position, RelayPosition(village)) < 6)
+		Vec2 point = RelayPosition(village);
+		if (Distance(position, point) < 6)
 		{
+			if (site)
+			{
+				*site = point;
+			}
 			return m_Villages[village].m_PhoneEnabled ? "E: 전화 중계기 끄기 / 전화로 소문 차단" : "E: 전화 중계기 복구";
 		}
 	}
 	for (int route = 0; route < 5; ++route)
 	{
 		Vec2 point = RoutePosition(route);
-		if (Distance(position, Vec2(point.x + 10, point.y + 10)) < 6)
+		Vec2 checkpoint(point.x + 10, point.y + 10);
+		if (Distance(position, checkpoint) < 6)
 		{
+			if (site)
+			{
+				*site = checkpoint;
+			}
 			return m_Routes[route].m_Blocked ? "E: 도로 개방 / 주민과 세력의 통행 허용" : "E: 검문소 폐쇄 / 주민과 세력의 통행 차단";
 		}
 	}

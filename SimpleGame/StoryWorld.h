@@ -239,7 +239,7 @@ public:
 	void SetPlayerRelation(StoryFaction faction, int relation);
 	void AddRumor(int village, std::uint32_t rumor);
 	bool InteractNetwork(Vec2 position, std::string& message);
-	std::string NetworkPrompt(Vec2 position) const;
+	std::string NetworkPrompt(Vec2 position, Vec2* site = nullptr) const;
 	const char* VillageMood(int village) const;
 	using BlockedQuery = std::function<bool(Vec2, float)>;
 	using SightQuery = std::function<bool(Vec2, Vec2)>;

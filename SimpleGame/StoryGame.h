@@ -26,6 +26,14 @@ public:
 	const StoryWorld& World() const { return m_World; }
 
 private:
+	enum class InteractionKind { None, Can, Network, Camera, Bag, Person };
+	struct InteractionTarget
+	{
+		InteractionKind m_Kind = InteractionKind::None;
+		const StoryNpc* m_Npc = nullptr;
+		std::string m_Prompt;
+	};
+	InteractionTarget SelectInteraction() const;
 	void Interact();
 	void ClaimBagContents();
 	void Attack(bool nonlethal);
@@ -36,6 +44,7 @@ private:
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
 	Vec2 m_DodgeDirection;
+	Vec2 m_CursorOffset;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
 	bool m_MedicineRewarded = false;

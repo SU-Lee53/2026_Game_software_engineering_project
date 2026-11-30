@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iomanip>
 #include <sstream>
+#include <tuple>
 
 namespace
 {
@@ -186,6 +187,7 @@ void StoryGame::UpdateEffects(float dt)
 void StoryGame::Update(float dt, const GameInput& input)
 {
 	m_CurrentInput = input;
+	m_CursorOffset = Vec2(input.m_Target.x - m_Player.m_Position.x, input.m_Target.y - m_Player.m_Position.y);
 	if (ModalOpen() || WeaponWheelOpen())
 	{
 		return;
@@ -348,40 +350,57 @@ void StoryGame::ClaimBagContents()
 	GrantFirearms(0);
 	m_Weapons[static_cast<int>(Weapon::Pistol)].m_Loaded = GetWeaponInfo(Weapon::Pistol).m_MagazineSize;
 	AddReserveAmmo(Weapon::Pistol, 12);
-	EquipWeapon(Weapon::Pistol);
-}
-
-void StoryGame::Interact()
+StoryGame::InteractionTarget StoryGame::SelectInteraction() const
 {
-	if (m_World.PickUpCan(m_Player.m_Position))
+	InteractionTarget selected;
+	const Vec2 player = m_Player.m_Position;
+	const Vec2 cursor(player.x + m_CursorOffset.x, player.y + m_CursorOffset.y);
+	std::tuple<bool, float, float> bestRank;
+	auto consider = [&](Vec2 position, float height, float radius, float range)
 	{
-		m_Message = "빈 캔을 주웠습니다. 소리를 낼 바닥을 마우스로 가리키고 G를 누르세요.";
-		return;
-	}
-	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
-	{
-		m_Dialogue = KoreanEvent(m_Dialogue);
-		return;
-	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
-	{
-		m_Camera = 1;
-		m_World.CameraChanged(false);
-		m_Dialogue = "카메라 제어함을 조용히 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
-		return;
-	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
-	{
-		if (m_World.TakeBag(m_Player.m_Position))
+		// Project relative to the ground cursor with the same axes as SceneGraph::Project.
+		float dx = cursor.x - position.x;
+		float dy = cursor.y - position.y;
+		float x = (dx - dy) * 0.70710678f;
+		float y = (dx + dy) * 0.70710678f * 0.5372996f;
+		float top = height * 0.8433914f;
+		float outside = y - (std::max)(0.0f, (std::min)(y, top));
+		bool hovered = x * x + outside * outside <= radius * radius;
+		float centerY = y - top * 0.5f;
+		float score = hovered ? x * x + centerY * centerY : range;
+		auto rank = std::make_tuple(!hovered, score, range);
+		if (selected.m_Kind != InteractionKind::None && rank >= bestRank)
 		{
-			ClaimBagContents();
-			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab: 무기 선택, C: 연락처.";
-			SyncWorldVisuals();
+			return false;
 		}
-		return;
+		bestRank = rank;
+		return true;
+	};
+
+	int can = m_World.NearbyCan(player);
+	if (can >= 0)
+	{
+		Vec2 position = StoryWorld::CanSites[can];
+		consider(position, 0.8f, 0.6f, Distance(player, position));
+		selected = { InteractionKind::Can, nullptr, "E: 빈 캔 줍기" };
 	}
-	int nearest = -1;
-	float distance = 5;
+	Vec2 facility;
+	std::string network = m_World.NetworkPrompt(player, &facility);
+	if (!network.empty() && consider(facility, 4.5f, 1.1f, Distance(player, facility)))
+	{
+		selected = { InteractionKind::Network, nullptr, network };
+	}
+	float cameraRange = Distance(player, m_CameraActor.m_Position);
+	if (m_Camera == 0 && cameraRange < 5 && consider(m_CameraActor.m_Position, 5.5f, 0.8f, cameraRange))
+	{
+		selected = { InteractionKind::Camera, nullptr, "E: 카메라 끄기   왼쪽 클릭: 카메라에 사격" };
+	}
+	Vec2 bag = m_World.BagPosition();
+	float bagRange = Distance(player, bag);
+	if (m_World.BagVisible() && bagRange < 4 && consider(bag, 0.8f, 1.0f, bagRange))
+	{
+		selected = { InteractionKind::Bag, nullptr, "E: 증거 가방 회수   C: 전화   Tab: 무기" };
+	}
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
 		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
@@ -389,29 +408,68 @@ void StoryGame::Interact()
 		{
 			continue;
 		}
-		float candidate = Distance(m_Player.m_Position, npc.m_Position);
-		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
+		float range = Distance(player, npc.m_Position);
+		const std::vector<Character>& group = npc.m_Guard ? m_Enemies : m_Residents;
+		if (range >= 5 || npc.m_VisualIndex < 0 || npc.m_VisualIndex >= int(group.size()) ||
+			!ClearSight(player, npc.m_Position) || !consider(npc.m_Position, 2.9f, 0.85f, range))
 		{
-			distance = candidate;
-			nearest = npc.m_Id;
+			continue;
+		}
+		selected = { InteractionKind::Person, &npc, "E: 대화 — " + group[npc.m_VisualIndex].m_Name };
+		if (npc.m_Alert == StoryAlert::Surrendered)
+		{
+			selected.m_Prompt = range < 4 ? "F: 항복한 경비 구속" : "가까이 가서 F: 항복한 경비 구속";
 		}
 	}
-	if (nearest < 0)
+	return selected;
+}
+
+void StoryGame::Interact()
+{
+	const InteractionTarget target = SelectInteraction();
+	switch (target.m_Kind)
 	{
+	case InteractionKind::Can:
+		if (m_World.PickUpCan(m_Player.m_Position))
+		{
+			m_Message = "빈 캔을 주웠습니다. 소리를 낼 바닥을 마우스로 가리키고 G를 누르세요.";
+		}
 		return;
-	}
-	const StoryNpc* npc = m_World.Find(nearest);
-	if (npc && npc->m_Alert == StoryAlert::Surrendered)
-	{
-		m_Message = "경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.";
+	case InteractionKind::Network:
+		if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
+		{
+			m_Dialogue = KoreanEvent(m_Dialogue);
+		}
 		return;
-	}
-	m_TalkTarget = nearest;
-	m_Options = m_World.Options(nearest);
-	if (!m_Options.empty())
-	{
-		m_Choice = true;
-		m_Dialogue = m_World.Greeting(nearest);
+	case InteractionKind::Camera:
+		m_Camera = 1;
+		m_World.CameraChanged(false);
+		m_Dialogue = "카메라 제어함을 조용히 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
+		return;
+	case InteractionKind::Bag:
+		if (m_World.TakeBag(m_Player.m_Position))
+		{
+			ClaimBagContents();
+			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab: 무기 선택, C: 연락처.";
+			SyncWorldVisuals();
+		}
+		return;
+	case InteractionKind::Person:
+		if (target.m_Npc->m_Alert == StoryAlert::Surrendered)
+		{
+			m_Message = "경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.";
+			return;
+		}
+		m_TalkTarget = target.m_Npc->m_Id;
+		m_Options = m_World.Options(m_TalkTarget);
+		if (!m_Options.empty())
+		{
+			m_Choice = true;
+			m_Dialogue = m_World.Greeting(m_TalkTarget);
+		}
+		return;
+	case InteractionKind::None:
+		return;
 	}
 }
 
@@ -535,8 +593,19 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	}
 	else if (key == 'f')
 	{
+		const InteractionTarget target = SelectInteraction();
+		const StoryNpc* surrendered = target.m_Npc && target.m_Npc->m_Alert == StoryAlert::Surrendered ? target.m_Npc : nullptr;
+		if (surrendered && Distance(m_Player.m_Position, surrendered->m_Position) >= 4)
+		{
+			m_Message = target.m_Prompt;
+			return;
+		}
 		for (int i = 0; i < int(m_Enemies.size()); ++i)
 		{
+			if (surrendered && i != surrendered->m_VisualIndex)
+			{
+				continue;
+			}
 			if (m_Enemies[i].m_Surrender && Distance(m_Player.m_Position, m_Enemies[i].m_Position) < 4 && m_World.SubdueGuard(i))
 			{
 				SyncWorldVisuals();
@@ -591,38 +660,8 @@ std::string StoryGame::Objective() const
 
 std::string StoryGame::Interaction() const
 {
-	if (m_World.NearbyCan(m_Player.m_Position) >= 0)
-	{
-		return "E: 빈 캔 줍기";
-	}
-	std::string network = m_World.NetworkPrompt(m_Player.m_Position);
-	if (!network.empty())
-	{
-		return network;
-	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
-	{
-		return "E: 증거 가방 회수   C: 전화   Tab: 무기";
-	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
-	{
-		return "E: 카메라 끄기   왼쪽 클릭: 카메라에 사격";
-	}
-	for (const StoryNpc& npc : m_World.Npcs())
-	{
-		if (npc.m_Health > 0 && !npc.m_Departed && npc.m_Alert != StoryAlert::Hostile &&
-			npc.m_Alert != StoryAlert::CallingSupport && npc.m_Alert != StoryAlert::Retreating &&
-			Distance(m_Player.m_Position, npc.m_Position) < 5 && ClearSight(m_Player.m_Position, npc.m_Position))
-		{
-			const std::vector<Character>& group = npc.m_Guard ? m_Enemies : m_Residents;
-			if (npc.m_VisualIndex >= 0 && npc.m_VisualIndex < int(group.size()))
-			{
-				return npc.m_Alert == StoryAlert::Surrendered ? "F: 항복한 경비 구속" :
-					"E: 대화 — " + group[npc.m_VisualIndex].m_Name;
-			}
-		}
-	}
-	return "E: 상호작용   C: 전화   Tab: 무기   J: 일지   M: 지도";
+	const InteractionTarget target = SelectInteraction();
+	return target.m_Kind == InteractionKind::None ? "E: 상호작용   C: 전화   Tab: 무기   J: 일지   M: 지도" : target.m_Prompt;
 }
 
 Vec2 StoryGame::Target() const
