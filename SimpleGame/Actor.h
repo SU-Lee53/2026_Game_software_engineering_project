@@ -10,8 +10,8 @@ struct Vec2
 {
 	float x = 0;
 	float y = 0;
-	Vec2() = default;
-	Vec2(float px, float py) : x(px), y(py) {}
+	constexpr Vec2() = default;
+	constexpr Vec2(float px, float py) : x(px), y(py) {}
 };
 
 // Rectangle coordinates are left/bottom/right/top in the selected scene space.

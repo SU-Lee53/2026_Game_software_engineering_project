@@ -177,6 +177,10 @@
   <ItemGroup>
     <ClCompile Include="FirstLevel.cpp" />
     <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="CityLayout.cpp">
+      <AdditionalOptions>/Zc:externConstexpr %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="SceneGraph.cpp" />
     <ClCompile Include="RendererScene.cpp" />
     <ClCompile Include="KoreanText.cpp" />

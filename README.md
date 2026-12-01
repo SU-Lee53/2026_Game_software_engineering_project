@@ -172,9 +172,9 @@ See [the monitor guide](monitoring/README.md) for setup, schema and integration 
 owns the simulation state. It advances NPC routines, guard perception and combat,
 bag competition, conversations, faction relationships and offscreen events.
 `StoryRegion.cpp` owns district population, diplomacy, rumor transport and respawns.
-`CityLayout.h` shares exact lots, streets, parks and route corners between simulation,
-rendering, collision and minimap. Regenerate it and `Resource/City/city-layout.json`
-with `python tools/prepare_city.py`; `--check` verifies both without writing.
+`CityLayout.h` declares the city arrays used by simulation, rendering, collision and the
+minimap. `CityLayout.cpp` defines the shared data once. Run `python tools/prepare_city.py`
+to regenerate both files and the city JSON outputs. Use `--check` to verify them.
 NPCs navigate a collision-based grid with road preference and optional camera
 avoidance. `TutorialGame` supplies the original map and region dressing, collision
 queries, actors and combat effects; its tutorial progression and hunting waves

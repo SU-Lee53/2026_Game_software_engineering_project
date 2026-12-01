@@ -70,6 +70,9 @@
 	<ClCompile Include="StoryRegion.cpp">
 		<Filter>소스 파일</Filter>
 	</ClCompile>
+	<ClCompile Include="CityLayout.cpp">
+		<Filter>소스 파일</Filter>
+	</ClCompile>
 	<ClCompile Include="StoryWorld.cpp">
 		<Filter>소스 파일</Filter>
 	</ClCompile>
