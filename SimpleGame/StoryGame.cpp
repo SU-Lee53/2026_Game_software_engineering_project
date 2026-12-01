@@ -777,11 +777,21 @@ std::string StoryGame::Objective() const
 
 StoryGame::ActionHint StoryGame::NearbyAction() const
 {
+	if (ModalOpen() || WeaponWheelOpen())
+	{
+		return {};
+	}
 	if (m_WaitSecondsRemaining > 0)
 	{
 		return { m_Player.m_Position, 'E', "대기 중단" };
 	}
-	return SelectInteraction().m_Hint;
+	InteractionTarget target = SelectInteraction();
+	if (target.m_Npc && target.m_Hint.m_Key == 'E')
+	{
+		const auto& group = target.m_Npc->m_Guard ? m_Enemies : m_Residents;
+		target.m_Hint.m_Speaker = &group[target.m_Npc->m_VisualIndex];
+	}
+	return target.m_Hint;
 }
 
 std::string StoryGame::Interaction() const

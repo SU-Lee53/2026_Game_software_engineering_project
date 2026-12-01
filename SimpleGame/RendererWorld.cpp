@@ -149,7 +149,7 @@ void Renderer::Terrain(const TutorialGame& game)
 	}
 }
 
-void Renderer::Reservoir(const Obstacle& lake, float time)
+void Renderer::Reservoir(const Obstacle& lake)
 {
 	UseMaterial(Concrete);
 	Ground(lake.m_Position.x, lake.m_Position.y, lake.m_Size.x + 1, lake.m_Size.y + 1, 0.62f, 0.66f, 0.65f, 1, 0.05f);
@@ -255,17 +255,19 @@ void Renderer::Effect(const CombatEffect& effect)
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
-void Renderer::EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time)
+void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 {
 	UseMaterial(-1);
-	if (!firstLevel && obstacle.m_Style == 2)
+	if (obstacle.m_Style == 2)
 	{
-		for (int i = 0; i < 7; ++i)
-		{
-			Ellipse(obstacle.m_Position.x + std::sin(time * 0.12f + i) * 11, obstacle.m_Position.y - 25 + i * 8, 1.5f + i * 0.1f, 55, 9, 0.62f, 0.71f, 0.73f, 0.11f);
-		}
+		UseShader(m_EnvironmentShader);
+		glUniform1i(m_EnvironmentFireUniform, 0);
+		glUniform1f(m_EnvironmentTimeUniform, time);
+		// Place the highlights just above the water mesh (base 0.16, height 0.08).
+		Ground(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, 1, 1, 1, 1, 0.26f);
+		UseShader(0);
 	}
-	if (obstacle.m_Style == 5)
+	else if (obstacle.m_Style == 5)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 		Ellipse(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f, obstacle.m_Height * 0.97f, 2, 2, 1, 0.7f, 0.3f, 0.26f);

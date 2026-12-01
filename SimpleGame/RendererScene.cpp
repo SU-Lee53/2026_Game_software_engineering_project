@@ -315,6 +315,31 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		// Include foliage, roof overhangs, signs and projected shadows.
 		float rx = (std::max)(4.0f, obstacle.m_Size.x * 0.65f + 2);
 		float ry = (std::max)(4.0f, obstacle.m_Size.y * 0.65f + 2);
+		Vec2 shadowCenter = obstacle.m_Position;
+		Vec2 shadowSize = obstacle.m_Size;
+		float shadowYaw = 0;
+		if (obstacle.m_Style < 2 && obstacle.m_Height >= 4 && obstacle.m_Name != "FIELD QUARTERS")
+		{
+			const auto* model = m_Resources.Find(BuildingModel(obstacle));
+			if (model)
+			{
+				// The collision size is already axis-aligned in world space. Start from model bounds.
+				const auto& box = model->m_Bounds;
+				const float scale = BuildingScale(obstacle);
+				shadowSize = Vec2((box[3] - box[0]) * scale, (box[4] - box[1]) * scale);
+				const Vec2 localCenter((box[0] + box[3]) * 0.5f * scale, (box[1] + box[4]) * 0.5f * scale);
+				shadowYaw = obstacle.m_Yaw;
+				const float angle = shadowYaw * 0.01745329252f;
+				const float c = std::cos(angle);
+				const float s = std::sin(angle);
+				const Vec2 offset(c * localCenter.x - s * localCenter.y, s * localCenter.x + c * localCenter.y);
+				shadowCenter = Vec2(shadowCenter.x + offset.x, shadowCenter.y + offset.y);
+				const float worldWidth = std::abs(c) * shadowSize.x + std::abs(s) * shadowSize.y;
+				const float worldDepth = std::abs(s) * shadowSize.x + std::abs(c) * shadowSize.y;
+				rx = (std::max)(rx, std::abs(offset.x) + 0.65f * worldWidth + 2);
+				ry = (std::max)(ry, std::abs(offset.y) + 0.65f * worldDepth + 2);
+			}
+		}
 		float labelExtent = m_TextFont.Measure(KoreanLabel(obstacle.m_Name)) / minimumScale;
 		rx += labelExtent;
 		ry += labelExtent;
@@ -328,14 +353,14 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		if (obstacle.m_Style == 2)
 		{
 			AddPart(object, obstacle, bounds, height, ScenePass::Terrain,
-				[this, &obstacle, &game]() { Reservoir(obstacle, game.m_Elapsed); });
+				[this, &obstacle]() { Reservoir(obstacle); });
 			m_ObstacleBodies.push_back(nullptr);
 		}
 		else
 		{
-			AddPart(object, obstacle, bounds, height, ScenePass::Shadow, [this, &obstacle]()
+			AddPart(object, obstacle, bounds, height, ScenePass::Shadow, [this, shadowCenter, shadowSize, visualHeight, shadowYaw]()
 			{
-				Shadow(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, VisualHeight(obstacle));
+				Shadow(shadowCenter, shadowSize, visualHeight, shadowYaw);
 			});
 			Actor& body = AddPart(object, obstacle, bounds, height, ScenePass::Opaque,
 				[this, &obstacle, &game, i]()
@@ -372,15 +397,16 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		}
 		if ((!game.m_FirstLevel && obstacle.m_Style == 2) || obstacle.m_Style == 5)
 		{
-			AddPart(object, obstacle, SceneRect(-70, -40, 70, 40), height, ScenePass::Effect,
-				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_FirstLevel, game.m_Elapsed); });
+			const SceneRect effectBounds = obstacle.m_Style == 2 ? bounds : SceneRect(-70, -40, 70, 40);
+			AddPart(object, obstacle, effectBounds, height, ScenePass::Effect,
+				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_Elapsed); });
 		}
 	}
 	m_BuiltGame = &game;
 	m_BuiltWorldVersion = game.m_WorldVersion;
 }
 
-void Renderer::BuildScene(const TutorialGame& game)
+void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 {
 	if (m_BuiltGame != &game || m_BuiltWorldVersion != game.m_WorldVersion)
 	{
@@ -460,15 +486,20 @@ void Renderer::BuildScene(const TutorialGame& game)
 		SceneRect bounds(-5 - labelExtent, -5 - labelExtent, 10 + labelExtent, 6 + labelExtent);
 		AddPart(object, character, bounds, 6, ScenePass::Shadow, [this, &character]()
 		{
-			Shadow(character.m_Position.x, character.m_Position.y, 1, 0.8f, 2.9f);
+			Shadow(character.m_Position, Vec2(1, 0.8f), 2.9f);
 		});
-		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, r, g, b, weapon, label, idleLabel, model, routine]()
+		const bool showTalkKey = &character == speaker;
+		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, showTalkKey, r, g, b, weapon, label, idleLabel, model, routine]()
 		{
 			Person(character, r, g, b, weapon, model, routine);
-			if (label && character.m_Health > 0)
+			if (showTalkKey || (label && character.m_Health > 0))
 			{
 				Tint(1, 0.73f, 0.35f);
 				std::string text = character.m_Surrender ? "F: 제압" : character.m_Alert ? "!" : KoreanLabel(idleLabel);
+				if (showTalkKey)
+				{
+					text = label ? "E · " + text : "E";
+				}
 				DrawLabel(character.m_Position.x, character.m_Position.y, 4, text);
 			}
 		});

@@ -76,32 +76,54 @@ void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, f
 	SubmitMesh();
 }
 
-void Renderer::Shadow(float x, float y, float width, float depth, float height)
+void Renderer::Shadow(Vec2 center, Vec2 size, float height, float yaw)
 {
 	ProfileLog::Get().Count("render.shadow_objects");
 	UseMaterial(-1);
 	glDepthMask(GL_FALSE);
-	// Layered projected silhouettes give the overcast sun a soft penumbra.
+	Vec2 cast(height * 0.65f, height * 0.32f);
+	if (yaw != 0)
+	{
+		PushTransform();
+		Translate(center.x, center.y, 0);
+		Rotate(yaw, 0, 0, 1);
+		center = Vec2(0, 0);
+		// Express the fixed world-space light displacement in the building's frame.
+		const float angle = yaw * 0.01745329252f;
+		const float c = std::cos(angle);
+		const float s = std::sin(angle);
+		cast = Vec2(c * cast.x + s * cast.y, -s * cast.x + c * cast.y);
+	}
+
+	// Start opposite the cast direction and trace the outline counterclockwise.
+	const int start = cast.y >= 0 ? (cast.x >= 0 ? 0 : 1) : (cast.x >= 0 ? 3 : 2);
 	for (int layer = 2; layer >= 0; --layer)
 	{
-		float spread = 0.25f + layer * 0.33f;
-		float dx = height * 0.65f;
-		float dy = height * 0.32f;
-		float left = x - width / 2 - spread;
-		float right = x + width / 2 + spread;
-		float front = y - depth / 2 - spread;
-		float back = y + depth / 2 + spread;
+		const float spread = 0.25f + layer * 0.33f;
+		const float left = center.x - size.x * 0.5f - spread;
+		const float right = center.x + size.x * 0.5f + spread;
+		const float front = center.y - size.y * 0.5f - spread;
+		const float back = center.y + size.y * 0.5f + spread;
+		const Vec2 corners[] = { { left, front }, { right, front }, { right, back }, { left, back } };
+		const Vec2& nearCorner = corners[start];
+		const Vec2& sideA = corners[(start + 1) % 4];
+		const Vec2& farCorner = corners[(start + 2) % 4];
+		const Vec2& sideB = corners[(start + 3) % 4];
 		Tint(0.025f, 0.045f, 0.06f, layer == 0 ? 0.16f : 0.055f);
 		BeginMesh(Primitive::Fan);
-		Vertex(left, front, 0.18f);
-		Vertex(right, front, 0.18f);
-		Vertex(right + dx, front + dy, 0.18f);
-		Vertex(right + dx, back + dy, 0.18f);
-		Vertex(left + dx, back + dy, 0.18f);
-		Vertex(left, back, 0.18f);
+		Vertex(nearCorner.x, nearCorner.y, 0.18f);
+		Vertex(sideA.x, sideA.y, 0.18f);
+		Vertex(sideA.x + cast.x, sideA.y + cast.y, 0.18f);
+		Vertex(farCorner.x + cast.x, farCorner.y + cast.y, 0.18f);
+		Vertex(sideB.x + cast.x, sideB.y + cast.y, 0.18f);
+		Vertex(sideB.x, sideB.y, 0.18f);
 		SubmitMesh();
 	}
-	Ellipse(x, y, 0.19f, width * 0.65f + 0.3f, depth * 0.65f + 0.3f, 0.015f, 0.025f, 0.035f, 0.35f);
+	Ellipse(center.x, center.y, 0.19f, size.x * 0.65f + 0.3f, size.y * 0.65f + 0.3f, 0.015f, 0.025f, 0.035f, 0.35f);
+	if (yaw != 0)
+	{
+		PopTransform();
+	}
 	glDepthMask(GL_TRUE);
 }
 
@@ -345,7 +367,8 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	Rotate(45, 0, 0, 1);
 	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
 	auto sectionStart = std::chrono::steady_clock::now();
-	BuildScene(game);
+	const StoryGame::ActionHint hint = game.IsStoryMode() ? static_cast<const StoryGame&>(game).NearbyAction() : StoryGame::ActionHint{};
+	BuildScene(game, hint.m_Speaker);
 	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SceneView view;
 	view.m_Center = game.m_Player.m_Position;
@@ -359,7 +382,9 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	{
 		sectionStart = std::chrono::steady_clock::now();
 		bool gpuTiming = BeginGpuTimer(GpuPost);
-		PostProcess(game.m_Player.m_HitFlash);
+		// Other modes keep the daytime grade.
+		const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
+		PostProcess(game.m_Player.m_HitFlash, minutesOfDay);
 		if (gpuTiming)
 		{
 			EndGpuTimer(GpuPost);
@@ -374,10 +399,10 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	m_Overlay.Root() = game.m_OverlayRoot;
 	SceneRect screen(0, 0, float(m_WindowSizeX), float(m_WindowSizeY));
 	AddDrawable(m_Overlay.Root(), game.m_HudActor, screen, 0, ScenePass::Overlay,
-		[this, &game, aiming]()
+		[this, &game, aiming, hint]()
 		{
 			Translate(game.m_HudActor.m_Position.x, game.m_HudActor.m_Position.y, 0);
-			Hud(game, aiming);
+			Hud(game, aiming, hint);
 		});
 	AddDrawable(m_Overlay.Root(), game.m_CrosshairActor, screen, 0, ScenePass::Overlay,
 		[this, &game, aiming, mouseX, mouseY]()

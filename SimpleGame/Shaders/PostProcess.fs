@@ -3,6 +3,8 @@ uniform sampler2D u_Scene;
 uniform vec2 u_Texel;
 uniform float u_Damage;
 in vec2 v_UV;
+flat in vec3 v_TimeTint;
+flat in float v_Saturation;
 layout(location = 0) out vec4 FragColor;
 
 vec3 Bright(vec2 uv)
@@ -29,8 +31,9 @@ void main()
 	color += bloom * 0.65;
 	color = pow(max(color, vec3(0.0)), vec3(0.91));
 	float luminance = dot(color, vec3(0.2126, 0.7152, 0.0722));
-	color = mix(vec3(luminance), color, 0.88);
+	color = mix(vec3(luminance), color, v_Saturation);
 	color = color * vec3(0.97, 1.015, 1.045) + vec3(0.008, 0.006, 0.003);
+	color *= v_TimeTint;
 	vec2 position = v_UV * 2.0 - 1.0;
 	float edgeShade = smoothstep(0.3, 1.55, dot(position, position));
 	color *= 1.0 - edgeShade * 0.2;

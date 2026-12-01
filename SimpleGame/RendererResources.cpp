@@ -102,6 +102,7 @@ Renderer::Renderer(int windowSizeX, int windowSizeY)
 		m_SceneUniform = glGetUniformLocation(m_PostShader, "u_Scene");
 		m_TexelUniform = glGetUniformLocation(m_PostShader, "u_Texel");
 		m_DamageUniform = glGetUniformLocation(m_PostShader, "u_Damage");
+		m_HourUniform = glGetUniformLocation(m_PostShader, "u_Hour");
 	}
 	Resize(windowSizeX, windowSizeY);
 	glGenQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
@@ -336,7 +337,7 @@ void Renderer::Resize(int width, int height)
 	m_BoundTexture = 0;
 }
 
-void Renderer::PostProcess(float damage)
+void Renderer::PostProcess(float damage, int minutesOfDay)
 {
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glDisable(GL_DEPTH_TEST);
@@ -344,6 +345,7 @@ void Renderer::PostProcess(float damage)
 	UseShader(m_PostShader);
 	m_Texture = m_SceneTexture;
 	glUniform1i(m_SceneUniform, 0);
+	glUniform1f(m_HourUniform, minutesOfDay / 60.0f);
 	glUniform2f(m_TexelUniform, 1.0f / m_WindowSizeX, 1.0f / m_WindowSizeY);
 	glUniform1f(m_DamageUniform, (std::min)(1.0f, damage / 0.3f));
 	BeginMesh(Primitive::Quads);

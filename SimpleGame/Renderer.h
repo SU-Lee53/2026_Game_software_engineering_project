@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include <GL/glew.h>
-#include "TutorialGame.h"
+#include "StoryGame.h"
 #include "SceneGraph.h"
 #include "ResourcePack.h"
 #include "TextFont.h"
@@ -9,8 +9,6 @@
 #include <array>
 #include <map>
 #include <tuple>
-
-class StoryGame;
 
 class Renderer
 {
@@ -214,22 +212,22 @@ private:
 	std::vector<float> m_CircleVertices;
 	GLuint m_EnvironmentShader = 0;
 	void ReleaseTarget();
-	void PostProcess(float damage);
+	void PostProcess(float damage, int minutesOfDay);
 	void UseMaterial(int material);
 	void Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
 	void Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
-	void Shadow(float x, float y, float width, float depth, float height);
+	void Shadow(Vec2 center, Vec2 size, float height, float yaw = 0);
 	void Building(const Obstacle& obstacle, float alpha);
 	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
 	void Person(const Character& actor, float r, float g, float b, Weapon weapon = Weapon::Unarmed,
 		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
 	void Terrain(const TutorialGame& game);
-	void Reservoir(const Obstacle& lake, float time);
+	void Reservoir(const Obstacle& lake);
 	void DrawCan(Vec2 position, float z);
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
-	void EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time);
-	void BuildScene(const TutorialGame& game);
+	void EnvironmentEffect(const Obstacle& obstacle, float time);
+	void BuildScene(const TutorialGame& game, const Character* speaker);
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
 	Actor& AddPart(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
@@ -241,13 +239,14 @@ private:
 	bool OccludesPlayer(const Obstacle& obstacle, Vec2 player) const;
 	void Text(float x, float y, const std::string& text, float r = 0.87f, float g = 0.9f, float b = 0.92f);
 	void Panel(float x, float y, float width, float height);
-	void Hud(const TutorialGame& game, bool aiming);
-	void ExplorationHud(const StoryGame& story);
+	void Hud(const TutorialGame& game, bool aiming, const StoryGame::ActionHint& hint);
+	void ExplorationHud(const StoryGame& story, const StoryGame::ActionHint& hint);
 	void DialogueHud(const StoryGame& story, const Character& speaker);
 	void HudRect(float x, float y, float width, float height);
 	void HudPlate(float x, float y, float width, float height);
 	void Minimap(const StoryGame& game, float hudScale);
 	void WeaponWheel(const TutorialGame& game);
+	void DrawClueMarker(Vec2 player, Vec2 target);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;
@@ -264,6 +263,7 @@ private:
 	GLint m_SceneUniform = -1;
 	GLint m_TexelUniform = -1;
 	GLint m_DamageUniform = -1;
+	GLint m_HourUniform = -1;
 	bool m_PostReady = false;
 	std::vector<float> m_Opacity;
 	float m_LastSceneTime = 0;

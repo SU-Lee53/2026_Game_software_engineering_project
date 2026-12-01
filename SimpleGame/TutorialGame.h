@@ -199,6 +199,7 @@ protected:
 	void Move(Character& actor, Vec2 delta);
 
 	bool EquipWeapon(Weapon weapon);
+	virtual void ShowNotice(std::string message);
 	void SelectWeaponShortcut(unsigned char key);
 	void GrantFirearms(int pistolReserve);
 	void AddReserveAmmo(Weapon weapon, int rounds);

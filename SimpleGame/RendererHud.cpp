@@ -166,7 +166,54 @@ void Renderer::WeaponWheel(const TutorialGame& game)
 	centeredText(centerX, centerY + outer + 29, "Tab 떼기: 장착   Esc: 취소", 0.86f, 0.9f, 0.93f);
 }
 
-void Renderer::Hud(const TutorialGame& game, bool aiming)
+void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
+{
+	const Vec2 center(m_WindowSizeX * 0.5f, m_WindowSizeY * 0.5f);
+	// Leave room for the marker beside the window edges and between the HUD panels.
+	const Vec2 halfExtent(center.x - 12, center.y - 158);
+	if (halfExtent.x <= 0 || halfExtent.y <= 0)
+	{
+		return;
+	}
+
+	const Vec2 delta(target.x - player.x, target.y - player.y);
+	const float scale = CameraScale() * 0.7071068f;
+	const Vec2 offset((delta.x - delta.y) * scale, -(delta.x + delta.y) * 0.5373f * scale);
+	const float edgeRatio = (std::max)(std::abs(offset.x) / halfExtent.x, std::abs(offset.y) / halfExtent.y);
+	Vec2 tip(center.x + offset.x, center.y + offset.y);
+	Vec2 direction(0, 1);
+	if (edgeRatio > 1)
+	{
+		// Intersect the ray from the player with the marker bounds.
+		tip = Vec2(center.x + offset.x / edgeRatio, center.y + offset.y / edgeRatio);
+		const float length = std::hypot(offset.x, offset.y);
+		direction = Vec2(offset.x / length, offset.y / length);
+	}
+
+	const Vec2 base(tip.x - 11 * direction.x, tip.y - 11 * direction.y);
+	const Vec2 side(-5 * direction.y, 5 * direction.x);
+	UseMaterial(-1);
+	Tint(1, 0.8f, 0.3f);
+	BeginMesh(Primitive::Fan);
+	Vertex(tip.x, tip.y);
+	Vertex(base.x + side.x, base.y + side.y);
+	Vertex(base.x - side.x, base.y - side.y);
+	SubmitMesh();
+
+	const std::string label = "마지막 단서";
+	const float labelWidth = m_TextFont.Measure(label);
+	float labelX = tip.x + 14;
+	if (labelX + labelWidth > m_WindowSizeX - 4)
+	{
+		labelX = tip.x - 14 - labelWidth;
+	}
+	if (labelX >= 4)
+	{
+		DrawLabel(labelX, tip.y, 0, label);
+	}
+}
+
+void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::ActionHint& hint)
 {
 	ProfileLog::Scope profile("render.hud");
 	if (game.WeaponWheelOpen())
@@ -184,7 +231,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		const StoryGame& story = static_cast<const StoryGame&>(game);
 		if (!story.m_Journal && !story.m_Paused && !story.m_Choice && !story.m_Finished && story.m_Dialogue.empty())
 		{
-			ExplorationHud(story);
+			ExplorationHud(story, hint);
 			return;
 		}
 		if (!story.m_Finished && !story.m_Paused && !story.m_Dialogue.empty())
@@ -437,7 +484,7 @@ void Renderer::DialogueHud(const StoryGame& story, const Character& speaker)
 	PopTransform();
 }
 
-void Renderer::ExplorationHud(const StoryGame& story)
+void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHint& hint)
 {
 	const float unit = (std::max)(0.55f, (std::min)(m_WindowSizeX / 1672.0f, m_WindowSizeY / 941.0f));
 	const float width = m_WindowSizeX / unit;
@@ -447,6 +494,10 @@ void Renderer::ExplorationHud(const StoryGame& story)
 	if (story.m_MinimapMode)
 	{
 		Minimap(story, unit);
+	}
+	if (!story.World().PlayerHasEvidence())
+	{
+		DrawClueMarker(story.m_Player.m_Position, story.Target());
 	}
 
 	PushTransform();
@@ -532,7 +583,13 @@ void Renderer::ExplorationHud(const StoryGame& story)
 		std::ostringstream loaded;
 		loaded << std::setfill('0') << std::setw(2) << ammo.m_Loaded;
 		std::string reserve = "/ " + std::to_string(ammo.m_Reserve);
-		float plateWidth = firearm ? 155 + measure(loaded.str(), 34) + measure(reserve, 21) : 147;
+		const std::string weaponName = GetWeaponInfo(weapon).m_Name;
+		float nameWidth = measure(weaponName, 22) + 2;
+		float plateWidth = 85 + nameWidth;
+		if (firearm)
+		{
+			plateWidth += 22 + measure(loaded.str(), 34) + measure(reserve, 21);
+		}
 		float left = width - margin - plateWidth;
 		float top = height - margin - 52;
 		HudPlate(left, top, plateWidth, 52);
@@ -548,7 +605,7 @@ void Renderer::ExplorationHud(const StoryGame& story)
 			Vertex(left + 18, top + 35); Vertex(left + 48, top + 11); Vertex(left + 52, top + 15); Vertex(left + 22, top + 40);
 		}
 		SubmitMesh();
-		label(left + 69, top + 33, GetWeaponInfo(weapon).m_Name, 22, 78);
+		label(left + 69, top + 33, weaponName, 22, nameWidth);
 		if (firearm)
 		{
 			float ammoX = width - margin - 16 - measure(reserve, 21) - 8 - measure(loaded.str(), 34);
@@ -558,12 +615,16 @@ void Renderer::ExplorationHud(const StoryGame& story)
 		}
 	}
 
+	if (story.m_Reload > 0)
+	{
+		ivory();
+		label(width - margin - 102, height - margin - 65, "재장전 중", 20, 102);
+	}
 	if (story.World().CarryingCan())
 	{
 		ivory();
-		label(width - margin - 158, height - margin - 65, "빈 캔 · G 던지기", 20, 158);
+		label(width - margin - 158, height - margin - (story.m_Reload > 0 ? 92 : 65), "빈 캔 · G 던지기", 20, 158);
 	}
-	const StoryGame::ActionHint hint = story.NearbyAction();
 	if (hint.m_Key)
 	{
 		Vec2 delta(hint.m_Position.x - story.m_Player.m_Position.x, hint.m_Position.y - story.m_Player.m_Position.y);
@@ -816,8 +877,6 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 	{
 		for (int village = 0; village < StoryWorld::VillageCount; ++village)
 		{
-			bool enabled = world.Villages()[village].m_PhoneEnabled;
-			marker(StoryWorld::RelayPosition(village), 2, enabled ? 0.2f : 0.5f, enabled ? 0.85f : 0.3f, enabled ? 1.0f : 0.3f);
 			Vec2 center = StoryWorld::VillageCenter(village);
 			if (inside(center))
 			{
@@ -840,11 +899,6 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 				if (label.x + m_TextFont.Measure(name) < mapRight && label.y > mapTop + 12)
 					labels.push_back({ label, name });
 			}
-		}
-		for (int route = 0; route < 5; ++route)
-		{
-			marker(StoryWorld::RoutePosition(route), 2, world.Routes()[route].m_Blocked ? 1.0f : 0.35f,
-				world.Routes()[route].m_Blocked ? 0.25f : 0.8f, 0.2f);
 		}
 		for (const StoryNpc& npc : world.Npcs())
 		{
@@ -873,6 +927,77 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 		return Vec2((std::max)(mapLeft + space, (std::min)(mapRight - space, p.x)),
 			(std::max)(mapTop + space, (std::min)(mapBottom - space, p.y)));
 	};
+	UseMaterial(-1);
+	StrokeWidth(2);
+	BeginMesh(Primitive::Lines);
+	auto relayIcon = [&](Vec2 p, bool enabled)
+	{
+		Tint(0.3f, 0.85f, 1);
+		Vertex(p.x - 4, p.y - 5);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x + 4, p.y - 5);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x, p.y - 1);
+		Vertex(p.x, p.y + 5);
+		if (!enabled)
+		{
+			Tint(1, 0.65f, 0.45f);
+			Vertex(p.x - 5, p.y + 5);
+			Vertex(p.x + 5, p.y - 5);
+		}
+	};
+	auto checkpointIcon = [&](Vec2 p, bool blocked)
+	{
+		Tint(blocked ? 1.0f : 0.45f, blocked ? 0.55f : 0.95f, 0.35f);
+		Vertex(p.x - 4, p.y + 5);
+		Vertex(p.x - 4, p.y);
+		Vertex(p.x - 4, p.y);
+		Vertex(p.x + (blocked ? 5 : 1), p.y - (blocked ? 0 : 6));
+	};
+	for (int village = 0; village < StoryWorld::VillageCount; ++village)
+	{
+		Vec2 position = StoryWorld::RelayPosition(village);
+		if (inside(position))
+		{
+			relayIcon(inset(point(position), 7), world.Villages()[village].m_PhoneEnabled);
+		}
+	}
+	for (int route = 0; route < static_cast<int>(world.Routes().size()); ++route)
+	{
+		Vec2 position = StoryWorld::RoutePosition(route);
+		if (inside(position))
+		{
+			checkpointIcon(inset(point(position), 7), world.Routes()[route].m_Blocked);
+		}
+	}
+	SubmitMesh();
+	StrokeWidth(1);
+
+	// Fit the legend above the map at either zoom level.
+	const float legendScale = (std::min)(hudScale, panelWidth / 200.0f);
+	PushTransform();
+	Translate(left, top - 48 * legendScale, 0);
+	Scale(legendScale, legendScale, 1);
+	Tint(0.06f, 0.08f, 0.09f, 0.88f);
+	HudRect(0, 0, 200, 48);
+	const float relayRow = 19;
+	const float checkpointRow = 40;
+	StrokeWidth(2);
+	BeginMesh(Primitive::Lines);
+	relayIcon(Vec2(75, relayRow - 5), true);
+	relayIcon(Vec2(144, relayRow - 5), false);
+	checkpointIcon(Vec2(75, checkpointRow - 5), false);
+	checkpointIcon(Vec2(144, checkpointRow - 5), true);
+	SubmitMesh();
+	StrokeWidth(1);
+	Tint(0.87f, 0.90f, 0.92f);
+	DrawLabel(10, relayRow, 0, "중계기", 60 * legendScale, legendScale);
+	DrawLabel(86, relayRow, 0, "작동", 60 * legendScale, legendScale);
+	DrawLabel(155, relayRow, 0, "차단", 60 * legendScale, legendScale);
+	DrawLabel(10, checkpointRow, 0, "검문소", 60 * legendScale, legendScale);
+	DrawLabel(86, checkpointRow, 0, "열림", 60 * legendScale, legendScale);
+	DrawLabel(155, checkpointRow, 0, "닫힘", 60 * legendScale, legendScale);
+	PopTransform();
 	player = inset(player, icon);
 	if (!world.PlayerHasEvidence())
 	{

@@ -23,6 +23,7 @@ public:
 		Vec2 m_Position;
 		char m_Key;
 		std::string m_Label;
+		const Character* m_Speaker = nullptr;
 	};
 	ActionHint NearbyAction() const;
 	std::string Clock() const;
@@ -37,7 +38,7 @@ public:
 	const StoryWorld& World() const { return m_World; }
 
 private:
-	void ShowNotice(std::string message);
+	void ShowNotice(std::string message) override;
 	enum class InteractionKind { None, Can, Network, Camera, Bag, Receipt, BusStop, Person };
 	struct InteractionTarget
 	{

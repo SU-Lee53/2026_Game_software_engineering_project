@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
 namespace
 {
@@ -136,11 +137,16 @@ bool TutorialGame::EquipWeapon(Weapon weapon)
 	return true;
 }
 
+void TutorialGame::ShowNotice(std::string message)
+{
+	m_Message = std::move(message);
+}
+
 void TutorialGame::SelectWeaponShortcut(unsigned char key)
 {
 	if (!EquipWeapon(static_cast<Weapon>(key - '1')))
 	{
-		m_Message = "아직 획득하지 않은 무기입니다. 정비공에게 부탁하거나 가방을 회수하세요.";
+		ShowNotice("아직 획득하지 않은 무기입니다. 정비공에게 부탁하거나 가방을 회수하세요.");
 	}
 }
 
@@ -201,7 +207,7 @@ bool TutorialGame::BeginAttack(Weapon weapon)
 		WeaponAmmo& ammo = m_Weapons[static_cast<int>(weapon)];
 		if (ammo.m_Loaded == 0)
 		{
-			m_Message = ammo.m_Reserve > 0 ? "탄창이 비었습니다. R: 재장전." : "탄약이 없습니다. Tab 또는 1~6: 무기 변경.";
+			ShowNotice(ammo.m_Reserve > 0 ? "탄창이 비었습니다. R: 재장전." : "탄약이 없습니다. Tab 또는 1~6: 무기 변경.");
 			return false;
 		}
 		--ammo.m_Loaded;
