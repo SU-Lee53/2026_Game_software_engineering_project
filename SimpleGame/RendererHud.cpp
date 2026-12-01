@@ -668,31 +668,41 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	}
 	UseMaterial(-1);
 	glDisable(GL_DEPTH_TEST);
-	if (game.IsStoryMode() && !aiming && game.m_HitMarker <= 0)
-	{
-		if (IsFirearm(game.EquippedWeapon()))
-		{
-			Tint(0.98f, 0.97f, 0.93f, 0.85f);
-			PointSize(3);
-			BeginMesh(Primitive::Points);
-			Vertex(float(x), float(y));
-			SubmitMesh();
-			PointSize(1);
-		}
-		return;
-	}
+	// Keep the mouse position readable on both pale pavement and dark roofs.
+	Tint(0.06f, 0.08f, 0.09f, 0.95f);
+	HudRect(float(x - 3), float(y - 3), 7, 7);
 	float gap = (aiming ? 4.0f : 8.0f) + game.m_Player.m_Cooldown * 10;
 	StrokeWidth(2);
 	Tint(game.m_HitMarker > 0 ? 1 : 0.8f, game.m_HitMarker > 0 ? 0.5f : 0.95f, game.m_HitMarker > 0 ? 0.3f : 1, 0.95f);
 	BeginMesh(Primitive::Lines);
-	Vertex(x - gap - 6, float(y));
-	Vertex(x - gap, float(y));
-	Vertex(x + gap, float(y));
-	Vertex(x + gap + 6, float(y));
-	Vertex(float(x), y - gap - 6);
-	Vertex(float(x), y - gap);
-	Vertex(float(x), y + gap);
-	Vertex(float(x), y + gap + 6);
+	if (game.EquippedWeapon() == Weapon::Shotgun)
+	{
+		// Open brackets read as a spread reticle and spring apart on discharge.
+		const float kick = (std::min)(1.0f, game.m_TraceTime / 0.12f);
+		const float radius = (aiming ? 9.0f : 15.0f) + kick * 11.0f;
+		for (int side : { -1, 1 })
+		{
+			for (int arc = -2; arc < 2; ++arc)
+			{
+				for (int end = 0; end < 2; ++end)
+				{
+					const float a = (arc + end) * 0.34f;
+					Vertex(x + side * radius * std::cos(a), y + radius * std::sin(a));
+				}
+			}
+		}
+	}
+	else
+	{
+		Vertex(x - gap - 6, float(y));
+		Vertex(x - gap, float(y));
+		Vertex(x + gap, float(y));
+		Vertex(x + gap + 6, float(y));
+		Vertex(float(x), y - gap - 6);
+		Vertex(float(x), y - gap);
+		Vertex(float(x), y + gap);
+		Vertex(float(x), y + gap + 6);
+	}
 	if (game.m_HitMarker > 0)
 	{
 		for (int side = -1; side <= 1; side += 2)
@@ -704,11 +714,7 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 		}
 	}
 	SubmitMesh();
-	PointSize(3);
-	BeginMesh(Primitive::Points);
-	Vertex(float(x), float(y));
-	SubmitMesh();
-	PointSize(1);
+	HudRect(float(x - 1), float(y - 1), 3, 3);
 	StrokeWidth(1);
 }
 

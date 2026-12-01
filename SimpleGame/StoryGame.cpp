@@ -170,7 +170,7 @@ void StoryGame::ResetStorySession()
 	m_LastNewsSerial = m_World.NewsSerial();
 }
 
-void StoryGame::SyncWorldVisuals()
+void StoryGame::SyncWorldVisuals(float dt)
 {
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
@@ -182,6 +182,11 @@ void StoryGame::SyncWorldVisuals()
 		Character& view = group[npc.m_VisualIndex];
 		Vec2 previous = view.m_Position;
 		view.m_Position = npc.m_Position;
+		view.m_HitFlash = (std::max)(0.0f, view.m_HitFlash - dt);
+		if (dt > 0 && int(npc.m_Health) < view.m_Health)
+		{
+			view.m_HitFlash = 0.2f;
+		}
 		view.m_Health = int(npc.m_Health);
 		view.m_Visible = !npc.m_Departed;
 		view.m_Alert = npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
@@ -284,10 +289,10 @@ void StoryGame::Update(float dt, const GameInput& input)
 	if (canInFlight && m_World.ThrownCan().m_TimeLeft == 0)
 	{
 		Vec2 landing = m_World.ThrownCan().m_Landing;
-		AddEffect(EffectKind::Impact, landing, landing, 0.45f);
+		AddEffect(EffectKind::Dust, landing, landing, 0.45f);
 	}
 	m_Noise = (std::max)(0.0f, m_Noise - dt);
-	SyncWorldVisuals();
+	SyncWorldVisuals(dt);
 	bool attacked = false;
 	for (const StoryShot& shot : m_World.Shots())
 	{
@@ -340,83 +345,36 @@ void StoryGame::Attack(bool nonlethal)
 	{
 		return;
 	}
-	const bool firearm = IsFirearm(weapon);
-	const float range = GetWeaponInfo(weapon).m_Range;
-	Vec2 heading = Direction(m_Player.m_Position, m_CurrentInput.m_Target);
-	float wall = range;
-	for (float step = 0.5f; step < range; step += 0.5f)
-	{
-		if (IsBlocked(Vec2(m_Player.m_Position.x + heading.x * step, m_Player.m_Position.y + heading.y * step), 0))
-		{
-			wall = step;
-			break;
-		}
-	}
-	int hit = -1;
-	bool guard = true;
-	float nearest = wall;
-	for (int group = 0; group < 2; ++group)
-	{
-		const std::vector<Character>& people = group == 0 ? m_Enemies : m_Residents;
-		for (int i = 0; i < int(people.size()); ++i)
-		{
-			const Character& person = people[i];
-			if (person.m_Health <= 0 || !person.m_Visible)
-			{
-				continue;
-			}
-			Vec2 offset(person.m_Position.x - m_Player.m_Position.x, person.m_Position.y - m_Player.m_Position.y);
-			float along = offset.x * heading.x + offset.y * heading.y;
-			float across = std::abs(offset.x * heading.y - offset.y * heading.x);
-			float distance = Distance(person.m_Position, m_Player.m_Position);
-			bool candidate = firearm ? along > 0 && along < nearest && across < ShotWidth(weapon, along, m_CurrentInput.m_Aim) :
-				distance < nearest && along > 0;
-			if (candidate && ClearSight(m_Player.m_Position, person.m_Position))
-			{
-				hit = i;
-				guard = group == 0;
-				nearest = firearm ? along : distance;
-			}
-		}
-	}
-	Vec2 camera = m_CameraActor.m_Position;
-	Vec2 cameraOffset(camera.x - m_Player.m_Position.x, camera.y - m_Player.m_Position.y);
-	float cameraAlong = cameraOffset.x * heading.x + cameraOffset.y * heading.y;
-	if (firearm && m_Camera == 0 && cameraAlong > 0 && cameraAlong < nearest &&
-		std::abs(cameraOffset.x * heading.y - cameraOffset.y * heading.x) < 2)
+	const Vec2 direction = Direction(m_Player.m_Position, m_CurrentInput.m_Target);
+	const AttackResult result = ResolveAttack(weapon, direction, m_CurrentInput.m_Aim, true);
+	if (result.m_HitCamera)
 	{
 		m_Camera = 2;
 		m_World.CameraChanged(true);
 		ShowNotice("카메라가 파괴됐습니다. 경비가 총성이 난 곳을 조사할 수 있습니다.");
-		nearest = cameraAlong;
-		hit = -1;
 	}
-	m_TraceEnd = weapon == Weapon::Shotgun && hit >= 0 ? (guard ? m_Enemies[hit] : m_Residents[hit]).m_Position :
-		Vec2(m_Player.m_Position.x + heading.x * nearest, m_Player.m_Position.y + heading.y * nearest);
-	AddEffect(firearm ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, firearm ? 0.18f : 0.28f);
-	if (firearm && nearest < range && hit < 0)
+	for (const AttackHit& targetHit : result.m_Hits)
 	{
-		AddEffect(EffectKind::Impact, m_TraceEnd, m_TraceEnd, 0.4f);
-	}
-	if (hit >= 0)
-	{
-		int damage = AttackDamage(weapon, nearest);
-		int oldHealth = guard ? m_Enemies[hit].m_Health : m_Residents[hit].m_Health;
+		const bool guard = targetHit.m_Guard;
+		const int hit = targetHit.m_Index;
+		const int damage = static_cast<int>(std::round(targetHit.m_Damage));
 		m_World.HitPerson(guard, hit, damage, nonlethal, m_Player.m_Position);
-		SyncWorldVisuals();
+		const StoryNpc* npc = m_World.FindByVisual(guard, hit);
+		if (!npc || npc->m_Detained || npc->m_Departed) continue;
 		Character& target = guard ? m_Enemies[hit] : m_Residents[hit];
 		target.m_HitFlash = 0.2f;
 		m_HitMarker = 0.2f;
 		AddEffect(EffectKind::Hit, target.m_Position, target.m_Position, 0.4f);
-		if (oldHealth > 0 && target.m_Health <= 0)
+		if (target.m_Health > 0 && npc->m_Health <= 0)
 		{
 			++m_Defeated;
 		}
-		ShowNotice(guard ? (target.m_Surrender ? "경비가 항복했습니다. 가까이서 F를 눌러 구속하세요." :
-			target.m_Health <= 0 ? target.m_Name + (m_World.FindByVisual(true, hit)->m_Regional ? ": 쓰러짐. 곧 증원 병력이 배치됩니다." : ": 쓰러짐.") :
+		ShowNotice(guard ? (npc->m_Alert == StoryAlert::Surrendered ? "경비가 항복했습니다. 가까이서 F를 눌러 구속하세요." :
+			npc->m_Health <= 0 ? target.m_Name + (npc->m_Regional ? ": 쓰러짐. 곧 증원 병력이 배치됩니다." : ": 쓰러짐.") :
 				target.m_Name + ": 피격.") : "주민이 공격당했습니다. 목격자가 신고할 수 있습니다.");
 	}
-	if (firearm)
+	if (!result.m_Hits.empty()) SyncWorldVisuals();
+	if (IsFirearm(weapon))
 	{
 		m_World.HearGunshot(m_Player.m_Position);
 	}

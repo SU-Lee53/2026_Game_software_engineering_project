@@ -508,13 +508,43 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 			SubmitResource(*item, &bones, alpha);
 		}
 	}
-	if ((weapon == Weapon::Pistol || weapon == Weapon::Bat) && !phone && !carry && !actor.m_Surrender && actor.m_Health > 0)
+	if ((firearm || weapon == Weapon::Bat) && !phone && !carry && !actor.m_Surrender && actor.m_Health > 0)
 	{
-		const ResourcePack::Model* held = m_Resources.Find(firearm ? "G_Pistol" : "G_Baton");
+		const auto* held = m_Resources.Find(firearm ? "G_Pistol" : "G_Baton");
 		if (held)
 		{
 			m_Transform = Multiply(m_Transform, hand);
-			SubmitResource(*held);
+			if (firearm)
+			{
+				const float sinceShot = GetWeaponInfo(weapon).m_Cooldown - actor.m_Cooldown;
+				const float kick = actor.m_Cooldown > 0 ? (std::max)(0.0f, 1 - std::abs(sinceShot) / 0.12f) : 0;
+				Translate(0, (weapon == Weapon::Shotgun ? 0.29f : 0.12f) * kick, 0);
+				Rotate((weapon == Weapon::Shotgun ? -16.0f : -8.0f) * kick, 1, 0, 0);
+			}
+			const bool longGun = firearm && weapon != Weapon::Pistol;
+			if (longGun)
+			{
+				// Fit packed metal and timber meshes around the animated grip in hand space.
+				auto part = [&](const char* name, float y, float z, float width, float length, float height)
+				{
+					const auto* mesh = m_Resources.Find(name);
+					if (!mesh) return;
+					const auto& b = mesh->m_Bounds;
+					PushTransform();
+					Translate(0, y, z);
+					Scale(width / (b[3] - b[0]), length / (b[4] - b[1]), height / (b[5] - b[2]));
+					Translate(-(b[0] + b[3]) * 0.5f, -(b[1] + b[4]) * 0.5f, -(b[2] + b[5]) * 0.5f);
+					SubmitResource(*mesh, nullptr, alpha);
+					PopTransform();
+				};
+				const bool shotgun = weapon == Weapon::Shotgun;
+				const bool compact = weapon == Weapon::Smg;
+				part(shotgun ? "P_Crate_Wood" : "P_Locker", 0.20f, 0.05f, 0.16f, compact ? 0.25f : 0.52f, 0.21f);
+				if (shotgun) part("P_Crate_Wood", -0.54f, 0.02f, 0.17f, 0.35f, 0.12f);
+				else part("P_Locker", -0.19f, -0.10f, 0.12f, 0.15f, compact ? 0.30f : 0.36f);
+				Scale(1.20f, shotgun ? 2.35f : compact ? 1.18f : 2.02f, 1);
+			}
+			SubmitResource(*held, nullptr, alpha);
 		}
 	}
 	PopTransform();

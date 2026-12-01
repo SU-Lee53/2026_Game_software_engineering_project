@@ -6,6 +6,8 @@ This program is distributed WITHOUT ANY WARRANTY.
 #include "stdafx.h"
 #define NOMINMAX
 #include <windows.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 #include "Renderer.h"
 #include "StoryGame.h"
 #include "WorldMonitor.h"
@@ -469,8 +471,25 @@ void LogGlfwError(int code, const char* description)
 	std::cerr << "GLFW error " << code << ": " << description << '\n';
 }
 
+void PlayGameSound(const wchar_t* sound)
+{
+	static const std::wstring directory = []()
+	{
+		wchar_t path[MAX_PATH] = {};
+		GetModuleFileNameW(nullptr, path, MAX_PATH);
+		std::wstring exe(path);
+		return exe.substr(0, exe.find_last_of(L"\\/") + 1) + L"Audio/";
+	}();
+	PlaySoundW((directory + sound).c_str(), nullptr, SND_FILENAME | SND_ASYNC | SND_NODEFAULT);
+}
+
 int main()
 {
+	g_Game.m_PlayShotSound = [](Weapon weapon)
+	{
+		PlayGameSound(weapon == Weapon::Shotgun ? L"Shotgun.wav" : weapon == Weapon::Smg ? L"Smg.wav" :
+			weapon == Weapon::AssaultRifle ? L"Rifle.wav" : L"Pistol.wav");
+	};
 	glfwSetErrorCallback(LogGlfwError);
 	if (!glfwInit())
 	{

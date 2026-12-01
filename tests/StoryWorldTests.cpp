@@ -497,6 +497,51 @@ namespace
 		assert(stops > 0);
 	}
 
+	void ShotgunPelletsResolveCoverAndTargetsIndependently()
+	{
+		struct Range : TutorialGame
+		{
+			using TutorialGame::BeginAttack;
+			using TutorialGame::RebuildObstacleIndex;
+			using TutorialGame::ResolveAttack;
+			void LoadShells() { m_Weapons[static_cast<int>(Weapon::Shotgun)].m_Loaded = 2; }
+		};
+		Range game;
+		game.m_Player.m_Position = Vec2(60, 60);
+		game.m_Player.m_Cooldown = 0;
+		game.m_Camera = 2;
+		game.m_Obstacles.clear();
+		game.m_Enemies.assign(2, Character());
+		game.m_Residents.assign(1, Character());
+		game.m_Enemies[0].m_Position = Vec2(74, 58.1f);
+		game.m_Enemies[1].m_Position = Vec2(74, 61.9f);
+		game.m_Residents[0].m_Position = Vec2(74, 60);
+		game.RebuildObstacleIndex();
+		game.LoadShells();
+		assert(game.BeginAttack(Weapon::Shotgun));
+		assert(!game.BeginAttack(Weapon::Shotgun));
+		assert(game.AmmoFor(Weapon::Shotgun).m_Loaded == 1);
+		auto volley = game.ResolveAttack(Weapon::Shotgun, Vec2(1, 0), false, true);
+		assert(volley.m_Hits.size() == 3);
+		int traces = 0;
+		int flashes = 0;
+		std::set<float> slopes;
+		for (const CombatEffect& effect : game.m_Effects)
+		{
+			if (effect.m_Kind != EffectKind::Pellet && effect.m_Kind != EffectKind::ScatterBlast) continue;
+			++traces;
+			if (effect.m_Kind == EffectKind::ScatterBlast) ++flashes;
+			slopes.insert((effect.m_End.y - 60) / (effect.m_End.x - 60));
+		}
+		assert(traces == 7 && flashes == 1 && slopes.size() == 7);
+		// A narrow wall stops the center pellets before the resident, with both flanks still open.
+		game.m_Obstacles.emplace_back(Vec2(66, 60), Vec2(0.15f, 0.65f), 3.0f, 0, "Cover");
+		game.RebuildObstacleIndex();
+		volley = game.ResolveAttack(Weapon::Shotgun, Vec2(1, 0), false, true);
+		assert(volley.m_Hits.size() == 2 && game.m_TraceEnd.x < 66);
+		for (const auto& hit : volley.m_Hits) assert(hit.m_Guard && hit.m_Damage > 0 && hit.m_Damage < 30);
+	}
+
 	void MissingCratesRequireBothRecordsAndOneCorrectReport()
 	{
 		const Vec2 quay = CityLayout::Landmarks[3].m_Stop;
@@ -1084,6 +1129,7 @@ int main()
 	WoundedEnforcerRetreats();
 	NamedResidentSharesAnIndividualLead();
 	BusStopsAreUsableFromTheirVisibleEdge();
+	ShotgunPelletsResolveCoverAndTargetsIndependently();
 	MissingCratesRequireBothRecordsAndOneCorrectReport();
 	CautiousResidentFleesAnArmedVisitor();
 	WitnessedResidentHarmChangesCooperation();

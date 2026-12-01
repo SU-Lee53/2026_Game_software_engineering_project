@@ -285,30 +285,132 @@ void Renderer::Effect(const CombatEffect& effect)
 	UseMaterial(-1);
 	float progress = effect.m_Age / effect.m_Lifetime;
 	float alpha = 1 - progress;
-	if (effect.m_Kind == EffectKind::Shot)
+	if (effect.m_Kind == EffectKind::Dust)
 	{
+		float seed = effect.m_Position.x * 0.87f + effect.m_Position.y * 0.51f;
+		BeginPuffs();
+		for (int i = 0; i < 4; ++i)
+		{
+			float angle = seed + i * 2.40f;
+			float spread = 0.16f + progress * (0.65f + i * 0.11f);
+			Vec2 p(effect.m_Position.x + spread * std::cos(angle) + progress * 0.45f,
+				effect.m_Position.y + spread * std::sin(angle));
+			float size = 0.22f + progress * 0.68f;
+			Tint(0.76f, 0.69f, 0.56f, 0.42f * alpha * alpha);
+			Puff(p, 0.21f + progress * (0.45f + i * 0.09f), size, size * 0.67f);
+		}
+		SubmitMesh();
+		UseShader(0);
+	}
+	else if (effect.m_Kind == EffectKind::DashTrail)
+	{
+		float dx = effect.m_End.x - effect.m_Position.x;
+		float dy = effect.m_End.y - effect.m_Position.y;
+		float width = 0.42f * alpha / (std::max)(0.01f, std::hypot(dx, dy));
+		float x = -dy * width;
+		float y = dx * width;
+		BeginMesh(Primitive::Quads);
+		Tint(0.07f, 0.63f, 0.72f, alpha * 0.65f);
+		Vertex(effect.m_Position.x - x, effect.m_Position.y - y, 0.35f);
+		Vertex(effect.m_Position.x + x, effect.m_Position.y + y, 0.35f);
+		Tint(0.62f, 1, 0.91f, alpha);
+		Vertex(effect.m_End.x + x, effect.m_End.y + y, 0.35f);
+		Vertex(effect.m_End.x - x, effect.m_End.y - y, 0.35f);
+		SubmitMesh();
+	}
+	else if (effect.m_Kind == EffectKind::Shot || effect.m_Kind == EffectKind::ScatterBlast || effect.m_Kind == EffectKind::Pellet)
+	{
+		const bool pellet = effect.m_Kind == EffectKind::Pellet;
+		const bool blast = effect.m_Kind == EffectKind::ScatterBlast;
+		Vec2 aim(effect.m_End.x - effect.m_Position.x, effect.m_End.y - effect.m_Position.y);
+		const float length = (std::max)(0.001f, std::hypot(aim.x, aim.y));
+		aim = Vec2(aim.x / length, aim.y / length);
+		const float muzzle = (std::min)(1.0f, length * 0.35f);
+		const Vec2 base(effect.m_Position.x + aim.x * muzzle, effect.m_Position.y + aim.y * muzzle);
+		const float tail = (std::min)(1.0f, (std::max)(0.0f, progress * 1.35f - 0.22f));
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		StrokeWidth(2);
-		Tint(1, 0.72f, 0.3f, alpha);
+		StrokeWidth(pellet ? 1.15f : 2.0f);
 		BeginMesh(Primitive::Lines);
-		Vertex(effect.m_Position.x, effect.m_Position.y, 1.9f);
+		Tint(1, 0.79f, 0.34f, alpha * (pellet ? 0.58f : 0.78f));
+		Vertex(base.x + (effect.m_End.x - base.x) * tail, base.y + (effect.m_End.y - base.y) * tail, 1.9f);
+		Tint(1, 0.94f, 0.71f, alpha);
 		Vertex(effect.m_End.x, effect.m_End.y, 1.9f);
 		SubmitMesh();
-		Ellipse(effect.m_Position.x, effect.m_Position.y, 2, 1.4f * alpha, 1.4f * alpha, 1, 0.72f, 0.28f, alpha);
-		Ellipse(effect.m_Position.x, effect.m_Position.y, 0.2f, 3, 3, 1, 0.58f, 0.17f, alpha * 0.22f);
+		float flash = (std::max)(0.0f, 1 - progress * (blast ? 2.6f : 3.4f));
+		if (!pellet && flash > 0)
+		{
+			BeginMesh(Primitive::Fan);
+			Tint(1, 0.96f, 0.76f, flash);
+			Vertex(base.x, base.y, 1.9f);
+			Tint(1, 0.52f, 0.09f, flash * 0.85f);
+			for (int i = 0; i <= 8; ++i)
+			{
+				float angle = i * 0.7853982f;
+				float side = std::sin(angle) * (i % 2 ? 0.16f : 0.46f) * (blast ? 2.6f : 1.0f) * flash;
+				float forward = std::cos(angle) * (i % 2 ? 0.3f : 1.22f) * (blast ? 1.8f : 1.0f) * flash;
+				Vertex(base.x + aim.x * forward - aim.y * side, base.y + aim.y * forward + aim.x * side, 1.9f);
+			}
+			SubmitMesh();
+		}
+		if (!pellet && flash > 0)
+		{
+			const float radius = blast ? 4.3f : 2.6f;
+			Ellipse(base.x, base.y, 0.2f, radius, radius, 1, 0.58f, 0.17f, flash * 0.24f);
+		}
+		if (blast)
+		{
+			BeginPuffs();
+			Tint(0.74f, 0.72f, 0.67f, alpha * 0.40f);
+			Puff(Vec2(base.x + aim.x * progress * 2, base.y + aim.y * progress * 2),
+				2.0f + progress * 0.65f, 0.35f + progress * 1.05f, 0.32f + progress);
+			SubmitMesh();
+			UseShader(0);
+		}
 	}
 	else if (effect.m_Kind == EffectKind::Swing)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 		float direction = std::atan2(effect.m_End.y - effect.m_Position.y, effect.m_End.x - effect.m_Position.x);
+		float lead = direction - 0.7f + 1.85f * (1 - alpha * alpha);
+		float reach = (std::max)(1.0f, (std::min)(3.1f,
+			std::hypot(effect.m_End.x - effect.m_Position.x, effect.m_End.y - effect.m_Position.y)));
 		BeginMesh(Primitive::Strip);
 		for (int i = 0; i <= 18; ++i)
 		{
-			float angle = direction - 1.1f + i * 0.085f + progress;
-			Tint(0.65f, 0.84f, 1, alpha * i / 18);
-			Vertex(effect.m_Position.x + std::cos(angle) * 3.1f, effect.m_Position.y + std::sin(angle) * 3.1f, 1.5f);
-			Tint(0.5f, 0.7f, 1, 0);
-			Vertex(effect.m_Position.x + std::cos(angle) * 2.1f, effect.m_Position.y + std::sin(angle) * 2.1f, 1.5f);
+			float t = i / 18.0f;
+			float angle = lead - (1 - t) * (0.55f + 1.3f * alpha);
+			float z = 1.06f + 0.84f * t;
+			float inner = reach - 0.48f * std::sin(3.14159f * t);
+			Tint(0.77f, 0.92f, 1, alpha * t);
+			Vertex(effect.m_Position.x + std::cos(angle) * reach, effect.m_Position.y + std::sin(angle) * reach, z);
+			Tint(0.34f, 0.61f, 0.91f, 0);
+			Vertex(effect.m_Position.x + std::cos(angle) * inner, effect.m_Position.y + std::sin(angle) * inner, z - 0.14f);
+		}
+		SubmitMesh();
+	}
+	else if (effect.m_Kind == EffectKind::Impact)
+	{
+		const float seed = effect.m_Position.x * 1.35f + effect.m_Position.y * 0.81f;
+		BeginPuffs();
+		Tint(0.72f, 0.69f, 0.62f, alpha * 0.58f);
+		Puff(effect.m_Position, 1.65f + progress * 0.82f, 0.28f + progress, 0.4f + progress);
+		SubmitMesh();
+		UseShader(0);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+		StrokeWidth(2);
+		BeginMesh(Primitive::Lines);
+		for (int i = 0; i < 11; ++i)
+		{
+			float angle = seed + i * 2.4f;
+			float travel = 1.0f + (i % 4) * 0.55f;
+			float dx = std::cos(angle) * travel;
+			float dy = std::sin(angle) * travel;
+			float rise = 1.2f + (i % 3) * 0.8f;
+			float tail = (std::max)(0.0f, progress - 0.16f);
+			Tint(1, 0.36f, 0.08f, alpha * 0.35f);
+			Vertex(effect.m_Position.x + dx * tail, effect.m_Position.y + dy * tail, 1.65f + tail * (rise - 2.7f * tail));
+			Tint(1, 0.85f, 0.49f, alpha);
+			Vertex(effect.m_Position.x + dx * progress, effect.m_Position.y + dy * progress, 1.65f + progress * (rise - 2.7f * progress));
 		}
 		SubmitMesh();
 	}
@@ -316,7 +418,7 @@ void Renderer::Effect(const CombatEffect& effect)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 		StrokeWidth(2);
-		Tint(1, effect.m_Kind == EffectKind::Hit ? 0.34f : 0.78f, 0.3f, alpha);
+		Tint(1, 0.34f, 0.3f, alpha);
 		BeginMesh(Primitive::Lines);
 		for (int i = 0; i < 10; ++i)
 		{

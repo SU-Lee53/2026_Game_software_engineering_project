@@ -24,7 +24,7 @@ struct Obstacle : Actor
 	std::string m_ResourceModel;
 };
 
-enum class EffectKind { Shot, Swing, Impact, Hit };
+enum class EffectKind { Shot, ScatterBlast, Pellet, Swing, Impact, Hit, DashTrail, Dust };
 
 struct CombatEffect : Actor
 {
@@ -117,6 +117,7 @@ public:
 	int MaxHealth() const;
 	int NextLevelXp() const;
 	int DamageBonus() const;
+	void (*m_PlayShotSound)(Weapon) = nullptr;
 	Weapon EquippedWeapon() const { return m_Weapon; }
 	const WeaponAmmo& AmmoFor(Weapon weapon) const { return m_Weapons[static_cast<int>(weapon)]; }
 	bool ModalOpen() const;
@@ -206,7 +207,18 @@ protected:
 	void BeginReload();
 	void UpdateReload(float dt);
 	bool BeginAttack(Weapon weapon);
-	float ShotWidth(Weapon weapon, float distance, bool aiming) const;
+	struct AttackHit
+	{
+		int m_Index;
+		bool m_Guard;
+		float m_Damage;
+	};
+	struct AttackResult
+	{
+		std::vector<AttackHit> m_Hits;
+		bool m_HitCamera = false;
+	};
+	AttackResult ResolveAttack(Weapon weapon, Vec2 direction, bool aiming, bool story);
 	int AttackDamage(Weapon weapon, float distance) const;
 
 	Weapon m_Weapon = Weapon::Unarmed;

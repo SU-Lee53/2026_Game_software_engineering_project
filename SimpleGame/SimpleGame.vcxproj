@@ -211,6 +211,7 @@
     <None Include="Fonts\NotoSansKR-Regular.otf" />
     <None Include="Fonts\OFL.txt" />
     <None Include="UI\WeaponIcons.png" />
+    <GameSound Include="Audio\Pistol.wav;Audio\Smg.wav;Audio\Rifle.wav;Audio\Shotgun.wav" />
     <None Include="Shaders\Resource.vs" />
     <None Include="Shaders\Resource.fs" />
     <None Include="Shaders\Environment.vs" />
@@ -235,6 +236,7 @@
     <Copy SourceFiles="$(ProjectDir)Fonts\NotoSansKR-Regular.otf;$(ProjectDir)Fonts\OFL.txt" DestinationFolder="$(OutDir)Fonts" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopyGameUi" AfterTargets="Build">
+    <Copy SourceFiles="@(GameSound)" DestinationFolder="$(OutDir)Audio" SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(ProjectDir)UI\WeaponIcons.png" DestinationFolder="$(OutDir)UI" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopyMonitorAssets" AfterTargets="Build">

@@ -211,6 +211,7 @@ bool TutorialGame::BeginAttack(Weapon weapon)
 			return false;
 		}
 		--ammo.m_Loaded;
+		if (m_PlayShotSound) m_PlayShotSound(weapon);
 		m_Noise = 3;
 		m_TraceTime = 0.12f;
 	}
@@ -218,10 +219,83 @@ bool TutorialGame::BeginAttack(Weapon weapon)
 	return true;
 }
 
-float TutorialGame::ShotWidth(Weapon weapon, float distance, bool aiming) const
+TutorialGame::AttackResult TutorialGame::ResolveAttack(Weapon weapon, Vec2 direction, bool aiming, bool story)
 {
+	AttackResult result;
 	const WeaponInfo& info = GetWeaponInfo(weapon);
-	return (aiming ? info.m_AimWidth : info.m_HipWidth) + distance * info.m_Spread * (aiming ? 0.63f : 1.0f);
+	const bool firearm = IsFirearm(weapon);
+	const bool scatter = weapon == Weapon::Shotgun;
+	const int pelletCount = scatter ? 7 : 1;
+	const Vec2 origin = m_Player.m_Position;
+	for (int pellet = 0; pellet < pelletCount; ++pellet)
+	{
+		const float offset = scatter ? (pellet - 3) / 3.0f * info.m_Spread * (aiming ? 0.63f : 1.0f) : 0;
+		const Vec2 ray = Unit(Vec2(direction.x - offset * direction.y, direction.y + offset * direction.x));
+		auto point = [&](float distance) { return Vec2(origin.x + ray.x * distance, origin.y + ray.y * distance); };
+		float nearest = info.m_Range;
+		// The segment query also catches cover thinner than a simulation step.
+		const bool blocked = !ClearSight(origin, point(nearest));
+		if (blocked)
+		{
+			float clear = 0;
+			for (int step = 0; step < 10; ++step)
+			{
+				const float middle = (clear + nearest) * 0.5f;
+				if (ClearSight(origin, point(middle))) clear = middle;
+				else nearest = middle;
+			}
+			nearest = clear;
+		}
+		int hit = -1;
+		bool guard = true;
+		for (int group = 0; group < (story ? 2 : 1); ++group)
+		{
+			const auto& people = group == 0 ? m_Enemies : m_Residents;
+			for (int i = 0; i < static_cast<int>(people.size()); ++i)
+			{
+				const Character& person = people[i];
+				if (person.m_Health <= 0 || !person.m_Visible) continue;
+				const Vec2 delta = Difference(person.m_Position, origin);
+				const float along = delta.x * ray.x + delta.y * ray.y;
+				const float across = std::abs(delta.x * ray.y - delta.y * ray.x);
+				const float reach = firearm ? along : Length(delta);
+				const float width = scatter ? 0.58f : aiming ? info.m_AimWidth : info.m_HipWidth;
+				if (reach >= nearest || ((firearm || story) && along <= 0) || (firearm && across >= width)) continue;
+				if (!ClearSight(origin, person.m_Position)) continue;
+				nearest = reach;
+				hit = i;
+				guard = group == 0;
+			}
+		}
+		const Vec2 camera = Difference(m_CameraActor.m_Position, origin);
+		const float cameraAlong = camera.x * ray.x + camera.y * ray.y;
+		if (firearm && m_Camera == 0 && cameraAlong > 0 && cameraAlong < nearest &&
+			std::abs(camera.x * ray.y - camera.y * ray.x) < (scatter ? 0.6f : 2.0f))
+		{
+			nearest = cameraAlong;
+			result.m_HitCamera = true;
+			hit = -1;
+		}
+		const Vec2 end = point(nearest);
+		const bool center = pellet == pelletCount / 2;
+		if (center) m_TraceEnd = end;
+		const EffectKind trace = scatter ? (center ? EffectKind::ScatterBlast : EffectKind::Pellet) :
+			(firearm ? EffectKind::Shot : EffectKind::Swing);
+		AddEffect(trace, origin, end, firearm ? 0.18f : 0.28f);
+		if (firearm && hit < 0 && nearest < info.m_Range)
+		{
+			AddEffect(EffectKind::Impact, end, end, scatter ? 0.23f : 0.4f);
+		}
+		if (hit < 0) continue;
+		const float damage = float(AttackDamage(weapon, nearest) + (story ? 0 : DamageBonus())) / pelletCount;
+		auto previous = std::find_if(result.m_Hits.begin(), result.m_Hits.end(), [&](const AttackHit& target)
+		{
+			return target.m_Index == hit && target.m_Guard == guard;
+		});
+		if (previous == result.m_Hits.end()) result.m_Hits.push_back({ hit, guard, damage });
+		else previous->m_Damage += damage;
+	}
+	return result;
 }
 
 int TutorialGame::AttackDamage(Weapon weapon, float distance) const
@@ -647,60 +721,23 @@ void TutorialGame::Attack(bool nonlethal)
 	{
 		return;
 	}
-	const bool firearm = IsFirearm(weapon);
-	const float range = GetWeaponInfo(weapon).m_Range;
-	Vec2 direction = Unit(Difference(m_Input.m_Target, m_Player.m_Position));
-	float wallDistance = range;
-	for (float distance = 0.5f; distance < range; distance += 0.5f)
-	{
-		if (IsBlocked(Vec2(m_Player.m_Position.x + direction.x * distance, m_Player.m_Position.y + direction.y * distance), 0))
-		{
-			wallDistance = distance;
-			break;
-		}
-	}
-	int hit = -1;
-	float nearest = wallDistance;
-	for (int i = 0; i < static_cast<int>(m_Enemies.size()); ++i)
-	{
-		Character& enemy = m_Enemies[i];
-		Vec2 delta = Difference(enemy.m_Position, m_Player.m_Position);
-		float along = delta.x * direction.x + delta.y * direction.y;
-		float across = std::abs(delta.x * direction.y - delta.y * direction.x);
-		bool inRange = firearm ? along > 0 && along < nearest && across < ShotWidth(weapon, along, m_Input.m_Aim) : Length(delta) < nearest;
-		if (enemy.m_Health > 0 && inRange && ClearSight(m_Player.m_Position, enemy.m_Position))
-		{
-			hit = i;
-			nearest = firearm ? along : Length(delta);
-		}
-	}
-	Vec2 cameraDelta = Difference(m_CameraActor.m_Position, m_Player.m_Position);
-	float cameraAlong = cameraDelta.x * direction.x + cameraDelta.y * direction.y;
-	if (firearm && !m_Camera && cameraAlong > 0 && cameraAlong < nearest && std::abs(cameraDelta.x * direction.y - cameraDelta.y * direction.x) < 2)
+	const Vec2 direction = Unit(Difference(m_Input.m_Target, m_Player.m_Position));
+	const AttackResult result = ResolveAttack(weapon, direction, m_Input.m_Aim, false);
+	if (result.m_HitCamera)
 	{
 		m_Camera = 2;
 		m_CorporateAlert += 2;
 		Reward(25);
 		m_Message = "카메라가 파괴됐습니다. 기업 경계도 +2. 주변 경비가 총성을 들었습니다.";
-		nearest = cameraAlong;
-		hit = -1;
 	}
-	m_TraceEnd = weapon == Weapon::Shotgun && hit >= 0 ? m_Enemies[hit].m_Position :
-		Vec2(m_Player.m_Position.x + direction.x * nearest, m_Player.m_Position.y + direction.y * nearest);
-	AddEffect(firearm ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, firearm ? 0.18f : 0.28f);
-	if (firearm && nearest < range && hit < 0)
+	for (const AttackHit& hit : result.m_Hits)
 	{
-		AddEffect(EffectKind::Impact, m_TraceEnd, m_TraceEnd, 0.4f);
-	}
-	if (hit >= 0)
-	{
-		Character& enemy = m_Enemies[hit];
+		Character& enemy = m_Enemies[hit.m_Index];
 		bool surrendered = enemy.m_Surrender;
 		enemy.m_HitFlash = 0.2f;
 		m_HitMarker = 0.2f;
 		AddEffect(EffectKind::Hit, enemy.m_Position, enemy.m_Position, 0.4f);
-		enemy.m_Health -= nonlethal && surrendered ? 100 : AttackDamage(weapon, nearest);
-		enemy.m_Health -= DamageBonus();
+		enemy.m_Health -= nonlethal && surrendered ? 100 + DamageBonus() : static_cast<int>(std::round(hit.m_Damage));
 		enemy.m_Alert = true;
 		if (enemy.m_Health <= 0)
 		{

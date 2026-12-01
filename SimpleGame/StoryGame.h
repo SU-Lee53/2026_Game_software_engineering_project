@@ -54,7 +54,7 @@ private:
 	void Interact();
 	void ClaimBagContents();
 	void Attack(bool nonlethal);
-	void SyncWorldVisuals();
+	void SyncWorldVisuals(float dt = 0);
 	void UpdateEffects(float dt);
 	void UpdatePlayer(float dt, const GameInput& input);
 	void ReturnFromInjury();
