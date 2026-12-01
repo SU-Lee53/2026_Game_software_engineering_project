@@ -1,7 +1,11 @@
 ﻿#include "../SimpleGame/StoryWorld.h"
 #include "../SimpleGame/WorldAssets.h"
+#include "../SimpleGame/StoryGame.h"
+#define NOMINMAX
+#include <windows.h>
 #include <cassert>
 #include <cmath>
+#include <fstream>
 #include <sstream>
 #include <set>
 
@@ -196,6 +200,64 @@ namespace
 		assert(restored.Load(saved));
 		assert(restored.CurrentObjective().m_Title == world.CurrentObjective().m_Title);
 		assert(restored.EvidenceJournal().find("경찰 감찰팀에 사본 전달") != std::string::npos);
+	}
+
+	void SaveFailureAndDamagedLoadPreserveProgress()
+	{
+		char directory[MAX_PATH] = {};
+		char path[MAX_PATH] = {};
+		assert(GetTempPathA(MAX_PATH, directory));
+		assert(GetTempFileNameA(directory, "sgt", 0, path));
+		StoryGame game;
+		game.Update(0.05f, GameInput());
+		game.m_Player.m_Health = 81;
+		game.m_Player.m_Position = Vec2(3.8f, 80);
+		assert(game.SaveGame(path));
+
+		game.m_Player.m_Health = 39;
+		HANDLE locked = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+		assert(locked != INVALID_HANDLE_VALUE);
+		assert(!game.SaveGame(path));
+		CloseHandle(locked);
+		assert(game.LoadGame(path));
+		assert(game.m_Player.m_Health == 81);
+
+		game.Press('c');
+		assert(game.m_Choice);
+		game.Press('4');
+		assert(!game.ModalOpen());
+		game.Press(27);
+		game.m_Player.m_Health = 37;
+		const unsigned int generation = game.m_WorldVersion;
+		std::ostringstream before;
+		assert(game.World().Save(before));
+		// Remove the last row so the header and NPC records are still readable.
+		std::ifstream input(path, std::ios::binary);
+		std::ostringstream original;
+		original << input.rdbuf();
+		input.close();
+		std::string truncated = original.str();
+		truncated.erase(truncated.rfind('\n', truncated.size() - 2) + 1);
+		std::ofstream damaged(path, std::ios::binary | std::ios::trunc);
+		damaged << truncated;
+		damaged.close();
+		assert(!game.LoadGame(path));
+		std::ostringstream after;
+		assert(game.World().Save(after));
+		assert(after.str() == before.str());
+		assert(game.m_WorldVersion == generation && game.m_Paused && game.m_Player.m_Health == 37);
+		for (int version : { 5, 6, 7 })
+		{
+			std::string legacy = original.str();
+			if (version == 6) legacy.insert(legacy.find("STORYWORLD "), "2 3.5 12.5\n");
+			legacy.replace(0, legacy.find('\n'), "STORYGAME " + std::to_string(version));
+			std::ofstream oldFile(path, std::ios::binary | std::ios::trunc);
+			oldFile << legacy;
+			oldFile.close();
+			assert(game.LoadGame(path));
+			assert(game.m_Player.m_Health == 81);
+		}
+		assert(DeleteFileA(path));
 	}
 
 	void SecurityCanRecoverUnclaimedBag()
@@ -1012,6 +1074,7 @@ int main()
 	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();
 	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
+	SaveFailureAndDamagedLoadPreserveProgress();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();
 	WitnessedBagPickupRecordsThePlace();

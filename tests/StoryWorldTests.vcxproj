@@ -31,9 +31,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="StoryWorldTests.cpp" />
+    <ClCompile Include="..\SimpleGame\Actor.cpp" />
     <ClCompile Include="..\SimpleGame\CityLayout.cpp">
       <AdditionalOptions>/Zc:externConstexpr %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
+    <ClCompile Include="..\SimpleGame\FirstLevel.cpp" />
+    <ClCompile Include="..\SimpleGame\TutorialGame.cpp" />
+    <ClCompile Include="..\SimpleGame\TutorialWorld.cpp" />
+    <ClCompile Include="..\SimpleGame\StoryGame.cpp" />
     <ClCompile Include="..\SimpleGame\KoreanText.cpp" />
     <ClCompile Include="..\SimpleGame\StoryWorld.cpp" />
     <ClCompile Include="..\SimpleGame\StoryRegion.cpp" />

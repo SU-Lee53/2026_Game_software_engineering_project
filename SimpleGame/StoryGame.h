@@ -39,6 +39,9 @@ public:
 	const StoryWorld& World() const { return m_World; }
 
 private:
+	void ResetStoryActors();
+	void PopulateStoryWorld(StoryWorld& world) const;
+	void ResetStorySession();
 	void ShowNotice(std::string message) override;
 	enum class InteractionKind { None, Can, Network, Camera, Bag, Receipt, BusStop, Person };
 	struct InteractionTarget

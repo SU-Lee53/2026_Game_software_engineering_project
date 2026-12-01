@@ -1,4 +1,6 @@
 ﻿#include "stdafx.h"
+#define NOMINMAX
+#include <windows.h>
 #include "StoryGame.h"
 #include "KoreanText.h"
 #include "CityLayout.h"
@@ -70,6 +72,15 @@ StoryGame::StoryGame()
 
 void StoryGame::StartNewGame()
 {
+	ResetStoryActors();
+	PopulateStoryWorld(m_World);
+	ResetStorySession();
+	ShowNotice("동료를 잃은 날, 경찰 압수품이 사라졌다. 운전사의 가방이 첫 단서다.");
+	SyncWorldVisuals();
+}
+
+void StoryGame::ResetStoryActors()
+{
 	Reset();
 	m_MinimapMode = 1;
 	for (int index = 0; index < int(m_Residents.size()); ++index)
@@ -104,34 +115,45 @@ void StoryGame::StartNewGame()
 		m_Enemies.push_back(enemy);
 	}
 	BuildRegionWorld();
-	m_World.Reset([this](Vec2 point, float radius) { return IsBlocked(point, radius); },
+}
+
+void StoryGame::PopulateStoryWorld(StoryWorld& world) const
+{
+	world.Reset([this](Vec2 point, float radius) { return IsBlocked(point, radius); },
 		[this](Vec2 from, Vec2 to) { return ClearSight(from, to); });
 	for (int index = 0; index < int(m_Residents.size()); ++index)
 	{
 		StoryRole role = index == 0 ? StoryRole::Mechanic : index == 1 ? StoryRole::Shopkeeper :
 			index == 2 ? StoryRole::Fisherman : index == 3 ? StoryRole::Representative :
 			index == 24 ? StoryRole::Debtor : StoryRole::Resident;
-		m_World.AddResident(index, m_Residents[index].m_Position, role);
+		world.AddResident(index, m_Residents[index].m_Home, role);
 	}
-	for (int index = 0; index < int(m_Enemies.size()); ++index)
+	const StoryRole roles[] = { StoryRole::GateGuard, StoryRole::PumpGuard, StoryRole::TrailGuard,
+		StoryRole::SecurityChief, StoryRole::RovingGuard, StoryRole::GangCollector,
+		StoryRole::GangLookout, StoryRole::WarehouseEnforcer, StoryRole::WarehouseRunner };
+	for (int index = 0; index < int(_countof(roles)); ++index)
 	{
-		const StoryRole roles[] = { StoryRole::GateGuard, StoryRole::PumpGuard, StoryRole::TrailGuard,
-			StoryRole::SecurityChief, StoryRole::RovingGuard, StoryRole::GangCollector,
-			StoryRole::GangLookout, StoryRole::WarehouseEnforcer, StoryRole::WarehouseRunner };
-		StoryRole role = roles[index];
-		m_World.AddGuard(index, m_Enemies[index].m_Position, role);
+		world.AddGuard(index, m_Enemies[index].m_Home, roles[index]);
 	}
-	m_World.PopulateRegion();
+	world.PopulateRegion();
+}
+
+void StoryGame::ResetStorySession()
+{
+	const int namedGuards = int(m_Enemies.size());
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
-		if (npc.m_Guard && npc.m_VisualIndex >= int(m_Enemies.size()))
+		if (npc.m_Guard && npc.m_VisualIndex >= namedGuards)
 		{
-			Character guard;
+			if (npc.m_VisualIndex >= int(m_Enemies.size()))
+			{
+				m_Enemies.resize(npc.m_VisualIndex + 1);
+			}
+			Character& guard = m_Enemies[npc.m_VisualIndex];
 			guard.m_Position = guard.m_Home = npc.m_Position;
 			std::string assignment = StoryWorld::DutyName(npc);
 			std::replace(assignment.begin(), assignment.end(), '_', ' ');
 			guard.m_Name = KoreanLabel(StoryWorld::FactionLabel(npc.m_Faction)) + " / " + KoreanLabel(assignment);
-			m_Enemies.push_back(guard);
 		}
 	}
 	m_Heals = 1;
@@ -142,11 +164,10 @@ void StoryGame::StartNewGame()
 	m_Options.clear();
 	m_TalkTarget = -1;
 	m_WaitSecondsRemaining = 0;
+	m_NoticeTime = 0;
 	m_MedicineRewarded = false;
 	m_BagContentsClaimed = false;
 	m_LastNewsSerial = m_World.NewsSerial();
-	ShowNotice("신항, 오전 8시. 사람들은 저마다의 일과를 시작합니다.");
-	SyncWorldVisuals();
 }
 
 void StoryGame::SyncWorldVisuals()
@@ -632,7 +653,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 		}
 		else if (key == 'l')
 		{
-			ShowNotice(LoadGame("story-world.sav") ? "story-world.sav에서 게임을 불러왔습니다." : "불러올 수 있는 스토리 저장 파일이 없습니다.");
+			ShowNotice(LoadGame("story-world.sav") ? "story-world.sav에서 게임을 불러왔습니다." : "저장 파일을 읽을 수 없습니다. 현재 게임을 계속할 수 있습니다.");
 		}
 		else if (key == 'n')
 		{
@@ -933,12 +954,21 @@ std::string StoryGame::OptionText() const
 
 bool StoryGame::SaveGame(const char* path) const
 {
-	std::ofstream output(path, std::ios::binary | std::ios::trunc);
-	if (!output)
+	const std::string destination(path);
+	const size_t slash = destination.find_last_of("\\/");
+	const std::string directory = slash == std::string::npos ? "." : destination.substr(0, slash + 1);
+	char temporary[MAX_PATH] = {};
+	if (!GetTempFileNameA(directory.c_str(), "shg", 0, temporary))
 	{
 		return false;
 	}
-	output << std::setprecision(9) << "STORYGAME 5\n";
+	std::ofstream output(temporary, std::ios::binary | std::ios::trunc);
+	if (!output)
+	{
+		DeleteFileA(temporary);
+		return false;
+	}
+	output << std::setprecision(9) << "STORYGAME 7\n";
 	output << m_Player.m_Position.x << ' ' << m_Player.m_Position.y << ' ' << m_Player.m_Health << ' '
 		<< m_Elapsed << ' ' << static_cast<int>(m_Weapon) << ' ' << m_Heals << ' '
 		<< m_Camera << ' ' << m_MedicineRewarded << ' ' << m_BagContentsClaimed << '\n';
@@ -950,7 +980,14 @@ bool StoryGame::SaveGame(const char* path) const
 			output << ammo.m_Owned << ' ' << ammo.m_Loaded << ' ' << ammo.m_Reserve << '\n';
 		}
 	}
-	return m_World.Save(output);
+	const bool serialized = m_World.Save(output);
+	output.close();
+	if (serialized && output && MoveFileExA(temporary, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+	{
+		return true;
+	}
+	DeleteFileA(temporary);
+	return false;
 }
 
 bool StoryGame::LoadGame(const char* path)
@@ -972,10 +1009,10 @@ bool StoryGame::LoadGame(const char* path)
 	bool medicineRewarded = false;
 	bool bagContentsClaimed = false;
 	if (!(input >> title >> version >> x >> y >> health >> elapsed >> weapon) ||
-		title != "STORYGAME" || (version != 4 && version != 5) || health <= 0 || health > 100 ||
+		title != "STORYGAME" || version < 4 || version > 7 || health <= 0 || health > 100 ||
 		weapon < 0 || weapon >= WeaponCount || (version == 4 && weapon > static_cast<int>(Weapon::Bat)) ||
 		!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(elapsed) || elapsed < 0 ||
-		x < 4 || x > MapWidth() - 4 || y < 4 || y > MapHeight() - 4)
+		x < 3 || x > MapWidth() - 3 || y < 3 || y > MapHeight() - 3)
 	{
 		return false;
 	}
@@ -988,7 +1025,7 @@ bool StoryGame::LoadGame(const char* path)
 	{
 		return false;
 	}
-	if (version == 5)
+	if (version >= 5)
 	{
 		for (int i = 0; i < WeaponCount; ++i)
 		{
@@ -1010,16 +1047,29 @@ bool StoryGame::LoadGame(const char* path)
 			return false;
 		}
 	}
-	StartNewGame();
-	if (!m_World.Load(input))
+	int nextGate = -1;
+	float runTime = 0;
+	float bestRun = 0;
+	// Version 6 stored a timed run before the world block. Consume it when loading old saves.
+	if (version == 6 && (!(input >> nextGate >> runTime >> bestRun) ||
+		nextGate < -1 || nextGate >= 5 || !std::isfinite(runTime) || runTime < 0 ||
+		!std::isfinite(bestRun) || bestRun < 0))
 	{
-		StartNewGame();
 		return false;
 	}
+	StoryWorld restored;
+	PopulateStoryWorld(restored);
+	if (!restored.Load(input))
+	{
+		return false;
+	}
+	ResetStoryActors();
+	m_World = std::move(restored);
+	ResetStorySession();
 	m_Player.m_Position = m_World.RestoredPlayerPosition(Vec2(x, y));
 	m_Player.m_Health = health;
 	m_Elapsed = elapsed;
-	if (version == 5)
+	if (version >= 5)
 	{
 		m_Weapons = inventory;
 	}

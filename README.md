@@ -121,7 +121,10 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 
 The save file is `SimpleGame/story-world.sav` when running from `SimpleGame/`.
 It includes the world clock, NPC positions and state, bag custody, knowledge,
-relationships, recent events and player equipment. World format 10 stores
+relationships, recent events and player equipment. A failed save preserves the
+previous file, and a failed load lets you continue the current session.
+World format 15 stores the evidence lead, cargo investigation, parcel, cans and
+reporter follow-up alongside the city's
 district moods, rumor knowledge and deliveries, road/relay switches, treaties,
 courier trips, assigned home/work/errand/social locations, arrival/dwell state,
 patrol posts and respawn generations. Version 6, 7, 8 and 9 worlds are upgraded to the continuous

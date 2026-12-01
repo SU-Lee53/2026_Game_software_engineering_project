@@ -257,6 +257,7 @@ public:
 	~StoryWorld();
 	StoryWorld(const StoryWorld&) = delete;
 	StoryWorld& operator=(const StoryWorld&) = delete;
+	StoryWorld& operator=(StoryWorld&&) noexcept;
 
 	void Reset(BlockedQuery blocked, SightQuery sight);
 	void AddResident(int visualIndex, Vec2 position, StoryRole role);

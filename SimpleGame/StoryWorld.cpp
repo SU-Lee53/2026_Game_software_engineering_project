@@ -424,6 +424,7 @@ StoryWorld::StoryWorld() : m_Navigation(new Navigation())
 }
 
 StoryWorld::~StoryWorld() = default;
+StoryWorld& StoryWorld::operator=(StoryWorld&&) noexcept = default;
 
 void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 {
