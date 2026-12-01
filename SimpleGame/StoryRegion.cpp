@@ -28,7 +28,7 @@ namespace
 	}
 }
 
-bool StoryWorld::AtBusStop(Vec2 position) const
+bool StoryWorld::AtBusStop(Vec2 position, Vec2* site) const
 {
 	static const std::vector<const CityLayout::Prop*> stops = []()
 	{
@@ -53,6 +53,10 @@ bool StoryWorld::AtBusStop(Vec2 position) const
 		float distance = Distance(position, face);
 		if (distance > 0 && distance < 4)
 		{
+			if (site)
+			{
+				*site = face;
+			}
 			// The shelter itself blocks sight. End the ray just outside its collision box.
 			float offset = (std::min)(0.05f / distance, 1.0f);
 			Vec2 approach(face.x + (position.x - face.x) * offset, face.y + (position.y - face.y) * offset);
@@ -879,20 +883,30 @@ void StoryWorld::SpreadRumors()
 	}
 }
 
-std::string StoryWorld::NetworkPrompt(Vec2 position) const
+std::string StoryWorld::NetworkPrompt(Vec2 position, Vec2* site) const
 {
 	for (int village = 0; village < VillageCount; ++village)
 	{
-		if (Distance(position, RelayPosition(village)) < 6)
+		Vec2 point = RelayPosition(village);
+		if (Distance(position, point) < 6)
 		{
+			if (site)
+			{
+				*site = point;
+			}
 			return m_Villages[village].m_PhoneEnabled ? "전화 중계기 끄기" : "전화 중계기 복구";
 		}
 	}
 	for (int route = 0; route < 5; ++route)
 	{
 		Vec2 point = RoutePosition(route);
-		if (Distance(position, Vec2(point.x + 10, point.y + 10)) < 6)
+		Vec2 checkpoint(point.x + 10, point.y + 10);
+		if (Distance(position, checkpoint) < 6)
 		{
+			if (site)
+			{
+				*site = checkpoint;
+			}
 			return m_Routes[route].m_Blocked ? "도로 개방" : "검문소 폐쇄";
 		}
 	}

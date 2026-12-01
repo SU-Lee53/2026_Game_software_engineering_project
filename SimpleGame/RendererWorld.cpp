@@ -182,6 +182,25 @@ void Renderer::Campfire(Vec2 position, float time)
 	UseShader(0);
 }
 
+void Renderer::DrawCan(Vec2 position, float z)
+{
+	UseMaterial(-1);
+	BeginMesh(Primitive::Strip);
+	for (int i = 0; i <= 12; ++i)
+	{
+		float angle = i * 6.2831853f / 12;
+		float x = position.x + 0.34f * std::cos(angle);
+		float y = position.y + 0.34f * std::sin(angle);
+		Tint(0.55f, 0.18f, 0.08f);
+		Vertex(x, y, z);
+		Tint(0.96f, 0.57f, 0.24f);
+		Vertex(x, y, z + 0.8f);
+	}
+	SubmitMesh();
+	Ellipse(position.x, position.y, z + 0.81f, 0.34f, 0.34f, 0.87f, 0.88f, 0.86f, 1);
+	Ellipse(position.x + 0.1f, position.y, z + 0.82f, 0.09f, 0.12f, 0.2f, 0.2f, 0.19f, 1);
+}
+
 void Renderer::Effect(const CombatEffect& effect)
 {
 	UseMaterial(-1);

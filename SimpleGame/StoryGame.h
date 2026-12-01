@@ -13,6 +13,7 @@ public:
 	int m_MinimapMode = 1;
 	void Update(float dt, const GameInput& input) override;
 	void Press(unsigned char key) override;
+	void Press(unsigned char key, const GameInput& input);
 	std::string Objective() const override;
 	std::string Interaction() const override;
 	Vec2 Target() const override;
@@ -36,10 +37,17 @@ public:
 	const StoryWorld& World() const { return m_World; }
 
 private:
-	const StoryNpc* NearestSpeaker() const;
-	int SubduableGuard() const;
 	void ShowNotice(std::string message);
+	enum class InteractionKind { None, Can, Network, Camera, Bag, Receipt, BusStop, Person };
+	struct InteractionTarget
+	{
+		InteractionKind m_Kind = InteractionKind::None;
+		const StoryNpc* m_Npc = nullptr;
+		ActionHint m_Hint = {};
+	};
+	InteractionTarget SelectInteraction() const;
 	void Interact();
+	void ClaimBagContents();
 	void Attack(bool nonlethal);
 	void SyncWorldVisuals();
 	void UpdateEffects(float dt);
@@ -48,6 +56,8 @@ private:
 	void OpenPhone();
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
+	Vec2 m_DodgeDirection;
+	Vec2 m_CursorOffset;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
 	int m_WaitSecondsRemaining = 0;

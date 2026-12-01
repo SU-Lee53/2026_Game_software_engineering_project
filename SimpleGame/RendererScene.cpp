@@ -453,7 +453,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 		default: return "H_Idle";
 		}
 	};
-	auto person = [&](const Character& character, float r, float g, float b, int weapon, bool label, const char* idleLabel, const std::string& model, const std::string& routine)
+	auto person = [&](const Character& character, float r, float g, float b, Weapon weapon, bool label, const char* idleLabel, const std::string& model, const std::string& routine)
 	{
 		Actor& object = cellFor(character.m_Position).AddChild(character);
 		float labelExtent = 100.0f / CameraScale();
@@ -490,7 +490,7 @@ void Renderer::BuildScene(const TutorialGame& game)
 			model = "NPC_Harbor_Fisher";
 		}
 		person(game.m_Residents[i], 0.32f + (i % 3) * 0.1f, 0.4f + (i % 4) * 0.06f, 0.36f + (i % 5) * 0.05f,
-			0, false, "", model, routineFor(npc, game.m_Residents[i]));
+			Weapon::Unarmed, false, "", model, routineFor(npc, game.m_Residents[i]));
 	}
 	for (size_t index = 0; index < game.m_Enemies.size(); ++index)
 	{
@@ -503,6 +503,10 @@ void Renderer::BuildScene(const TutorialGame& game)
 		float green = enemy.m_Surrender ? 0.62f : colors[faction][1];
 		float blue = colors[faction][2];
 		const char* label = npc ? StoryWorld::FactionLabel(npc->m_Faction) : "경비";
+		if (npc && npc->m_Task == StoryTask::InspectNoise)
+		{
+			label = "소리 확인 중";
+		}
 		int appearance = npc ? npc->m_FieldUnit ? npc->m_DutySlot % 6 : npc->m_Regional ? npc->m_DutySlot % 4 : int(index) % 4 : 0;
 		std::string model = std::string(npc && npc->m_FieldUnit ? "R_Field_" : "R_Garrison_") +
 			std::to_string((std::max)(1, (std::min)(5, faction))) + "_" + std::to_string(appearance);
@@ -519,9 +523,9 @@ void Renderer::BuildScene(const TutorialGame& game)
 			 npc->m_Routine == StoryRoutine::Work && (std::string(StoryWorld::DutyName(*npc)) == "maintenance" ||
 			 std::string(StoryWorld::DutyName(*npc)) == "logistics"));
 		bool showLabel = !game.IsStoryMode() || (enemy.m_Alert && !enemy.m_Surrender);
-		person(enemy, red, green, blue, game.m_FirstLevel ? 2 : holstered ? 0 : 1, showLabel, label, model, routineFor(npc, enemy));
+		person(enemy, red, green, blue, game.m_FirstLevel ? Weapon::Bat : holstered ? Weapon::Unarmed : Weapon::Pistol, showLabel, label, model, routineFor(npc, enemy));
 	}
-	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.m_Weapon, false, "", "H_Survivor", "H_Idle");
+	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
 	for (const Loot& item : game.m_Loot)
 	{
 		Actor& object = cellFor(item.m_Position).AddChild(item);
@@ -533,6 +537,32 @@ void Renderer::BuildScene(const TutorialGame& game)
 			Resource(medicine ? "G_Medicine" : crystal ? "G_Crystal" : "G_Ammunition",
 				item.m_Position.x, item.m_Position.y, 0.22f, 0.9f, 0.7f, crystal ? 1.1f : 0.8f);
 		});
+	}
+	if (game.IsStoryMode())
+	{
+		const StoryWorld& world = static_cast<const StoryGame&>(game).World();
+		auto addCan = [&](Vec2 position, float height)
+		{
+			Actor can;
+			can.m_Position = position;
+			AddDrawable(cellFor(position), can, SceneRect(-1, -1, 1, 1), height + 1, ScenePass::Opaque,
+				[this, position, height]() { DrawCan(position, height); });
+		};
+		for (size_t i = 0; i < StoryWorld::CanSites.size(); ++i)
+		{
+			if (world.CanAtSite(i))
+			{
+				addCan(StoryWorld::CanSites[i], 0.06f);
+			}
+		}
+		const CanThrow& flight = world.ThrownCan();
+		if (flight.m_TimeLeft > 0)
+		{
+			float t = 1 - flight.m_TimeLeft / CanThrow::Duration;
+			Vec2 position(flight.m_From.x + (flight.m_Landing.x - flight.m_From.x) * t,
+				flight.m_From.y + (flight.m_Landing.y - flight.m_From.y) * t);
+			addCan(position, (1 - t) * (1.3f + 10 * t));
+		}
 	}
 	for (const CombatEffect& effect : game.m_Effects)
 	{

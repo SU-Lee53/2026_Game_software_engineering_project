@@ -133,6 +133,7 @@ std::string KoreanEvent(const std::string& event)
 		{ "Internal affairs requested the security team's evidence custody record.", "경찰 감찰팀이 경비대에 증거 보관 기록을 요청했습니다." },
 		{ "The organization received a copy of the police evidence.", "조직이 경찰 증거 사본을 받았습니다." },
 		{ "Internal affairs received a copy of the police evidence.", "경찰 감찰팀이 증거 사본을 받았습니다." },
+		{ "Follow-up: Ironworks deliveries differ from the dock ledger.", "후속 보도 「제철소 반입 수량, 부두 장부와 달랐다」" },
 		{ "A reporter received a copy of the police evidence.", "기자가 경찰 증거 사본을 받았습니다." },
 		{ "Sinhang City has a central market, mixed-use streets and five distinct districts. Factions patrol streets and work at dispersed facilities.", "신항의 다섯 지구에는 시장과 주거·상업 구역이 있습니다. 여러 세력이 거리를 순찰하고 곳곳의 시설에서 일합니다." },
 		{ "Checkpoint closed. Traveling NPCs stop; phone relays still carry news.", "검문소를 닫았습니다. 통행은 중단되지만 전화로는 소식이 전해집니다." },

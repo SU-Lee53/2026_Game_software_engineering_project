@@ -206,6 +206,7 @@
   <ItemGroup>
     <None Include="Fonts\NotoSansKR-Regular.otf" />
     <None Include="Fonts\OFL.txt" />
+    <None Include="UI\WeaponIcons.png" />
     <None Include="Shaders\Resource.vs" />
     <None Include="Shaders\Resource.fs" />
     <None Include="Shaders\Environment.vs" />
@@ -228,6 +229,9 @@
   </Target>
   <Target Name="CopyGameFonts" AfterTargets="Build">
     <Copy SourceFiles="$(ProjectDir)Fonts\NotoSansKR-Regular.otf;$(ProjectDir)Fonts\OFL.txt" DestinationFolder="$(OutDir)Fonts" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyGameUi" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)UI\WeaponIcons.png" DestinationFolder="$(OutDir)UI" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopyMonitorAssets" AfterTargets="Build">
     <ItemGroup>

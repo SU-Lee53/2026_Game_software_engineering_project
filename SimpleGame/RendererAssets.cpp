@@ -371,7 +371,7 @@ void Renderer::Mechanism(const Obstacle& obstacle, bool open, float yaw, float a
 	PopTransform();
 }
 
-void Renderer::Person(const Character& actor, float r, float g, float b, int weapon, const std::string& name, const std::string& routine)
+void Renderer::Person(const Character& actor, float r, float g, float b, Weapon weapon, const std::string& name, const std::string& routine)
 {
 	ProfileLog::Get().Count("render.character_objects");
 	const ResourcePack::Model* model = m_Resources.Find(name);
@@ -408,7 +408,8 @@ void Renderer::Person(const Character& actor, float r, float g, float b, int wea
 	Matrix hand;
 	Matrix movingHand;
 	Matrix runningHand;
-	bool aiming = weapon == 1 && !actor.m_Surrender && (actor.m_Alert || name == "H_Survivor");
+	const bool firearm = IsFirearm(weapon);
+	bool aiming = firearm && !actor.m_Surrender && (actor.m_Alert || name == "H_Survivor");
 	std::string prefix = aiming ? "H_Aim" : "H_";
 	std::string idle = aiming ? "H_AimIdle" : routine;
 	if (idle == "H_CarryWalk")
@@ -461,7 +462,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, int wea
 	{
 		SampleResourcePose(*model, actor.m_Surrender ? "H_Surrender" : "H_TurnBase", 0, bones, hand);
 	}
-	else if (weapon != 1 && actor.m_Cooldown > 0)
+	else if (!firearm && actor.m_Cooldown > 0)
 	{
 		SampleResourcePose(*model, "H_Attack", (std::max)(0.0f, (std::min)(1.0f, 1 - actor.m_Cooldown / 0.65f)), bones, hand);
 	}
@@ -485,9 +486,9 @@ void Renderer::Person(const Character& actor, float r, float g, float b, int wea
 			SubmitResource(*item, &bones);
 		}
 	}
-	if (weapon > 0 && !phone && !carry && !actor.m_Surrender && actor.m_Health > 0)
+	if ((weapon == Weapon::Pistol || weapon == Weapon::Bat) && !phone && !carry && !actor.m_Surrender && actor.m_Health > 0)
 	{
-		const ResourcePack::Model* held = m_Resources.Find(weapon == 1 ? "G_Pistol" : "G_Baton");
+		const ResourcePack::Model* held = m_Resources.Find(firearm ? "G_Pistol" : "G_Baton");
 		if (held)
 		{
 			m_Transform = Multiply(m_Transform, hand);

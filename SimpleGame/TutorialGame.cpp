@@ -8,6 +8,16 @@
 
 namespace
 {
+	constexpr WeaponInfo Weapons[WeaponCount] = {
+		// Name, magazine, reserve, damage, range, cooldown, reload, hip width, aim width, spread, falloff.
+		{ "맨손", 0, 0, 24, 3.5f, 0.65f, 0, 0, 0, 0, 0 },
+		{ "권총", 6, 24, 28, 36, 0.42f, 1.5f, 0.9f, 1.3f, 0, 0 },
+		{ "야구방망이", 0, 0, 32, 3.5f, 0.65f, 0, 0, 0, 0, 0 },
+		{ "SMG", 24, 72, 13, 29, 0.105f, 1.7f, 0.7f, 1.05f, 0, 0 },
+		{ "AR", 30, 90, 21, 52, 0.17f, 2.1f, 0.65f, 1.2f, 0, 0 },
+		{ "샷건", 5, 20, 75, 21, 0.8f, 2.4f, 0.75f, 0.95f, 0.16f, 0.65f }
+	};
+
 	float Length(Vec2 v)
 	{
 		return std::sqrt(v.x * v.x + v.y * v.y);
@@ -58,6 +68,163 @@ namespace
 	}
 }
 
+const WeaponInfo& GetWeaponInfo(Weapon weapon)
+{
+	return Weapons[static_cast<int>(weapon)];
+}
+
+bool IsFirearm(Weapon weapon)
+{
+	return GetWeaponInfo(weapon).m_MagazineSize > 0;
+}
+
+bool TutorialGame::ModalOpen() const
+{
+	return m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty();
+}
+
+bool TutorialGame::OpenWeaponWheel()
+{
+	if (ModalOpen() || m_WeaponWheelOpen)
+	{
+		return false;
+	}
+	m_WeaponWheelOpen = true;
+	m_WeaponWheelSelection = m_Weapon;
+	return true;
+}
+
+void TutorialGame::PointWeaponWheel(float x, float y, float viewportSize)
+{
+	const float deadZone = viewportSize * WeaponWheelOuterScale * WeaponWheelInnerRatio;
+	if (x * x + y * y < deadZone * deadZone)
+	{
+		m_WeaponWheelSelection = m_Weapon;
+		return;
+	}
+	const float angle = std::atan2(x, -y);
+	const int slot = static_cast<int>(std::round(angle / WeaponSlotAngle));
+	m_WeaponWheelSelection = static_cast<Weapon>((slot + WeaponCount) % WeaponCount);
+}
+
+void TutorialGame::CloseWeaponWheel(bool equip)
+{
+	if (m_WeaponWheelOpen && equip)
+	{
+		EquipWeapon(m_WeaponWheelSelection);
+	}
+	m_WeaponWheelOpen = false;
+}
+
+void TutorialGame::EquipPreviousWeapon()
+{
+	EquipWeapon(m_PreviousWeapon);
+}
+
+bool TutorialGame::EquipWeapon(Weapon weapon)
+{
+	if (!AmmoFor(weapon).m_Owned)
+	{
+		return false;
+	}
+	if (m_Weapon != weapon)
+	{
+		m_Reload = 0;
+		m_PreviousWeapon = m_Weapon;
+		m_Weapon = weapon;
+	}
+	return true;
+}
+
+void TutorialGame::SelectWeaponShortcut(unsigned char key)
+{
+	if (!EquipWeapon(static_cast<Weapon>(key - '1')))
+	{
+		m_Message = "아직 획득하지 않은 무기입니다. 정비공에게 부탁하거나 가방을 회수하세요.";
+	}
+}
+
+void TutorialGame::GrantFirearms(int pistolReserve)
+{
+	for (int i = 0; i < WeaponCount; ++i)
+	{
+		const Weapon weapon = static_cast<Weapon>(i);
+		const WeaponInfo& info = GetWeaponInfo(weapon);
+		if (IsFirearm(weapon) && !m_Weapons[i].m_Owned)
+		{
+			m_Weapons[i] = { true, info.m_MagazineSize, weapon == Weapon::Pistol ? pistolReserve : info.m_StartingReserve };
+		}
+	}
+}
+
+void TutorialGame::AddReserveAmmo(Weapon weapon, int rounds)
+{
+	WeaponAmmo& ammo = m_Weapons[static_cast<int>(weapon)];
+	ammo.m_Reserve += (std::min)(rounds, (std::max)(0, 999 - ammo.m_Reserve));
+}
+
+void TutorialGame::BeginReload()
+{
+	const WeaponAmmo& ammo = AmmoFor(m_Weapon);
+	const WeaponInfo& info = GetWeaponInfo(m_Weapon);
+	if (ammo.m_Loaded < info.m_MagazineSize && ammo.m_Reserve > 0 && m_Reload <= 0)
+	{
+		m_Reload = info.m_ReloadTime / (1 + m_Skills[0] * 0.15f);
+	}
+}
+
+void TutorialGame::UpdateReload(float dt)
+{
+	if (m_Reload <= 0)
+	{
+		return;
+	}
+	m_Reload -= dt;
+	if (m_Reload <= 0)
+	{
+		WeaponAmmo& ammo = m_Weapons[static_cast<int>(m_Weapon)];
+		int rounds = (std::min)(GetWeaponInfo(m_Weapon).m_MagazineSize - ammo.m_Loaded, ammo.m_Reserve);
+		ammo.m_Loaded += rounds;
+		ammo.m_Reserve -= rounds;
+		m_Reload = 0;
+	}
+}
+
+bool TutorialGame::BeginAttack(Weapon weapon)
+{
+	if (m_Player.m_Cooldown > 0 || m_Reload > 0)
+	{
+		return false;
+	}
+	if (IsFirearm(weapon))
+	{
+		WeaponAmmo& ammo = m_Weapons[static_cast<int>(weapon)];
+		if (ammo.m_Loaded == 0)
+		{
+			m_Message = ammo.m_Reserve > 0 ? "탄창이 비었습니다. R: 재장전." : "탄약이 없습니다. Tab 또는 1~6: 무기 변경.";
+			return false;
+		}
+		--ammo.m_Loaded;
+		m_Noise = 3;
+		m_TraceTime = 0.12f;
+	}
+	m_Player.m_Cooldown = GetWeaponInfo(weapon).m_Cooldown;
+	return true;
+}
+
+float TutorialGame::ShotWidth(Weapon weapon, float distance, bool aiming) const
+{
+	const WeaponInfo& info = GetWeaponInfo(weapon);
+	return (aiming ? info.m_AimWidth : info.m_HipWidth) + distance * info.m_Spread * (aiming ? 0.63f : 1.0f);
+}
+
+int TutorialGame::AttackDamage(Weapon weapon, float distance) const
+{
+	const WeaponInfo& info = GetWeaponInfo(weapon);
+	const float falloff = info.m_DamageFalloff * (std::min)(1.0f, distance / info.m_Range);
+	return static_cast<int>(info.m_Damage * (1 - falloff)) + (IsFirearm(weapon) ? m_Skills[0] * 4 : m_Skills[1] * 5);
+}
+
 TutorialGame::TutorialGame()
 {
 	Reset();
@@ -91,7 +258,13 @@ void TutorialGame::Reset()
 	++m_WorldVersion;
 	m_Effects.clear();
 	m_HitMarker = 0;
-	m_Quest = m_Medicine = m_Camera = m_Weapon = m_Ammo = m_Reserve = 0;
+	m_Quest = m_Medicine = m_Camera = 0;
+	m_Weapon = Weapon::Unarmed;
+	m_PreviousWeapon = m_Weapon;
+	m_Weapons = {};
+	m_Weapons[static_cast<int>(Weapon::Unarmed)].m_Owned = true;
+	m_Weapons[static_cast<int>(Weapon::Bat)].m_Owned = true;
+	CloseWeaponWheel(false);
 	m_Heals = 1;
 	m_Xp = m_Points = m_Organization = m_ResidentsRep = m_CorporateAlert = m_Defeated = 0;
 	m_Level = 1;
@@ -366,7 +539,7 @@ std::string TutorialGame::Interaction() const
 {
 	if (m_FirstLevel)
 	{
-		return "E: 전리품 줍기   Tab: 능력치 (1~4)   Q: 구급약";
+		return "E: 전리품 줍기   J: 능력치 (1~4)   Q: 구급약";
 	}
 	if (Length(Difference(m_Player.m_Position, m_CameraActor.m_Position)) < 5 && !m_Camera)
 	{
@@ -397,9 +570,9 @@ void TutorialGame::Interact()
 	if (m_Quest == 1 && Length(Difference(m_Player.m_Position, m_BagActor.m_Position)) < 4)
 	{
 		m_Quest = 2;
-		m_Reserve += 12;
+		AddReserveAmmo(Weapon::Pistol, 12);
 		m_Choice = true;
-		m_Message = "가방에서 권총과 경찰 증거 드라이브를 찾았습니다. 1 또는 2를 선택하세요.";
+		m_Message = "가방에서 탄약과 경찰 증거 드라이브를 찾았습니다. 1 또는 2를 선택하세요.";
 		return;
 	}
 	int resident = NearestResident();
@@ -412,10 +585,9 @@ void TutorialGame::Interact()
 		if (m_Quest == 0)
 		{
 			m_Quest = 1;
-			m_Ammo = 6;
-			m_Reserve = 24;
+			GrantFirearms(GetWeaponInfo(Weapon::Pistol).m_StartingReserve);
 			Reward(20);
-			m_Dialogue = "펌프장에 있는 검은 가방을 가져와. 권총은 2를 눌러 꺼내. 여기선 넣어 두고.";
+			m_Dialogue = "펌프장에 있는 검은 가방을 가져와. 무기는 Tab을 누른 채 고르거나 1~6으로 꺼내. 여기선 넣어 두고.";
 			m_Message = "큰길에는 카메라가 있습니다. 서쪽 골목에는 주민이 있고 눈에 띄지 않게 접근할 수 있습니다. E: 상호작용.";
 		}
 		else
@@ -428,7 +600,7 @@ void TutorialGame::Interact()
 		if (m_Medicine == 0)
 		{
 			m_Medicine = 1;
-			m_Dialogue = "이 약을 저수지에 있는 어부에게 전해 주세요. 일지(Tab)에서 확인할 수 있어요.";
+			m_Dialogue = "이 약을 저수지에 있는 어부에게 전해 주세요. 일지(J)에서 확인할 수 있어요.";
 		}
 		else
 		{
@@ -464,24 +636,13 @@ void TutorialGame::Interact()
 void TutorialGame::Attack(bool nonlethal)
 {
 	ProfileLog::Scope profile("game.attack");
-	if (m_Player.m_Cooldown > 0 || m_Reload > 0)
+	const Weapon weapon = nonlethal ? Weapon::Unarmed : m_Weapon;
+	if (!BeginAttack(weapon))
 	{
 		return;
 	}
-	bool pistol = m_Weapon == 1 && !nonlethal;
-	if (pistol && m_Ammo == 0)
-	{
-		m_Message = "탄창이 비었습니다. R: 재장전 / 1: 맨손 / F: 제압.";
-		return;
-	}
-	m_Player.m_Cooldown = pistol ? 0.42f : 0.65f;
-	float range = pistol ? 36.0f : 3.5f;
-	if (pistol)
-	{
-		--m_Ammo;
-		m_Noise = 3;
-		m_TraceTime = 0.12f;
-	}
+	const bool firearm = IsFirearm(weapon);
+	const float range = GetWeaponInfo(weapon).m_Range;
 	Vec2 direction = Unit(Difference(m_Input.m_Target, m_Player.m_Position));
 	float wallDistance = range;
 	for (float distance = 0.5f; distance < range; distance += 0.5f)
@@ -500,16 +661,16 @@ void TutorialGame::Attack(bool nonlethal)
 		Vec2 delta = Difference(enemy.m_Position, m_Player.m_Position);
 		float along = delta.x * direction.x + delta.y * direction.y;
 		float across = std::abs(delta.x * direction.y - delta.y * direction.x);
-		bool inRange = pistol ? along > 0 && along < nearest && across < (m_Input.m_Aim ? 1.3f : 0.9f) : Length(delta) < nearest;
+		bool inRange = firearm ? along > 0 && along < nearest && across < ShotWidth(weapon, along, m_Input.m_Aim) : Length(delta) < nearest;
 		if (enemy.m_Health > 0 && inRange && ClearSight(m_Player.m_Position, enemy.m_Position))
 		{
 			hit = i;
-			nearest = pistol ? along : Length(delta);
+			nearest = firearm ? along : Length(delta);
 		}
 	}
 	Vec2 cameraDelta = Difference(m_CameraActor.m_Position, m_Player.m_Position);
 	float cameraAlong = cameraDelta.x * direction.x + cameraDelta.y * direction.y;
-	if (pistol && !m_Camera && cameraAlong > 0 && cameraAlong < nearest && std::abs(cameraDelta.x * direction.y - cameraDelta.y * direction.x) < 2)
+	if (firearm && !m_Camera && cameraAlong > 0 && cameraAlong < nearest && std::abs(cameraDelta.x * direction.y - cameraDelta.y * direction.x) < 2)
 	{
 		m_Camera = 2;
 		m_CorporateAlert += 2;
@@ -518,9 +679,10 @@ void TutorialGame::Attack(bool nonlethal)
 		nearest = cameraAlong;
 		hit = -1;
 	}
-	m_TraceEnd = Vec2(m_Player.m_Position.x + direction.x * nearest, m_Player.m_Position.y + direction.y * nearest);
-	AddEffect(pistol ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, pistol ? 0.18f : 0.28f);
-	if (pistol && nearest < range && hit < 0)
+	m_TraceEnd = weapon == Weapon::Shotgun && hit >= 0 ? m_Enemies[hit].m_Position :
+		Vec2(m_Player.m_Position.x + direction.x * nearest, m_Player.m_Position.y + direction.y * nearest);
+	AddEffect(firearm ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, firearm ? 0.18f : 0.28f);
+	if (firearm && nearest < range && hit < 0)
 	{
 		AddEffect(EffectKind::Impact, m_TraceEnd, m_TraceEnd, 0.4f);
 	}
@@ -531,7 +693,7 @@ void TutorialGame::Attack(bool nonlethal)
 		enemy.m_HitFlash = 0.2f;
 		m_HitMarker = 0.2f;
 		AddEffect(EffectKind::Hit, enemy.m_Position, enemy.m_Position, 0.4f);
-		enemy.m_Health -= nonlethal && surrendered ? 100 : pistol ? 28 + m_Skills[0] * 4 : (m_Weapon == 2 && !nonlethal ? 32 : 24) + m_Skills[1] * 5;
+		enemy.m_Health -= nonlethal && surrendered ? 100 : AttackDamage(weapon, nearest);
 		enemy.m_Health -= DamageBonus();
 		enemy.m_Alert = true;
 		if (enemy.m_Health <= 0)
@@ -561,8 +723,9 @@ void TutorialGame::SaveCheckpoint()
 	m_SavedMedicine = m_Medicine;
 	m_SavedCamera = m_Camera;
 	m_SavedDefeated = m_Defeated;
-	m_SavedAmmo = m_Ammo;
-	m_SavedReserve = m_Reserve;
+	m_SavedWeapon = m_Weapon;
+	m_SavedPreviousWeapon = m_PreviousWeapon;
+	m_SavedWeapons = m_Weapons;
 	m_SavedHeals = m_Heals;
 	m_SavedXp = m_Xp;
 	m_SavedLevel = m_Level;
@@ -609,8 +772,9 @@ void TutorialGame::Respawn()
 	m_Residents = m_SavedResidents;
 	m_Medicine = m_SavedMedicine;
 	m_Camera = m_SavedCamera;
-	m_Ammo = m_SavedAmmo;
-	m_Reserve = m_SavedReserve;
+	m_Weapon = m_SavedWeapon;
+	m_PreviousWeapon = m_SavedPreviousWeapon;
+	m_Weapons = m_SavedWeapons;
 	m_Heals = m_SavedHeals;
 	m_Xp = m_SavedXp;
 	m_Level = m_SavedLevel;
@@ -629,6 +793,10 @@ void TutorialGame::Respawn()
 
 void TutorialGame::Press(unsigned char key)
 {
+	if (m_WeaponWheelOpen)
+	{
+		return;
+	}
 	if (m_Finished)
 	{
 		if (key == 13)
@@ -676,7 +844,7 @@ void TutorialGame::Press(unsigned char key)
 		}
 		return;
 	}
-	if (key == 9)
+	if (key == 'j')
 	{
 		m_Journal = !m_Journal;
 		return;
@@ -706,18 +874,18 @@ void TutorialGame::Press(unsigned char key)
 	{
 		Attack(true);
 	}
-	else if (key == 'r' && m_Ammo < 6 && m_Reserve > 0 && m_Reload <= 0)
+	else if (key == 'r')
 	{
-		m_Reload = 1.5f / (1 + m_Skills[0] * 0.15f);
+		BeginReload();
 	}
 	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < MaxHealth())
 	{
 		--m_Heals;
 		m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 45);
 	}
-	else if (key >= '1' && key <= '3')
+	else if (key >= '1' && key < '1' + WeaponCount)
 	{
-		m_Weapon = key == '2' && m_Quest > 0 ? 1 : key == '3' ? 2 : 0;
+		SelectWeaponShortcut(key);
 	}
 	else if (key == ' ' && m_DodgeCooldown <= 0)
 	{
@@ -729,7 +897,7 @@ void TutorialGame::Press(unsigned char key)
 void TutorialGame::Update(float dt, const GameInput& input)
 {
 	m_Input = input;
-	if (m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty())
+	if (ModalOpen() || m_WeaponWheelOpen)
 	{
 		return;
 	}
@@ -759,16 +927,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 	m_DodgeCooldown = (std::max)(0.0f, m_DodgeCooldown - dt);
 	m_Noise = (std::max)(0.0f, m_Noise - dt);
 	m_TraceTime = (std::max)(0.0f, m_TraceTime - dt);
-	if (m_Reload > 0)
-	{
-		m_Reload -= dt;
-		if (m_Reload <= 0)
-		{
-			int rounds = (std::min)(6 - m_Ammo, m_Reserve);
-			m_Ammo += rounds;
-			m_Reserve -= rounds;
-		}
-	}
+	UpdateReload(dt);
 	float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
 	float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
 	Vec2 movement(horizontal + vertical, vertical - horizontal);
@@ -865,7 +1024,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 		Character& resident = m_Residents[i];
 		Vec2 away = Difference(resident.m_Position, m_Player.m_Position);
 		float distance = Length(away);
-		bool scared = distance < 16 && (m_Weapon == 1 || m_Noise > 0);
+		bool scared = distance < 16 && (IsFirearm(m_Weapon) || m_Noise > 0);
 		resident.m_Alert = scared;
 		if (scared && m_Noise > 0 && !resident.m_Reported)
 		{
@@ -895,7 +1054,7 @@ std::string TutorialGame::Objective() const
 {
 	if (m_FirstLevel)
 	{
-		return m_Xp >= 300 && m_SpentPoints > 0 ? "레벨 1 / 성장 목표 달성. 자유롭게 사냥을 계속할 수 있습니다." : "레벨 1 / 경험치 300을 얻고 Tab에서 능력치 포인트를 사용하세요.";
+		return m_Xp >= 300 && m_SpentPoints > 0 ? "레벨 1 / 성장 목표 달성. 자유롭게 사냥을 계속할 수 있습니다." : "레벨 1 / 경험치 300을 얻고 J에서 능력치 포인트를 사용하세요.";
 	}
 	return m_Quest == 0 ? "01 / 정비소의 정비공과 대화" : m_Quest == 1 ? "02 / 펌프장의 검은 가방 회수" : m_Quest == 2 ? "03 / 경찰 증거 처리 방법 결정" : "튜토리얼 완료";
 }

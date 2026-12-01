@@ -18,6 +18,138 @@ namespace
 		return [](Vec2, Vec2) { return true; };
 	}
 
+	// World version 15 appends the evidence lead, cargo stage and parcel row.
+	std::string LegacyGameplaySave(const std::string& saved)
+	{
+		const size_t parcel = saved.rfind('\n', saved.size() - 2) + 1;
+		const size_t cargo = saved.rfind('\n', parcel - 2) + 1;
+		const size_t lead = saved.rfind('\n', cargo - 2) + 1;
+		return saved.substr(0, lead) + saved.substr(parcel);
+	}
+
+	void ThrownCanDrawsOneGuardToItsLanding()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		Vec2 site = StoryWorld::CanSites.front();
+		assert(world.PickUpCan(site));
+		assert(!world.CanAtSite(0));
+		assert(!world.PickUpCan(StoryWorld::CanSites[1]));
+		assert(!world.ThrowCan(site, site));
+		assert(world.CarryingCan());
+		std::stringstream inventory;
+		assert(world.Save(inventory));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(inventory));
+		assert(world.CarryingCan() && !world.CanAtSite(0));
+
+		Vec2 landing(site.x + 10, site.y);
+		world.AddGuard(1, Vec2(landing.x + 5, landing.y), StoryRole::PumpGuard);
+		world.AddGuard(2, Vec2(landing.x + 13, landing.y), StoryRole::TrailGuard);
+		world.AddGuard(4, landing, StoryRole::RovingGuard);
+		world.FindByVisual(true, 4)->m_Alert = StoryAlert::Hostile;
+
+		assert(world.ThrowCan(site, landing));
+		assert(!world.CarryingCan());
+		std::stringstream saved;
+		assert(world.Save(saved));
+		StoryWorld restored;
+		restored.Reset(Walkable, Sight());
+		assert(restored.Load(saved));
+		assert(!restored.PickUpCan(site));
+		// The closest guard was already hostile when the can landed.
+		Vec2 player(10, 10);
+		restored.Tick(CanThrow::Duration, player, false, 0, false);
+		const StoryNpc* listener = restored.FindByVisual(true, 1);
+		assert(listener->m_Task == StoryTask::InspectNoise);
+		assert(listener->m_Destination.x == landing.x && listener->m_Destination.y == landing.y);
+		assert(listener->m_Position.x < landing.x + 5);
+		assert(restored.FindByVisual(true, 2)->m_Task != StoryTask::InspectNoise);
+		assert(restored.FindByVisual(true, 4)->m_Task != StoryTask::InspectNoise);
+		for (int i = 0; i < 4; ++i)
+		{
+			restored.Tick(0.5f, Vec2(10, 10), false, 0, false);
+		}
+		assert(std::abs(listener->m_Position.x - landing.x) < 0.4f);
+		for (int i = 0; i < 10; ++i)
+		{
+			restored.Tick(0.5f, Vec2(10, 10), false, 0, false);
+		}
+		assert(listener->m_Task != StoryTask::InspectNoise);
+		assert(restored.PickUpCan(StoryWorld::CanSites[1]));
+
+		// Version 12 stored only the parcel status on the final line.
+		std::string legacy = LegacyGameplaySave(saved.str());
+		size_t lastLine = legacy.rfind('\n', legacy.size() - 2) + 1;
+		legacy.erase(legacy.find(' ', lastLine));
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 12");
+		std::stringstream oldSave(legacy + '\n');
+		assert(restored.Load(oldSave));
+		assert(!restored.CarryingCan() && restored.ThrownCan().m_TimeLeft == 0);
+		assert(restored.PickUpCan(site));
+	}
+
+	void LedgerFollowUpRequiresConsentAndPublishesOnce()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		world.AddResident(3, Vec2(180, 88), StoryRole::Representative);
+		world.AddResident(6, Vec2(214, 124), StoryRole::Resident);
+		const int witness = world.FindByVisual(false, 6)->m_Id;
+		auto canRequestInterview = [&]()
+		{
+			for (const StoryDialogueOption& option : world.Options(witness))
+			{
+				if (option.m_Key == '8')
+				{
+					return true;
+				}
+			}
+			return false;
+		};
+
+		assert(world.TakeBag(world.BagPosition()));
+		world.Choose(world.FindByVisual(false, 3)->m_Id, '3');
+		world.Phone('3');
+		assert(!canRequestInterview());
+		world.Choose(witness, '3');
+		assert(canRequestInterview());
+
+		std::stringstream saved;
+		assert(world.Save(saved));
+		std::string legacy = LegacyGameplaySave(saved.str());
+		legacy.erase(legacy.rfind(' '));
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 13");
+		std::stringstream oldSave(legacy + '\n');
+		assert(world.Load(oldSave));
+		assert(canRequestInterview());
+
+		world.Choose(witness, '8');
+		assert(!canRequestInterview());
+		std::stringstream consent;
+		assert(world.Save(consent));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(consent));
+		std::string message;
+		assert(world.InteractNetwork(world.RelayPosition(0), message));
+		unsigned int serial = world.NewsSerial();
+		world.Phone('3');
+		assert(world.NewsSerial() == serial);
+		assert(world.InteractNetwork(world.RelayPosition(0), message));
+		serial = world.NewsSerial();
+		world.Phone('3');
+		assert(world.NewsSerial() == serial + 1);
+		assert(world.News().back().find("Ironworks deliveries") != std::string::npos);
+
+		std::stringstream published;
+		assert(world.Save(published));
+		world.Reset(Walkable, Sight());
+		assert(world.Load(published));
+		assert(!canRequestInterview());
+		world.Phone('3');
+		assert(world.NewsSerial() == serial + 1);
+	}
+
 	void BagTakenBeforeSecuritySearch()
 	{
 		StoryWorld world;
@@ -330,6 +462,7 @@ namespace
 
 		// Version 12 stored the original ledger clue, before the inquiry had stages.
 		std::string legacy = accepted.str();
+		legacy.erase(legacy.rfind('\n', legacy.size() - 2) + 1);
 		legacy.replace(0, legacy.find('\n'), "STORYWORLD 12");
 		legacy.erase(legacy.rfind('\n', legacy.size() - 2) + 1);
 		std::istringstream oldSave(legacy);
@@ -357,6 +490,53 @@ namespace
 				world.SetFactionRelation(StoryFaction(first), StoryFaction(second), 0);
 			}
 		}
+	}
+
+	void ParcelDeliverySurvivesLoadingAndPaysOutOnce()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		const int courier = world.FindByVisual(false, 4)->m_Id;
+		const int recipient = world.FindByVisual(false, 22)->m_Id;
+		auto offersParcel = [&](int npcId)
+		{
+			for (const StoryDialogueOption& option : world.Options(npcId))
+			{
+				if (option.m_Key == '5')
+				{
+					return true;
+				}
+			}
+			return false;
+		};
+
+		assert(offersParcel(courier) && !offersParcel(recipient));
+		world.Choose(recipient, '5');
+		assert(!world.PlayerKnowsLedger());
+		world.Choose(courier, '5');
+		std::stringstream carrying;
+		assert(world.Save(carrying));
+		world.Reset(RegionalBlocked, Sight());
+		assert(world.Load(carrying));
+		assert(!offersParcel(courier) && offersParcel(recipient));
+		assert(!offersParcel(world.FindByVisual(false, 21)->m_Id));
+		world.Choose(recipient, '5');
+		assert(world.PlayerKnowsLedger());
+		std::stringstream completed;
+		assert(world.Save(completed));
+		world.Reset(RegionalBlocked, Sight());
+		assert(world.Load(completed));
+		assert(!offersParcel(courier) && !offersParcel(recipient));
+		assert(world.PlayerKnowsLedger());
+
+		// Version 11 ends after the news entries, before the parcel status.
+		std::string legacy = LegacyGameplaySave(carrying.str());
+		legacy.erase(legacy.rfind('\n', legacy.size() - 2) + 1);
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 11");
+		std::stringstream oldSave(legacy);
+		assert(world.Load(oldSave));
+		assert(offersParcel(courier) && !offersParcel(recipient));
+		assert(!world.PlayerKnowsLedger());
 	}
 
 	void CityHasFiveDistrictPopulationsAndContinuousRoutes()
@@ -797,6 +977,8 @@ namespace
 
 int main()
 {
+	ThrownCanDrawsOneGuardToItsLanding();
+	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();
@@ -811,6 +993,7 @@ int main()
 	CautiousResidentFleesAnArmedVisitor();
 	WitnessedResidentHarmChangesCooperation();
 	SaveRestoresIndependentWorldState();
+	ParcelDeliverySurvivesLoadingAndPaysOutOnce();
 	CityHasFiveDistrictPopulationsAndContinuousRoutes();
 	DistrictsHaveFullBlocksAndClearEntrances();
 	ResidentsHaveIndividualAddressesAndDwellAfterArrival();

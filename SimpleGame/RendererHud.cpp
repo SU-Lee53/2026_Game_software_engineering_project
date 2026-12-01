@@ -26,9 +26,158 @@ void Renderer::HudRect(float x, float y, float width, float height)
 	SubmitMesh();
 }
 
+void Renderer::WeaponWheel(const TutorialGame& game)
+{
+	const float centerX = m_WindowSizeX * 0.5f;
+	const float centerY = m_WindowSizeY * 0.5f;
+	const float outer = (std::min)(m_WindowSizeX, m_WindowSizeY) * WeaponWheelOuterScale;
+	const float inner = outer * WeaponWheelInnerRatio;
+	const float iconRadius = (outer + inner) * 0.5f;
+	const Weapon selection = game.WeaponWheelSelection();
+	const Weapon equipped = game.EquippedWeapon();
+	UseMaterial(-1);
+	Tint(0.015f, 0.023f, 0.031f, 0.61f);
+	BeginMesh(Primitive::Quads);
+	Vertex(0, 0);
+	Vertex(float(m_WindowSizeX), 0);
+	Vertex(float(m_WindowSizeX), float(m_WindowSizeY));
+	Vertex(0, float(m_WindowSizeY));
+	SubmitMesh();
+
+	const auto point = [&](float angle, float radius)
+	{
+		Vertex(centerX + std::sin(angle) * radius, centerY - std::cos(angle) * radius);
+	};
+	const auto band = [&](float angle, float startRadius, float endRadius)
+	{
+		constexpr int segments = 20;
+		constexpr float halfSweep = WeaponSlotAngle * 0.5f - 0.022f;
+		BeginMesh(Primitive::Strip);
+		for (int i = 0; i <= segments; ++i)
+		{
+			const float a = angle - halfSweep + 2 * halfSweep * i / segments;
+			point(a, startRadius);
+			point(a, endRadius);
+		}
+		SubmitMesh();
+	};
+
+	for (int i = 0; i < WeaponCount; ++i)
+	{
+		const Weapon weapon = static_cast<Weapon>(i);
+		const bool owned = game.AmmoFor(weapon).m_Owned;
+		const bool focused = weapon == selection;
+		const float angle = i * WeaponSlotAngle;
+		if (focused && owned)
+		{
+			Tint(0.13f, 0.4f, 0.48f, 0.96f);
+		}
+		else if (focused)
+		{
+			Tint(0.30f, 0.25f, 0.18f, 0.94f);
+		}
+		else
+		{
+			Tint(0.075f, 0.105f, 0.13f, owned ? 0.93f : 0.76f);
+		}
+		band(angle, inner, outer);
+		if (weapon == equipped)
+		{
+			Tint(0.55f, 0.92f, 0.97f);
+			band(angle, outer - 3, outer);
+		}
+		else if (focused)
+		{
+			Tint(owned ? 0.72f : 0.85f, owned ? 0.93f : 0.65f, owned ? 1.0f : 0.37f);
+			band(angle, outer - 3, outer);
+		}
+	}
+
+	const auto centeredText = [&](float x, float y, const std::string& text, float r, float g, float b)
+	{
+		Text(x - m_TextFont.Measure(text) * 0.5f, y, text, r, g, b);
+	};
+	// Atlas cells run left to right, then top to bottom.
+	constexpr int cells[WeaponCount] = { 5, 0, 1, 2, 3, 4 };
+	for (int i = 0; i < WeaponCount; ++i)
+	{
+		const Weapon weapon = static_cast<Weapon>(i);
+		const bool owned = game.AmmoFor(weapon).m_Owned;
+		const float angle = i * WeaponSlotAngle;
+		const float x = centerX + std::sin(angle) * iconRadius;
+		const float y = centerY - std::cos(angle) * iconRadius;
+		const float brightness = owned ? 0.96f : 0.55f;
+		std::string label = std::to_string(i + 1);
+		if (m_WeaponIcons)
+		{
+			const float u = (cells[i] % 2) * 0.5f;
+			const float v = (cells[i] / 2) / 3.0f;
+			const float right = u + 0.5f;
+			const float bottom = v + 1.0f / 3;
+			const float halfWidth = outer * 0.32f;
+			const float halfHeight = halfWidth * (2.0f / 3);
+			const float iconY = y - outer * 0.036f;
+			m_Texture = m_WeaponIcons;
+			Tint(brightness, brightness, brightness, owned ? 1.0f : 0.62f);
+			BeginMesh(Primitive::Quads);
+			Uv(u, v);
+			Vertex(x - halfWidth, iconY - halfHeight);
+			Uv(right, v);
+			Vertex(x + halfWidth, iconY - halfHeight);
+			Uv(right, bottom);
+			Vertex(x + halfWidth, iconY + halfHeight);
+			Uv(u, bottom);
+			Vertex(x - halfWidth, iconY + halfHeight);
+			SubmitMesh();
+			UseMaterial(-1);
+		}
+		else
+		{
+			label += " ";
+			label += GetWeaponInfo(weapon).m_Name;
+		}
+		centeredText(x, y + (m_WeaponIcons ? outer * 0.19f : 6), label, brightness, brightness, brightness);
+	}
+
+	UseMaterial(-1);
+	Tint(0.035f, 0.051f, 0.07f, 0.97f);
+	BeginMesh(Primitive::Fan);
+	Vertex(centerX, centerY);
+	for (int i = 0; i <= 60; ++i)
+	{
+		point(i * WeaponSlotAngle / 10, inner - 4);
+	}
+	SubmitMesh();
+	const WeaponAmmo& ammo = game.AmmoFor(selection);
+	centeredText(centerX, centerY - 3, GetWeaponInfo(selection).m_Name, 0.94f, 0.98f, 1);
+	if (!ammo.m_Owned)
+	{
+		centeredText(centerX, centerY + 23, "미획득", 0.91f, 0.72f, 0.49f);
+	}
+	else if (IsFirearm(selection))
+	{
+		centeredText(centerX, centerY + 23, std::to_string(ammo.m_Loaded) + " / " + std::to_string(ammo.m_Reserve),
+			0.63f, 0.87f, 0.92f);
+	}
+	else if (selection == equipped)
+	{
+		centeredText(centerX, centerY + 23, "장착 중", 0.63f, 0.87f, 0.92f);
+	}
+	centeredText(centerX, centerY + outer + 29, "Tab 떼기: 장착   Esc: 취소", 0.86f, 0.9f, 0.93f);
+}
+
 void Renderer::Hud(const TutorialGame& game, bool aiming)
 {
 	ProfileLog::Scope profile("render.hud");
+	if (game.WeaponWheelOpen())
+	{
+		WeaponWheel(game);
+		return;
+	}
+	const Weapon weapon = game.EquippedWeapon();
+	const WeaponAmmo& ammo = game.AmmoFor(weapon);
+	const std::string ammoText = IsFirearm(weapon) ?
+		"   탄약 " + std::to_string(ammo.m_Loaded) + "/" + std::to_string(ammo.m_Reserve) : "";
 	float scale = CameraScale();
 	if (game.IsStoryMode())
 	{
@@ -55,7 +204,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		else if (story.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   Tab: 일지\n왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준   F: 비살상 제압·구속\n1: 맨손   2: 권총   3: 진압봉   R: 재장전   Q: 치료\n마우스 휠: 화면 확대·축소   M: 주변 지도 / 도시 지도   Tab: 일지");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소");
 			if (story.HasNotice())
 			{
 				Text(44, 370, story.m_Message);
@@ -73,7 +222,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		}
 		else
 		{
-			Text(44, 171, "일지 / Tab: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 171, "일지 / J: 닫기", 1, 0.78f, 0.4f);
 			Text(44, 205, story.JournalText());
 		}
 		return;
@@ -82,11 +231,11 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	Text(26, 34, game.m_FirstLevel ? "신항 / 레벨 1 — 사냥터" : "신항 외곽 / 저수지의 가방", 0.95f, 0.72f, 0.36f);
 	Text(26, 58, game.Objective());
 	std::ostringstream status;
-	status << "체력 " << game.m_Player.m_Health << "/" << game.MaxHealth() << "   " << (game.m_Weapon == 1 ? "권총" : game.m_Weapon == 2 ? "진압봉" : "맨손")
-		<< "   탄약 " << game.m_Ammo << "/" << game.m_Reserve << "   구급약 " << game.m_Heals
+	status << "체력 " << game.m_Player.m_Health << "/" << game.MaxHealth() << "   " << GetWeaponInfo(weapon).m_Name
+		<< ammoText << "   구급약 " << game.m_Heals
 		<< "   레벨 " << game.m_Level << "   경험치 " << game.m_Xp << "/" << game.NextLevelXp() << "   " << int(game.m_Elapsed) / 60 << ":" << (int(game.m_Elapsed) % 60 < 10 ? "0" : "") << int(game.m_Elapsed) % 60;
 	Text(26, 82, status.str());
-	Text(26, 104, game.m_Reload > 0 ? "재장전 중…" : aiming ? "정밀 조준 / 이동 속도 감소" : game.m_FirstLevel ? "Tab: 능력치 (" + std::to_string(game.m_Points) + "점)   Esc: 일시 정지" : "Tab: 일지   Esc: 일시 정지", 0.5f, 0.75f, 0.78f);
+	Text(26, 104, game.m_Reload > 0 ? "재장전 중…" : aiming ? "정밀 조준 / 이동 속도 감소" : game.m_FirstLevel ? "Tab: 무기   J: 능력치 (" + std::to_string(game.m_Points) + "점)   Esc: 일시 정지" : "Tab: 무기   J: 일지   Esc: 일시 정지", 0.5f, 0.75f, 0.78f);
 	std::ostringstream performance;
 	performance << "FPS: ";
 	if (m_Fps > 0)
@@ -118,7 +267,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 	sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
 	sy = (std::max)(145.0f, (std::min)(float(m_WindowSizeY - 145), sy));
 	Text(sx, sy, "▼ 목표", 1, 0.8f, 0.3f);
-	if (game.m_Journal || game.m_Paused || game.m_Choice || game.m_Finished || !game.m_Dialogue.empty())
+	if (game.ModalOpen())
 	{
 		Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
 		if (game.m_Finished)
@@ -136,7 +285,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		else if (game.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   N: 레벨 1 시작   T: 튜토리얼 재시작");
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\n1: 맨손   2: 권총   3: 진압봉   F: 비살상 제압\nR: 재장전   Q: 치료   Tab: 일지와 기술\n마우스 휠: 화면 확대·축소");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\nJ: 일지와 기술   F: 비살상 제압\n마우스 휠: 화면 확대·축소");
 		}
 		else if (game.m_Choice)
 		{
@@ -150,13 +299,13 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		}
 		else if (game.m_FirstLevel)
 		{
-			Text(44, 171, "레벨 1 / 능력치 — Tab: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 171, "레벨 1 / 능력치 — J: 닫기", 1, 0.78f, 0.4f);
 			std::ostringstream stats;
 			stats << "레벨 " << game.m_Level << "   누적 경험치 " << game.m_Xp << "   다음 레벨에 필요한 경험치 " << game.NextLevelXp()
 				<< "\n남은 포인트 " << game.m_Points << "   사용한 포인트 " << game.m_SpentPoints
-				<< "\n1 사격 " << game.m_Skills[0] << "   권총 피해량 " << 28 + game.m_Skills[0] * 4 + game.DamageBonus()
-				<< "   재장전 시간 " << 1.5f / (1 + game.m_Skills[0] * 0.15f) << "초"
-				<< "\n2 근력 " << game.m_Skills[1] << "   진압봉 피해량 " << 32 + game.m_Skills[1] * 5 + game.DamageBonus()
+				<< "\n1 사격 " << game.m_Skills[0] << "   권총 피해량 " << GetWeaponInfo(Weapon::Pistol).m_Damage + game.m_Skills[0] * 4 + game.DamageBonus()
+				<< "   재장전 시간 " << GetWeaponInfo(Weapon::Pistol).m_ReloadTime / (1 + game.m_Skills[0] * 0.15f) << "초"
+				<< "\n2 근력 " << game.m_Skills[1] << "   야구방망이 피해량 " << GetWeaponInfo(Weapon::Bat).m_Damage + game.m_Skills[1] * 5 + game.DamageBonus()
 				<< "   받는 피해량 " << (std::max)(2, 12 - game.m_Skills[1])
 				<< "\n3 체력 " << game.m_Skills[2] << "   최대 체력 " << game.MaxHealth() << " (포인트당 +15)"
 				<< "\n4 민첩 " << game.m_Skills[3] << "   이동 속도 " << 100 + game.m_Skills[3] * 4 << "%"
@@ -168,7 +317,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 		}
 		else
 		{
-			Text(44, 171, "일지 / Tab: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 171, "일지 / J: 닫기", 1, 0.78f, 0.4f);
 			Text(44, 201, game.Objective());
 			Text(44, 235, std::string("약 배달: ") + (game.m_Medicine == 0 ? "상점 주인과 대화" : game.m_Medicine == 1 ? "약을 챙겼으니 어부에게 전달" : "완료 (구급약 +2, 주민 평판 +2)"));
 			Text(44, 270, std::string("감시 카메라: ") + (game.m_Camera == 0 ? "카메라 앞에서 E로 조사하거나 총으로 파괴" : game.m_Camera == 1 ? "조용히 정지시킴 (경험치 +60)" : "파괴됨 (경험치 +25, 기업 경계도 +2)"));
@@ -375,19 +524,21 @@ void Renderer::ExplorationHud(const StoryGame& story)
 	float health = (std::max)(0.0f, (std::min)(1.0f, float(story.m_Player.m_Health) / story.MaxHealth()));
 	HudRect(barX + 1, healthY + 16, (barWidth - 2) * health, 15);
 
-	if (story.m_Weapon != 0)
+	const Weapon weapon = story.EquippedWeapon();
+	if (weapon != Weapon::Unarmed)
 	{
-		bool pistol = story.m_Weapon == 1;
+		const bool firearm = IsFirearm(weapon);
+		const WeaponAmmo& ammo = story.AmmoFor(weapon);
 		std::ostringstream loaded;
-		loaded << std::setfill('0') << std::setw(2) << story.m_Ammo;
-		std::string reserve = "/ " + std::to_string(story.m_Reserve);
-		float plateWidth = pistol ? 155 + measure(loaded.str(), 34) + measure(reserve, 21) : 147;
+		loaded << std::setfill('0') << std::setw(2) << ammo.m_Loaded;
+		std::string reserve = "/ " + std::to_string(ammo.m_Reserve);
+		float plateWidth = firearm ? 155 + measure(loaded.str(), 34) + measure(reserve, 21) : 147;
 		float left = width - margin - plateWidth;
 		float top = height - margin - 52;
 		HudPlate(left, top, plateWidth, 52);
 		ivory();
 		BeginMesh(Primitive::Quads);
-		if (pistol)
+		if (firearm)
 		{
 			Vertex(left + 19, top + 14); Vertex(left + 57, top + 14); Vertex(left + 56, top + 22); Vertex(left + 19, top + 22);
 			Vertex(left + 23, top + 20); Vertex(left + 32, top + 20); Vertex(left + 27, top + 39); Vertex(left + 17, top + 39);
@@ -397,8 +548,8 @@ void Renderer::ExplorationHud(const StoryGame& story)
 			Vertex(left + 18, top + 35); Vertex(left + 48, top + 11); Vertex(left + 52, top + 15); Vertex(left + 22, top + 40);
 		}
 		SubmitMesh();
-		label(left + 69, top + 33, pistol ? "권총" : "진압봉", 22, 78);
-		if (pistol)
+		label(left + 69, top + 33, GetWeaponInfo(weapon).m_Name, 22, 78);
+		if (firearm)
 		{
 			float ammoX = width - margin - 16 - measure(reserve, 21) - 8 - measure(loaded.str(), 34);
 			label(ammoX, top + 37, loaded.str(), 34, 100);
@@ -407,6 +558,11 @@ void Renderer::ExplorationHud(const StoryGame& story)
 		}
 	}
 
+	if (story.World().CarryingCan())
+	{
+		ivory();
+		label(width - margin - 158, height - margin - 65, "빈 캔 · G 던지기", 20, 158);
+	}
 	const StoryGame::ActionHint hint = story.NearbyAction();
 	if (hint.m_Key)
 	{
@@ -444,7 +600,7 @@ void Renderer::ExplorationHud(const StoryGame& story)
 
 void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 {
-	if (game.m_Journal || game.m_Paused || game.m_Choice || game.m_Finished || !game.m_Dialogue.empty())
+	if (game.ModalOpen() || game.WeaponWheelOpen())
 	{
 		return;
 	}
@@ -452,7 +608,7 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	glDisable(GL_DEPTH_TEST);
 	if (game.IsStoryMode() && !aiming && game.m_HitMarker <= 0)
 	{
-		if (game.m_Weapon == 1)
+		if (IsFirearm(game.EquippedWeapon()))
 		{
 			Tint(0.98f, 0.97f, 0.93f, 0.85f);
 			PointSize(3);

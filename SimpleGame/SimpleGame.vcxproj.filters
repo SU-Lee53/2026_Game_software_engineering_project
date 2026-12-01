@@ -115,6 +115,9 @@
     </None>
     <None Include="Shaders\Resource.vs" />
     <None Include="Shaders\Resource.fs" />
+    <None Include="UI\WeaponIcons.png">
+      <Filter>리소스 파일</Filter>
+    </None>
     <None Include="Shaders\Environment.vs" />
     <None Include="Shaders\Environment.fs" />
     <None Include="Shaders\SolidRect.fs">

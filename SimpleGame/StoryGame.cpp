@@ -1,12 +1,14 @@
 ﻿#include "stdafx.h"
 #include "StoryGame.h"
 #include "KoreanText.h"
+#include "CityLayout.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <sstream>
 #include <utility>
+#include <tuple>
 
 namespace
 {
@@ -37,6 +39,15 @@ namespace
 	{
 		float distance = Distance(from, to);
 		return distance > 0.001f ? Vec2((to.x - from.x) / distance, (to.y - from.y) / distance) : Vec2(0, -1);
+	}
+
+	Vec2 MovementDirection(const GameInput& input)
+	{
+		float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
+		float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
+		Vec2 movement(horizontal + vertical, vertical - horizontal);
+		float length = Distance(Vec2(), movement);
+		return length > 0 ? Vec2(movement.x / length, movement.y / length) : Vec2();
 	}
 
 	bool IsNumbered(const std::vector<StoryDialogueOption>& options, unsigned char key)
@@ -123,9 +134,6 @@ void StoryGame::StartNewGame()
 			m_Enemies.push_back(guard);
 		}
 	}
-	m_Weapon = 0;
-	m_Ammo = 0;
-	m_Reserve = 0;
 	m_Heals = 1;
 	m_Quest = 0;
 	m_Camera = 0;
@@ -188,7 +196,6 @@ void StoryGame::UpdateEffects(float dt)
 	m_Player.m_Cooldown = (std::max)(0.0f, m_Player.m_Cooldown - dt);
 	m_Player.m_HitFlash = (std::max)(0.0f, m_Player.m_HitFlash - dt);
 	m_HitMarker = (std::max)(0.0f, m_HitMarker - dt);
-	m_Dodge = (std::max)(0.0f, m_Dodge - dt);
 	m_DodgeCooldown = (std::max)(0.0f, m_DodgeCooldown - dt);
 	m_TraceTime = (std::max)(0.0f, m_TraceTime - dt);
 	for (CombatEffect& effect : m_Effects)
@@ -199,28 +206,27 @@ void StoryGame::UpdateEffects(float dt)
 	{
 		return effect.m_Age >= effect.m_Lifetime;
 	}), m_Effects.end());
-	if (m_Reload > 0)
-	{
-		m_Reload -= dt;
-		if (m_Reload <= 0)
-		{
-			int rounds = (std::min)(6 - m_Ammo, m_Reserve);
-			m_Ammo += rounds;
-			m_Reserve -= rounds;
-		}
-	}
+	UpdateReload(dt);
 }
 
 void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 {
-	float horizontal = float(input.m_Keys['d']) - float(input.m_Keys['a']);
-	float vertical = float(input.m_Keys['w']) - float(input.m_Keys['s']);
-	Vec2 movement(horizontal + vertical, vertical - horizontal);
-	float magnitude = std::sqrt(movement.x * movement.x + movement.y * movement.y);
-	if (magnitude > 0.001f)
+	float dodgeTime = (std::min)(dt, m_Dodge);
+	if (dodgeTime > 0)
 	{
-		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
-		Move(m_Player, Vec2(movement.x / magnitude * speed * dt, movement.y / magnitude * speed * dt));
+		float distance = 25.0f * dodgeTime;
+		Move(m_Player, Vec2(m_DodgeDirection.x * distance, m_DodgeDirection.y * distance));
+		m_Dodge -= dodgeTime;
+	}
+	float walkTime = dt - dodgeTime;
+	if (walkTime > 0)
+	{
+		Vec2 movement = MovementDirection(input);
+		if (movement.x != 0 || movement.y != 0)
+		{
+			float speed = input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
+			Move(m_Player, Vec2(movement.x * speed * walkTime, movement.y * speed * walkTime));
+		}
 	}
 	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);
 	if (input.m_Fire)
@@ -232,7 +238,8 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 void StoryGame::Update(float dt, const GameInput& input)
 {
 	m_CurrentInput = input;
-	if (m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty())
+	m_CursorOffset = Vec2(input.m_Target.x - m_Player.m_Position.x, input.m_Target.y - m_Player.m_Position.y);
+	if (ModalOpen() || WeaponWheelOpen())
 	{
 		return;
 	}
@@ -251,7 +258,13 @@ void StoryGame::Update(float dt, const GameInput& input)
 	{
 		UpdatePlayer(dt, input);
 	}
-	m_World.Tick(dt, m_Player.m_Position, m_Weapon == 1, m_Noise, m_Camera == 0);
+	bool canInFlight = m_World.ThrownCan().m_TimeLeft > 0;
+	m_World.Tick(dt, m_Player.m_Position, IsFirearm(m_Weapon), m_Noise, m_Camera == 0);
+	if (canInFlight && m_World.ThrownCan().m_TimeLeft == 0)
+	{
+		Vec2 landing = m_World.ThrownCan().m_Landing;
+		AddEffect(EffectKind::Impact, landing, landing, 0.45f);
+	}
 	m_Noise = (std::max)(0.0f, m_Noise - dt);
 	SyncWorldVisuals();
 	bool attacked = false;
@@ -301,24 +314,13 @@ void StoryGame::Update(float dt, const GameInput& input)
 
 void StoryGame::Attack(bool nonlethal)
 {
-	if (m_Player.m_Cooldown > 0 || m_Reload > 0)
+	const Weapon weapon = nonlethal ? Weapon::Unarmed : m_Weapon;
+	if (!BeginAttack(weapon))
 	{
 		return;
 	}
-	bool pistol = m_Weapon == 1 && !nonlethal;
-	if (pistol && m_Ammo == 0)
-	{
-		ShowNotice("탄창이 비었습니다. R: 재장전, 1: 맨손, F: 비살상 공격.");
-		return;
-	}
-	m_Player.m_Cooldown = pistol ? 0.42f : 0.65f;
-	float range = pistol ? 36.0f : 3.5f;
-	if (pistol)
-	{
-		--m_Ammo;
-		m_Noise = 3;
-		m_TraceTime = 0.12f;
-	}
+	const bool firearm = IsFirearm(weapon);
+	const float range = GetWeaponInfo(weapon).m_Range;
 	Vec2 heading = Direction(m_Player.m_Position, m_CurrentInput.m_Target);
 	float wall = range;
 	for (float step = 0.5f; step < range; step += 0.5f)
@@ -346,20 +348,20 @@ void StoryGame::Attack(bool nonlethal)
 			float along = offset.x * heading.x + offset.y * heading.y;
 			float across = std::abs(offset.x * heading.y - offset.y * heading.x);
 			float distance = Distance(person.m_Position, m_Player.m_Position);
-			bool candidate = pistol ? along > 0 && along < nearest && across < (m_CurrentInput.m_Aim ? 1.3f : 0.9f) :
+			bool candidate = firearm ? along > 0 && along < nearest && across < ShotWidth(weapon, along, m_CurrentInput.m_Aim) :
 				distance < nearest && along > 0;
 			if (candidate && ClearSight(m_Player.m_Position, person.m_Position))
 			{
 				hit = i;
 				guard = group == 0;
-				nearest = pistol ? along : distance;
+				nearest = firearm ? along : distance;
 			}
 		}
 	}
 	Vec2 camera = m_CameraActor.m_Position;
 	Vec2 cameraOffset(camera.x - m_Player.m_Position.x, camera.y - m_Player.m_Position.y);
 	float cameraAlong = cameraOffset.x * heading.x + cameraOffset.y * heading.y;
-	if (pistol && m_Camera == 0 && cameraAlong > 0 && cameraAlong < nearest &&
+	if (firearm && m_Camera == 0 && cameraAlong > 0 && cameraAlong < nearest &&
 		std::abs(cameraOffset.x * heading.y - cameraOffset.y * heading.x) < 2)
 	{
 		m_Camera = 2;
@@ -368,15 +370,16 @@ void StoryGame::Attack(bool nonlethal)
 		nearest = cameraAlong;
 		hit = -1;
 	}
-	m_TraceEnd = Vec2(m_Player.m_Position.x + heading.x * nearest, m_Player.m_Position.y + heading.y * nearest);
-	AddEffect(pistol ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, pistol ? 0.18f : 0.28f);
-	if (pistol && nearest < range && hit < 0)
+	m_TraceEnd = weapon == Weapon::Shotgun && hit >= 0 ? (guard ? m_Enemies[hit] : m_Residents[hit]).m_Position :
+		Vec2(m_Player.m_Position.x + heading.x * nearest, m_Player.m_Position.y + heading.y * nearest);
+	AddEffect(firearm ? EffectKind::Shot : EffectKind::Swing, m_Player.m_Position, m_TraceEnd, firearm ? 0.18f : 0.28f);
+	if (firearm && nearest < range && hit < 0)
 	{
 		AddEffect(EffectKind::Impact, m_TraceEnd, m_TraceEnd, 0.4f);
 	}
 	if (hit >= 0)
 	{
-		int damage = pistol ? 28 + m_Skills[0] * 4 : (m_Weapon == 2 && !nonlethal ? 32 : 24) + m_Skills[1] * 5;
+		int damage = AttackDamage(weapon, nearest);
 		int oldHealth = guard ? m_Enemies[hit].m_Health : m_Residents[hit].m_Health;
 		m_World.HitPerson(guard, hit, damage, nonlethal, m_Player.m_Position);
 		SyncWorldVisuals();
@@ -392,48 +395,123 @@ void StoryGame::Attack(bool nonlethal)
 			target.m_Health <= 0 ? target.m_Name + (m_World.FindByVisual(true, hit)->m_Regional ? ": 쓰러짐. 곧 증원 병력이 배치됩니다." : ": 쓰러짐.") :
 				target.m_Name + ": 피격.") : "주민이 공격당했습니다. 목격자가 신고할 수 있습니다.");
 	}
-	if (pistol)
+	if (firearm)
 	{
 		m_World.HearGunshot(m_Player.m_Position);
 	}
 }
 
+void StoryGame::ClaimBagContents()
+{
+	if (m_BagContentsClaimed)
+	{
+		return;
+	}
+	m_BagContentsClaimed = true;
+	GrantFirearms(0);
+	m_Weapons[static_cast<int>(Weapon::Pistol)].m_Loaded = GetWeaponInfo(Weapon::Pistol).m_MagazineSize;
+	AddReserveAmmo(Weapon::Pistol, 12);
+}
+
+StoryGame::InteractionTarget StoryGame::SelectInteraction() const
+{
+	InteractionTarget selected;
+	const Vec2 player = m_Player.m_Position;
+	const Vec2 cursor(player.x + m_CursorOffset.x, player.y + m_CursorOffset.y);
+	std::tuple<bool, float, float> bestRank;
+	auto consider = [&](Vec2 position, float height, float radius, float range)
+	{
+		// Project relative to the ground cursor with the same axes as SceneGraph::Project.
+		float dx = cursor.x - position.x;
+		float dy = cursor.y - position.y;
+		float x = (dx - dy) * 0.70710678f;
+		float y = (dx + dy) * 0.70710678f * 0.5372996f;
+		float top = height * 0.8433914f;
+		float outside = y - (std::max)(0.0f, (std::min)(y, top));
+		bool hovered = x * x + outside * outside <= radius * radius;
+		float centerY = y - top * 0.5f;
+		float score = hovered ? x * x + centerY * centerY : range;
+		auto rank = std::make_tuple(!hovered, score, range);
+		if (selected.m_Kind != InteractionKind::None && rank >= bestRank)
+		{
+			return false;
+		}
+		bestRank = rank;
+		return true;
+	};
+
+	int can = m_World.NearbyCan(player);
+	if (can >= 0)
+	{
+		Vec2 position = StoryWorld::CanSites[can];
+		consider(position, 0.8f, 0.6f, Distance(player, position));
+		selected = { InteractionKind::Can, nullptr, { position, 'E', "빈 캔 줍기" } };
+	}
+	Vec2 facility;
+	std::string network = m_World.NetworkPrompt(player, &facility);
+	if (!network.empty() && consider(facility, 4.5f, 1.1f, Distance(player, facility)))
+	{
+		selected = { InteractionKind::Network, nullptr, { facility, 'E', network } };
+	}
+	float cameraRange = Distance(player, m_CameraActor.m_Position);
+	if (m_Camera == 0 && cameraRange < 5 && consider(m_CameraActor.m_Position, 5.5f, 0.8f, cameraRange))
+	{
+		selected = { InteractionKind::Camera, nullptr, { m_CameraActor.m_Position, 'E', "카메라 끄기" } };
+	}
+	Vec2 bag = m_World.BagPosition();
+	float bagRange = Distance(player, bag);
+	if (m_World.BagVisible() && bagRange < 4 && consider(bag, 0.8f, 1.0f, bagRange))
+	{
+		selected = { InteractionKind::Bag, nullptr, { bag, 'E', "가방 회수" } };
+	}
+	const Vec2 receipt = CityLayout::Landmarks[3].m_Stop;
+	if (m_World.CanInspectCargoReceipt(player) && consider(receipt, 1.0f, 1.0f, Distance(player, receipt)))
+	{
+		selected = { InteractionKind::Receipt, nullptr, { receipt, 'E', "인수표 조사" } };
+	}
+	Vec2 stop;
+	if (m_World.AtBusStop(player, &stop) && consider(stop, 2.0f, 1.5f, Distance(player, stop)))
+	{
+		selected = { InteractionKind::BusStop, nullptr, { stop, 'E', "정류장에서 대기" } };
+	}
+	for (const StoryNpc& npc : m_World.Npcs())
+	{
+		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
+			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
+		{
+			continue;
+		}
+		float range = Distance(player, npc.m_Position);
+		const std::vector<Character>& group = npc.m_Guard ? m_Enemies : m_Residents;
+		if (range >= 5 || npc.m_VisualIndex < 0 || npc.m_VisualIndex >= int(group.size()) ||
+			!ClearSight(player, npc.m_Position) || !consider(npc.m_Position, 2.9f, 0.85f, range))
+		{
+			continue;
+		}
+		selected = { InteractionKind::Person, &npc, { npc.m_Position, 'E', "대화 — " + group[npc.m_VisualIndex].m_Name } };
+		if (npc.m_Alert == StoryAlert::Surrendered)
+		{
+			selected.m_Hint = { npc.m_Position, 'F', range < 4 ? "항복한 경비 구속" : "가까이 가서 구속" };
+		}
+	}
+	return selected;
+}
+
 void StoryGame::Interact()
 {
-	m_Dialogue = m_World.InspectCargoReceipt(m_Player.m_Position);
-	if (!m_Dialogue.empty())
+	const InteractionTarget target = SelectInteraction();
+	switch (target.m_Kind)
 	{
-		return;
-	}
-	if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
-	{
-		m_Dialogue = KoreanEvent(m_Dialogue);
-		return;
-	}
-	if (m_Camera == 0 && Distance(m_Player.m_Position, m_CameraActor.m_Position) < 5)
-	{
-		m_Camera = 1;
-		m_World.CameraChanged(false);
-		m_Dialogue = "카메라 제어함을 조용히 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
-		return;
-	}
-	if (m_World.BagVisible() && Distance(m_Player.m_Position, m_World.BagPosition()) < 4)
-	{
-		if (m_World.TakeBag(m_Player.m_Position))
+	case InteractionKind::Can:
+		if (m_World.PickUpCan(m_Player.m_Position))
 		{
-			if (!m_BagContentsClaimed)
-			{
-				m_BagContentsClaimed = true;
-				m_Weapon = 1;
-				m_Ammo = (std::max)(m_Ammo, 6);
-				m_Reserve += 12;
-			}
-			m_Dialogue = "가방 안에 권총과 예전에 맡았던 사건의 경찰 증거 드라이브가 들어 있습니다. C로 연락처를 엽니다.";
-			SyncWorldVisuals();
+			ShowNotice("빈 캔을 주웠습니다. 소리를 낼 바닥을 마우스로 가리키고 G를 누르세요.");
 		}
 		return;
-	}
-	if (m_World.AtBusStop(m_Player.m_Position))
+	case InteractionKind::Receipt:
+		m_Dialogue = m_World.InspectCargoReceipt(m_Player.m_Position);
+		return;
+	case InteractionKind::BusStop:
 	{
 		int now = m_World.MinutesOfDay();
 		m_TalkTarget = BusStopMenu;
@@ -446,22 +524,41 @@ void StoryGame::Interact()
 		m_Dialogue = "버스 정류장 · 현재 " + ClockText(now);
 		return;
 	}
-	const StoryNpc* npc = NearestSpeaker();
-	if (!npc)
-	{
+	case InteractionKind::Network:
+		if (m_World.InteractNetwork(m_Player.m_Position, m_Dialogue))
+		{
+			m_Dialogue = KoreanEvent(m_Dialogue);
+		}
 		return;
-	}
-	if (npc->m_Alert == StoryAlert::Surrendered)
-	{
-		ShowNotice("경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.");
+	case InteractionKind::Camera:
+		m_Camera = 1;
+		m_World.CameraChanged(false);
+		m_Dialogue = "카메라 제어함을 조용히 껐습니다. 마지막 기록에는 허수아비가 도주범으로 등록돼 있습니다.";
 		return;
-	}
-	m_Options = m_World.Options(npc->m_Id);
-	if (!m_Options.empty())
-	{
-		m_TalkTarget = npc->m_Id;
-		m_Choice = true;
-		m_Dialogue = m_World.Greeting(m_TalkTarget);
+	case InteractionKind::Bag:
+		if (m_World.TakeBag(m_Player.m_Position))
+		{
+			ClaimBagContents();
+			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab 길게: 무기 선택, C: 연락처.";
+			SyncWorldVisuals();
+		}
+		return;
+	case InteractionKind::Person:
+		if (target.m_Npc->m_Alert == StoryAlert::Surrendered)
+		{
+			ShowNotice("경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.");
+			return;
+		}
+		m_TalkTarget = target.m_Npc->m_Id;
+		m_Options = m_World.Options(m_TalkTarget);
+		if (!m_Options.empty())
+		{
+			m_Choice = true;
+			m_Dialogue = m_World.Greeting(m_TalkTarget);
+		}
+		return;
+	case InteractionKind::None:
+		return;
 	}
 }
 
@@ -491,6 +588,15 @@ void StoryGame::ReturnFromInjury()
 
 void StoryGame::Press(unsigned char key)
 {
+	Press(key, m_CurrentInput);
+}
+
+void StoryGame::Press(unsigned char key, const GameInput& input)
+{
+	if (WeaponWheelOpen())
+	{
+		return;
+	}
 	if (m_Finished)
 	{
 		if (key == 13)
@@ -554,22 +660,19 @@ void StoryGame::Press(unsigned char key)
 			m_Dialogue = m_TalkTarget < 0 ? m_World.Phone(key) : m_World.Choose(m_TalkTarget, key);
 			m_Choice = false;
 			m_Options.clear();
-			if (m_World.GunIssued() && m_Ammo + m_Reserve == 0)
+			if (m_World.GunIssued() && !AmmoFor(Weapon::Pistol).m_Owned)
 			{
-				m_Ammo = 6;
-				m_Reserve = 24;
+				GrantFirearms(GetWeaponInfo(Weapon::Pistol).m_StartingReserve);
+				m_Dialogue += "\n권총, SMG, AR, 샷건을 획득했습니다. Tab 길게: 무기 선택.";
 			}
 			if (m_World.MedicineDelivered() && !m_MedicineRewarded)
 			{
 				m_MedicineRewarded = true;
 				m_Heals += 2;
 			}
-			if (m_World.PlayerHasEvidence() && !m_BagContentsClaimed)
+			if (m_World.PlayerHasEvidence())
 			{
-				m_BagContentsClaimed = true;
-				m_Weapon = 1;
-				m_Ammo = (std::max)(m_Ammo, 6);
-				m_Reserve += 12;
+				ClaimBagContents();
 			}
 			SyncWorldVisuals();
 		}
@@ -584,7 +687,7 @@ void StoryGame::Press(unsigned char key)
 		}
 		return;
 	}
-	if (key == 9)
+	if (key == 'j')
 	{
 		m_Journal = !m_Journal;
 		return;
@@ -607,41 +710,61 @@ void StoryGame::Press(unsigned char key)
 	}
 	else if (key == 'f')
 	{
-		int guard = SubduableGuard();
-		if (guard >= 0 && m_World.SubdueGuard(guard))
+		const InteractionTarget target = SelectInteraction();
+		const StoryNpc* surrendered = target.m_Npc && target.m_Npc->m_Alert == StoryAlert::Surrendered ? target.m_Npc : nullptr;
+		if (surrendered && Distance(m_Player.m_Position, surrendered->m_Position) >= 4)
 		{
-			SyncWorldVisuals();
-			ShowNotice("경비를 구속했습니다. 경비대가 빈 초소를 메워야 합니다.");
+			ShowNotice(target.m_Hint.m_Label);
 			return;
+		}
+		for (int i = 0; i < int(m_Enemies.size()); ++i)
+		{
+			if (surrendered && i != surrendered->m_VisualIndex)
+			{
+				continue;
+			}
+			if (m_Enemies[i].m_Surrender && Distance(m_Player.m_Position, m_Enemies[i].m_Position) < 4 && m_World.SubdueGuard(i))
+			{
+				SyncWorldVisuals();
+				ShowNotice("경비를 구속했습니다. 경비대가 빈 초소를 메워야 합니다.");
+				return;
+			}
 		}
 		Attack(true);
 	}
-	else if (key == 'r' && m_Ammo < 6 && m_Reserve > 0 && m_Reload <= 0)
+	else if (key == 'g' && m_World.CarryingCan())
 	{
-		m_Reload = 1.5f / (1 + m_Skills[0] * 0.15f);
+		if (!m_World.ThrowCan(m_Player.m_Position, m_CurrentInput.m_Target))
+		{
+			ShowNotice("빈 캔을 던질 수 있는 탁 트인 바닥을 가리키세요.");
+		}
+		else
+		{
+			ShowNotice("빈 캔을 던졌습니다.");
+		}
+	}
+	else if (key == 'r')
+	{
+		BeginReload();
 	}
 	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < MaxHealth())
 	{
 		--m_Heals;
 		m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 45);
 	}
-	else if (key == '1' || key == '3')
+	else if (key >= '1' && key < '1' + WeaponCount)
 	{
-		m_Weapon = key == '1' ? 0 : 2;
-	}
-	else if (key == '2')
-	{
-		if (m_Ammo + m_Reserve > 0)
-		{
-			m_Weapon = 1;
-		}
-		else
-		{
-			ShowNotice("권총이 없습니다. 정비공에게 부탁하거나 가방을 회수하세요.");
-		}
+		SelectWeaponShortcut(key);
 	}
 	else if (key == ' ' && m_DodgeCooldown <= 0)
 	{
+		m_DodgeDirection = MovementDirection(input);
+		if (m_DodgeDirection.x == 0 && m_DodgeDirection.y == 0)
+		{
+			Vec2 aim = Distance(m_Player.m_Position, input.m_Target) > 0.001f ?
+				Direction(m_Player.m_Position, input.m_Target) : m_Player.m_Facing;
+			m_DodgeDirection = Vec2(-aim.x, -aim.y);
+		}
 		m_Dodge = 0.23f;
 		m_DodgeCooldown = 1.5f;
 	}
@@ -652,82 +775,13 @@ std::string StoryGame::Objective() const
 	return m_World.Lead(true);
 }
 
-int StoryGame::SubduableGuard() const
-{
-	for (int i = 0; i < int(m_Enemies.size()); ++i)
-	{
-		if (m_Enemies[i].m_Surrender && Distance(m_Player.m_Position, m_Enemies[i].m_Position) < 4)
-		{
-			return i;
-		}
-	}
-	return -1;
-}
-
-const StoryNpc* StoryGame::NearestSpeaker() const
-{
-	const StoryNpc* nearest = nullptr;
-	float distance = 5;
-	for (const StoryNpc& npc : m_World.Npcs())
-	{
-		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
-			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
-		{
-			continue;
-		}
-		float candidate = Distance(m_Player.m_Position, npc.m_Position);
-		if (candidate < distance && ClearSight(m_Player.m_Position, npc.m_Position))
-		{
-			distance = candidate;
-			nearest = &npc;
-		}
-	}
-	return nearest;
-}
-
 StoryGame::ActionHint StoryGame::NearbyAction() const
 {
-	Vec2 position = m_Player.m_Position;
 	if (m_WaitSecondsRemaining > 0)
 	{
-		return { position, 'E', "대기 중단" };
+		return { m_Player.m_Position, 'E', "대기 중단" };
 	}
-	if (m_World.CanInspectCargoReceipt(position))
-	{
-		return { position, 'E', "인수표 조사" };
-	}
-	const std::string network = m_World.NetworkPrompt(position);
-	if (!network.empty())
-	{
-		return { position, 'E', network };
-	}
-	if (m_Camera == 0 && Distance(position, m_CameraActor.m_Position) < 5)
-	{
-		return { m_CameraActor.m_Position, 'E', "카메라 끄기" };
-	}
-	if (m_World.BagVisible() && Distance(position, m_World.BagPosition()) < 4)
-	{
-		return { m_World.BagPosition(), 'E', "가방 회수" };
-	}
-	if (m_World.AtBusStop(position))
-	{
-		return { position, 'E', "정류장에서 대기" };
-	}
-	const StoryNpc* npc = NearestSpeaker();
-	if (npc)
-	{
-		if (npc->m_Alert == StoryAlert::Surrendered)
-		{
-			int guard = SubduableGuard();
-			if (guard >= 0)
-			{
-				return { m_Enemies[guard].m_Position, 'F', "구속" };
-			}
-			return { position, 0, "" };
-		}
-		return { npc->m_Position, 'E', "대화" };
-	}
-	return { position, 0, "" };
+	return SelectInteraction().m_Hint;
 }
 
 std::string StoryGame::Interaction() const
@@ -803,6 +857,7 @@ std::string StoryGame::JournalText() const
 		<< "활동 인원: 주민 " << residents << ", 경비대 " << security << ", 조직 "
 		<< organization << ", 밀수단 " << smugglers << ", 순찰대 " << rangers << ", 노동조합 " << unionMembers << "\n"
 		<< "카메라: " << (m_Camera == 0 ? "작동 중" : m_Camera == 1 ? "정지됨" : "파괴됨")
+		<< "\n소포 배달: " << m_World.ParcelJournalEntry()
 		<< "\n약 배달: " << (m_World.MedicineDelivered() ? "완료" : m_World.MedicineStarted() ? "어부에게 전달" : "상점 주인과 대화")
 		<< "\n확보한 단서: " << (m_World.PlayerKnowsDriver() ? "모텔의 운전사 / " : "")
 		<< (m_World.PlayerKnowsCamera() ? "도로변 카메라 / " : "")
@@ -853,10 +908,18 @@ bool StoryGame::SaveGame(const char* path) const
 	{
 		return false;
 	}
-	output << std::setprecision(9) << "STORYGAME 4\n";
+	output << std::setprecision(9) << "STORYGAME 5\n";
 	output << m_Player.m_Position.x << ' ' << m_Player.m_Position.y << ' ' << m_Player.m_Health << ' '
-		<< m_Elapsed << ' ' << m_Weapon << ' ' << m_Ammo << ' ' << m_Reserve << ' ' << m_Heals << ' '
+		<< m_Elapsed << ' ' << static_cast<int>(m_Weapon) << ' ' << m_Heals << ' '
 		<< m_Camera << ' ' << m_MedicineRewarded << ' ' << m_BagContentsClaimed << '\n';
+	for (int i = 0; i < WeaponCount; ++i)
+	{
+		if (IsFirearm(static_cast<Weapon>(i)))
+		{
+			const WeaponAmmo& ammo = m_Weapons[i];
+			output << ammo.m_Owned << ' ' << ammo.m_Loaded << ' ' << ammo.m_Reserve << '\n';
+		}
+	}
 	return m_World.Save(output);
 }
 
@@ -870,20 +933,52 @@ bool StoryGame::LoadGame(const char* path)
 	int health = 0;
 	float elapsed = 0;
 	int weapon = 0;
-	int ammo = 0;
-	int reserve = 0;
+	WeaponAmmo legacyPistol;
+	std::array<WeaponAmmo, WeaponCount> inventory = {};
+	inventory[static_cast<int>(Weapon::Unarmed)].m_Owned = true;
+	inventory[static_cast<int>(Weapon::Bat)].m_Owned = true;
 	int heals = 0;
 	int camera = 0;
 	bool medicineRewarded = false;
 	bool bagContentsClaimed = false;
-	if (!(input >> title >> version >> x >> y >> health >> elapsed >> weapon >> ammo >> reserve >> heals >> camera >> medicineRewarded
-		>> bagContentsClaimed) ||
-		title != "STORYGAME" || version != 4 || health <= 0 || health > 100 || weapon < 0 || weapon > 2 ||
-		camera < 0 || camera > 2 || ammo < 0 || ammo > 6 || reserve < 0 || heals < 0 ||
+	if (!(input >> title >> version >> x >> y >> health >> elapsed >> weapon) ||
+		title != "STORYGAME" || (version != 4 && version != 5) || health <= 0 || health > 100 ||
+		weapon < 0 || weapon >= WeaponCount || (version == 4 && weapon > static_cast<int>(Weapon::Bat)) ||
 		!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(elapsed) || elapsed < 0 ||
 		x < 4 || x > MapWidth() - 4 || y < 4 || y > MapHeight() - 4)
 	{
 		return false;
+	}
+	if (version == 4 && (!(input >> legacyPistol.m_Loaded >> legacyPistol.m_Reserve) ||
+		legacyPistol.m_Loaded < 0 || legacyPistol.m_Loaded > GetWeaponInfo(Weapon::Pistol).m_MagazineSize || legacyPistol.m_Reserve < 0))
+	{
+		return false;
+	}
+	if (!(input >> heals >> camera >> medicineRewarded >> bagContentsClaimed) || heals < 0 || camera < 0 || camera > 2)
+	{
+		return false;
+	}
+	if (version == 5)
+	{
+		for (int i = 0; i < WeaponCount; ++i)
+		{
+			const Weapon slot = static_cast<Weapon>(i);
+			if (!IsFirearm(slot))
+			{
+				continue;
+			}
+			WeaponAmmo& ammo = inventory[i];
+			if (!(input >> ammo.m_Owned >> ammo.m_Loaded >> ammo.m_Reserve) ||
+				ammo.m_Loaded < 0 || ammo.m_Loaded > GetWeaponInfo(slot).m_MagazineSize || ammo.m_Reserve < 0 ||
+				(!ammo.m_Owned && (ammo.m_Loaded > 0 || ammo.m_Reserve > 0)))
+			{
+				return false;
+			}
+		}
+		if (!inventory[weapon].m_Owned)
+		{
+			return false;
+		}
 	}
 	StartNewGame();
 	if (!m_World.Load(input))
@@ -894,9 +989,19 @@ bool StoryGame::LoadGame(const char* path)
 	m_Player.m_Position = m_World.RestoredPlayerPosition(Vec2(x, y));
 	m_Player.m_Health = health;
 	m_Elapsed = elapsed;
-	m_Weapon = weapon;
-	m_Ammo = ammo;
-	m_Reserve = reserve;
+	if (version == 5)
+	{
+		m_Weapons = inventory;
+	}
+	else if (m_World.GunIssued() || bagContentsClaimed || weapon == static_cast<int>(Weapon::Pistol) ||
+		legacyPistol.m_Loaded > 0 || legacyPistol.m_Reserve > 0)
+	{
+		GrantFirearms(0);
+		legacyPistol.m_Owned = true;
+		m_Weapons[static_cast<int>(Weapon::Pistol)] = legacyPistol;
+	}
+	EquipWeapon(static_cast<Weapon>(weapon));
+	m_PreviousWeapon = m_Weapon;
 	m_Heals = heals;
 	m_Camera = camera;
 	m_MedicineRewarded = medicineRewarded;

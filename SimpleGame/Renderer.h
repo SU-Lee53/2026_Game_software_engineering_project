@@ -60,6 +60,7 @@ private:
 	static Matrix Multiply(const Matrix& left, const Matrix& right);
 	void CreatePipeline();
 	void LoadTextFont();
+	void LoadWeaponIcons();
 	void BeginMesh(Primitive primitive);
 	void Vertex(float x, float y, float z = 0);
 	void Uv(float u, float v);
@@ -142,6 +143,7 @@ private:
 	GLuint m_SurfaceShader = 0;
 	GLuint m_ActiveShader = 0;
 	GLuint m_Texture = 0;
+	GLuint m_WeaponIcons = 0;
 	GLuint m_BoundTexture = 0;
 	TextFont m_TextFont;
 	std::vector<TextFont::Placement> m_TextPlacements;
@@ -219,10 +221,11 @@ private:
 	void Shadow(float x, float y, float width, float depth, float height);
 	void Building(const Obstacle& obstacle, float alpha);
 	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
-	void Person(const Character& actor, float r, float g, float b, int weapon = 0,
+	void Person(const Character& actor, float r, float g, float b, Weapon weapon = Weapon::Unarmed,
 		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
 	void Terrain(const TutorialGame& game);
 	void Reservoir(const Obstacle& lake, float time);
+	void DrawCan(Vec2 position, float z);
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
 	void EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time);
@@ -244,6 +247,7 @@ private:
 	void HudRect(float x, float y, float width, float height);
 	void HudPlate(float x, float y, float width, float height);
 	void Minimap(const StoryGame& game, float hudScale);
+	void WeaponWheel(const TutorialGame& game);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;

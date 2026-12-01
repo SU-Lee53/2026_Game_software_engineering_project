@@ -48,6 +48,9 @@ namespace
 	constexpr char ResidentWarnedMechanic[] = "A resident warned the mechanic about the security search.";
 	constexpr char CustomerWarnedMechanic[] = "A customer warned the mechanic that security was watching the pump house.";
 	constexpr char SecurityReceivedLead[] = "Security received a lead pointing toward the pump house.";
+	constexpr int DockWorkerIndex = 6;
+	constexpr int ParcelCourierIndex = 4;
+	constexpr int ParcelRecipientIndex = 22;
 
 	float Distance(Vec2 a, Vec2 b)
 	{
@@ -178,6 +181,24 @@ namespace
 		return best;
 	}
 }
+
+// Save files identify a pickup by its index. Append future sites at the end.
+const std::array<Vec2, 14> StoryWorld::CanSites = {{
+	Vec2(197, 32),   // Old Town bus stop
+	Vec2(165, 61),   // Cafe side wall
+	Vec2(243, 105),  // Store service alley
+	Vec2(159, 196),  // Reservoir bench
+	Vec2(266, 209),  // Approach to the pump house
+	Vec2(246, 296),  // Workshop entrance
+	Vec2(78, 523),   // Ironworks workers' canteen
+	Vec2(38, 514),   // Ironworks bus shelter
+	Vec2(649, 343),  // Central Market cafe
+	Vec2(695, 466),  // Market bus shelter
+	Vec2(1232, 391), // Harbor fish market
+	Vec2(1209, 119), // Harbor dock office
+	Vec2(1126, 713), // Highland bus stop
+	Vec2(1304, 797)  // Highland cooperative
+}};
 
 struct StoryWorld::Navigation
 {
@@ -437,6 +458,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_OrganizationHasCopy = false;
 	m_PoliceHasCopy = false;
 	m_ReporterHasCopy = false;
+	m_LedgerReport = LedgerReport::AwaitingSource;
 	m_DebtorSafe = false;
 	m_DebtorReportActive = false;
 	m_DebtorCaptured = false;
@@ -449,6 +471,10 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CameraDisabled = false;
 	m_SecurityLeadDelivered = false;
 	m_GunIssued = false;
+	m_CollectedCans = 0;
+	m_CarryingCan = false;
+	m_CanThrow = CanThrow();
+	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
 	m_MedicineDelivered = false;
 	Log("The day begins. People are already at work.");
@@ -480,6 +506,10 @@ void StoryWorld::AddResident(int visualIndex, Vec2 position, StoryRole role)
 
 const char* StoryWorld::ResidentName(int visualIndex)
 {
+	if (visualIndex == ParcelRecipientIndex)
+	{
+		return "한유진 / 제철소 직원";
+	}
 	const ResidentProfile* profile = Profile(visualIndex);
 	return profile ? profile->m_Name : nullptr;
 }
@@ -733,6 +763,14 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 	if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Surrendered)
 	{
 		return;
+	}
+	if (npc.m_Task == StoryTask::InspectNoise)
+	{
+		if (npc.m_TravelTime > 0)
+		{
+			return;
+		}
+		SetDestination(npc, npc.m_Home, StoryTask::Return, false);
 	}
 	if (!npc.m_Guard && npc.m_Task == StoryTask::Flee && npc.m_TravelTime > 0)
 	{
@@ -1060,6 +1098,14 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 	m_RealSeconds += dt;
 	m_GameSeconds += dt * GameSecondsPerSecond;
 	m_Shots.clear();
+	if (m_CanThrow.m_TimeLeft > 0)
+	{
+		m_CanThrow.m_TimeLeft = (std::max)(0.0f, m_CanThrow.m_TimeLeft - dt);
+		if (m_CanThrow.m_TimeLeft == 0)
+		{
+			InvestigateCan(m_CanThrow.m_Landing);
+		}
+	}
 	RemoteEvents();
 	TickRegion(dt, playerPosition);
 	for (StoryNpc& npc : m_Npcs)
@@ -1201,6 +1247,99 @@ void StoryWorld::RemoteEvents()
 	{
 		m_AnnouncementDelayed = true;
 		Log("The redevelopment announcement was delayed after a reporter asked for records.");
+	}
+}
+
+int StoryWorld::NearbyCan(Vec2 position) const
+{
+	if (!m_CarryingCan)
+	{
+		for (size_t i = 0; i < CanSites.size(); ++i)
+		{
+			if (CanAtSite(i) && Distance(position, CanSites[i]) <= 2.8f && m_Sight(position, CanSites[i]))
+			{
+				return static_cast<int>(i);
+			}
+		}
+	}
+	return -1;
+}
+
+bool StoryWorld::PickUpCan(Vec2 position)
+{
+	int site = NearbyCan(position);
+	if (site < 0)
+	{
+		return false;
+	}
+	m_CollectedCans |= 1u << site;
+	m_CarryingCan = true;
+	return true;
+}
+
+bool StoryWorld::ThrowCan(Vec2 from, Vec2 target)
+{
+	if (!m_CarryingCan || m_CanThrow.m_TimeLeft > 0 || !std::isfinite(target.x) || !std::isfinite(target.y))
+	{
+		return false;
+	}
+	float range = (std::min)(Distance(from, target), 22.0f);
+	Vec2 direction = Direction(from, target);
+	Vec2 landing(from.x + direction.x * range, from.y + direction.y * range);
+	if (range < 1 || m_Blocked(landing, 0.8f) || !m_Sight(from, landing))
+	{
+		return false;
+	}
+	m_CarryingCan = false;
+	m_CanThrow.m_From = from;
+	m_CanThrow.m_Landing = landing;
+	m_CanThrow.m_TimeLeft = CanThrow::Duration;
+	return true;
+}
+
+void StoryWorld::InvestigateCan(Vec2 position)
+{
+	StoryNpc* listener = nullptr;
+	std::vector<Vec2> path;
+	float nearest = 20;
+	for (StoryNpc& npc : m_Npcs)
+	{
+		if (!npc.m_Guard || npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed ||
+			npc.m_Alert != StoryAlert::Routine || npc.m_TravelRoute >= 0 ||
+			(npc.m_Task != StoryTask::Patrol && npc.m_Task != StoryTask::Work &&
+			 npc.m_Task != StoryTask::Return && npc.m_Task != StoryTask::Visit))
+		{
+			continue;
+		}
+		float distance = Distance(npc.m_Position, position);
+		if (distance >= nearest)
+		{
+			continue;
+		}
+		int territory = npc.m_Regional && VillageAt(npc.m_Position) == npc.m_HomeVillage ? npc.m_HomeVillage : -1;
+		std::vector<Vec2> route = m_Navigation->Find(npc.m_Position, position, false, false, territory);
+		if (!route.empty() && Distance(route.back(), position) <= 1)
+		{
+			listener = &npc;
+			nearest = distance;
+			path.swap(route);
+		}
+	}
+	if (listener)
+	{
+		listener->m_Task = StoryTask::InspectNoise;
+		listener->m_Destination = position;
+		listener->m_Path.swap(path);
+		listener->m_PathIndex = 0;
+		listener->m_RoutineArrived = false;
+		float walkDistance = 0;
+		Vec2 previous = listener->m_Position;
+		for (Vec2 waypoint : listener->m_Path)
+		{
+			walkDistance += Distance(previous, waypoint);
+			previous = waypoint;
+		}
+		listener->m_TravelTime = walkDistance / 2.8f + 4;
 	}
 }
 
@@ -1383,6 +1522,30 @@ bool StoryWorld::SubdueGuard(int visualIndex)
 	return true;
 }
 
+bool StoryWorld::CanRequestLedgerInterview(const StoryNpc& npc) const
+{
+	return !npc.m_Guard && npc.m_VisualIndex == DockWorkerIndex && m_ReporterHasCopy &&
+		m_PlayerKnowsLedger && m_LedgerReport == LedgerReport::AwaitingSource;
+}
+
+bool StoryWorld::CanExchangeParcel(const StoryNpc& npc) const
+{
+	return !npc.m_Guard &&
+		((npc.m_VisualIndex == ParcelCourierIndex && m_ParcelStatus == ParcelStatus::Available) ||
+		 (npc.m_VisualIndex == ParcelRecipientIndex && m_ParcelStatus == ParcelStatus::Carrying));
+}
+
+const char* StoryWorld::ParcelJournalEntry() const
+{
+	switch (m_ParcelStatus)
+	{
+	case ParcelStatus::Available: return "구시가지 배달원 김대호와 대화";
+	case ParcelStatus::Carrying: return "제철 지구의 한유진에게 소포 전달";
+	case ParcelStatus::Delivered: return "배달 완료 — 한유진에게 부두 화물 장부 소문을 들음";
+	}
+	return "";
+}
+
 std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 {
 	std::vector<StoryDialogueOption> options;
@@ -1468,6 +1631,15 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 		}
 		break;
 	}
+	if (CanRequestLedgerInterview(*npc))
+	{
+		options.insert(options.end() - 1, { '8', "장부에서 확인한 차이를 기자에게 증언해 주시겠어요?" });
+	}
+	if (CanExchangeParcel(*npc))
+	{
+		options.insert(options.end() - 1, { '5', m_ParcelStatus == ParcelStatus::Available ?
+			"제가 한 건 배달할게요" : "김대호가 보낸 소포 건네기" });
+	}
 	return options;
 }
 
@@ -1529,6 +1701,22 @@ std::string StoryWorld::Choose(int npcId, char option)
 		npc->m_Alert == StoryAlert::CallingSupport || npc->m_Alert == StoryAlert::Retreating)
 	{
 		return "더 이상 대화할 수 없습니다.";
+	}
+	if (option == '8' && CanRequestLedgerInterview(*npc))
+	{
+		m_LedgerReport = LedgerReport::SourceConsented;
+		return "제가 인수증이랑 대조했어요. 제철소에 들어간 상자 수가 장부랑 달라요. 윤서진 기자에게 제 번호를 주세요.";
+	}
+	if (option == '5' && CanExchangeParcel(*npc))
+	{
+		if (m_ParcelStatus == ParcelStatus::Available)
+		{
+			m_ParcelStatus = ParcelStatus::Carrying;
+			return "마침 잘됐네요. 제철 지구에 사는 한유진 씨에게 이 소포 좀 부탁해요. 안에 주문한 부품이 들었어요.";
+		}
+		m_ParcelStatus = ParcelStatus::Delivered;
+		m_PlayerKnowsLedger = true;
+		return "기다리던 부품이에요. 고마워요! 요즘 제철소에 들어오는 상자 수가 장부랑 다르대요. 부두 노동자 임하늘 씨한테 물어보세요.";
 	}
 	if (option == '4')
 	{
@@ -1923,7 +2111,8 @@ std::vector<StoryDialogueOption> StoryWorld::PhoneOptions() const
 	std::vector<StoryDialogueOption> options = { { '1', "조직 연락책에게 전화" }, { '2', "경찰 감찰팀에 연락" } };
 	if (m_ReporterContact)
 	{
-		options.push_back({ '3', "윤서진 기자에게 연락" });
+		options.push_back({ '3', m_LedgerReport == LedgerReport::SourceConsented ?
+			"윤서진에게 취재원 임하늘 연결" : "윤서진 기자에게 연락" });
 	}
 	options.push_back({ '4', "전화기 넣기" });
 	options.push_back({ '5', "현재 지구의 지배 세력에 전화 / 휴전 협상" });
@@ -1945,6 +2134,12 @@ std::string StoryWorld::Phone(char option)
 		SetPlayerRelation(m_Villages[m_PlayerVillage].m_Ruler, 40);
 		Log(m_Villages[m_PlayerVillage].m_Name + " agreed to a player truce by phone.");
 		return "휴전이 성사됐습니다. 지역 세력 순찰대가 물러납니다.";
+	}
+	if (option == '3' && m_LedgerReport == LedgerReport::SourceConsented)
+	{
+		m_LedgerReport = LedgerReport::Published;
+		Log("Follow-up: Ironworks deliveries differ from the dock ledger.");
+		return "윤서진: 임하늘 씨 증언을 인수증과 대조했어요. 장부에 적힌 수량과 실제 반입 수량이 달랐습니다. 후속 기사에 실었어요.";
 	}
 	if (option == '2' && m_Bag == BagHolder::Security && PlayerKnowsBag() && m_Police <= -20)
 	{
@@ -1977,7 +2172,12 @@ std::string StoryWorld::Phone(char option)
 		m_ReporterHasCopy = true;
 		m_Residents += 5;
 		Log("A reporter received a copy of the police evidence.");
-		return "기자: 기사를 내기 전에 다른 취재원이 필요해요. 결말은 아직 장담하지 마세요.";
+		return "윤서진: 사본 받았어요. 부두에서 장부와 인수증을 직접 대조한 사람이 있으면, 제게 얘기해 줄 수 있는지 물어봐 주세요.";
+	}
+	if (option == '3' && m_ReporterHasCopy)
+	{
+		return m_LedgerReport == LedgerReport::Published ? "윤서진: 후속 기사는 나갔어요. 취재원 연결해 주셔서 고맙습니다." :
+			"윤서진: 부두 장부를 직접 확인한 분을 찾고 있어요. 그분이 동의하면 다시 전화 주세요.";
 	}
 	return "그 연락처에는 보낼 수 있는 자료를 이미 전달했습니다.";
 }
@@ -2032,7 +2232,7 @@ std::string StoryWorld::CargoJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 13\n";
+	output << "STORYWORLD 15\n";
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2090,6 +2290,9 @@ bool StoryWorld::Save(std::ostream& output) const
 	}
 	output << int(m_BagLead) << ' ' << m_BagLeadPosition.x << ' ' << m_BagLeadPosition.y << '\n';
 	output << int(m_CargoInquiry) << '\n';
+	output << static_cast<int>(m_ParcelStatus) << ' ' << m_CollectedCans << ' ' << m_CarryingCan << ' '
+		<< m_CanThrow.m_TimeLeft << ' ' << m_CanThrow.m_From.x << ' ' << m_CanThrow.m_From.y << ' '
+		<< m_CanThrow.m_Landing.x << ' ' << m_CanThrow.m_Landing.y << ' ' << static_cast<int>(m_LedgerReport) << '\n';
 	return bool(output);
 }
 
@@ -2097,7 +2300,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 13))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 15))
 	{
 		return false;
 	}
@@ -2144,7 +2347,8 @@ bool StoryWorld::Load(std::istream& input)
 			>> npc.m_SupportCooldown >> npc.m_Affinity >> npc.m_Trust >> npc.m_Caution >> npc.m_Courage
 			>> npc.m_Loyalty >> npc.m_ShiftStart >> npc.m_ShiftEnd >> npc.m_PatrolStep >> npc.m_KnowsBag >> npc.m_Reported
 			>> npc.m_Detained >> npc.m_Departed >> npc.m_Nonlethal >> npc.m_SupportRequested) ||
-			faction < 0 || faction >= FactionCount || role < 0 || role > 14 || task < 0 || task > 10 || alert < 0 || alert > 7 ||
+			faction < 0 || faction >= FactionCount || role < 0 || role > 14 || alert < 0 || alert > 7 ||
+			task < 0 || task > static_cast<int>(version >= 13 ? StoryTask::InspectNoise : StoryTask::Pursue) ||
 			!std::isfinite(npc.m_Position.x) || !std::isfinite(npc.m_Position.y) ||
 			!std::isfinite(npc.m_Visit.x) || !std::isfinite(npc.m_Visit.y) ||
 			!std::isfinite(npc.m_Home.x) || !std::isfinite(npc.m_Home.y) ||
@@ -2372,10 +2576,32 @@ bool StoryWorld::Load(std::istream& input)
 		}
 		news.push_back(line);
 	}
+	// Both branches used versions 12 and 13. Only the evidence layout
+	// starts its extension with three fields (lead and two coordinates).
+	std::string firstLine;
+	bool hasLead = version >= 15;
 	if (version >= 12)
 	{
+		if (!std::getline(input, firstLine))
+		{
+			return false;
+		}
+		if (version == 12 || version == 13)
+		{
+			std::istringstream fields(firstLine);
+			const auto count = std::distance(std::istream_iterator<std::string>(fields), std::istream_iterator<std::string>());
+			hasLead = count == 3;
+			if (!hasLead && count != (version == 12 ? 1 : 8))
+			{
+				return false;
+			}
+		}
+	}
+	std::istringstream firstRow(firstLine);
+	if (hasLead)
+	{
 		int lead = 0;
-		if (!(input >> lead >> m_BagLeadPosition.x >> m_BagLeadPosition.y) ||
+		if (!(firstRow >> lead >> m_BagLeadPosition.x >> m_BagLeadPosition.y) ||
 			lead < int(BagLead::Unknown) || lead > int(BagLead::Player) ||
 			!std::isfinite(m_BagLeadPosition.x) || !std::isfinite(m_BagLeadPosition.y) ||
 			m_BagLeadPosition.x < 0 || m_BagLeadPosition.x > MapWidth ||
@@ -2403,13 +2629,53 @@ bool StoryWorld::Load(std::istream& input)
 		}
 	}
 	int cargoStage = int(CargoInquiry::NotStarted);
-	if (version >= 13 && (!(input >> cargoStage) || cargoStage < int(CargoInquiry::NotStarted) ||
+	if (hasLead && version >= 13 && (!(input >> cargoStage) || cargoStage < int(CargoInquiry::NotStarted) ||
 		cargoStage > int(CargoInquiry::Reported) || (cargoStage != int(CargoInquiry::NotStarted) &&
 		(!m_PlayerKnowsLedger || !m_HarborLedgerCopied))))
 	{
 		return false;
 	}
 	m_CargoInquiry = CargoInquiry(cargoStage);
+	const bool hasParcel = version >= 12 && (!hasLead || version >= 15);
+	std::istream& parcelRow = version >= 15 ? input : static_cast<std::istream&>(firstRow);
+	int parcelStatus = static_cast<int>(ParcelStatus::Available);
+	if (hasParcel && (!(parcelRow >> parcelStatus) || parcelStatus < 0 || parcelStatus > static_cast<int>(ParcelStatus::Delivered)))
+	{
+		return false;
+	}
+	unsigned int collectedCans = 0;
+	bool carryingCan = false;
+	CanThrow flight;
+	if (hasParcel && version >= 13)
+	{
+		if (!(parcelRow >> collectedCans >> carryingCan >> flight.m_TimeLeft >> flight.m_From.x >> flight.m_From.y
+			>> flight.m_Landing.x >> flight.m_Landing.y) || (collectedCans >> CanSites.size()) != 0 ||
+			(!collectedCans && (carryingCan || flight.m_TimeLeft > 0)) ||
+			!std::isfinite(flight.m_TimeLeft) || flight.m_TimeLeft < 0 || flight.m_TimeLeft > CanThrow::Duration)
+		{
+			return false;
+		}
+		for (Vec2 point : { flight.m_From, flight.m_Landing })
+		{
+			if (!std::isfinite(point.x) || !std::isfinite(point.y) || point.x < 0 || point.y < 0 ||
+				point.x > MapWidth || point.y > MapHeight)
+			{
+				return false;
+			}
+		}
+	}
+	int ledgerReport = static_cast<int>(LedgerReport::AwaitingSource);
+	if (version >= 14 && (!(parcelRow >> ledgerReport) || ledgerReport < 0 ||
+		ledgerReport > static_cast<int>(LedgerReport::Published) ||
+		(ledgerReport != 0 && (!m_PlayerKnowsLedger || !m_ReporterContact || !m_ReporterHasCopy))))
+	{
+		return false;
+	}
+	m_LedgerReport = static_cast<LedgerReport>(ledgerReport);
+	m_CollectedCans = collectedCans;
+	m_CarryingCan = carryingCan;
+	m_CanThrow = flight;
+	m_ParcelStatus = static_cast<ParcelStatus>(parcelStatus);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);
 	m_Shots.clear();

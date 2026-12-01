@@ -223,6 +223,7 @@ namespace
 		case StoryTask::Support: return "support";
 		case StoryTask::Retreat: return "retreat";
 		case StoryTask::Pursue: return "pursue";
+		case StoryTask::InspectNoise: return "inspect_noise";
 		default: return "unknown";
 		}
 	}

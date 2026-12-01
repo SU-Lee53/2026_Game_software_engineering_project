@@ -40,7 +40,8 @@ enum class StoryTask
 	Return,
 	Support,
 	Retreat,
-	Pursue
+	Pursue,
+	InspectNoise
 };
 
 enum class StoryAlert
@@ -178,6 +179,14 @@ struct StoryNpc
 	int m_FactionTarget = -1;
 };
 
+struct CanThrow
+{
+	static constexpr float Duration = 0.55f;
+	Vec2 m_From;
+	Vec2 m_Landing;
+	float m_TimeLeft = 0;
+};
+
 struct StoryShot
 {
 	int m_GuardIndex = -1;
@@ -231,7 +240,7 @@ public:
 	void SetPlayerRelation(StoryFaction faction, int relation);
 	void AddRumor(int village, std::uint32_t rumor);
 	bool InteractNetwork(Vec2 position, std::string& message);
-	std::string NetworkPrompt(Vec2 position) const;
+	std::string NetworkPrompt(Vec2 position, Vec2* site = nullptr) const;
 	const char* VillageMood(int village) const;
 	using BlockedQuery = std::function<bool(Vec2, float)>;
 	using SightQuery = std::function<bool(Vec2, Vec2)>;
@@ -245,6 +254,13 @@ public:
 	void AddGuard(int visualIndex, Vec2 position, StoryRole role);
 	static const char* ResidentName(int visualIndex);
 	void Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive);
+	static const std::array<Vec2, 14> CanSites;
+	bool CanAtSite(size_t index) const { return index < CanSites.size() && (m_CollectedCans & (1u << index)) == 0; }
+	bool CarryingCan() const { return m_CarryingCan; }
+	const CanThrow& ThrownCan() const { return m_CanThrow; }
+	int NearbyCan(Vec2 position) const;
+	bool PickUpCan(Vec2 position);
+	bool ThrowCan(Vec2 from, Vec2 target);
 	void HearGunshot(Vec2 position);
 	void CameraChanged(bool destroyed);
 	bool TakeBag(Vec2 playerPosition);
@@ -275,7 +291,7 @@ public:
 	bool MedicineStarted() const { return m_MedicineStarted; }
 	bool MedicineDelivered() const { return m_MedicineDelivered; }
 	int MinutesOfDay() const;
-	bool AtBusStop(Vec2 position) const;
+	bool AtBusStop(Vec2 position, Vec2* site = nullptr) const;
 	int Karma() const { return m_Karma; }
 	int Organization() const { return m_Organization; }
 	int Residents() const { return m_Residents; }
@@ -285,12 +301,29 @@ public:
 	bool CanInspectCargoReceipt(Vec2 position) const;
 	std::string InspectCargoReceipt(Vec2 position);
 	std::string CargoJournal() const;
+	const char* ParcelJournalEntry() const;
 	bool Save(std::ostream& output) const;
 	bool Load(std::istream& input);
 
 private:
 	enum class CargoInquiry { NotStarted, HasCopy, ReadReceipt, Reported };
 	enum class BagLead { Unknown, PumpHouse, VillageHall, Mechanic, Security, Dropped, Player };
+	enum class ParcelStatus
+	{
+		Available,
+		Carrying,
+		Delivered
+	};
+
+	enum class LedgerReport
+	{
+		AwaitingSource,
+		SourceConsented,
+		Published
+	};
+
+	bool CanRequestLedgerInterview(const StoryNpc& npc) const;
+	bool CanExchangeParcel(const StoryNpc& npc) const;
 	struct Navigation;
 	void RememberBagLead(BagLead lead, Vec2 position);
 	void ObserveBagTransfer(BagLead lead, Vec2 position, Vec2 playerPosition);
@@ -301,6 +334,7 @@ private:
 	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
 	void CallSupport(StoryNpc& npc);
 	void ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerArmed);
+	void InvestigateCan(Vec2 position);
 	void RemoteEvents();
 	void ResetRegion();
 	void ScheduleRegional(StoryNpc& npc);
@@ -353,6 +387,7 @@ private:
 	bool m_OrganizationHasCopy = false;
 	bool m_PoliceHasCopy = false;
 	bool m_ReporterHasCopy = false;
+	LedgerReport m_LedgerReport = LedgerReport::AwaitingSource;
 	bool m_DebtorSafe = false;
 	bool m_DebtorReportActive = false;
 	bool m_DebtorCaptured = false;
@@ -365,6 +400,10 @@ private:
 	bool m_CameraDisabled = false;
 	bool m_SecurityLeadDelivered = false;
 	bool m_GunIssued = false;
+	unsigned int m_CollectedCans = 0;
+	bool m_CarryingCan = false;
+	CanThrow m_CanThrow;
+	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;
 	bool m_MedicineDelivered = false;
 };

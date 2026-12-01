@@ -1,6 +1,8 @@
 ﻿#include "stdafx.h"
 #define NOMINMAX
 #include <windows.h>
+#include <wincodec.h>
+#include <wrl/client.h>
 #include "Renderer.h"
 #include "ProfileLog.h"
 #include <algorithm>
@@ -9,9 +11,83 @@
 #include <iostream>
 #include <iterator>
 
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "windowscodecs.lib")
+
+namespace
+{
+	GLuint LoadWeaponIconTexture()
+	{
+		using Microsoft::WRL::ComPtr;
+		wchar_t executable[MAX_PATH] = {};
+		DWORD length = GetModuleFileNameW(nullptr, executable, MAX_PATH);
+		if (length == 0 || length >= MAX_PATH)
+		{
+			return 0;
+		}
+		std::wstring path(executable, length);
+		path.resize(path.find_last_of(L"\\/") + 1);
+		path += L"UI/WeaponIcons.png";
+
+		ComPtr<IWICImagingFactory> factory;
+		ComPtr<IWICBitmapDecoder> decoder;
+		ComPtr<IWICBitmapFrameDecode> frame;
+		ComPtr<IWICFormatConverter> converter;
+		UINT width = 0;
+		UINT height = 0;
+		if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(factory.GetAddressOf()))) ||
+			FAILED(factory->CreateDecoderFromFilename(path.c_str(), nullptr, GENERIC_READ, WICDecodeMetadataCacheOnDemand, decoder.GetAddressOf())) ||
+			FAILED(decoder->GetFrame(0, frame.GetAddressOf())) ||
+			FAILED(frame->GetSize(&width, &height)) || width == 0 || height == 0 || width > 4096 || height > 4096 ||
+			FAILED(factory->CreateFormatConverter(converter.GetAddressOf())) ||
+			FAILED(converter->Initialize(frame.Get(), GUID_WICPixelFormat32bppRGBA, WICBitmapDitherTypeNone, nullptr, 0, WICBitmapPaletteTypeCustom)))
+		{
+			return 0;
+		}
+		const UINT stride = width * 4;
+		std::vector<unsigned char> pixels(stride * height);
+		if (FAILED(converter->CopyPixels(nullptr, stride, stride * height, pixels.data())))
+		{
+			return 0;
+		}
+		GLuint texture = 0;
+		glGenTextures(1, &texture);
+		glBindTexture(GL_TEXTURE_2D, texture);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+		// The atlas supplies silhouettes. The HUD chooses their color.
+		const GLint swizzle[] = { GL_ONE, GL_ONE, GL_ONE, GL_ALPHA };
+		glTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_RGBA, swizzle);
+		glGenerateMipmap(GL_TEXTURE_2D);
+		glBindTexture(GL_TEXTURE_2D, 0);
+		return texture;
+	}
+}
+
+void Renderer::LoadWeaponIcons()
+{
+	const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+	if (SUCCEEDED(com) || com == RPC_E_CHANGED_MODE)
+	{
+		m_WeaponIcons = LoadWeaponIconTexture();
+	}
+	if (SUCCEEDED(com))
+	{
+		CoUninitialize();
+	}
+	if (!m_WeaponIcons)
+	{
+		std::cerr << "Cannot load UI/WeaponIcons.png. The weapon wheel will use text labels.\n";
+	}
+}
+
 Renderer::Renderer(int windowSizeX, int windowSizeY)
 {
 	CreatePipeline();
+	LoadWeaponIcons();
 	LoadTextFont();
 	CreateEffectGeometry();
 	CreateResourcePipeline();
@@ -42,6 +118,7 @@ Renderer::~Renderer()
 	glDeleteProgram(m_SurfaceShader);
 	glDeleteProgram(m_EnvironmentShader);
 	ReleaseTarget();
+	glDeleteTextures(1, &m_WeaponIcons);
 	glDeleteTextures(MaterialCount, m_Materials);
 	if (m_PostShader)
 	{

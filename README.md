@@ -78,7 +78,7 @@ runtime statically. A clean build needs no network access or separate GLFW,
 GLEW, or MSVC runtime DLL. Windows and an OpenGL 3.3-capable graphics driver
 provide the system libraries.
 
-The build copies shaders, `Fonts/`, `Resource/Runtime` and `licenses/` next to the executable.
+The build copies shaders, `Fonts/`, `UI/`, `Resource/Runtime` and `licenses/` next to the executable.
 Distribute those folders with the executable, and include `monitoring/` if using
 the optional world monitor. If the prepared resource pack is missing, follow
 the resource preparation steps below. Save files are relative to the working
@@ -103,14 +103,18 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 - E interacts or talks; number keys select a dialogue response.
 - E beside a blue PHONE RELAY toggles phone communication. E beside an orange
   ROAD CHECKPOINT toggles NPC travel along that road. Players can still pass.
-- C opens contacts. Tab opens the journal with recent world events.
+- C opens contacts. J opens the journal with recent world events.
 - M cycles the minimap through local view, city overview and hidden. It shows
   buildings, roads, the player and facing direction, nearby NPCs, the current
   lead, phone relays, road checkpoint states, parks and the bay. The overview
   names the districts; violet marks their landmarks. Cyan marks the player, yellow the lead, and NPC
   colors distinguish civilians, neutral troops, allies and hostile troops.
-- 1/2/3 selects fists/pistol/baton. F uses a nonlethal strike or restrains a
-  surrendering guard. R reloads, Q uses a medkit.
+- Hold Tab to open the weapon wheel, point toward a slot with the mouse, then
+  release Tab to equip it. Esc cancels. The game pauses while the wheel is open.
+- 1–6 selects fists, pistol, bat, SMG, AR or shotgun. Getting the pistol from
+  the mechanic or evidence bag also unlocks the other firearms.
+- Every firearm has its own magazine and reserve. R reloads the equipped gun.
+  F uses a nonlethal strike or restrains a surrendering guard. Q uses a medkit.
 - Esc pauses; S saves, L loads and N starts a new world while paused.
 
 The save file is `SimpleGame/story-world.sav` when running from `SimpleGame/`.

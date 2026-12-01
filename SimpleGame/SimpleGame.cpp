@@ -25,16 +25,20 @@ GameInput g_Input;
 std::array<unsigned char, GLFW_KEY_LAST + 1> g_ActiveKeys = {};
 double g_CursorX = 640;
 double g_CursorY = 360;
+double g_AimCursorX = 640;
+double g_AimCursorY = 360;
 int g_MouseX = 640;
 int g_MouseY = 360;
 int g_FramebufferWidth = 0;
 int g_FramebufferHeight = 0;
+constexpr double WeaponWheelHoldSeconds = 0.2;
+double g_WeaponWheelOpensAt = 0;
 auto g_LastTick = std::chrono::steady_clock::now();
 ProfileLog::Clock::time_point g_LastFrameStart;
 
 void RenderScene(GLFWwindow* window)
 {
-	bool modal = g_Game.m_Journal || g_Game.m_Paused || g_Game.m_Choice || g_Game.m_Finished || !g_Game.m_Dialogue.empty();
+	bool modal = g_Game.ModalOpen() || g_Game.WeaponWheelOpen();
 	int cursorMode = modal ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_HIDDEN;
 	if (glfwGetInputMode(window, GLFW_CURSOR) != cursorMode)
 	{
@@ -99,6 +103,10 @@ void Tick(GLFWwindow* window, std::chrono::steady_clock::time_point now)
 void MouseInput(GLFWwindow* window, int button, int action, int)
 {
 	glfwGetCursorPos(window, &g_CursorX, &g_CursorY);
+	if (g_Game.WeaponWheelOpen())
+	{
+		return;
+	}
 	if (button == GLFW_MOUSE_BUTTON_LEFT)
 	{
 		g_Input.m_Fire = action == GLFW_PRESS;
@@ -117,7 +125,10 @@ void MouseMove(GLFWwindow*, double x, double y)
 
 void MouseScroll(GLFWwindow*, double, double y)
 {
-	g_Renderer->ZoomCamera(y);
+	if (!g_Game.WeaponWheelOpen())
+	{
+		g_Renderer->ZoomCamera(y);
+	}
 }
 
 unsigned char GameKey(int key)
@@ -125,7 +136,6 @@ unsigned char GameKey(int key)
 	switch (key)
 	{
 	case GLFW_KEY_ESCAPE: return 27;
-	case GLFW_KEY_TAB: return '\t';
 	case GLFW_KEY_ENTER:
 	case GLFW_KEY_KP_ENTER: return '\r';
 	case GLFW_KEY_SPACE: return ' ';
@@ -155,10 +165,84 @@ unsigned char GameKey(int key)
 	return character;
 }
 
-void KeyInput(GLFWwindow*, int key, int, int action, int)
+void UpdateViewportAndPointer(GLFWwindow* window);
+
+void UpdateWeaponWheelHold(GLFWwindow* window)
+{
+	if (g_WeaponWheelOpensAt == 0)
+	{
+		return;
+	}
+	if (g_Game.ModalOpen())
+	{
+		g_WeaponWheelOpensAt = 0;
+		return;
+	}
+	if (glfwGetTime() < g_WeaponWheelOpensAt)
+	{
+		return;
+	}
+	g_WeaponWheelOpensAt = 0;
+	int width = 0;
+	int height = 0;
+	glfwGetWindowSize(window, &width, &height);
+	if (width > 0 && height > 0 && g_Game.OpenWeaponWheel())
+	{
+		glfwGetCursorPos(window, &g_AimCursorX, &g_AimCursorY);
+		g_Input.m_Fire = false;
+		g_Input.m_Aim = false;
+		g_CursorX = width * 0.5;
+		g_CursorY = height * 0.5;
+		glfwSetCursorPos(window, g_CursorX, g_CursorY);
+	}
+}
+
+void FinishWeaponWheel(GLFWwindow* window, bool equip)
+{
+	if (equip)
+	{
+		glfwGetCursorPos(window, &g_CursorX, &g_CursorY);
+		UpdateViewportAndPointer(window);
+	}
+	g_Game.CloseWeaponWheel(equip);
+	g_CursorX = g_AimCursorX;
+	g_CursorY = g_AimCursorY;
+	glfwSetCursorPos(window, g_CursorX, g_CursorY);
+}
+
+void KeyInput(GLFWwindow* window, int key, int, int action, int)
 {
 	if (key < 0 || key > GLFW_KEY_LAST || action == GLFW_REPEAT)
 	{
+		return;
+	}
+	if (g_Game.ModalOpen())
+	{
+		g_WeaponWheelOpensAt = 0;
+	}
+	if (key == GLFW_KEY_TAB)
+	{
+		if (action == GLFW_PRESS && !g_Game.ModalOpen())
+		{
+			g_WeaponWheelOpensAt = glfwGetTime() + WeaponWheelHoldSeconds;
+		}
+		else if (action == GLFW_RELEASE)
+		{
+			if (g_Game.WeaponWheelOpen())
+			{
+				FinishWeaponWheel(window, true);
+			}
+			else if (glfwGetTime() < g_WeaponWheelOpensAt)
+			{
+				g_Game.EquipPreviousWeapon();
+			}
+			g_WeaponWheelOpensAt = 0;
+		}
+		return;
+	}
+	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS && g_Game.WeaponWheelOpen())
+	{
+		FinishWeaponWheel(window, false);
 		return;
 	}
 	unsigned char& activeKey = g_ActiveKeys[key];
@@ -167,8 +251,13 @@ void KeyInput(GLFWwindow*, int key, int, int action, int)
 		activeKey = GameKey(key);
 		if (activeKey && !g_Input.m_Keys[activeKey])
 		{
-			g_Game.Press(activeKey);
 			g_Input.m_Keys[activeKey] = true;
+			if (activeKey == ' ' && !g_Game.WeaponWheelOpen())
+			{
+				UpdateViewportAndPointer(window);
+				g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
+			}
+			g_Game.Press(activeKey, g_Input);
 		}
 	}
 	else if (activeKey)
@@ -188,6 +277,8 @@ void FramebufferSize(GLFWwindow*, int width, int height)
 
 void ClearInput()
 {
+	g_WeaponWheelOpensAt = 0;
+	g_Game.CloseWeaponWheel(false);
 	g_Input = GameInput();
 	g_ActiveKeys.fill(0);
 }
@@ -225,6 +316,11 @@ void UpdateViewportAndPointer(GLFWwindow* window)
 	{
 		g_MouseX = static_cast<int>(g_CursorX * g_FramebufferWidth / windowWidth);
 		g_MouseY = static_cast<int>(g_CursorY * g_FramebufferHeight / windowHeight);
+		if (g_Game.WeaponWheelOpen())
+		{
+			g_Game.PointWeaponWheel(g_MouseX - g_FramebufferWidth * 0.5f, g_MouseY - g_FramebufferHeight * 0.5f,
+				static_cast<float>((std::min)(g_FramebufferWidth, g_FramebufferHeight)));
+		}
 	}
 }
 
@@ -310,6 +406,7 @@ void RunGame(GLFWwindow* window)
 		{
 			break;
 		}
+		UpdateWeaponWheelHold(window);
 		UpdateViewportAndPointer(window);
 		const auto tickStart = TickClock::now();
 		ProfileLog::Get().Cpu("frame.tick_late", ProfileLog::Milliseconds(nextTick, tickStart));
