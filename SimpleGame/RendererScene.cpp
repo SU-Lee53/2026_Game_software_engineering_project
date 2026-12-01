@@ -573,7 +573,24 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 		bool showLabel = !game.IsStoryMode() || (enemy.m_Alert && !enemy.m_Surrender && (!npc || npc->m_FactionTarget < 0));
 		person(enemy, red, green, blue, game.m_FirstLevel ? Weapon::Bat : holstered ? Weapon::Unarmed : Weapon::Pistol, showLabel, label, model, routineFor(npc, enemy));
 	}
-	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
+	const ScooterState* scooter = game.IsStoryMode() ? &static_cast<const StoryGame&>(game).Scooter() : nullptr;
+	if (scooter)
+	{
+		Actor vehicle;
+		vehicle.m_Position = scooter->m_Position;
+		const SceneRect bounds(-4, -4, 4, 4);
+		Actor& object = cellFor(vehicle.m_Position).AddChild(vehicle);
+		AddPart(object, vehicle, bounds, 4, ScenePass::Shadow, [this, scooter]()
+		{
+			Shadow(scooter->m_Position, Vec2(1.08f, 2.9f), scooter->m_Ridden ? 2.7f : 1.65f,
+				scooter->m_Heading * 57.2957795f + 90);
+		});
+		AddPart(object, vehicle, bounds, 4, ScenePass::Opaque, [this, scooter]() { DrawScooter(*scooter); });
+	}
+	if (!scooter || !scooter->m_Ridden)
+	{
+		person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
+	}
 	for (const Loot& item : game.m_Loot)
 	{
 		Actor& object = cellFor(item.m_Position).AddChild(item);

@@ -99,6 +99,18 @@ void Renderer::CreateResourcePipeline()
 	{
 		if (m_Resources.Load(path))
 		{
+			ResourcePack scooter;
+			const std::wstring folder = path.substr(0, path.find_last_of(L"\\/") + 1);
+			if (!scooter.Load(folder + L"scooter.sgr") || scooter.m_TextureNames != std::vector<std::string>{ "white" } ||
+				m_Resources.m_TextureNames.front() != "white")
+			{
+				std::cerr << "Missing or incompatible scooter.sgr beside the city resource pack.\n";
+				continue;
+			}
+			for (auto& part : scooter.m_Models)
+			{
+				m_Resources.m_Models.emplace(part.first, std::move(part.second));
+			}
 			loaded = true;
 			break;
 		}
@@ -112,6 +124,7 @@ void Renderer::CreateResourcePipeline()
 		"NPC_Sinhang_Resident", "NPC_Ironworks_Mechanic", "NPC_Market_Shopkeeper", "NPC_Harbor_Fisher",
 		"N_AshTree", "N_PineTree", "N_DeadTree", "N_Rock_1", "N_Rock_2", "N_Rock_3", "N_Water_2x2", "N_CanalWater_2x2",
 		"P_ConcreteBarrier", "P_Crate_Wood", "N_Log", "G_Camera", "G_Bag", "G_Pistol", "G_Baton", "G_Car", "G_Cargo",
+		"ScooterBody", "ScooterFrontWheel", "ScooterRearWheel", "ScooterRider",
 		"G_Bench", "G_FieldQuarters", "V_PhoneRelay", "V_Checkpoint_Barrier", "R_Handset", "R_CarryBox", "G_Medicine", "G_Ammunition", "G_Crystal", "G_Planter", "G_Chimney", "G_Wall" };
 	for (const char* name : required)
 	{
@@ -389,6 +402,26 @@ void Renderer::Mechanism(const Obstacle& obstacle, bool open, float yaw, float a
 	Rotate(yaw, 0, 0, 1);
 	Scale(1.4f, 1.4f, 1.4f);
 	SubmitResource(*model, &bones, alpha);
+	PopTransform();
+}
+
+void Renderer::DrawScooter(const ScooterState& scooter)
+{
+	if (!m_ResourceVertexArray) return;
+	PushTransform();
+	Translate(scooter.m_Position.x, scooter.m_Position.y, 0.18f);
+	Rotate(scooter.m_Heading * 57.2957795f + 90, 0, 0, 1);
+	Scale(ScooterState::ModelScale, ScooterState::ModelScale, ScooterState::ModelScale);
+	SubmitResource(*m_Resources.Find("ScooterBody"));
+	for (int end : { -1, 1 })
+	{
+		PushTransform();
+		Translate(0, end * 0.63f, 0.25f);
+		Rotate(scooter.m_WheelAngle * 57.2957795f, 1, 0, 0);
+		SubmitResource(*m_Resources.Find(end < 0 ? "ScooterFrontWheel" : "ScooterRearWheel"));
+		PopTransform();
+	}
+	if (scooter.m_Ridden) SubmitResource(*m_Resources.Find("ScooterRider"));
 	PopTransform();
 }
 

@@ -249,6 +249,9 @@ namespace
 		for (int version : { 5, 6, 7 })
 		{
 			std::string legacy = original.str();
+			const size_t worldStart = legacy.find("STORYWORLD ");
+			const size_t scooterRow = legacy.rfind('\n', worldStart - 2) + 1;
+			legacy.erase(scooterRow, worldStart - scooterRow);
 			if (version == 6) legacy.insert(legacy.find("STORYWORLD "), "2 3.5 12.5\n");
 			legacy.replace(0, legacy.find('\n'), "STORYGAME " + std::to_string(version));
 			std::ofstream oldFile(path, std::ios::binary | std::ios::trunc);
@@ -257,6 +260,43 @@ namespace
 			assert(game.LoadGame(path));
 			assert(game.m_Player.m_Health == 81);
 		}
+		assert(DeleteFileA(path));
+	}
+
+	void ScooterAcceleratesBrakesParksAndRestores()
+	{
+		StoryGame game;
+		assert(game.NearScooter());
+		game.Press('v');
+		assert(game.Scooter().m_Ridden);
+		GameInput east;
+		east.m_Keys['w'] = east.m_Keys['d'] = true;
+		for (int i = 0; i < 6; ++i) game.Update(0.05f, east);
+		const float speed = game.Scooter().m_Speed;
+		assert(speed > 0 && game.Scooter().m_WheelAngle > 0);
+		GameInput brake;
+		brake.m_Keys[' '] = true;
+		game.Update(0.05f, brake);
+		assert(game.Scooter().m_Speed < speed);
+		char directory[MAX_PATH] = {};
+		char path[MAX_PATH] = {};
+		assert(GetTempPathA(MAX_PATH, directory));
+		assert(GetTempFileNameA(directory, "sgs", 0, path));
+		assert(game.SaveGame(path));
+		StoryGame restored;
+		assert(restored.LoadGame(path));
+		assert(restored.Scooter().m_Ridden && restored.Scooter().m_Speed == 0);
+		assert(restored.m_Player.m_Position.x == game.Scooter().m_Position.x);
+		game.Press('v');
+		for (int i = 0; i < 8 && game.Scooter().m_Ridden; ++i) game.Update(0.05f, east);
+		assert(!game.Scooter().m_Ridden && game.NearScooter());
+		const Vec2 parked = game.Scooter().m_Position;
+		game.m_Player.m_Position.x += 12;
+		game.Press('v');
+		assert(!game.Scooter().m_Ridden);
+		assert(game.SaveGame(path) && restored.LoadGame(path));
+		assert(!restored.Scooter().m_Ridden && restored.Scooter().m_Position.x == parked.x);
+		assert(restored.Scooter().m_Position.y == parked.y);
 		assert(DeleteFileA(path));
 	}
 
@@ -1174,6 +1214,7 @@ int main()
 	BagTakenBeforeSecuritySearch();
 	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
 	SaveFailureAndDamagedLoadPreserveProgress();
+	ScooterAcceleratesBrakesParksAndRestores();
 	DodgeCanChainOnceAndTurn();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();

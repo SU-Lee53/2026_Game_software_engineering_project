@@ -66,6 +66,22 @@ class ResourcePackChecks(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
 
+    def test_scooter_pack_has_seated_rider_and_centered_wheels(self):
+        textures, parts = read_pack((RUNTIME / "scooter.sgr").read_bytes())
+        self.assertEqual(textures, self.textures[:1])
+        self.assertEqual(set(parts), {"ScooterBody", "ScooterRider", "ScooterFrontWheel", "ScooterRearWheel"})
+        for name, (bounds, vertices, indices, _, _, _) in parts.items():
+            with self.subTest(part=name):
+                self.assertTrue(np.isfinite(vertices).all())
+                self.assertLess(indices.max(), len(vertices))
+                np.testing.assert_allclose(bounds[:3], vertices[:, :3].min(axis=0))
+                np.testing.assert_allclose(bounds[3:], vertices[:, :3].max(axis=0))
+                np.testing.assert_allclose(np.linalg.norm(vertices[:, 3:6], axis=1), 1, atol=1e-4)
+                self.assertTrue((vertices[:, 12] == 0).all())
+                if name.endswith("Wheel"):
+                    np.testing.assert_allclose(bounds[[1, 2, 4, 5]], [-.25, -.25, .25, .25], atol=.002)
+        self.assertGreater(parts["ScooterRider"][0][5], parts["ScooterBody"][0][5])
+
     def test_indices_weights_normals_and_gpu_limits(self):
         for name, (bounds, v, ids, bones, clips, source) in self.models.items():
             with self.subTest(asset=name):

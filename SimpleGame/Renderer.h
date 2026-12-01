@@ -227,6 +227,7 @@ private:
 	void Shadow(Vec2 center, Vec2 size, float height, float yaw = 0, bool person = false);
 	void Building(const Obstacle& obstacle, float alpha);
 	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
+	void DrawScooter(const ScooterState& scooter);
 	void Person(const Character& actor, float r, float g, float b, Weapon weapon = Weapon::Unarmed,
 		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle", float alpha = 1);
 	void Terrain(const TutorialGame& game);

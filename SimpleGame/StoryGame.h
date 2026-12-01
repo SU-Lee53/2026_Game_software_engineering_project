@@ -3,6 +3,17 @@
 #include "TutorialGame.h"
 #include "StoryWorld.h"
 
+struct ScooterState
+{
+	static constexpr float ModelScale = 1.65f;
+	Vec2 m_Position;
+	float m_Heading = 0;
+	float m_Speed = 0;
+	float m_WheelAngle = 0;
+	bool m_Ridden = false;
+	bool m_Parking = false;
+};
+
 class StoryGame : public TutorialGame
 {
 public:
@@ -16,6 +27,8 @@ public:
 	void Press(unsigned char key, const GameInput& input);
 	std::string Objective() const override;
 	StoryObjective ActiveObjective() const;
+	const ScooterState& Scooter() const { return m_Scooter; }
+	bool NearScooter() const;
 	bool CanChainDash() const { return m_ChainWindow > 0; }
 	std::string Interaction() const override;
 	Vec2 Target() const override;
@@ -58,6 +71,12 @@ private:
 	void SyncWorldVisuals(float dt = 0);
 	void UpdateEffects(float dt);
 	void UpdatePlayer(float dt, const GameInput& input);
+	bool ScooterFits(Vec2 center, float heading) const;
+	void ParkScooterNearPlayer();
+	void ToggleScooter();
+	void DismountScooter();
+	void RideScooter(float dt, Vec2 input, bool brake);
+	ScooterState m_Scooter;
 	void ReturnFromInjury();
 	void OpenPhone();
 	StoryWorld m_World;

@@ -76,6 +76,7 @@ void StoryGame::StartNewGame()
 	ResetStoryActors();
 	PopulateStoryWorld(m_World);
 	ResetStorySession();
+	ParkScooterNearPlayer();
 	ShowNotice("동료를 잃은 날, 경찰 압수품이 사라졌다. 운전사의 가방이 첫 단서다.");
 	SyncWorldVisuals();
 }
@@ -244,6 +245,11 @@ void StoryGame::UpdateEffects(float dt)
 
 void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 {
+	if (m_Scooter.m_Ridden)
+	{
+		RideScooter(dt, MovementDirection(input), input.m_Keys[' ']);
+		return;
+	}
 	const float previousStep = m_Player.m_WalkPhase;
 	const Vec2 previousPosition = m_Player.m_Position;
 	m_ChainWindow = (std::max)(0.0f, m_ChainWindow - dt);
@@ -324,7 +330,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 		UpdatePlayer(dt, input);
 	}
 	bool canInFlight = m_World.ThrownCan().m_TimeLeft > 0;
-	m_World.Tick(dt, m_Player.m_Position, IsFirearm(m_Weapon), m_Noise, m_Camera == 0);
+	m_World.Tick(dt, m_Player.m_Position, !m_Scooter.m_Ridden && IsFirearm(m_Weapon), m_Noise, m_Camera == 0);
 	if (canInFlight && m_World.ThrownCan().m_TimeLeft == 0)
 	{
 		Vec2 landing = m_World.ThrownCan().m_Landing;
@@ -594,6 +600,7 @@ void StoryGame::ReturnFromInjury()
 {
 	m_Finished = false;
 	m_Player.m_Position = Vec2(196, 30);
+	ParkScooterNearPlayer();
 	m_Player.m_Health = MaxHealth();
 	m_Player.m_Cooldown = 0;
 	m_Reload = m_Dodge = m_DodgeCooldown = m_Noise = 0;
@@ -727,6 +734,16 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	{
 		return;
 	}
+	if (key == 'v')
+	{
+		ToggleScooter();
+		return;
+	}
+	if (m_Scooter.m_Ridden && key != 'm' && key != 'M')
+	{
+		if (key == 'e' || key == 'c' || key == 'f') ShowNotice("V로 하차한 후 이용하세요.");
+		return;
+	}
 	if (key == 'm' || key == 'M')
 	{
 		m_MinimapMode = (m_MinimapMode + 1) % 3;
@@ -833,7 +850,9 @@ StoryGame::ActionHint StoryGame::NearbyAction() const
 	{
 		return { m_Player.m_Position, 'E', "대기 중단" };
 	}
+	if (m_Scooter.m_Ridden) return {};
 	InteractionTarget target = SelectInteraction();
+	if (!target.m_Hint.m_Key && NearScooter()) return { m_Scooter.m_Position, 'V', "스쿠터 탑승" };
 	if (target.m_Npc && target.m_Hint.m_Key == 'E')
 	{
 		const auto& group = target.m_Npc->m_Guard ? m_Enemies : m_Residents;
@@ -979,7 +998,7 @@ bool StoryGame::SaveGame(const char* path) const
 		DeleteFileA(temporary);
 		return false;
 	}
-	output << std::setprecision(9) << "STORYGAME 7\n";
+	output << std::setprecision(9) << "STORYGAME 8\n";
 	output << m_Player.m_Position.x << ' ' << m_Player.m_Position.y << ' ' << m_Player.m_Health << ' '
 		<< m_Elapsed << ' ' << static_cast<int>(m_Weapon) << ' ' << m_Heals << ' '
 		<< m_Camera << ' ' << m_MedicineRewarded << ' ' << m_BagContentsClaimed << '\n';
@@ -991,6 +1010,7 @@ bool StoryGame::SaveGame(const char* path) const
 			output << ammo.m_Owned << ' ' << ammo.m_Loaded << ' ' << ammo.m_Reserve << '\n';
 		}
 	}
+	output << m_Scooter.m_Position.x << ' ' << m_Scooter.m_Position.y << ' ' << m_Scooter.m_Heading << ' ' << m_Scooter.m_Ridden << '\n';
 	const bool serialized = m_World.Save(output);
 	output.close();
 	if (serialized && output && MoveFileExA(temporary, path, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
@@ -1020,7 +1040,7 @@ bool StoryGame::LoadGame(const char* path)
 	bool medicineRewarded = false;
 	bool bagContentsClaimed = false;
 	if (!(input >> title >> version >> x >> y >> health >> elapsed >> weapon) ||
-		title != "STORYGAME" || version < 4 || version > 7 || health <= 0 || health > 100 ||
+		title != "STORYGAME" || version < 4 || version > 8 || health <= 0 || health > 100 ||
 		weapon < 0 || weapon >= WeaponCount || (version == 4 && weapon > static_cast<int>(Weapon::Bat)) ||
 		!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(elapsed) || elapsed < 0 ||
 		x < 3 || x > MapWidth() - 3 || y < 3 || y > MapHeight() - 3)
@@ -1068,6 +1088,13 @@ bool StoryGame::LoadGame(const char* path)
 	{
 		return false;
 	}
+	ScooterState scooter;
+	if (version >= 8 && (!(input >> scooter.m_Position.x >> scooter.m_Position.y >> scooter.m_Heading >> scooter.m_Ridden) ||
+		!std::isfinite(scooter.m_Position.x) || !std::isfinite(scooter.m_Position.y) || !std::isfinite(scooter.m_Heading) ||
+		!ScooterFits(scooter.m_Position, scooter.m_Heading) || (scooter.m_Ridden && Distance(Vec2(x, y), scooter.m_Position) > 0.01f)))
+	{
+		return false;
+	}
 	StoryWorld restored;
 	PopulateStoryWorld(restored);
 	if (!restored.Load(input))
@@ -1078,6 +1105,19 @@ bool StoryGame::LoadGame(const char* path)
 	m_World = std::move(restored);
 	ResetStorySession();
 	m_Player.m_Position = m_World.RestoredPlayerPosition(Vec2(x, y));
+	if (version >= 8)
+	{
+		m_Scooter = scooter;
+		if (m_Scooter.m_Ridden)
+		{
+			m_Player.m_Position = scooter.m_Position;
+			m_Player.m_Facing = Vec2(std::cos(scooter.m_Heading), std::sin(scooter.m_Heading));
+		}
+	}
+	else
+	{
+		ParkScooterNearPlayer();
+	}
 	m_Player.m_Health = health;
 	m_Elapsed = elapsed;
 	if (version >= 5)

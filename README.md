@@ -100,6 +100,7 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 ## Play
 
 - WASD moves, Shift runs, Space dodges, LMB attacks, RMB aims.
+- The scooter starts beside you. Press V beside it to mount, steer and accelerate with WASD, and hold Space to brake. Press V while riding to stop and dismount. The map marks its parked position.
 - Tap Space again when the turquoise ring appears under your feet to burst forward.
   Hold a new movement direction on the second press to cut around a corner.
 - Scroll the mouse wheel up to zoom in or down to zoom out.

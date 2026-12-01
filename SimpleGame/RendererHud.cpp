@@ -251,7 +251,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		else if (story.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피 · 청록 고리에서 한 번 더 누르면 가속\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   V: 스쿠터 승하차   Space: 회피 · 청록 고리에서 한 번 더 누르면 가속\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
 			if (story.HasNotice())
 			{
 				Text(44, 370, story.m_Message);
@@ -554,7 +554,15 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	HudRect(x, 89, 4, 30);
 	ivory();
 	label(x + 18, 110, objective.m_Title, 25, headerWidth - x - 22);
-	label(x + 18, 138, "WASD 이동   E 상호작용   J 일지", 18, width - x - 35);
+	if (story.Scooter().m_Ridden)
+	{
+		const int kmh = static_cast<int>(std::round(story.Scooter().m_Speed * 5.0f / StoryWorld::WalkSpeed));
+		label(x + 18, 138, std::to_string(kmh) + " km/h   WASD 주행   Space 제동   V 하차", 18, width - x - 35);
+	}
+	else
+	{
+		label(x + 18, 138, "WASD 이동   E 상호작용   V 스쿠터   J 일지", 18, width - x - 35);
+	}
 
 	const float healthWidth = (std::min)(355.0f, width * 0.32f);
 	const float healthX = width - margin - healthWidth;
@@ -927,6 +935,13 @@ void Renderer::Minimap(const StoryGame& story, float hudScale, const StoryObject
 			marker(npc.m_Position, 1.4f, npc.m_Guard ? relation <= -30 ? 1.0f : relation >= 30 ? 0.3f : 0.95f : 0.75f,
 				npc.m_Guard ? relation <= -30 ? 0.2f : relation >= 30 ? 0.9f : 0.65f : 0.8f, npc.m_Guard ? 0.3f : 0.85f);
 		}
+	}
+	if (!story.Scooter().m_Ridden && inside(story.Scooter().m_Position))
+	{
+		Vec2 bike = point(story.Scooter().m_Position);
+		marker(story.Scooter().m_Position, 3.4f, 0.98f, 0.51f, 0.22f);
+		if (bike.x + m_TextFont.Measure("스쿠터") + 6 < mapRight && bike.y > mapTop + 14)
+			labels.push_back({ Vec2(bike.x + 5, bike.y - 2), "스쿠터" });
 	}
 	UseMaterial(-1);
 	SubmitVertices(mapVertices, Multiply(m_Projection, m_Transform));

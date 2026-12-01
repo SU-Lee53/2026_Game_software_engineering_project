@@ -175,7 +175,7 @@ void UpdateWeaponWheelHold(GLFWwindow* window)
 	{
 		return;
 	}
-	if (g_Game.ModalOpen())
+	if (g_Game.ModalOpen() || g_Game.Scooter().m_Ridden)
 	{
 		g_WeaponWheelOpensAt = 0;
 		return;
@@ -232,6 +232,7 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 	}
 	if (key == GLFW_KEY_TAB)
 	{
+		if (g_Game.Scooter().m_Ridden) return;
 		if (action == GLFW_PRESS && !g_Game.ModalOpen())
 		{
 			g_WeaponWheelOpensAt = glfwGetTime() + WeaponWheelHoldSeconds;

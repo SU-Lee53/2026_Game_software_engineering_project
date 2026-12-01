@@ -39,6 +39,7 @@
     <ClCompile Include="..\SimpleGame\TutorialGame.cpp" />
     <ClCompile Include="..\SimpleGame\TutorialWorld.cpp" />
     <ClCompile Include="..\SimpleGame\StoryGame.cpp" />
+    <ClCompile Include="..\SimpleGame\StoryScooter.cpp" />
     <ClCompile Include="..\SimpleGame\KoreanText.cpp" />
     <ClCompile Include="..\SimpleGame\StoryWorld.cpp" />
     <ClCompile Include="..\SimpleGame\StoryRegion.cpp" />

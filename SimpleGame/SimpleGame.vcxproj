@@ -198,6 +198,7 @@
     <ClCompile Include="StoryWorld.cpp" />
     <ClCompile Include="StoryRegion.cpp" />
     <ClCompile Include="StoryGame.cpp" />
+    <ClCompile Include="StoryScooter.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="WorldMonitor.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -256,7 +257,7 @@
   <Target Name="CopyGameResources" AfterTargets="Build" DependsOnTargets="RestoreGameResourcePack">
     <Error Condition="!Exists('$(ProjectDir)..\Resource\Runtime\game-assets.sgr')" Text="Prepared Resource pack is missing. Run python tools/prepare_resources.py from the repository root." />
     <ItemGroup>
-      <GameResource Include="$(ProjectDir)..\Resource\Runtime\game-assets.sgr;$(ProjectDir)..\Resource\Runtime\manifest.json" />
+      <GameResource Include="$(ProjectDir)..\Resource\Runtime\game-assets.sgr;$(ProjectDir)..\Resource\Runtime\scooter.sgr;$(ProjectDir)..\Resource\Runtime\manifest.json" />
     </ItemGroup>
     <MakeDir Directories="$(OutDir)Resource\Runtime" />
     <Copy SourceFiles="@(GameResource)" DestinationFolder="$(OutDir)Resource\Runtime" SkipUnchangedFiles="true" />
