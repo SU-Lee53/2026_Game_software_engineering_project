@@ -260,6 +260,29 @@ namespace
 		assert(DeleteFileA(path));
 	}
 
+	void DodgeCanChainOnceAndTurn()
+	{
+		StoryGame game;
+		GameInput east;
+		east.m_Keys['w'] = east.m_Keys['d'] = true;
+		game.Press(' ', east);
+		assert(!game.CanChainDash());
+		for (int step = 0; step < 5; ++step)
+		{
+			game.Update(0.05f, east);
+		}
+		assert(game.CanChainDash());
+		Vec2 corner = game.m_Player.m_Position;
+		GameInput south;
+		south.m_Keys['s'] = south.m_Keys['d'] = true;
+		game.Press(' ', south);
+		assert(!game.CanChainDash() && game.m_Dodge == 0);
+		game.Press(' ', east);
+		game.Update(0.05f, east);
+		assert(std::abs(game.m_Player.m_Position.x - corner.x) < 0.01f);
+		assert(game.m_Player.m_Position.y < corner.y - 1.5f);
+	}
+
 	void SecurityCanRecoverUnclaimedBag()
 	{
 		StoryWorld world;
@@ -1120,6 +1143,7 @@ int main()
 	BagTakenBeforeSecuritySearch();
 	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
 	SaveFailureAndDamagedLoadPreserveProgress();
+	DodgeCanChainOnceAndTurn();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();
 	WitnessedBagPickupRecordsThePlace();

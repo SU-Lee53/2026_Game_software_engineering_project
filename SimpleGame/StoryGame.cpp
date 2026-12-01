@@ -17,6 +17,7 @@ namespace
 	constexpr int BusStopMenu = -2;
 	constexpr int ShortWaitMinutes = 15;
 	constexpr int LongWaitMinutes = 60;
+	constexpr float ChainWindow = 0.30f;
 
 	std::string ClockText(int minute)
 	{
@@ -164,6 +165,7 @@ void StoryGame::ResetStorySession()
 	m_Options.clear();
 	m_TalkTarget = -1;
 	m_WaitSecondsRemaining = 0;
+	m_ChainWindow = m_BurstTime = 0;
 	m_NoticeTime = 0;
 	m_MedicineRewarded = false;
 	m_BagContentsClaimed = false;
@@ -237,14 +239,40 @@ void StoryGame::UpdateEffects(float dt)
 
 void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 {
+	const float previousStep = m_Player.m_WalkPhase;
+	const Vec2 previousPosition = m_Player.m_Position;
+	m_ChainWindow = (std::max)(0.0f, m_ChainWindow - dt);
 	float dodgeTime = (std::min)(dt, m_Dodge);
 	if (dodgeTime > 0)
 	{
 		float distance = 25.0f * dodgeTime;
 		Move(m_Player, Vec2(m_DodgeDirection.x * distance, m_DodgeDirection.y * distance));
 		m_Dodge -= dodgeTime;
+		if (m_Dodge == 0)
+		{
+			m_ChainWindow = (std::max)(0.0f, ChainWindow - (dt - dodgeTime));
+		}
 	}
-	float walkTime = dt - dodgeTime;
+	float burstTime = (std::min)(dt - dodgeTime, m_BurstTime);
+	if (burstTime > 0)
+	{
+		float distance = 32.0f * burstTime;
+		// Keep each collision check shorter than the player's diameter at low frame rates.
+		int steps = static_cast<int>(std::ceil(distance));
+		Vec2 step(m_DodgeDirection.x * distance / steps, m_DodgeDirection.y * distance / steps);
+		for (int i = 0; i < steps; ++i)
+		{
+			Move(m_Player, step);
+		}
+		m_BurstTime -= burstTime;
+		float traveled = Distance(m_TrailStart, m_Player.m_Position);
+		if (traveled >= 0.9f || (m_BurstTime == 0 && traveled > 0.01f))
+		{
+			AddEffect(EffectKind::DashTrail, m_TrailStart, m_Player.m_Position, 0.18f);
+			m_TrailStart = m_Player.m_Position;
+		}
+	}
+	float walkTime = dt - dodgeTime - burstTime;
 	if (walkTime > 0)
 	{
 		Vec2 movement = MovementDirection(input);
@@ -255,6 +283,12 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 		}
 	}
 	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);
+	// Walk phase advances by distance actually travelled, including along a wall.
+	if ((input.m_Run || dodgeTime > 0 || burstTime > 0) &&
+		std::floor(previousStep / 6.2831853f) != std::floor(m_Player.m_WalkPhase / 6.2831853f))
+	{
+		AddEffect(EffectKind::Dust, previousPosition, m_Player.m_Position, 0.46f);
+	}
 	if (input.m_Fire)
 	{
 		Attack(false);
@@ -323,6 +357,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	}
 	if (m_Player.m_Health <= 0)
 	{
+		m_ChainWindow = m_BurstTime = 0;
 		m_Finished = true;
 		m_WaitSecondsRemaining = 0;
 		ShowNotice("부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.");
@@ -639,6 +674,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 				m_Dialogue.clear();
 				int minutes = key == '1' ? ShortWaitMinutes : LongWaitMinutes;
 				m_WaitSecondsRemaining = minutes * 60 / StoryWorld::GameSecondsPerSecond;
+				m_ChainWindow = m_BurstTime = m_Dodge = 0;
 				ShowNotice(ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.");
 				return;
 			}
@@ -746,10 +782,22 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	{
 		SelectWeaponShortcut(key);
 	}
-	else if (key == ' ' && m_DodgeCooldown <= 0)
+	else if (key == ' ' && (CanChainDash() || m_DodgeCooldown <= 0))
 	{
-		m_DodgeDirection = MovementDirection(input);
-		if (m_DodgeDirection.x == 0 && m_DodgeDirection.y == 0)
+		Vec2 movement = MovementDirection(input);
+		if (CanChainDash())
+		{
+			if (movement.x != 0 || movement.y != 0)
+			{
+				m_DodgeDirection = movement;
+			}
+			m_ChainWindow = 0;
+			m_BurstTime = 0.32f;
+			m_TrailStart = m_Player.m_Position;
+			return;
+		}
+		m_DodgeDirection = movement;
+		if (movement.x == 0 && movement.y == 0)
 		{
 			Vec2 aim = Distance(m_Player.m_Position, input.m_Target) > 0.001f ?
 				Direction(m_Player.m_Position, input.m_Target) : m_Player.m_Facing;

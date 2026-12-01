@@ -99,6 +99,8 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 ## Play
 
 - WASD moves, Shift runs, Space dodges, LMB attacks, RMB aims.
+- Tap Space again when the turquoise ring appears under your feet to burst forward.
+  Hold a new movement direction on the second press to cut around a corner.
 - Scroll the mouse wheel up to zoom in or down to zoom out.
 - E interacts or talks; number keys select a dialogue response.
 - E beside a blue PHONE RELAY toggles phone communication. E beside an orange

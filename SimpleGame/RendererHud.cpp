@@ -251,7 +251,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		else if (story.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피 · 청록 고리에서 한 번 더 누르면 가속\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
 			if (story.HasNotice())
 			{
 				Text(44, 370, story.m_Message);

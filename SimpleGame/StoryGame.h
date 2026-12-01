@@ -16,6 +16,7 @@ public:
 	void Press(unsigned char key, const GameInput& input);
 	std::string Objective() const override;
 	StoryObjective ActiveObjective() const;
+	bool CanChainDash() const { return m_ChainWindow > 0; }
 	std::string Interaction() const override;
 	Vec2 Target() const override;
 	bool IsStoryMode() const override { return true; }
@@ -62,6 +63,9 @@ private:
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
 	Vec2 m_DodgeDirection;
+	float m_ChainWindow = 0;
+	float m_BurstTime = 0;
+	Vec2 m_TrailStart;
 	Vec2 m_CursorOffset;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;

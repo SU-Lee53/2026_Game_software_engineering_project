@@ -588,7 +588,18 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	}
 	if (game.IsStoryMode())
 	{
-		const StoryWorld& world = static_cast<const StoryGame&>(game).World();
+		const StoryGame& story = static_cast<const StoryGame&>(game);
+		const StoryWorld& world = story.World();
+		if (story.CanChainDash())
+		{
+			Vec2 position = story.m_Player.m_Position;
+			AddDrawable(cellFor(position), story.m_Player, SceneRect(-2, -2, 2, 2), 1, ScenePass::Effect, [this, position]()
+			{
+				UseMaterial(-1);
+				Tint(0.30f, 1.0f, 0.88f);
+				GroundRing(position, 1.65f, 0.24f, 0.27f);
+			});
+		}
 		auto addCan = [&](Vec2 position, float height)
 		{
 			Actor can;
