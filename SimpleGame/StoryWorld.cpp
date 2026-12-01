@@ -563,7 +563,12 @@ StoryNpc* StoryWorld::FindMutable(int npcId)
 
 StoryNpc* StoryWorld::FindByVisual(bool guard, int visualIndex)
 {
-	for (StoryNpc& npc : m_Npcs)
+	return const_cast<StoryNpc*>(static_cast<const StoryWorld&>(*this).FindByVisual(guard, visualIndex));
+}
+
+const StoryNpc* StoryWorld::FindByVisual(bool guard, int visualIndex) const
+{
+	for (const StoryNpc& npc : m_Npcs)
 	{
 		if (npc.m_Guard == guard && npc.m_VisualIndex == visualIndex)
 		{
@@ -1616,7 +1621,7 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 		{
 			const ResidentProfile* profile = Profile(npc->m_VisualIndex);
 			const bool isDockWorker = profile && profile->m_Lead == 'l';
-			const bool canCollectLedger = isDockWorker && m_HarborLedgerCopied && m_CargoInquiry == CargoInquiry::NotStarted;
+			const bool canCollectLedger = isDockWorker && m_CargoInquiry == CargoInquiry::NotStarted;
 			options = profile ? std::vector<StoryDialogueOption>{ { '1', "하는 일에 관해 묻기" },
 				{ '2', "들은 소문 묻기" }, { '3', canCollectLedger ? "야간 하역 장부 사본 받기" : profile->m_LeadLabel }, { '4', "대화 끝내기" } } :
 				std::vector<StoryDialogueOption>{ { '1', "오늘 무슨 일이 있었는지 묻기" },
@@ -1924,7 +1929,7 @@ std::string StoryWorld::Choose(int npcId, char option)
 			if (m_Bag == BagHolder::Security)
 			{
 				RememberBagLead(BagLead::Security, npc->m_Position);
-				return "감찰팀 권한을 증명해 주세요. 그전까지는 우리가 가방을 보관합니다.";
+				return "감찰팀에서 보관 기록을 요청하면 내드리겠습니다.\nC로 연락처를 열고 2번 경찰 감찰팀에 연락하세요.";
 			}
 			if (m_Bag == BagHolder::Player)
 			{
@@ -2073,12 +2078,9 @@ std::string StoryWorld::Choose(int npcId, char option)
 							m_PlayerKnowsLedger = true;
 							Log("A dock worker described a discrepancy in the cargo ledger.");
 						}
-						if (!m_HarborLedgerCopied)
-						{
-							return "야간 하역분이 임금에서 빠진 것 같아요. 아침 아홉 시에 장부 사본이 나오면 다시 와 주세요.";
-						}
 						if (m_CargoInquiry == CargoInquiry::NotStarted)
 						{
+							m_HarborLedgerCopied = true;
 							m_CargoInquiry = CargoInquiry::HasCopy;
 							return "이게 야간조 장부 사본이에요. 항만 동쪽 화물 부두 창고 앞에 있는 인수표와 대조해 주세요.\n" + CargoCounts(CargoDocument::Ledger);
 						}
@@ -2108,11 +2110,14 @@ std::string StoryWorld::Choose(int npcId, char option)
 
 std::vector<StoryDialogueOption> StoryWorld::PhoneOptions() const
 {
-	std::vector<StoryDialogueOption> options = { { '1', "조직 연락책에게 전화" }, { '2', "경찰 감찰팀에 연락" } };
+	std::vector<StoryDialogueOption> options = {
+		{ '1', PlayerHasEvidence() && !m_OrganizationHasCopy ? "조직 연락책에게 증거 사본 보내기" : "조직 연락책에게 전화" },
+		{ '2', PlayerHasEvidence() && !m_PoliceHasCopy ? "경찰 감찰팀에 증거 사본 보내기" : "경찰 감찰팀에 연락" }
+	};
 	if (m_ReporterContact)
 	{
 		options.push_back({ '3', m_LedgerReport == LedgerReport::SourceConsented ?
-			"윤서진에게 취재원 임하늘 연결" : "윤서진 기자에게 연락" });
+			"윤서진에게 취재원 임하늘 연결" : PlayerHasEvidence() && !m_ReporterHasCopy ? "윤서진 기자에게 증거 사본 보내기" : "윤서진 기자에게 연락" });
 	}
 	options.push_back({ '4', "전화기 넣기" });
 	options.push_back({ '5', "현재 지구의 지배 세력에 전화 / 휴전 협상" });
@@ -2158,21 +2163,21 @@ std::string StoryWorld::Phone(char option)
 		m_OrganizationHasCopy = true;
 		m_Organization += 10;
 		Log("The organization received a copy of the police evidence.");
-		return "연락책: 좋아. 사본은 받았어. 이제 다른 놈들이 원본을 찾기 시작하겠군.";
+		return "증거 전달 완료\n연락책: 좋아. 사본은 받았어. 이제 다른 놈들이 원본을 찾기 시작하겠군.";
 	}
 	if (option == '2' && !m_PoliceHasCopy)
 	{
 		m_PoliceHasCopy = true;
 		m_Police += 12;
 		Log("Internal affairs received a copy of the police evidence.");
-		return "감찰관: 압수 기록과 대조해 보겠습니다. 원본은 잘 보관하세요.";
+		return "증거 전달 완료\n감찰관: 압수 기록과 대조해 보겠습니다. 원본은 잘 보관하세요.";
 	}
 	if (option == '3' && m_ReporterContact && !m_ReporterHasCopy)
 	{
 		m_ReporterHasCopy = true;
 		m_Residents += 5;
 		Log("A reporter received a copy of the police evidence.");
-		return "윤서진: 사본 받았어요. 부두에서 장부와 인수증을 직접 대조한 사람이 있으면, 제게 얘기해 줄 수 있는지 물어봐 주세요.";
+		return "증거 전달 완료\n윤서진: 사본 받았어요. 부두에서 장부와 인수증을 직접 대조한 사람이 있으면, 제게 얘기해 줄 수 있는지 물어봐 주세요.";
 	}
 	if (option == '3' && m_ReporterHasCopy)
 	{
@@ -2182,16 +2187,75 @@ std::string StoryWorld::Phone(char option)
 	return "그 연락처에는 보낼 수 있는 자료를 이미 전달했습니다.";
 }
 
+StoryObjective StoryWorld::CurrentObjective() const
+{
+	auto phoneObjective = [this](const char* instruction) -> StoryObjective
+	{
+		if (m_Villages[m_PlayerVillage].m_PhoneEnabled)
+		{
+			return { instruction };
+		}
+		return { "전화 중계기에서 E로 통신 복구", "전화 중계기", RelayPosition(m_PlayerVillage) };
+	};
+	if (m_LedgerReport == LedgerReport::SourceConsented)
+	{
+		return phoneObjective("C 연락처 → 3 윤서진 기자에게 임하늘 연결");
+	}
+	if (m_OrganizationHasCopy || m_PoliceHasCopy || m_ReporterHasCopy)
+	{
+		if (m_CargoInquiry == CargoInquiry::Reported)
+		{
+			return { "증거 전달 · 장부 조사 완료 | J 일지에서 다른 사건 확인" };
+		}
+		if (m_CargoInquiry == CargoInquiry::HasCopy)
+		{
+			return { "항만 동쪽 화물 부두에서 E로 인수표 조사", "화물 인수표", CityLayout::Landmarks[3].m_Stop };
+		}
+		const StoryNpc* worker = Find(DockWorkerIndex + 1);
+		if (worker && worker->m_Health > 0 && !worker->m_Departed && !worker->m_Detained)
+		{
+			if (m_CargoInquiry == CargoInquiry::ReadReceipt)
+			{
+				return { "임하늘에게 두 기록의 수량 차이 보고", "임하늘", worker->m_Position };
+			}
+			return { "구시가지 임하늘과 대화 → 3 장부 사본 받기", "임하늘", worker->m_Position };
+		}
+		return { "증거 전달 완료 | J 일지에서 다른 사건 확인" };
+	}
+	if (PlayerHasEvidence())
+	{
+		return phoneObjective("C 연락처 열기 → 증거 사본을 보낼 상대 선택");
+	}
+	if (m_BagLead == BagLead::Security && m_Bag == BagHolder::Security && m_Police <= -20)
+	{
+		const StoryNpc* chief = Find(103);
+		if (chief && chief->m_Trust <= 10)
+		{
+			return phoneObjective("C 연락처 → 2 경찰 감찰팀에 가방 보관 기록 요청");
+		}
+	}
+	if (!PlayerKnowsBag())
+	{
+		const StoryNpc* mechanic = Find(1);
+		if (mechanic && mechanic->m_Health > 0 && !mechanic->m_Departed && !mechanic->m_Detained)
+		{
+			return { "정비공에게 E로 대화 → 1 가방의 행방 묻기", "정비공", mechanic->m_Position };
+		}
+		return { "저수지 펌프장 주변에서 가방 단서 찾기", "펌프장", PumpHouse };
+	}
+	return { Lead(true), "마지막 단서", BagLeadPosition() };
+}
+
 std::string StoryWorld::Lead(bool brief) const
 {
 	switch (m_BagLead)
 	{
-	case BagLead::PumpHouse: return brief ? "펌프장 남쪽 담장 조사하기" : "가방의 마지막 단서 · 저수지 펌프장 남쪽 담장";
+	case BagLead::PumpHouse: return brief ? "펌프장 남쪽 담장 조사 · 가방 근처에서 E로 회수" : "가방의 마지막 단서 · 저수지 펌프장 남쪽 담장";
 	case BagLead::VillageHall: return brief ? "마을회관 근처 조사하기" : "가방의 마지막 단서 · 마을회관 근처";
 	case BagLead::Mechanic: return brief ? "정비공의 마지막 목격지 조사하기" : "가방의 마지막 단서 · 정비공이 들고 있었습니다.";
 	case BagLead::Security: return brief ? "경비대장에게 가방에 관해 묻기" : "가방의 마지막 단서 · 경비대 보관. 경비대장에게 문의하세요.";
-	case BagLead::Dropped: return brief ? "마지막 목격지에서 가방 찾기" : "가방의 마지막 단서 · 바닥에 떨어진 곳을 지도에 표시했습니다.";
-	case BagLead::Player: return brief ? "확보한 증거를 전할 곳 정하기" : "증거 가방을 확보했습니다. C로 세력에 연락할 수 있습니다.";
+	case BagLead::Dropped: return brief ? "마지막 목격지에서 E로 가방 회수" : "가방의 마지막 단서 · 바닥에 떨어진 곳을 지도에 표시했습니다.";
+	case BagLead::Player: return brief ? "경찰 증거 드라이브 확보" : "원본 드라이브 보관 중 · C로 연락처 열기";
 	default: return brief ? "정비공에게 가방의 행방 묻기" : "정비소에서 가방의 행방을 물어보세요. 실종된 운전사도 근처에 숨어 있습니다.";
 	}
 }
@@ -2226,8 +2290,42 @@ std::string StoryWorld::CargoJournal() const
 	case CargoInquiry::Reported:
 		return "사라진 두 상자 · 완료. 임하늘이 야간 하역조 임금 재정산을 요청했다.";
 	default:
-		return m_PlayerKnowsLedger ? "사라진 두 상자 · 오전 9시 이후 임하늘에게 장부 사본 받기" : "";
+		return m_PlayerKnowsLedger ? "사라진 두 상자 · 임하늘에게 장부 사본 받기" : "";
 	}
+}
+
+std::string StoryWorld::EvidenceJournal() const
+{
+	std::string entry;
+	if (m_OrganizationHasCopy)
+	{
+		entry = "조직 연락책에게 사본 전달";
+	}
+	if (m_PoliceHasCopy)
+	{
+		if (!entry.empty())
+		{
+			entry += " / ";
+		}
+		entry += m_AuditStarted ? "경찰 감찰팀 재조사 착수" : "경찰 감찰팀에 사본 전달";
+	}
+	if (m_ReporterHasCopy)
+	{
+		if (!entry.empty())
+		{
+			entry += " / ";
+		}
+		entry += m_AnnouncementDelayed ? "기자의 자료 요청으로 재개발 발표 연기" : "윤서진 기자에게 사본 전달";
+		if (m_LedgerReport == LedgerReport::SourceConsented)
+		{
+			entry += " · 임하늘 증언 동의";
+		}
+		else if (m_LedgerReport == LedgerReport::Published)
+		{
+			entry += " · 임하늘 증언 후속 보도";
+		}
+	}
+	return entry;
 }
 
 bool StoryWorld::Save(std::ostream& output) const

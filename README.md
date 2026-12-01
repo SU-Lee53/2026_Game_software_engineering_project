@@ -103,13 +103,15 @@ and [GLEW 2.3.1](https://github.com/nigels-com/glew/releases/tag/glew-2.3.1).
 - E interacts or talks; number keys select a dialogue response.
 - E beside a blue PHONE RELAY toggles phone communication. E beside an orange
   ROAD CHECKPOINT toggles NPC travel along that road. Players can still pass.
-- C opens contacts. J opens the journal with recent world events.
+- C opens contacts. J opens the journal with recent events, evidence recipients
+  and the results of the investigation. Press 4 to leave a conversation or put
+  the phone away.
 - M cycles the minimap through local view, city overview and hidden. It shows
   buildings, roads, the player and facing direction, nearby NPCs, the current
   lead, phone relays, road checkpoint states, parks and the bay. The overview
   names the districts; violet marks their landmarks. Cyan marks the player, yellow the lead, and NPC
   colors distinguish civilians, neutral troops, allies and hostile troops.
-- Hold Tab to open the weapon wheel, point toward a slot with the mouse, then
+- Tap Tab to switch back to the previous weapon. Hold Tab to open the weapon wheel, point toward a slot with the mouse, then
   release Tab to equip it. Esc cancels. The game pauses while the wheel is open.
 - 1–6 selects fists, pistol, bat, SMG, AR or shotgun. Getting the pistol from
   the mechanic or evidence bag also unlocks the other firearms.

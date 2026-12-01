@@ -15,6 +15,7 @@ public:
 	void Press(unsigned char key) override;
 	void Press(unsigned char key, const GameInput& input);
 	std::string Objective() const override;
+	StoryObjective ActiveObjective() const;
 	std::string Interaction() const override;
 	Vec2 Target() const override;
 	bool IsStoryMode() const override { return true; }

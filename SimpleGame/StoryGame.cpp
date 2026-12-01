@@ -539,7 +539,7 @@ void StoryGame::Interact()
 		if (m_World.TakeBag(m_Player.m_Position))
 		{
 			ClaimBagContents();
-			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab 길게: 무기 선택, C: 연락처.";
+			m_Dialogue = "가방 안에서 경찰 압수품 기록과 총기를 찾았다.\nC를 눌러 증거 사본을 보낼 상대를 선택하세요. 원본은 계속 보관합니다.";
 			SyncWorldVisuals();
 		}
 		return;
@@ -567,7 +567,8 @@ void StoryGame::OpenPhone()
 	m_TalkTarget = -1;
 	m_Options = m_World.PhoneOptions();
 	m_Choice = true;
-	m_Dialogue = "연락처. 상대에게 증거 사본을 보내고 원본 드라이브는 계속 보관합니다.";
+	m_Dialogue = m_World.PlayerHasEvidence() ? "연락처 · 증거 사본을 보낼 상대를 선택하세요. 원본은 계속 보관합니다." :
+		"연락처 · 전화를 걸 상대를 선택하세요.";
 }
 
 void StoryGame::ReturnFromInjury()
@@ -643,18 +644,23 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	{
 		if (IsNumbered(m_Options, key))
 		{
+			if (key == '4')
+			{
+				m_TalkTarget = -1;
+				m_Choice = false;
+				m_Options.clear();
+				m_Dialogue.clear();
+				return;
+			}
 			if (m_TalkTarget == BusStopMenu)
 			{
 				m_TalkTarget = -1;
 				m_Choice = false;
 				m_Options.clear();
 				m_Dialogue.clear();
-				if (key != '4')
-				{
-					int minutes = key == '1' ? ShortWaitMinutes : LongWaitMinutes;
-					m_WaitSecondsRemaining = minutes * 60 / StoryWorld::GameSecondsPerSecond;
-					ShowNotice(ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.");
-				}
+				int minutes = key == '1' ? ShortWaitMinutes : LongWaitMinutes;
+				m_WaitSecondsRemaining = minutes * 60 / StoryWorld::GameSecondsPerSecond;
+				ShowNotice(ClockText(m_World.MinutesOfDay() + minutes) + "까지 기다립니다.");
 				return;
 			}
 			m_Dialogue = m_TalkTarget < 0 ? m_World.Phone(key) : m_World.Choose(m_TalkTarget, key);
@@ -680,6 +686,11 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	}
 	if (!m_Dialogue.empty())
 	{
+		if (key == 'c')
+		{
+			OpenPhone();
+			return;
+		}
 		if (key == 'e' || key == 13)
 		{
 			m_Dialogue.clear();
@@ -772,7 +783,12 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 
 std::string StoryGame::Objective() const
 {
-	return m_World.Lead(true);
+	return ActiveObjective().m_Title;
+}
+
+StoryObjective StoryGame::ActiveObjective() const
+{
+	return m_World.CurrentObjective();
 }
 
 StoryGame::ActionHint StoryGame::NearbyAction() const
@@ -802,11 +818,8 @@ std::string StoryGame::Interaction() const
 
 Vec2 StoryGame::Target() const
 {
-	if (m_World.PlayerHasEvidence())
-	{
-		return m_Residents[24].m_Position;
-	}
-	return m_World.PlayerKnowsBag() ? m_World.BagLeadPosition() : m_Residents[0].m_Home;
+	const StoryObjective objective = ActiveObjective();
+	return objective.m_Marker ? objective.m_Position : m_Player.m_Position;
 }
 
 std::string StoryGame::Clock() const
@@ -862,6 +875,13 @@ std::string StoryGame::JournalText() const
 		{
 			++unionMembers;
 		}
+	}
+	text << "사건 · 옛 동료를 잃은 급습에서 사라진 압수 무기의 행방을 조사한다.\n"
+		<< "현재 목표 · " << Objective() << "\n";
+	const std::string evidence = m_World.EvidenceJournal();
+	if (!evidence.empty())
+	{
+		text << "증거 기록 · " << evidence << "\n";
 	}
 	text << "도시 현황 / " << TimeAndRelations() << "\n" << m_World.Lead() << "\n"
 		<< "활동 인원: 주민 " << residents << ", 경비대 " << security << ", 조직 "

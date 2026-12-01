@@ -166,7 +166,7 @@ void Renderer::WeaponWheel(const TutorialGame& game)
 	centeredText(centerX, centerY + outer + 29, "Tab 떼기: 장착   Esc: 취소", 0.86f, 0.9f, 0.93f);
 }
 
-void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
+void Renderer::DrawClueMarker(Vec2 player, const StoryObjective& objective)
 {
 	const Vec2 center(m_WindowSizeX * 0.5f, m_WindowSizeY * 0.5f);
 	// Leave room for the marker beside the window edges and between the HUD panels.
@@ -176,7 +176,7 @@ void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
 		return;
 	}
 
-	const Vec2 delta(target.x - player.x, target.y - player.y);
+	const Vec2 delta(objective.m_Position.x - player.x, objective.m_Position.y - player.y);
 	const float scale = CameraScale() * 0.7071068f;
 	const Vec2 offset((delta.x - delta.y) * scale, -(delta.x + delta.y) * 0.5373f * scale);
 	const float edgeRatio = (std::max)(std::abs(offset.x) / halfExtent.x, std::abs(offset.y) / halfExtent.y);
@@ -200,7 +200,7 @@ void Renderer::DrawClueMarker(Vec2 player, Vec2 target)
 	Vertex(base.x - side.x, base.y - side.y);
 	SubmitMesh();
 
-	const std::string label = "마지막 단서";
+	const std::string label = objective.m_Marker;
 	const float labelWidth = m_TextFont.Measure(label);
 	float labelX = tip.x + 14;
 	if (labelX + labelWidth > m_WindowSizeX - 4)
@@ -491,13 +491,14 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	const float height = m_WindowSizeY / unit;
 	const float margin = 24;
 	UseMaterial(-1);
+	const StoryObjective objective = story.ActiveObjective();
 	if (story.m_MinimapMode)
 	{
-		Minimap(story, unit);
+		Minimap(story, unit, objective);
 	}
-	if (!story.World().PlayerHasEvidence())
+	if (objective.m_Marker)
 	{
-		DrawClueMarker(story.m_Player.m_Position, story.Target());
+		DrawClueMarker(story.m_Player.m_Position, objective);
 	}
 
 	PushTransform();
@@ -511,16 +512,15 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 
 	int village = story.World().VillageAt(story.m_Player.m_Position);
 	std::string district = village >= 0 ? "신항 " + KoreanLabel(StoryWorld::VillageName(village)) : "신항만 외곽";
-	const std::string objective = story.Objective();
-	const float headerWidth = (std::min)(width - 2 * margin, (std::max)(405.0f, measure(objective, 25) + 100));
+	const float headerWidth = (std::min)(width - 2 * margin, (std::max)(405.0f, measure(objective.m_Title, 25) + 100));
 	BeginMesh(Primitive::Quads);
 	Tint(0.035f, 0.047f, 0.06f, 0.82f);
 	Vertex(0, 0);
 	Tint(0.035f, 0.047f, 0.06f, 0);
 	Vertex(headerWidth + 80, 0);
-	Vertex(headerWidth + 80, 138);
+	Vertex(headerWidth + 80, 150);
 	Tint(0.035f, 0.047f, 0.06f, 0.65f);
-	Vertex(0, 138);
+	Vertex(0, 150);
 	SubmitMesh();
 
 	ivory();
@@ -553,11 +553,12 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	Tint(1, 0.74f, 0.25f);
 	HudRect(x, 89, 4, 30);
 	ivory();
-	label(x + 18, 114, objective, 25, headerWidth - x - 22);
+	label(x + 18, 110, objective.m_Title, 25, headerWidth - x - 22);
+	label(x + 18, 138, "WASD 이동   E 상호작용   J 일지", 18, width - x - 35);
 
 	const float healthWidth = (std::min)(355.0f, width * 0.32f);
 	const float healthX = width - margin - healthWidth;
-	const float healthY = width < 820 ? 142 : margin;
+	const float healthY = width < 820 ? 158 : margin;
 	HudPlate(healthX, healthY, healthWidth, 48);
 	ivory();
 	HudRect(healthX + 23, healthY + 12, 9, 23);
@@ -711,7 +712,7 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	StrokeWidth(1);
 }
 
-void Renderer::Minimap(const StoryGame& story, float hudScale)
+void Renderer::Minimap(const StoryGame& story, float hudScale, const StoryObjective& objective)
 {
 	const StoryWorld& world = story.World();
 	bool local = story.m_MinimapMode == 1;
@@ -954,6 +955,21 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 		Vertex(p.x - 4, p.y);
 		Vertex(p.x + (blocked ? 5 : 1), p.y - (blocked ? 0 : 6));
 	};
+	auto busIcon = [&](Vec2 p)
+	{
+		Tint(0.36f, 0.98f, 0.78f);
+		Vertex(p.x - 4, p.y - 4); Vertex(p.x + 4, p.y - 4);
+		Vertex(p.x - 4, p.y - 4); Vertex(p.x - 4, p.y + 5);
+		Vertex(p.x + 4, p.y - 4); Vertex(p.x + 4, p.y + 5);
+		Vertex(p.x - 4, p.y + 2); Vertex(p.x + 4, p.y + 2);
+	};
+	for (const auto* stop : StoryWorld::BusStops())
+	{
+		if (inside(stop->m_Position))
+		{
+			busIcon(inset(point(stop->m_Position), 6));
+		}
+	}
 	for (int village = 0; village < StoryWorld::VillageCount; ++village)
 	{
 		Vec2 position = StoryWorld::RelayPosition(village);
@@ -976,10 +992,10 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 	// Fit the legend above the map at either zoom level.
 	const float legendScale = (std::min)(hudScale, panelWidth / 200.0f);
 	PushTransform();
-	Translate(left, top - 48 * legendScale, 0);
+	Translate(left, top - 68 * legendScale, 0);
 	Scale(legendScale, legendScale, 1);
 	Tint(0.06f, 0.08f, 0.09f, 0.88f);
-	HudRect(0, 0, 200, 48);
+	HudRect(0, 0, 200, 68);
 	const float relayRow = 19;
 	const float checkpointRow = 40;
 	StrokeWidth(2);
@@ -988,20 +1004,23 @@ void Renderer::Minimap(const StoryGame& story, float hudScale)
 	relayIcon(Vec2(144, relayRow - 5), false);
 	checkpointIcon(Vec2(75, checkpointRow - 5), false);
 	checkpointIcon(Vec2(144, checkpointRow - 5), true);
+	busIcon(Vec2(75, 55));
 	SubmitMesh();
 	StrokeWidth(1);
 	Tint(0.87f, 0.90f, 0.92f);
 	DrawLabel(10, relayRow, 0, "중계기", 60 * legendScale, legendScale);
 	DrawLabel(86, relayRow, 0, "작동", 60 * legendScale, legendScale);
 	DrawLabel(155, relayRow, 0, "차단", 60 * legendScale, legendScale);
+	DrawLabel(10, 60, 0, "정류장", 60 * legendScale, legendScale);
+	DrawLabel(86, 60, 0, "시간 보내기", 100 * legendScale, legendScale);
 	DrawLabel(10, checkpointRow, 0, "검문소", 60 * legendScale, legendScale);
 	DrawLabel(86, checkpointRow, 0, "열림", 60 * legendScale, legendScale);
 	DrawLabel(155, checkpointRow, 0, "닫힘", 60 * legendScale, legendScale);
 	PopTransform();
 	player = inset(player, icon);
-	if (!world.PlayerHasEvidence())
+	if (objective.m_Marker)
 	{
-		Vec2 target = point(story.Target());
+		Vec2 target = point(objective.m_Position);
 		// A distant lead stays on the map edge in its actual direction from the player.
 		float dx = target.x - player.x;
 		float dy = target.y - player.y;

@@ -244,9 +244,9 @@ private:
 	void DialogueHud(const StoryGame& story, const Character& speaker);
 	void HudRect(float x, float y, float width, float height);
 	void HudPlate(float x, float y, float width, float height);
-	void Minimap(const StoryGame& game, float hudScale);
+	void Minimap(const StoryGame& game, float hudScale, const StoryObjective& objective);
 	void WeaponWheel(const TutorialGame& game);
-	void DrawClueMarker(Vec2 player, Vec2 target);
+	void DrawClueMarker(Vec2 player, const StoryObjective& objective);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;
 	int m_WindowSizeY = 1;

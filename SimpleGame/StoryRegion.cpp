@@ -28,7 +28,7 @@ namespace
 	}
 }
 
-bool StoryWorld::AtBusStop(Vec2 position, Vec2* site) const
+const std::vector<const CityLayout::Prop*>& StoryWorld::BusStops()
 {
 	static const std::vector<const CityLayout::Prop*> stops = []()
 	{
@@ -44,7 +44,12 @@ bool StoryWorld::AtBusStop(Vec2 position, Vec2* site) const
 		return result;
 	}();
 
-	for (const CityLayout::Prop* stop : stops)
+	return stops;
+}
+
+bool StoryWorld::AtBusStop(Vec2 position, Vec2* site) const
+{
+	for (const CityLayout::Prop* stop : BusStops())
 	{
 		Vec2 half(stop->m_Size.x * 0.5f, stop->m_Size.y * 0.5f);
 		Vec2 face(

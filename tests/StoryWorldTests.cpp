@@ -126,6 +126,7 @@ namespace
 
 		world.Choose(witness, '8');
 		assert(!canRequestInterview());
+		assert(world.CurrentObjective().m_Title.find("윤서진 기자에게 임하늘 연결") != std::string::npos);
 		std::stringstream consent;
 		assert(world.Save(consent));
 		world.Reset(Walkable, Sight());
@@ -135,6 +136,7 @@ namespace
 		unsigned int serial = world.NewsSerial();
 		world.Phone('3');
 		assert(world.NewsSerial() == serial);
+		assert(world.CurrentObjective().m_Title.find("통신 복구") != std::string::npos);
 		assert(world.InteractNetwork(world.RelayPosition(0), message));
 		serial = world.NewsSerial();
 		world.Phone('3');
@@ -145,6 +147,7 @@ namespace
 		assert(world.Save(published));
 		world.Reset(Walkable, Sight());
 		assert(world.Load(published));
+		assert(world.EvidenceJournal().find("후속 보도") != std::string::npos);
 		assert(!canRequestInterview());
 		world.Phone('3');
 		assert(world.NewsSerial() == serial + 1);
@@ -164,6 +167,37 @@ namespace
 		assert(world.MinutesOfDay() >= 8 * 60 + 18);
 	}
 
+	void EvidenceDeliveryAdvancesTheObjectiveAfterCombat()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		const Vec2 pump = world.BagPosition();
+		world.AddResident(0, Vec2(202, 54), StoryRole::Mechanic);
+		world.AddResident(6, Vec2(188, 92), StoryRole::Resident);
+		world.AddGuard(1, pump, StoryRole::PumpGuard);
+		world.Choose(1, '1');
+		world.HitPerson(true, 1, 100, false, pump);
+		assert(world.TakeBag(pump));
+		assert(world.CurrentObjective().m_Title.find("C 연락처") != std::string::npos);
+		assert(!world.CurrentObjective().m_Marker);
+
+		std::string reply;
+		assert(world.InteractNetwork(world.RelayPosition(0), reply));
+		world.Phone('2');
+		assert(world.CurrentObjective().m_Title.find("통신 복구") != std::string::npos);
+		assert(world.InteractNetwork(world.RelayPosition(0), reply));
+		world.Phone('2');
+		assert(world.PlayerHasEvidence());
+		assert(world.CurrentObjective().m_Title.find("임하늘") != std::string::npos);
+		std::stringstream saved;
+		assert(world.Save(saved));
+		StoryWorld restored;
+		restored.Reset(Walkable, Sight());
+		assert(restored.Load(saved));
+		assert(restored.CurrentObjective().m_Title == world.CurrentObjective().m_Title);
+		assert(restored.EvidenceJournal().find("경찰 감찰팀에 사본 전달") != std::string::npos);
+	}
+
 	void SecurityCanRecoverUnclaimedBag()
 	{
 		StoryWorld world;
@@ -177,7 +211,9 @@ namespace
 		assert(!world.PlayerKnowsBag());
 		world.Choose(103, '3');
 		assert(world.PlayerKnowsBag() && world.Lead().find("경비대 보관") != std::string::npos);
+		assert(world.CurrentObjective().m_Title.find("보관 기록 요청") != std::string::npos);
 		world.Phone('2');
+		assert(world.CurrentObjective().m_Title.find("경비대장") != std::string::npos);
 		world.Choose(103, '3');
 		assert(world.PlayerHasEvidence());
 		world.Choose(103, '3');
@@ -419,13 +455,8 @@ namespace
 			return false;
 		};
 
-		world.Choose(7, '3');
-		assert(world.PlayerKnowsLedger() && !world.CanInspectCargoReceipt(quay));
-		world.Tick(359, town, false, 0, true);
-		world.Choose(7, '3');
 		assert(!world.CanInspectCargoReceipt(quay));
-		world.Tick(1, town, false, 0, true);
-		assert(!world.CanInspectCargoReceipt(quay));
+		assert(world.MinutesOfDay() < 9 * 60);
 		assert(world.Choose(7, '3').find("펌프 부품 8상자") != std::string::npos);
 		assert(world.CanInspectCargoReceipt(quay));
 		assert(world.InspectCargoReceipt(town).empty());
@@ -980,6 +1011,7 @@ int main()
 	ThrownCanDrawsOneGuardToItsLanding();
 	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();
+	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();
 	WitnessedBagPickupRecordsThePlace();

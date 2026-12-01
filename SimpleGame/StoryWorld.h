@@ -195,11 +195,20 @@ struct StoryShot
 	int m_TargetNpc = -1;
 };
 
+struct StoryObjective
+{
+	std::string m_Title;
+	const char* m_Marker = nullptr;
+	Vec2 m_Position = {};
+};
+
 struct StoryDialogueOption
 {
 	char m_Key = '1';
 	std::string m_Label;
 };
+
+namespace CityLayout { struct Prop; }
 
 class StoryWorld
 {
@@ -273,6 +282,7 @@ public:
 	std::string Phone(char option);
 	const StoryNpc* Find(int npcId) const;
 	StoryNpc* FindByVisual(bool guard, int visualIndex);
+	const StoryNpc* FindByVisual(bool guard, int visualIndex) const;
 	const std::vector<StoryNpc>& Npcs() const { return m_Npcs; }
 	const std::vector<StoryShot>& Shots() const { return m_Shots; }
 	const std::vector<std::string>& News() const { return m_News; }
@@ -291,16 +301,19 @@ public:
 	bool MedicineStarted() const { return m_MedicineStarted; }
 	bool MedicineDelivered() const { return m_MedicineDelivered; }
 	int MinutesOfDay() const;
+	static const std::vector<const CityLayout::Prop*>& BusStops();
 	bool AtBusStop(Vec2 position, Vec2* site = nullptr) const;
 	int Karma() const { return m_Karma; }
 	int Organization() const { return m_Organization; }
 	int Residents() const { return m_Residents; }
 	int Security() const { return m_Security; }
 	int Police() const { return m_Police; }
+	StoryObjective CurrentObjective() const;
 	std::string Lead(bool brief = false) const;
 	bool CanInspectCargoReceipt(Vec2 position) const;
 	std::string InspectCargoReceipt(Vec2 position);
 	std::string CargoJournal() const;
+	std::string EvidenceJournal() const;
 	const char* ParcelJournalEntry() const;
 	bool Save(std::ostream& output) const;
 	bool Load(std::istream& input);
