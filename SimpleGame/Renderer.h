@@ -240,6 +240,7 @@ private:
 	void Panel(float x, float y, float width, float height);
 	void Hud(const TutorialGame& game, bool aiming);
 	void ExplorationHud(const StoryGame& story);
+	void DialogueHud(const StoryGame& story, const Character& speaker);
 	void HudRect(float x, float y, float width, float height);
 	void HudPlate(float x, float y, float width, float height);
 	void Minimap(const StoryGame& game, float hudScale);

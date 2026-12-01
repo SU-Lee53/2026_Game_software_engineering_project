@@ -29,6 +29,8 @@ public:
 	std::string TimeAndRelations() const;
 	std::string JournalText() const;
 	std::string OptionText() const;
+	const Character* DialogueSpeaker() const;
+	const std::vector<StoryDialogueOption>& DialogueOptions() const { return m_Options; }
 	bool SaveGame(const char* path) const;
 	bool LoadGame(const char* path);
 	const StoryWorld& World() const { return m_World; }

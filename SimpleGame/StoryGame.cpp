@@ -456,10 +456,10 @@ void StoryGame::Interact()
 		ShowNotice("경비가 항복했습니다. 가까이서 F를 눌러 비살상 구속하세요.");
 		return;
 	}
-	m_TalkTarget = npc->m_Id;
-	m_Options = m_World.Options(m_TalkTarget);
+	m_Options = m_World.Options(npc->m_Id);
 	if (!m_Options.empty())
 	{
+		m_TalkTarget = npc->m_Id;
 		m_Choice = true;
 		m_Dialogue = m_World.Greeting(m_TalkTarget);
 	}
@@ -580,6 +580,7 @@ void StoryGame::Press(unsigned char key)
 		if (key == 'e' || key == 13)
 		{
 			m_Dialogue.clear();
+			m_TalkTarget = -1;
 		}
 		return;
 	}
@@ -819,6 +820,17 @@ std::string StoryGame::JournalText() const
 		text << "\n" << KoreanEvent(event);
 	}
 	return text.str();
+}
+
+const Character* StoryGame::DialogueSpeaker() const
+{
+	const StoryNpc* npc = m_TalkTarget >= 0 ? m_World.Find(m_TalkTarget) : nullptr;
+	if (!npc)
+	{
+		return nullptr;
+	}
+	const auto& characters = npc->m_Guard ? m_Enemies : m_Residents;
+	return npc->m_VisualIndex >= 0 && npc->m_VisualIndex < int(characters.size()) ? &characters[npc->m_VisualIndex] : nullptr;
 }
 
 std::string StoryGame::OptionText() const

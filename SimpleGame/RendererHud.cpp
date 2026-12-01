@@ -38,6 +38,14 @@ void Renderer::Hud(const TutorialGame& game, bool aiming)
 			ExplorationHud(story);
 			return;
 		}
+		if (!story.m_Finished && !story.m_Paused && !story.m_Dialogue.empty())
+		{
+			if (const Character* speaker = story.DialogueSpeaker())
+			{
+				DialogueHud(story, *speaker);
+				return;
+			}
+		}
 		Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
 		if (story.m_Finished)
 		{
@@ -188,6 +196,96 @@ void Renderer::HudPlate(float x, float y, float width, float height)
 		}
 	}
 	SubmitMesh();
+}
+
+void Renderer::DialogueHud(const StoryGame& story, const Character& speaker)
+{
+	const float unit = (std::min)(m_WindowSizeX / 1672.0f, m_WindowSizeY / 941.0f);
+	if (unit <= 0)
+	{
+		return;
+	}
+	const float screenWidth = m_WindowSizeX / unit;
+	const float panelWidth = (std::min)(screenWidth - 88, 1750.0f);
+	const float left = (screenWidth - panelWidth) / 2;
+	const float right = left + panelWidth;
+	const float divider = left + panelWidth * 0.64f;
+	const float textX = left + 64;
+	const float keyX = divider + 42;
+	const float optionX = keyX + 56;
+	const float optionWidth = right - 42 - optionX;
+	const auto& options = story.DialogueOptions();
+	const float bodyWidth = (options.empty() ? right : divider) - 44 - textX;
+
+	auto label = [&](float x, float baseline, const std::string& value, float size, float width)
+	{
+		DrawLabel(x, baseline, 0, value, width * unit, size * unit / 15);
+	};
+	// Use the font's actual wrapped baselines for both the panel and its rows.
+	auto wrappedOffset = [&](const std::string& value, float size, float width)
+	{
+		m_TextFont.Layout(value, width * 15 / size, m_TextPlacements);
+		return m_TextPlacements.empty() ? 0.0f : m_TextPlacements.back().m_Y * size / 15;
+	};
+	const float bodyOffset = wrappedOffset(story.m_Dialogue, 30, bodyWidth);
+	std::vector<float> rowHeights;
+	float optionsHeight = 0;
+	for (const StoryDialogueOption& option : options)
+	{
+		float height = 44 + wrappedOffset(option.m_Label, 22, optionWidth);
+		rowHeights.push_back(height);
+		optionsHeight += height;
+	}
+	const float panelHeight = (std::max)(optionsHeight + 32, bodyOffset + (options.empty() ? 168 : 142));
+	const float top = m_WindowSizeY / unit - 26 - panelHeight;
+
+	UseMaterial(-1);
+	PushTransform();
+	Scale(unit, unit, 1);
+	HudPlate(left, top, panelWidth, panelHeight);
+	Tint(1, 0.73f, 0.22f);
+	HudRect(textX - 18, top + 27, 5, 34);
+	const size_t split = speaker.m_Name.find(" / ");
+	const std::string name = speaker.m_Name.substr(0, split);
+	Tint(0.99f, 0.97f, 0.92f);
+	label(textX, top + 58, name, 34, bodyWidth);
+	if (split != std::string::npos)
+	{
+		const float roleOffset = m_TextFont.Measure(name) * 34 / 15 + 24;
+		Tint(0.80f, 0.80f, 0.78f);
+		label(textX + roleOffset, top + 57, speaker.m_Name.substr(split + 3), 24, bodyWidth - roleOffset);
+	}
+	Tint(0.99f, 0.97f, 0.92f);
+	label(textX, top + 115, story.m_Dialogue, 30, bodyWidth);
+	if (options.empty())
+	{
+		Tint(0.80f, 0.80f, 0.78f);
+		label(textX, top + panelHeight - 19, "E / Enter  계속", 20, bodyWidth);
+	}
+	else
+	{
+		Tint(0.70f, 0.70f, 0.67f, 0.65f);
+		HudRect(divider, top + 18, 1, panelHeight - 36);
+		float rowTop = top + 16;
+		for (size_t i = 0; i < options.size(); ++i)
+		{
+			const auto& option = options[i];
+			Tint(0.88f, 0.86f, 0.80f);
+			HudRect(keyX, rowTop + 7, 36, 29);
+			Tint(0.14f, 0.15f, 0.16f);
+			HudRect(keyX + 2, rowTop + 9, 32, 25);
+			Tint(0.99f, 0.97f, 0.92f);
+			label(keyX + 12, rowTop + 29, std::string(1, option.m_Key), 21, 24);
+			label(optionX, rowTop + 30, option.m_Label, 22, optionWidth);
+			rowTop += rowHeights[i];
+			if (i + 1 < options.size())
+			{
+				Tint(0.69f, 0.69f, 0.66f, 0.45f);
+				HudRect(optionX, rowTop, optionWidth, 1);
+			}
+		}
+	}
+	PopTransform();
 }
 
 void Renderer::ExplorationHud(const StoryGame& story)
