@@ -175,8 +175,15 @@ struct StoryNpc
 	float m_CombatGrace = 0;
 	// Transient visual state; a loaded world can safely start with no call pose.
 	float m_PhonePoseTime = 0;
+	bool m_InScooterContact = false;
 	float m_FactionContact = 0;
 	int m_FactionTarget = -1;
+};
+
+struct ScooterImpact
+{
+	Vec2 m_Position;
+	bool m_Downed;
 };
 
 struct CanThrow
@@ -275,6 +282,7 @@ public:
 	void CameraChanged(bool destroyed);
 	bool TakeBag(Vec2 playerPosition);
 	void HitPerson(bool guard, int visualIndex, int damage, bool nonlethal, Vec2 attacker);
+	void ResolveScooterContacts(Vec2 center, Vec2 forward, float speedFraction, std::vector<ScooterImpact>& impacts);
 	bool SubdueGuard(int visualIndex);
 	std::vector<StoryDialogueOption> Options(int npcId) const;
 	std::string Greeting(int npcId) const;

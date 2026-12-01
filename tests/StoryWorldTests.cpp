@@ -300,6 +300,60 @@ namespace
 		assert(DeleteFileA(path));
 	}
 
+	void ScooterContactsUseSpeedAndRequireSeparation()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, Sight());
+		const Vec2 east(1, 0);
+		std::vector<ScooterImpact> hits;
+		world.AddResident(3, Vec2(31, 30), StoryRole::Representative);
+		world.AddGuard(1, Vec2(31, 38), StoryRole::PumpGuard);
+		const StoryNpc* resident = world.FindByVisual(false, 3);
+		const StoryNpc* guard = world.FindByVisual(true, 1);
+		const int relation = world.PlayerRelation(resident->m_Faction);
+
+		world.ResolveScooterContacts(Vec2(30, 30), east, 0, hits);
+		assert(hits.empty() && resident->m_Position.y == 30);
+		world.ResolveScooterContacts(Vec2(30, 30), east, 0.1f, hits);
+		assert(hits.empty() && resident->m_Position.y != 30 && resident->m_Health == 100);
+		assert(world.PlayerRelation(resident->m_Faction) == relation);
+		world.ResolveScooterContacts(resident->m_Position, east, 1, hits);
+		assert(hits.empty() && resident->m_Health == 100);
+
+		world.ResolveScooterContacts(Vec2(20, 30), east, 0.6f, hits);
+		world.ResolveScooterContacts(resident->m_Position, east, 0.6f, hits);
+		assert(hits.size() == 1 && !hits[0].m_Downed);
+		const float health = resident->m_Health;
+		assert(health < 100 && health > 0 && world.PlayerRelation(resident->m_Faction) < relation);
+		world.ResolveScooterContacts(resident->m_Position, east, 1, hits);
+		assert(hits.empty() && resident->m_Health == health);
+
+		world.ResolveScooterContacts(Vec2(30, 38), east, 1, hits);
+		assert(hits.size() == 1 && hits[0].m_Downed && guard->m_Health == 0);
+		world.ResolveScooterContacts(guard->m_Position, east, 1, hits);
+		assert(hits.empty());
+		world.ResolveScooterContacts(resident->m_Position, east, 1, hits);
+		assert(hits.size() == 1 && hits[0].m_Downed && resident->m_Health == 0);
+	}
+
+	void ScooterContactsRespectWallsAndGlancingDistance()
+	{
+		StoryWorld world;
+		bool visible = false;
+		world.Reset([](Vec2 point, float) { return point.y > 40.1f; },
+			[&visible](Vec2, Vec2) { return visible; });
+		world.AddGuard(1, Vec2(41, 40), StoryRole::PumpGuard);
+		world.AddGuard(2, Vec2(41, 44), StoryRole::TrailGuard);
+		const StoryNpc* target = world.FindByVisual(true, 1);
+		std::vector<ScooterImpact> hits;
+		world.ResolveScooterContacts(Vec2(40, 39.4f), Vec2(1, 0), 0.5f, hits);
+		assert(hits.empty() && target->m_Health == 75);
+		visible = true;
+		world.ResolveScooterContacts(Vec2(40, 39.4f), Vec2(1, 0), 0.5f, hits);
+		assert(hits.size() == 1 && target->m_Health < 75 && target->m_Position.y <= 40.1f);
+		assert(world.FindByVisual(true, 2)->m_Health == 75);
+	}
+
 	void DodgeCanChainOnceAndTurn()
 	{
 		StoryGame game;
@@ -1215,6 +1269,8 @@ int main()
 	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
 	SaveFailureAndDamagedLoadPreserveProgress();
 	ScooterAcceleratesBrakesParksAndRestores();
+	ScooterContactsUseSpeedAndRequireSeparation();
+	ScooterContactsRespectWallsAndGlancingDistance();
 	DodgeCanChainOnceAndTurn();
 	SecurityCanRecoverUnclaimedBag();
 	BagLeadStaysAtPumpHouseUntilConfirmed();

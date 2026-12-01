@@ -491,6 +491,7 @@ int main()
 		PlayGameSound(weapon == Weapon::Shotgun ? L"Shotgun.wav" : weapon == Weapon::Smg ? L"Smg.wav" :
 			weapon == Weapon::AssaultRifle ? L"Rifle.wav" : L"Pistol.wav");
 	};
+	g_Game.m_PlayScooterImpact = []() { PlayGameSound(L"ScooterImpact.wav"); };
 	glfwSetErrorCallback(LogGlfwError);
 	if (!glfwInit())
 	{

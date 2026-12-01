@@ -6,10 +6,12 @@
 struct ScooterState
 {
 	static constexpr float ModelScale = 1.65f;
+	static constexpr float ImpactDuration = 0.22f;
 	Vec2 m_Position;
 	float m_Heading = 0;
 	float m_Speed = 0;
 	float m_WheelAngle = 0;
+	float m_ImpactTime = 0;
 	bool m_Ridden = false;
 	bool m_Parking = false;
 };
@@ -29,6 +31,7 @@ public:
 	StoryObjective ActiveObjective() const;
 	const ScooterState& Scooter() const { return m_Scooter; }
 	bool NearScooter() const;
+	void (*m_PlayScooterImpact)() = nullptr;
 	bool CanChainDash() const { return m_ChainWindow > 0; }
 	std::string Interaction() const override;
 	Vec2 Target() const override;
