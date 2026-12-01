@@ -419,6 +419,23 @@ class HttpReceiverTests(unittest.TestCase):
 		self.assertGreater(int(headers["Content-Length"]), 0)
 		self.assertEqual(body, b"")
 
+	def test_cross_site_link_opens_only_the_dashboard_document(self):
+		navigation = {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"}
+		status, headers, body = self.request("GET", "/", headers=navigation)
+		self.assertEqual(status, 200)
+		self.assertTrue(headers["Content-Type"].startswith("text/html"))
+		self.assertIn(b"<!doctype html>", body.lower())
+		for method, path, changes in (
+			("GET", "/api/state", {}),
+			("POST", "/api/snapshots", {}),
+			("GET", "/", {"Sec-Fetch-Dest": "iframe"}),
+			("GET", "/", {"Sec-Fetch-Mode": "cors"}),
+			("GET", "/", {"Host": "other.example"}),
+			("GET", "/", {"Origin": "https://other.example"}),
+		):
+			with self.subTest(method=method, path=path, changes=changes):
+				self.assertEqual(self.request(method, path, headers={**navigation, **changes})[0], 403)
+
 	def test_host_origin_and_fetch_metadata_protection(self):
 		for headers in ({"Host": "evil.example"}, {"Origin": "https://evil.example"}, {"Origin": "null"}, {"Origin": "http://127.0.0.1:1"}, {"Origin": "http://localhost:" + str(self.port) + "/path"}, {"Sec-Fetch-Site": "cross-site"}):
 			with self.subTest(headers=headers):

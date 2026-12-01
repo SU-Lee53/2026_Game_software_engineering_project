@@ -220,6 +220,14 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 	{
 		g_WeaponWheelOpensAt = 0;
 	}
+	if (key == GLFW_KEY_F1)
+	{
+		if (action == GLFW_PRESS)
+		{
+			g_Monitor.RequestOpenDashboard();
+		}
+		return;
+	}
 	if (key == GLFW_KEY_TAB)
 	{
 		if (action == GLFW_PRESS && !g_Game.ModalOpen())

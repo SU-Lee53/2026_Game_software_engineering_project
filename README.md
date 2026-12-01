@@ -152,7 +152,8 @@ Original named story combatants keep their existing persistent defeat behavior.
 ## Local world monitor
 
 After rebuilding, the game automatically starts a hidden local monitor server
-when needed. Open <http://127.0.0.1:8765/>. Python 3.10+ must be installed.
+when needed. Press **F1** in the game to open the dashboard in your default browser.
+The default address is <http://127.0.0.1:8765/>. Python 3.10+ must be installed.
 The automatic server exits about 10 seconds after the last game stops sending.
 A manually started `python monitoring/server.py` server remains open until stopped.
 Live NPC and field combatant states are sent as JSON once per second. The HTML dashboard shows per-person

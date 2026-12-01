@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -19,6 +20,7 @@ public:
 	WorldMonitor(const WorldMonitor&) = delete;
 	WorldMonitor& operator=(const WorldMonitor&) = delete;
 	void Start();
+	void RequestOpenDashboard();
 	void Tick(const StoryGame& game);
 	void Stop();
 
@@ -31,6 +33,7 @@ private:
 	std::string m_Pending;
 	bool m_StopRequested = false;
 	bool m_Running = false;
+	std::atomic<bool> m_OpenDashboardRequested{ false };
 	bool m_SnapshotErrorLogged = false;
 	unsigned short m_Port = 8765;
 	std::string m_WorldId = "sinhang";

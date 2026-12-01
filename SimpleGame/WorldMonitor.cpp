@@ -3,6 +3,7 @@
 #include "StoryGame.h"
 #include "CityLayout.h"
 #include <Windows.h>
+#include <shellapi.h>
 #include <winhttp.h>
 #include <objbase.h>
 #include <cmath>
@@ -14,6 +15,7 @@
 
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "shell32.lib")
 
 namespace
 {
@@ -498,6 +500,7 @@ void WorldMonitor::Start()
 	m_SnapshotErrorLogged = false;
 	m_NextPublish = std::chrono::steady_clock::now();
 	m_StopRequested = false;
+	m_OpenDashboardRequested = false;
 	m_Pending.clear();
 	try
 	{
@@ -507,6 +510,18 @@ void WorldMonitor::Start()
 	catch (const std::exception&)
 	{
 		std::fprintf(stderr, "[Monitor] Could not start sender; monitoring disabled.\n");
+	}
+}
+
+void WorldMonitor::RequestOpenDashboard()
+{
+	if (m_Running)
+	{
+		m_OpenDashboardRequested = true;
+	}
+	else
+	{
+		std::fprintf(stderr, "[Monitor] Monitoring is disabled.\n");
 	}
 }
 
@@ -758,6 +773,26 @@ void WorldMonitor::Run()
 			}
 			StartReceiver(m_Port);
 			nextStart = std::chrono::steady_clock::now() + std::chrono::seconds(30);
+		}
+		// A response confirms the server is listening, including during a session conflict.
+		if (status != 0 && m_OpenDashboardRequested.exchange(false))
+		{
+			std::wstring url = L"http://127.0.0.1:" + std::to_wstring(m_Port) + L"/";
+			HRESULT apartment = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+			SHELLEXECUTEINFOW launch = {};
+			launch.cbSize = sizeof(launch);
+			launch.fMask = SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI;
+			launch.lpVerb = L"open";
+			launch.lpFile = url.c_str();
+			launch.nShow = SW_SHOWNORMAL;
+			if (!ShellExecuteExW(&launch))
+			{
+				std::fprintf(stderr, "[Monitor] Could not open dashboard (Windows error %lu).\n", GetLastError());
+			}
+			if (SUCCEEDED(apartment))
+			{
+				CoUninitialize();
+			}
 		}
 		if (!hasResult || success != previousSuccess)
 		{

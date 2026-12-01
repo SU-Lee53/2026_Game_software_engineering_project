@@ -416,6 +416,11 @@ class MonitoringHandler(BaseHTTPRequestHandler):
 			if origin.scheme != "http" or origin.netloc.lower() not in authorities or origin.path or origin.query or origin.fragment:
 				raise SnapshotError("Cross-origin requests are not permitted", 403)
 		if self.headers.get("Sec-Fetch-Site", "").lower() == "cross-site":
+			# A link may open the dashboard from another site. Its API calls are same-origin.
+			if (self.command == "GET" and self._path() == "/" and
+					self.headers.get("Sec-Fetch-Mode") == "navigate" and
+					self.headers.get("Sec-Fetch-Dest") == "document"):
+				return
 			raise SnapshotError("Cross-site requests are not permitted", 403)
 
 	def _path(self):
