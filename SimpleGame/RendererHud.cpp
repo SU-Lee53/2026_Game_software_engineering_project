@@ -848,13 +848,21 @@ void Renderer::Minimap(const StoryGame& story, float hudScale, const StoryObject
 	{
 		worldRect(park.m_Position, park.m_Size.x, park.m_Size.y, 0.22f, 0.25f, 0.23f, 0.85f);
 	}
-	for (const CityLayout::Street& street : CityLayout::Streets)
+	// Draw footways first so intersections agree with the street surface in the world.
+	for (bool footways : { true, false })
 	{
-		float dx = street.m_To.x - street.m_From.x;
-		float dy = street.m_To.y - street.m_From.y;
-		worldShape(Vec2((street.m_From.x + street.m_To.x) * 0.5f, (street.m_From.y + street.m_To.y) * 0.5f),
-			std::sqrt(dx * dx + dy * dy), street.m_Width, std::atan2(dy, dx) * 57.2957795f, true,
-			street.m_Kind == 3 ? 0.39f : 0.51f, street.m_Kind == 3 ? 0.40f : 0.52f, street.m_Kind == 3 ? 0.41f : 0.53f);
+		for (const CityLayout::Street& street : CityLayout::Streets)
+		{
+			if ((street.m_Kind == 3) != footways)
+			{
+				continue;
+			}
+			float dx = street.m_To.x - street.m_From.x;
+			float dy = street.m_To.y - street.m_From.y;
+			worldShape(Vec2((street.m_From.x + street.m_To.x) * 0.5f, (street.m_From.y + street.m_To.y) * 0.5f),
+				std::sqrt(dx * dx + dy * dy), street.m_Width, std::atan2(dy, dx) * 57.2957795f, true,
+				footways ? 0.39f : 0.51f, footways ? 0.40f : 0.52f, footways ? 0.41f : 0.53f);
+		}
 	}
 	for (const Obstacle& obstacle : story.m_Obstacles)
 	{

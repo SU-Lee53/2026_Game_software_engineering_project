@@ -148,7 +148,8 @@ void Renderer::SubmitTerrainBatch(const TerrainBatch& batch)
 	Matrix transform = Multiply(m_Projection, m_Transform);
 	glUniformMatrix4fv(m_SurfaceMvpUniform, 1, GL_FALSE, transform.data());
 	glUniform1i(m_TextureUniform, 0);
-	glUniform1i(m_TexturedUniform, m_Texture != 0);
+	const int surface = batch.m_Material == Asphalt ? 2 : batch.m_Material == Concrete ? 3 : 1;
+	glUniform1i(m_TexturedUniform, m_Texture ? surface : 0);
 	glUniform1i(m_FontUniform, 0);
 	BindCurrentTexture();
 	BindVertexStream(m_StaticVertexArray, m_StaticVertexBuffer);
@@ -358,7 +359,8 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		}
 		else
 		{
-			AddPart(object, obstacle, bounds, height, ScenePass::Shadow, [this, shadowCenter, shadowSize, visualHeight, shadowYaw]()
+			SceneRect shadowBounds(-rx - visualHeight, -ry, rx + visualHeight, ry + visualHeight);
+			AddPart(object, obstacle, shadowBounds, height, ScenePass::Shadow, [this, shadowCenter, shadowSize, visualHeight, shadowYaw]()
 			{
 				Shadow(shadowCenter, shadowSize, visualHeight, shadowYaw);
 			});
@@ -380,25 +382,40 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		if (!game.m_FirstLevel && (obstacle.m_Style == 5 || (obstacle.m_Style < 2 && obstacle.m_Height > 4)))
 		{
 			SceneRect glow(-rx - 9, -ry - 6, rx + 9, ry + 6);
-			AddPart(object, obstacle, glow, 1, ScenePass::Terrain, [this, &obstacle]()
+			AddPart(object, obstacle, glow, 1, ScenePass::Terrain, [this, &obstacle, shadowCenter, shadowSize, shadowYaw]()
 			{
+				float lamps = 1.0f - m_Daylight;
+				if (lamps <= 0)
+				{
+					return;
+				}
 				float x = obstacle.m_Position.x;
 				float y = obstacle.m_Position.y;
 				if (obstacle.m_Style == 5)
 				{
-					Ellipse(x, y - 1.2f, 0.08f, 8, 7, 1, 0.6f, 0.23f, 0.26f);
-					Ellipse(x, y - 3, 0.085f, 3, 4, 1, 0.7f, 0.32f, 0.2f);
+					Ellipse(x, y - 1.2f, 0.08f, 8, 7, 1, 0.62f, 0.25f, 0.50f * lamps);
+					Ellipse(x, y - 2, 0.085f, 3, 4, 1, 0.8f, 0.48f, 0.32f * lamps);
 				}
 				else
 				{
-					Ellipse(x, y - obstacle.m_Size.y / 2, 0.07f, obstacle.m_Size.x * 0.65f, 5, 0.96f, 0.57f, 0.24f, 0.18f);
+					PushTransform();
+					Translate(shadowCenter.x, shadowCenter.y, 0);
+					Rotate(shadowYaw, 0, 0, 1);
+					Ellipse(0, -shadowSize.y / 2, 0.07f, shadowSize.x * 0.65f, 5, 0.96f, 0.57f, 0.24f, 0.24f * lamps);
+					PopTransform();
 				}
 			});
 		}
-		if ((!game.m_FirstLevel && obstacle.m_Style == 2) || obstacle.m_Style == 5)
+		const bool leafyTree = obstacle.m_Style == 3 && (int(std::abs(obstacle.m_Position.x * 17 + obstacle.m_Position.y * 7)) % 3 == 0);
+		const bool chimney = obstacle.m_ResourceModel == "C_Ironworks_Stack";
+		if (leafyTree || chimney || (!game.m_FirstLevel && obstacle.m_Style == 2) || obstacle.m_Style == 5)
 		{
-			const SceneRect effectBounds = obstacle.m_Style == 2 ? bounds : SceneRect(-70, -40, 70, 40);
-			AddPart(object, obstacle, effectBounds, height, ScenePass::Effect,
+			const SceneRect effectBounds = obstacle.m_Style == 2 ? bounds : SceneRect(-8, -8, 16, 10);
+			const float effectHeight = chimney ? height + 11 : height;
+			cell.m_MaxHeight = (std::max)(cell.m_MaxHeight, effectHeight);
+			cell.m_Bounds.Include(SceneRect(obstacle.m_Position.x + effectBounds.m_Left, obstacle.m_Position.y + effectBounds.m_Bottom,
+				obstacle.m_Position.x + effectBounds.m_Right, obstacle.m_Position.y + effectBounds.m_Top));
+			AddPart(object, obstacle, effectBounds, effectHeight, ScenePass::Effect,
 				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_Elapsed); });
 		}
 	}
@@ -486,7 +503,7 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 		SceneRect bounds(-5 - labelExtent, -5 - labelExtent, 10 + labelExtent, 6 + labelExtent);
 		AddPart(object, character, bounds, 6, ScenePass::Shadow, [this, &character]()
 		{
-			Shadow(character.m_Position, Vec2(1, 0.8f), 2.9f);
+			Shadow(character.m_Position, Vec2(1, 0.8f), 2.9f, 0, true);
 		});
 		const bool showTalkKey = &character == speaker;
 		AddPart(object, character, bounds, 6, ScenePass::Opaque, [this, &character, showTalkKey, r, g, b, weapon, label, idleLabel, model, routine]()
@@ -599,8 +616,9 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	{
 		float dx = effect.m_End.x - effect.m_Position.x;
 		float dy = effect.m_End.y - effect.m_Position.y;
-		SceneRect bounds((std::min)(0.0f, dx) - 4, (std::min)(0.0f, dy) - 4,
-			(std::max)(0.0f, dx) + 4, (std::max)(0.0f, dy) + 4);
+		const float extent = 4.0f;
+		SceneRect bounds((std::min)(0.0f, dx) - extent, (std::min)(0.0f, dy) - extent,
+			(std::max)(0.0f, dx) + extent, (std::max)(0.0f, dy) + extent);
 		Actor& object = cellFor(effect.m_Position).AddChild(effect);
 		AddPart(object, effect, bounds, 4, ScenePass::Effect,
 			[this, &effect]() { Effect(effect); });

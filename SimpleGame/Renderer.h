@@ -88,7 +88,7 @@ private:
 	float BuildingScale(const Obstacle& obstacle) const;
 	float VisualHeight(const Obstacle& obstacle) const;
 	void SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones = nullptr,
-		float alpha = 1, float r = 1, float g = 1, float b = 1);
+		float alpha = 1, float r = 1, float g = 1, float b = 1, float hitFlash = 0);
 	void SampleResourcePose(const ResourcePack::Model& model, const std::string& clip, float phase,
 		std::vector<Matrix>& bones, Matrix& hand) const;
 	struct PersonPose
@@ -117,6 +117,12 @@ private:
 	GLint m_ResourceBonesUniform = -1;
 	GLint m_ResourceSkinnedUniform = -1;
 	GLint m_ResourceTintUniform = -1;
+	GLint m_HitFlashUniform = -1;
+	GLint m_SunUniform = -1;
+	GLint m_SkyUpUniform = -1;
+	Vec2 m_ShadowCast;
+	float m_Daylight = 1;
+	void UpdateSunlight(int minutesOfDay);
 	float m_ResourceTime = 0;
 	void SetProjection(float left, float right, float bottom, float top, float nearPlane, float farPlane);
 	void StrokeWidth(float width) { m_StrokeWidth = width; }
@@ -148,7 +154,8 @@ private:
 	GLint m_SurfaceMvpUniform = -1;
 	GLint m_EnvironmentMvpUniform = -1;
 	GLint m_EnvironmentTimeUniform = -1;
-	GLint m_EnvironmentFireUniform = -1;
+	GLint m_EnvironmentEffectUniform = -1;
+	GLint m_WaterBoundsUniform = -1;
 	GLint m_TextureUniform = -1;
 	GLint m_TexturedUniform = -1;
 	GLint m_FontUniform = -1;
@@ -216,17 +223,20 @@ private:
 	void UseMaterial(int material);
 	void Ground(float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f);
 	void Ellipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
-	void Shadow(Vec2 center, Vec2 size, float height, float yaw = 0);
+	void GroundRing(Vec2 center, float radius, float thickness, float z);
+	void Shadow(Vec2 center, Vec2 size, float height, float yaw = 0, bool person = false);
 	void Building(const Obstacle& obstacle, float alpha);
 	void Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game);
 	void Person(const Character& actor, float r, float g, float b, Weapon weapon = Weapon::Unarmed,
-		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
+		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle", float alpha = 1);
 	void Terrain(const TutorialGame& game);
 	void Reservoir(const Obstacle& lake);
 	void DrawCan(Vec2 position, float z);
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
 	void EnvironmentEffect(const Obstacle& obstacle, float time);
+	void BeginPuffs();
+	void Puff(Vec2 center, float z, float width, float height);
 	void BuildScene(const TutorialGame& game, const Character* speaker);
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
@@ -258,12 +268,14 @@ private:
 	GLuint m_Materials[MaterialCount] = {};
 	GLuint m_Framebuffer = 0;
 	GLuint m_SceneTexture = 0;
-	GLuint m_DepthBuffer = 0;
+	GLuint m_DepthTexture = 0;
 	GLuint m_PostShader = 0;
 	GLint m_SceneUniform = -1;
 	GLint m_TexelUniform = -1;
 	GLint m_DamageUniform = -1;
-	GLint m_HourUniform = -1;
+	GLint m_SolarTimeUniform = -1;
+	GLint m_WorldToClipUniform = -1;
+	GLint m_CloudTimeUniform = -1;
 	bool m_PostReady = false;
 	std::vector<float> m_Opacity;
 	float m_LastSceneTime = 0;

@@ -1,16 +1,58 @@
 ﻿#version 330 core
 uniform sampler2D u_Scene;
+uniform sampler2D u_Depth;
+uniform float u_CloudTime;
 uniform vec2 u_Texel;
 uniform float u_Damage;
 in vec2 v_UV;
 flat in vec3 v_TimeTint;
 flat in float v_Saturation;
+in vec3 v_WorldMidplane;
+flat in vec3 v_DepthAxis;
+flat in vec2 v_UnitUV;
+flat in float v_Daylight;
 layout(location = 0) out vec4 FragColor;
 
 vec3 Bright(vec2 uv)
 {
 	vec3 color = texture(u_Scene, uv).rgb;
 	return max(color - vec3(0.68), vec3(0.0));
+}
+
+float CellNoise(vec2 cell)
+{
+	vec3 p = fract(vec3(cell.xyx) * vec3(0.1031, 0.11369, 0.13787));
+	p += dot(p, p.yzx + 19.19);
+	return fract((p.x + p.y) * p.z);
+}
+
+float CloudNoise(vec2 p)
+{
+	vec2 cell = floor(p);
+	vec2 t = fract(p);
+	t = t * t * (3.0 - 2.0 * t);
+	return mix(mix(CellNoise(cell), CellNoise(cell + vec2(1, 0)), t.x),
+		mix(CellNoise(cell + vec2(0, 1)), CellNoise(cell + 1.0), t.x), t.y);
+}
+
+float Horizon(float centerDepth, vec2 offset, float depthSpan, float radius)
+{
+	float dz = (centerDepth - texture(u_Depth, v_UV + offset).r) * depthSpan;
+	return dz * inversesqrt(radius * radius + dz * dz) * (1.0 - smoothstep(radius, 3.0 * radius, abs(dz)));
+}
+
+float ContactShade(float depth)
+{
+	// Opposite slopes cancel on a flat street or sloping roof. A nearby wall breaks the symmetry.
+	const float radius = 1.15;
+	vec2 stepUV = radius * v_UnitUV;
+	float span = length(v_DepthAxis);
+	vec2 horizontal = vec2(stepUV.x, 0.0);
+	vec2 vertical = vec2(0.0, stepUV.y);
+	float x = Horizon(depth, horizontal, span, radius) + Horizon(depth, -horizontal, span, radius);
+	float y = Horizon(depth, vertical, span, radius) + Horizon(depth, -vertical, span, radius);
+	vec2 edgeFade = smoothstep(stepUV, 2.0 * stepUV, min(v_UV, 1.0 - v_UV));
+	return clamp(dot(max(vec2(x, y) - 0.08, 0.0), edgeFade), 0.0, 1.0);
 }
 
 void main()
@@ -22,6 +64,16 @@ void main()
 	vec3 west = texture(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
 	float edge = length(north - south) + length(east - west);
 	vec3 color = mix(center, (center * 4.0 + north + south + east + west) / 8.0, smoothstep(0.2, 0.9, edge) * 0.7);
+	float depth = texture(u_Depth, v_UV).r;
+	if (depth < 1.0)
+	{
+		vec3 world = v_WorldMidplane + (depth - 0.5) * v_DepthAxis;
+		vec2 p = world.xy * 0.023 - u_CloudTime * vec2(0.027, 0.011);
+		float cover = 0.72 * CloudNoise(p) + 0.28 * CloudNoise(p * 2.17 + vec2(5.7, 11.4));
+		float shadow = smoothstep(0.32, 0.72, cover) * v_Daylight;
+		color *= mix(vec3(1.0), vec3(0.80, 0.85, 0.93), shadow);
+		color *= 1.0 - ContactShade(depth) * vec3(0.25, 0.23, 0.19);
+	}
 	vec3 bloom = max(center - vec3(0.68), vec3(0.0)) * 0.2;
 	for (int i = 1; i <= 2; ++i)
 	{

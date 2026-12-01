@@ -76,50 +76,81 @@ void Renderer::Ellipse(float x, float y, float z, float rx, float ry, float r, f
 	SubmitMesh();
 }
 
-void Renderer::Shadow(Vec2 center, Vec2 size, float height, float yaw)
+void Renderer::Shadow(Vec2 center, Vec2 size, float height, float yaw, bool person)
 {
 	ProfileLog::Get().Count("render.shadow_objects");
 	UseMaterial(-1);
 	glDepthMask(GL_FALSE);
-	Vec2 cast(height * 0.65f, height * 0.32f);
+	Vec2 cast(height * m_ShadowCast.x, height * m_ShadowCast.y);
 	if (yaw != 0)
 	{
 		PushTransform();
 		Translate(center.x, center.y, 0);
 		Rotate(yaw, 0, 0, 1);
 		center = Vec2(0, 0);
-		// Express the fixed world-space light displacement in the building's frame.
+		// Express the world-space light displacement in the building's frame.
 		const float angle = yaw * 0.01745329252f;
 		const float c = std::cos(angle);
 		const float s = std::sin(angle);
 		cast = Vec2(c * cast.x + s * cast.y, -s * cast.x + c * cast.y);
 	}
 
-	// Start opposite the cast direction and trace the outline counterclockwise.
-	const int start = cast.y >= 0 ? (cast.x >= 0 ? 0 : 1) : (cast.x >= 0 ? 3 : 2);
-	for (int layer = 2; layer >= 0; --layer)
+	Vec2 middle(center.x + cast.x * 0.5f, center.y + cast.y * 0.5f);
+	Vec2 outline[16];
+	int count = 6;
+	if (person)
 	{
-		const float spread = 0.25f + layer * 0.33f;
-		const float left = center.x - size.x * 0.5f - spread;
-		const float right = center.x + size.x * 0.5f + spread;
-		const float front = center.y - size.y * 0.5f - spread;
-		const float back = center.y + size.y * 0.5f + spread;
-		const Vec2 corners[] = { { left, front }, { right, front }, { right, back }, { left, back } };
-		const Vec2& nearCorner = corners[start];
-		const Vec2& sideA = corners[(start + 1) % 4];
-		const Vec2& farCorner = corners[(start + 2) % 4];
-		const Vec2& sideB = corners[(start + 3) % 4];
-		Tint(0.025f, 0.045f, 0.06f, layer == 0 ? 0.16f : 0.055f);
-		BeginMesh(Primitive::Fan);
-		Vertex(nearCorner.x, nearCorner.y, 0.18f);
-		Vertex(sideA.x, sideA.y, 0.18f);
-		Vertex(sideA.x + cast.x, sideA.y + cast.y, 0.18f);
-		Vertex(farCorner.x + cast.x, farCorner.y + cast.y, 0.18f);
-		Vertex(sideB.x + cast.x, sideB.y + cast.y, 0.18f);
-		Vertex(sideB.x, sideB.y, 0.18f);
-		SubmitMesh();
+		count = 16;
+		const float length = std::hypot(cast.x, cast.y);
+		const Vec2 axis = length > 0.001f ? Vec2(cast.x / length, cast.y / length) : Vec2(1, 0);
+		for (int i = 0; i < count; ++i)
+		{
+			const float angle = i * 6.2831853f / count;
+			const float along = (0.5f * length + 0.43f) * std::cos(angle);
+			const float across = size.x * 0.52f * std::sin(angle);
+			outline[i] = Vec2(middle.x + axis.x * along - axis.y * across, middle.y + axis.y * along + axis.x * across);
+		}
 	}
-	Ellipse(center.x, center.y, 0.19f, size.x * 0.65f + 0.3f, size.y * 0.65f + 0.3f, 0.015f, 0.025f, 0.035f, 0.35f);
+	else
+	{
+		const float left = center.x - size.x * 0.5f;
+		const float right = center.x + size.x * 0.5f;
+		const float front = center.y - size.y * 0.5f;
+		const float back = center.y + size.y * 0.5f;
+		const Vec2 corners[] = { { left, front }, { right, front }, { right, back }, { left, back } };
+		const int start = cast.y >= 0 ? (cast.x >= 0 ? 0 : 1) : (cast.x >= 0 ? 3 : 2);
+		const int cornerOrder[] = { 0, 1, 1, 2, 3, 3 };
+		for (int i = 0; i < count; ++i)
+		{
+			const Vec2 corner = corners[(start + cornerOrder[i]) % 4];
+			outline[i] = i >= 2 && i <= 4 ? Vec2(corner.x + cast.x, corner.y + cast.y) : corner;
+		}
+	}
+	const float opacity = (person ? 0.38f : 0.28f) * (0.22f + 0.78f * m_Daylight);
+	// Fill the hull once. Its adjoining fringe fades continuously to the ground.
+	auto shadowVertex = [&](Vec2 p, float alpha)
+	{
+		Tint(0.045f, 0.065f, 0.105f, alpha);
+		Vertex(p.x, p.y, 0.18f);
+	};
+	Vec2 inner[16];
+	for (int i = 0; i < count; ++i)
+	{
+		const Vec2 delta(outline[i].x - middle.x, outline[i].y - middle.y);
+		const float radius = (std::max)(0.001f, std::hypot(delta.x, delta.y));
+		const float inset = person ? 0.48f : (std::min)(0.32f, 0.85f / radius);
+		inner[i] = Vec2(outline[i].x - delta.x * inset, outline[i].y - delta.y * inset);
+	}
+	BeginMesh(Primitive::Fan);
+	for (int i = 0; i < count; ++i) shadowVertex(inner[i], opacity);
+	SubmitMesh();
+	BeginMesh(Primitive::Strip);
+	for (int i = 0; i <= count; ++i)
+	{
+		shadowVertex(inner[i % count], opacity);
+		shadowVertex(outline[i % count], 0);
+	}
+	SubmitMesh();
 	if (yaw != 0)
 	{
 		PopTransform();
@@ -322,6 +353,24 @@ bool Renderer::OccludesPlayer(const Obstacle& obstacle, Vec2 player) const
 		vertical - extent < 2.7f && vertical + extent + VisualHeight(obstacle) * 0.843f > 0.2f;
 }
 
+void Renderer::UpdateSunlight(int minutesOfDay)
+{
+	float angle = (minutesOfDay - 360) * (6.2831853f / 1440);
+	float elevation = std::sin(angle);
+	float twilight = (std::max)(0.0f, (std::min)(1.0f, 0.45f + elevation * 1.8f));
+	m_Daylight = twilight * twilight * (3 - 2 * twilight);
+	m_ShadowCast = Vec2(0.98f * std::cos(angle), 0.56f - 0.32f * (std::max)(0.0f, elevation));
+	// Resource normals are in view space. Transform the shared sky and sun into that basis.
+	const Matrix& view = m_Transform;
+	float x = -m_ShadowCast.x;
+	float y = -m_ShadowCast.y;
+	UseShader(m_ResourceShader);
+	glUniform4f(m_SunUniform, view[0] * x + view[4] * y + view[8],
+		view[1] * x + view[5] * y + view[9], view[2] * x + view[6] * y + view[10], m_Daylight);
+	glUniform3f(m_SkyUpUniform, view[8], view[9], view[10]);
+	UseShader(0);
+}
+
 void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouseY)
 {
 	auto now = std::chrono::steady_clock::now();
@@ -366,6 +415,8 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	Rotate(-57.5f, 1, 0, 0);
 	Rotate(45, 0, 0, 1);
 	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
+	const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
+	UpdateSunlight(minutesOfDay);
 	auto sectionStart = std::chrono::steady_clock::now();
 	const StoryGame::ActionHint hint = game.IsStoryMode() ? static_cast<const StoryGame&>(game).NearbyAction() : StoryGame::ActionHint{};
 	BuildScene(game, hint.m_Speaker);
@@ -382,8 +433,6 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	{
 		sectionStart = std::chrono::steady_clock::now();
 		bool gpuTiming = BeginGpuTimer(GpuPost);
-		// Other modes keep the daytime grade.
-		const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
 		PostProcess(game.m_Player.m_HitFlash, minutesOfDay);
 		if (gpuTiming)
 		{

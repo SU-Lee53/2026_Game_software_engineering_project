@@ -1,6 +1,9 @@
 ﻿#version 330 core
 uniform sampler2DArray u_Atlas;
 uniform vec4 u_Tint;
+uniform vec4 u_Sun;
+uniform vec3 u_SkyUp;
+uniform float u_HitFlash;
 in vec2 v_Uv;
 in vec4 v_Color;
 in vec3 v_Normal;
@@ -14,8 +17,16 @@ void main()
 		float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
 		color.rgb = mix(color.rgb, luminance * u_Tint.rgb * 2.4, 0.8);
 	}
-	float light = 0.58 + 0.42 * max(0.0, dot(normalize(v_Normal), normalize(vec3(-0.3, 0.4, 1.0))));
-	color.rgb *= light;
+	vec3 n = v_Normal * inversesqrt(max(dot(v_Normal, v_Normal), 0.00001));
+	float sky = clamp(0.5 + 0.5 * dot(n, u_SkyUp), 0.0, 1.0);
+	vec3 ambient = mix(vec3(0.25, 0.21, 0.19), vec3(0.54, 0.65, 0.81), sky);
+	float direct = max(0.0, dot(n, normalize(u_Sun.xyz)));
+	float highSun = clamp(dot(normalize(u_Sun.xyz), u_SkyUp), 0.0, 1.0);
+	vec3 sun = mix(vec3(0.88, 0.50, 0.28), vec3(0.68, 0.64, 0.53), smoothstep(0.69, 0.97, highSun));
+	vec3 key = mix(vec3(0.16, 0.23, 0.38), sun, u_Sun.w);
+	color.rgb *= ambient * mix(0.78, 1.0, u_Sun.w) + direct * key;
+	float rim = 1.0 - min(abs(n.z), 1.0);
+	color.rgb += vec3(0.95, 0.37, 0.13) * u_HitFlash * (0.18 + 0.82 * rim * rim);
 	color.rgb = pow(max(color.rgb, vec3(0.0)), vec3(1.0 / 2.2));
 	color.a *= u_Tint.a;
 	if (color.a < 0.01) discard;

@@ -183,6 +183,9 @@ void Renderer::CreateResourcePipeline()
 	m_ResourceBonesUniform = glGetUniformLocation(m_ResourceShader, "u_Bones[0]");
 	m_ResourceSkinnedUniform = glGetUniformLocation(m_ResourceShader, "u_Skinned");
 	m_ResourceTintUniform = glGetUniformLocation(m_ResourceShader, "u_Tint");
+	m_HitFlashUniform = glGetUniformLocation(m_ResourceShader, "u_HitFlash");
+	m_SunUniform = glGetUniformLocation(m_ResourceShader, "u_Sun");
+	m_SkyUpUniform = glGetUniformLocation(m_ResourceShader, "u_SkyUp");
 	std::vector<ResourcePack::Vertex> vertices;
 	std::vector<std::uint32_t> indices;
 	for (auto& item : m_Resources.m_Models)
@@ -278,7 +281,7 @@ void Renderer::SampleResourcePose(const ResourcePack::Model& model, const std::s
 }
 
 void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones,
-	float alpha, float r, float g, float b)
+	float alpha, float r, float g, float b, float hitFlash)
 {
 	UseShader(m_ResourceShader);
 	Matrix transform = Multiply(m_Projection, m_Transform);
@@ -305,9 +308,17 @@ void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vecto
 		glUniformMatrix4fv(m_ResourceBonesUniform, static_cast<GLsizei>(bones->size()), GL_FALSE, bones->front().data());
 	}
 	glUniform4f(m_ResourceTintUniform, r, g, b, alpha);
+	if (hitFlash > 0)
+	{
+		glUniform1f(m_HitFlashUniform, hitFlash);
+	}
 	BindVertexStream(m_ResourceVertexArray, m_ResourceVertexBuffer);
 	glDrawElements(GL_TRIANGLES, model.m_IndexCount, GL_UNSIGNED_INT,
 		reinterpret_cast<void*>(size_t(model.m_FirstIndex) * sizeof(std::uint32_t)));
+	if (hitFlash > 0)
+	{
+		glUniform1f(m_HitFlashUniform, 0);
+	}
 	++m_DrawCalls;
 	ProfileLog::Get().Count("render.resource_objects");
 	ProfileLog::Get().Count("render.vertices", model.m_IndexCount);
@@ -325,10 +336,20 @@ void Renderer::Resource(const std::string& name, float x, float y, float z, floa
 	const auto& bounds = model->m_Bounds;
 	PushTransform();
 	Translate(x, y, z);
+	bool tree = name == "N_AshTree" || name == "N_PineTree" || name == "N_DeadTree";
+	if (tree)
+	{
+		float wind = 0.024f * std::sin(m_ResourceTime * 1.18f + x * 0.063f + y * 0.035f)
+			+ 0.010f * std::sin(m_ResourceTime * 2.31f + phase);
+		Matrix bend = Identity();
+		bend[8] = wind;
+		bend[9] = wind * 0.45f;
+		m_Transform = Multiply(m_Transform, bend);
+	}
 	Rotate(yaw, 0, 0, 1);
 	Scale(width / (std::max)(0.001f, bounds[3] - bounds[0]), depth / (std::max)(0.001f, bounds[4] - bounds[1]),
 		height / (std::max)(0.001f, bounds[5] - bounds[2]));
-	bool rooted = name == "N_AshTree" || name == "N_PineTree" || name == "N_DeadTree" || name == "P_Streetlight";
+	bool rooted = tree || name == "P_Streetlight";
 	Translate(rooted ? 0 : -(bounds[0] + bounds[3]) * 0.5f, rooted ? 0 : -(bounds[1] + bounds[4]) * 0.5f, -bounds[2]);
 	std::vector<Matrix> bones;
 	Matrix hand;
@@ -371,7 +392,8 @@ void Renderer::Mechanism(const Obstacle& obstacle, bool open, float yaw, float a
 	PopTransform();
 }
 
-void Renderer::Person(const Character& actor, float r, float g, float b, Weapon weapon, const std::string& name, const std::string& routine)
+void Renderer::Person(const Character& actor, float r, float g, float b, Weapon weapon, const std::string& name,
+	const std::string& routine, float alpha)
 {
 	ProfileLog::Get().Count("render.character_objects");
 	const ResourcePack::Model* model = m_Resources.Find(name);
@@ -474,8 +496,8 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 		Rotate(90, 1, 0, 0);
 	}
 	Scale(1.65f, 1.65f, 1.65f);
-	bool hit = actor.m_HitFlash > 0;
-	SubmitResource(*model, &bones, 1, hit ? 1.4f : r * 1.6f, hit ? 1.15f : g * 1.6f, hit ? 1.0f : b * 1.6f);
+	float hit = (std::min)(1.0f, actor.m_HitFlash / 0.2f);
+	SubmitResource(*model, &bones, alpha, r * 1.6f, g * 1.6f, b * 1.6f, hit * hit);
 	bool phone = routine == "H_PhoneCall" && actor.m_Moving < 0.5f && !actor.m_Alert;
 	bool carry = routine == "H_CarryWalk" && !actor.m_Alert;
 	if ((phone || carry) && actor.m_Health > 0 && !actor.m_Surrender)
@@ -483,7 +505,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 		const ResourcePack::Model* item = m_Resources.Find(phone ? "R_Handset" : "R_CarryBox");
 		if (item)
 		{
-			SubmitResource(*item, &bones);
+			SubmitResource(*item, &bones, alpha);
 		}
 	}
 	if ((weapon == Weapon::Pistol || weapon == Weapon::Bat) && !phone && !carry && !actor.m_Surrender && actor.m_Health > 0)

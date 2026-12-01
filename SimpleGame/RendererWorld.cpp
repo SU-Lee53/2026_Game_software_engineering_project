@@ -3,6 +3,7 @@
 #include "StoryGame.h"
 #include "CityLayout.h"
 #include <cmath>
+#include <algorithm>
 
 void Renderer::Terrain(const TutorialGame& game)
 {
@@ -100,14 +101,59 @@ void Renderer::Terrain(const TutorialGame& game)
 			float length = std::sqrt(dx * dx + dy * dy);
 			float yaw = std::atan2(dy, dx) * 57.2957795f;
 			QueueGround(Concrete, x, y, length, street.m_Width + 6, 0.53f, 0.52f, 0.47f, 1, 0.028f, yaw, true);
-			bool footway = street.m_Kind == 3;
+			// Promenade tiles top out at 0.040. Footways sit below the tiles;
+			// asphalt wins at vehicle crossings and remains below the lane paint (0.055).
+			const bool footway = street.m_Kind == 3;
+			const float streetHeight = footway ? 0.034f : 0.048f;
 			QueueGround(footway ? Concrete : Asphalt, x, y, length, street.m_Width,
-				footway ? 0.57f : 0.27f, footway ? 0.56f : 0.29f, footway ? 0.49f : 0.30f, 1, 0.04f, yaw, true);
+				footway ? 0.57f : 0.27f, footway ? 0.56f : 0.29f, footway ? 0.49f : 0.30f, 1, streetHeight, yaw, true);
 			if (street.m_Width < 12 || footway) continue;
+			const Vec2 axis(dx / length, dy / length);
+			auto roadMark = [&](float along, float across, float width, float depth, float shade, float z)
+			{
+				QueueGround(-1, street.m_From.x + axis.x * along - axis.y * across,
+					street.m_From.y + axis.y * along + axis.x * across, width, depth,
+					shade, shade * 0.98f, shade * 0.90f, 1, z, yaw);
+			};
+			// Curb stones and inset drain grates lie below intersecting road surfaces.
+			for (int side : { -1, 1 })
+			{
+				const float curb = side * (street.m_Width * 0.5f + 0.22f);
+				roadMark(length * 0.5f, curb, length, 0.42f, 0.68f, 0.036f);
+				for (float d = 12; d + 2 < length; d += 26)
+				{
+					const float grate = curb + side * 0.68f;
+					roadMark(d, grate, 1.9f, 0.74f, 0.20f, 0.037f);
+					for (int bar = -2; bar <= 2; ++bar)
+						roadMark(d + bar * 0.32f, grate, 0.10f, 0.68f, 0.43f, 0.038f);
+				}
+			}
+			std::vector<float> crossings;
+			for (const CityLayout::Street& other : CityLayout::Streets)
+			{
+				if (other.m_Width < 12 || other.m_Kind == 3) continue;
+				const Vec2 branch(other.m_To.x - other.m_From.x, other.m_To.y - other.m_From.y);
+				const float cross = axis.x * branch.y - axis.y * branch.x;
+				if (std::abs(cross) < 0.70f * std::hypot(branch.x, branch.y) || std::abs(cross) < 0.001f) continue;
+				const Vec2 delta(other.m_From.x - street.m_From.x, other.m_From.y - street.m_From.y);
+				const float t = (delta.x * branch.y - delta.y * branch.x) / cross;
+				const float u = (delta.x * axis.y - delta.y * axis.x) / cross;
+				if (t < -0.01f || t > length + 0.01f || u < -0.001f || u > 1.001f) continue;
+				const float margin = other.m_Width * 0.5f * std::hypot(branch.x, branch.y) / std::abs(cross) + 2.2f;
+				const float along = t + margin < length - 2 ? t + margin : t - margin;
+				if (along < 2 || along > length - 2) continue;
+				if (std::any_of(crossings.begin(), crossings.end(), [&](float d) { return std::abs(d - along) < 6; })) continue;
+				crossings.push_back(along);
+				for (float stripe = 0.85f; stripe < street.m_Width * 0.5f - 0.6f; stripe += 1.7f)
+				{
+					for (int side : { -1, 1 }) roadMark(along, side * stripe, 2.6f, 0.82f, 0.76f, 0.057f);
+				}
+			}
 			int steps = int(length / 10);
 			for (int mark = 1; mark < steps; ++mark)
 			{
 				float t = float(mark) / steps;
+				if (std::any_of(crossings.begin(), crossings.end(), [&](float d) { return std::abs(d - length * t) < 3; })) continue;
 				QueueGround(-1, street.m_From.x + dx * t, street.m_From.y + dy * t,
 					3, 0.22f, 0.82f, 0.73f, 0.48f, 1, 0.055f, yaw);
 			}
@@ -166,7 +212,7 @@ void Renderer::Campfire(Vec2 position, float time)
 	if (m_EnvironmentShader)
 	{
 		glUniform1f(m_EnvironmentTimeUniform, time);
-		glUniform1i(m_EnvironmentFireUniform, 1);
+		glUniform1i(m_EnvironmentEffectUniform, 1);
 	}
 	Tint(1, 0.5f, 0.1f, 0.7f);
 	BeginMesh(Primitive::Quads);
@@ -199,6 +245,39 @@ void Renderer::DrawCan(Vec2 position, float z)
 	SubmitMesh();
 	Ellipse(position.x, position.y, z + 0.81f, 0.34f, 0.34f, 0.87f, 0.88f, 0.86f, 1);
 	Ellipse(position.x + 0.1f, position.y, z + 0.82f, 0.09f, 0.12f, 0.2f, 0.2f, 0.19f, 1);
+}
+
+void Renderer::GroundRing(Vec2 center, float radius, float thickness, float z)
+{
+	BeginMesh(Primitive::Strip);
+	for (int segment = 0; segment <= 32; ++segment)
+	{
+		float angle = segment * (6.2831853f / 32);
+		float x = std::cos(angle);
+		float y = std::sin(angle);
+		Vertex(center.x + x * radius, center.y + y * radius, z);
+		Vertex(center.x + x * (radius - thickness), center.y + y * (radius - thickness), z);
+	}
+	SubmitMesh();
+}
+
+void Renderer::BeginPuffs()
+{
+	UseShader(m_EnvironmentShader);
+	glUniform1i(m_EnvironmentEffectUniform, 2);
+	BeginMesh(Primitive::Quads);
+}
+
+void Renderer::Puff(Vec2 center, float z, float width, float height)
+{
+	// The view rotation is fixed. These world-space axes keep the soft sprites facing the camera.
+	float side = width * 0.7071068f;
+	float up = height * 0.37993f;
+	float rise = height * 0.84339f;
+	Uv(0, 0); Vertex(center.x - side - up, center.y + side - up, z - rise);
+	Uv(1, 0); Vertex(center.x + side - up, center.y - side - up, z - rise);
+	Uv(1, 1); Vertex(center.x + side + up, center.y - side + up, z + rise);
+	Uv(0, 1); Vertex(center.x - side + up, center.y + side + up, z + rise);
 }
 
 void Renderer::Effect(const CombatEffect& effect)
@@ -261,16 +340,64 @@ void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 	if (obstacle.m_Style == 2)
 	{
 		UseShader(m_EnvironmentShader);
-		glUniform1i(m_EnvironmentFireUniform, 0);
+		glUniform1i(m_EnvironmentEffectUniform, 0);
 		glUniform1f(m_EnvironmentTimeUniform, time);
+		glUniform4f(m_WaterBoundsUniform, obstacle.m_Position.x, obstacle.m_Position.y,
+			obstacle.m_Size.x * 0.5f, obstacle.m_Size.y * 0.5f);
 		// Place the highlights just above the water mesh (base 0.16, height 0.08).
 		Ground(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, 1, 1, 1, 1, 0.26f);
 		UseShader(0);
 	}
-	else if (obstacle.m_Style == 5)
+	else if (obstacle.m_Style == 5 && m_Daylight < 1)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		Ellipse(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f, obstacle.m_Height * 0.97f, 2, 2, 1, 0.7f, 0.3f, 0.26f);
+		float lamps = 1 - m_Daylight;
+		Vec2 head(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f);
+		BeginPuffs();
+		Tint(1, 0.61f, 0.25f, 0.32f * lamps);
+		Puff(head, obstacle.m_Height * 0.97f, 2.2f, 1.8f);
+		Tint(1, 0.89f, 0.64f, lamps);
+		Puff(head, obstacle.m_Height * 0.97f, 0.54f, 0.42f);
+		SubmitMesh();
+		UseShader(0);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	}
+	else if (obstacle.m_ResourceModel == "C_Ironworks_Stack")
+	{
+		BeginPuffs();
+		for (int i = 0; i < 9; ++i)
+		{
+			float age = std::fmod(time * 0.15f + obstacle.m_Position.y * 0.13f + i / 9.0f, 1.0f);
+			float drift = age * age;
+			float size = 0.7f + 3.1f * age;
+			float density = (std::min)(1.0f, age * 12) * (1 - age);
+			Vec2 position(obstacle.m_Position.x + 8 * drift, obstacle.m_Position.y + 3 * drift + age * std::sin(i * 2.4f));
+			Tint(0.57f + 0.16f * age, 0.59f + 0.14f * age, 0.61f + 0.11f * age, 0.46f * density);
+			Puff(position, obstacle.m_ArtElevation + obstacle.m_Height + age * 10, size, size * 0.83f);
+		}
+		SubmitMesh();
+		UseShader(0);
+	}
+	else if (obstacle.m_Style == 3)
+	{
+		BeginMesh(Primitive::Quads);
+		for (int i = 0; i < 3; ++i)
+		{
+			float seed = obstacle.m_Position.x * 0.17f + obstacle.m_Position.y * 0.07f + i * 2.37f;
+			float age = std::fmod(time * 0.24f + seed, 1.0f);
+			float flutter = time * 3.4f + seed;
+			float x = obstacle.m_Position.x + 6 * age + 0.85f * std::sin(flutter);
+			float y = obstacle.m_Position.y + 2 * age + 0.65f * std::cos(flutter * 0.82f);
+			float z = 0.24f + obstacle.m_Height * 0.69f * (1 - age);
+			float fade = (std::min)(1.0f, (std::min)(age, 1 - age) * 9);
+			float roll = 0.16f * std::cos(flutter * 1.8f);
+			Tint(0.66f, 0.53f, 0.24f, fade);
+			Vertex(x - 0.31f, y - 0.13f, z);
+			Vertex(x + 0.05f, y - 0.12f, z + roll);
+			Tint(0.88f, 0.71f, 0.33f, fade);
+			Vertex(x + 0.31f, y + 0.13f, z);
+			Vertex(x - 0.05f, y + 0.12f, z - roll);
+		}
+		SubmitMesh();
 	}
 }

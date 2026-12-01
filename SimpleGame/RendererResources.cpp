@@ -95,14 +95,20 @@ Renderer::Renderer(int windowSizeX, int windowSizeY)
 	m_EnvironmentShader = LoadShader("Environment.vs", "Environment.fs");
 	m_EnvironmentMvpUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Mvp") : -1;
 	m_EnvironmentTimeUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Time") : -1;
-	m_EnvironmentFireUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Fire") : -1;
+	m_EnvironmentEffectUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_Effect") : -1;
+	m_WaterBoundsUniform = m_EnvironmentShader ? glGetUniformLocation(m_EnvironmentShader, "u_WaterBounds") : -1;
 	m_PostShader = LoadShader("PostProcess.vs", "PostProcess.fs");
 	if (m_PostShader)
 	{
 		m_SceneUniform = glGetUniformLocation(m_PostShader, "u_Scene");
 		m_TexelUniform = glGetUniformLocation(m_PostShader, "u_Texel");
 		m_DamageUniform = glGetUniformLocation(m_PostShader, "u_Damage");
-		m_HourUniform = glGetUniformLocation(m_PostShader, "u_Hour");
+		m_SolarTimeUniform = glGetUniformLocation(m_PostShader, "u_SolarTime");
+		m_WorldToClipUniform = glGetUniformLocation(m_PostShader, "u_WorldToClip");
+		m_CloudTimeUniform = glGetUniformLocation(m_PostShader, "u_CloudTime");
+		UseShader(m_PostShader);
+		glUniform1i(glGetUniformLocation(m_PostShader, "u_Depth"), 2);
+		UseShader(0);
 	}
 	Resize(windowSizeX, windowSizeY);
 	glGenQueries(GpuSectionCount * GpuQuerySlots, &m_GpuQueries[0][0]);
@@ -295,8 +301,8 @@ void Renderer::ReleaseTarget()
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glDeleteFramebuffers(1, &m_Framebuffer);
 	glDeleteTextures(1, &m_SceneTexture);
-	glDeleteRenderbuffers(1, &m_DepthBuffer);
-	m_Framebuffer = m_SceneTexture = m_DepthBuffer = 0;
+	glDeleteTextures(1, &m_DepthTexture);
+	m_Framebuffer = m_SceneTexture = m_DepthTexture = 0;
 	m_PostReady = false;
 }
 
@@ -318,13 +324,17 @@ void Renderer::Resize(int width, int height)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-	glGenRenderbuffers(1, &m_DepthBuffer);
-	glBindRenderbuffer(GL_RENDERBUFFER, m_DepthBuffer);
-	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, m_WindowSizeX, m_WindowSizeY);
+	glGenTextures(1, &m_DepthTexture);
+	glBindTexture(GL_TEXTURE_2D, m_DepthTexture);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, m_WindowSizeX, m_WindowSizeY, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 	glGenFramebuffers(1, &m_Framebuffer);
 	glBindFramebuffer(GL_FRAMEBUFFER, m_Framebuffer);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_SceneTexture, 0);
-	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_DepthBuffer);
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, m_DepthTexture, 0);
 	m_PostReady = glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
 	if (!m_PostReady)
 	{
@@ -333,7 +343,6 @@ void Renderer::Resize(int width, int height)
 	}
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glBindTexture(GL_TEXTURE_2D, 0);
-	glBindRenderbuffer(GL_RENDERBUFFER, 0);
 	m_BoundTexture = 0;
 }
 
@@ -343,9 +352,15 @@ void Renderer::PostProcess(float damage, int minutesOfDay)
 	glDisable(GL_DEPTH_TEST);
 	glDisable(GL_BLEND);
 	UseShader(m_PostShader);
+	const Matrix worldToClip = Multiply(m_Projection, m_Transform);
+	glUniformMatrix4fv(m_WorldToClipUniform, 1, GL_FALSE, worldToClip.data());
+	glUniform1f(m_CloudTimeUniform, m_ResourceTime);
+	glActiveTexture(GL_TEXTURE2);
+	glBindTexture(GL_TEXTURE_2D, m_DepthTexture);
+	glActiveTexture(GL_TEXTURE0);
 	m_Texture = m_SceneTexture;
 	glUniform1i(m_SceneUniform, 0);
-	glUniform1f(m_HourUniform, minutesOfDay / 60.0f);
+	glUniform2f(m_SolarTimeUniform, minutesOfDay / 60.0f, m_Daylight);
 	glUniform2f(m_TexelUniform, 1.0f / m_WindowSizeX, 1.0f / m_WindowSizeY);
 	glUniform1f(m_DamageUniform, (std::min)(1.0f, damage / 0.3f));
 	BeginMesh(Primitive::Quads);
@@ -358,6 +373,9 @@ void Renderer::PostProcess(float damage, int minutesOfDay)
 	Uv(0, 1);
 	Vertex(-1, 1);
 	SubmitMesh();
+	glActiveTexture(GL_TEXTURE2);
+	glBindTexture(GL_TEXTURE_2D, 0);
+	glActiveTexture(GL_TEXTURE0);
 	UseShader(0);
 	UseMaterial(-1);
 	glEnable(GL_BLEND);
