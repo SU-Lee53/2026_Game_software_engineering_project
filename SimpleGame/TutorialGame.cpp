@@ -116,6 +116,11 @@ void TutorialGame::CloseWeaponWheel(bool equip)
 	m_WeaponWheelOpen = false;
 }
 
+void TutorialGame::EquipPreviousWeapon()
+{
+	EquipWeapon(m_PreviousWeapon);
+}
+
 bool TutorialGame::EquipWeapon(Weapon weapon)
 {
 	if (!AmmoFor(weapon).m_Owned)
@@ -125,6 +130,7 @@ bool TutorialGame::EquipWeapon(Weapon weapon)
 	if (m_Weapon != weapon)
 	{
 		m_Reload = 0;
+		m_PreviousWeapon = m_Weapon;
 		m_Weapon = weapon;
 	}
 	return true;
@@ -254,6 +260,7 @@ void TutorialGame::Reset()
 	m_HitMarker = 0;
 	m_Quest = m_Medicine = m_Camera = 0;
 	m_Weapon = Weapon::Unarmed;
+	m_PreviousWeapon = m_Weapon;
 	m_Weapons = {};
 	m_Weapons[static_cast<int>(Weapon::Unarmed)].m_Owned = true;
 	m_Weapons[static_cast<int>(Weapon::Bat)].m_Owned = true;
@@ -717,6 +724,7 @@ void TutorialGame::SaveCheckpoint()
 	m_SavedCamera = m_Camera;
 	m_SavedDefeated = m_Defeated;
 	m_SavedWeapon = m_Weapon;
+	m_SavedPreviousWeapon = m_PreviousWeapon;
 	m_SavedWeapons = m_Weapons;
 	m_SavedHeals = m_Heals;
 	m_SavedXp = m_Xp;
@@ -765,6 +773,7 @@ void TutorialGame::Respawn()
 	m_Medicine = m_SavedMedicine;
 	m_Camera = m_SavedCamera;
 	m_Weapon = m_SavedWeapon;
+	m_PreviousWeapon = m_SavedPreviousWeapon;
 	m_Weapons = m_SavedWeapons;
 	m_Heals = m_SavedHeals;
 	m_Xp = m_SavedXp;

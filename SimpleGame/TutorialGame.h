@@ -120,6 +120,7 @@ public:
 	Weapon EquippedWeapon() const { return m_Weapon; }
 	const WeaponAmmo& AmmoFor(Weapon weapon) const { return m_Weapons[static_cast<int>(weapon)]; }
 	bool ModalOpen() const;
+	void EquipPreviousWeapon();
 	bool OpenWeaponWheel();
 	bool WeaponWheelOpen() const { return m_WeaponWheelOpen; }
 	Weapon WeaponWheelSelection() const { return m_WeaponWheelSelection; }
@@ -208,6 +209,7 @@ protected:
 	int AttackDamage(Weapon weapon, float distance) const;
 
 	Weapon m_Weapon = Weapon::Unarmed;
+	Weapon m_PreviousWeapon = Weapon::Unarmed;
 	std::array<WeaponAmmo, WeaponCount> m_Weapons = {};
 
 
@@ -235,6 +237,7 @@ private:
 	int m_SavedCamera = 0;
 	int m_SavedDefeated = 0;
 	Weapon m_SavedWeapon = Weapon::Unarmed;
+	Weapon m_SavedPreviousWeapon = Weapon::Unarmed;
 	std::array<WeaponAmmo, WeaponCount> m_SavedWeapons = {};
 	int m_SavedHeals = 0;
 	int m_SavedXp = 0;

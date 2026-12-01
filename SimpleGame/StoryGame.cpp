@@ -450,7 +450,7 @@ void StoryGame::Interact()
 		if (m_World.TakeBag(m_Player.m_Position))
 		{
 			ClaimBagContents();
-			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab: 무기 선택, C: 연락처.";
+			m_Dialogue = "가방에서 총기와 경찰 증거 드라이브를 회수했습니다. Tab 길게: 무기 선택, C: 연락처.";
 			SyncWorldVisuals();
 		}
 		return;
@@ -547,7 +547,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 			if (m_World.GunIssued() && !AmmoFor(Weapon::Pistol).m_Owned)
 			{
 				GrantFirearms(GetWeaponInfo(Weapon::Pistol).m_StartingReserve);
-				m_Dialogue += "\n권총, SMG, AR, 샷건을 획득했습니다. Tab: 무기 선택.";
+				m_Dialogue += "\n권총, SMG, AR, 샷건을 획득했습니다. Tab 길게: 무기 선택.";
 			}
 			if (m_World.MedicineDelivered() && !m_MedicineRewarded)
 			{
@@ -874,6 +874,7 @@ bool StoryGame::LoadGame(const char* path)
 		m_Weapons[static_cast<int>(Weapon::Pistol)] = legacyPistol;
 	}
 	EquipWeapon(static_cast<Weapon>(weapon));
+	m_PreviousWeapon = m_Weapon;
 	m_Heals = heals;
 	m_Camera = camera;
 	m_MedicineRewarded = medicineRewarded;
