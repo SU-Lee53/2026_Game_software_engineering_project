@@ -17,9 +17,12 @@ void main()
 	}
 	else
 	{
-		float wave = sin(v_Position.x * 1.5 + v_Position.y * 0.6 + u_Time * 1.8);
-		float ripple = sin(v_Position.y * 3.0 - u_Time * 2.2 + wave);
-		float glint = pow(0.5 + 0.5 * ripple, 14.0);
-		FragColor = vec4(vec3(0.08, 0.27, 0.35) + wave * 0.025 + glint * vec3(0.22, 0.28, 0.3), 1.0);
+		float swell = sin(dot(v_Position.xy, vec2(0.28, 0.16)) + u_Time * 0.8);
+		float phase = dot(v_Position.xy, vec2(0.18, 1.6)) - u_Time * 1.4 + swell;
+		float crest = pow(0.5 + 0.5 * sin(phase), 10.0);
+		// Fade narrow highlights as they approach the pixel sampling limit.
+		float detail = 1.0 - smoothstep(0.45, 1.4, fwidth(phase));
+		float glint = crest * detail * (0.18 + 0.14 * swell);
+		FragColor = vec4(0.59, 0.80, 0.84, glint);
 	}
 }

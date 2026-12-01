@@ -353,7 +353,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		if (obstacle.m_Style == 2)
 		{
 			AddPart(object, obstacle, bounds, height, ScenePass::Terrain,
-				[this, &obstacle, &game]() { Reservoir(obstacle, game.m_Elapsed); });
+				[this, &obstacle]() { Reservoir(obstacle); });
 			m_ObstacleBodies.push_back(nullptr);
 		}
 		else
@@ -397,8 +397,9 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 		}
 		if ((!game.m_FirstLevel && obstacle.m_Style == 2) || obstacle.m_Style == 5)
 		{
-			AddPart(object, obstacle, SceneRect(-70, -40, 70, 40), height, ScenePass::Effect,
-				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_FirstLevel, game.m_Elapsed); });
+			const SceneRect effectBounds = obstacle.m_Style == 2 ? bounds : SceneRect(-70, -40, 70, 40);
+			AddPart(object, obstacle, effectBounds, height, ScenePass::Effect,
+				[this, &obstacle, &game]() { EnvironmentEffect(obstacle, game.m_Elapsed); });
 		}
 	}
 	m_BuiltGame = &game;

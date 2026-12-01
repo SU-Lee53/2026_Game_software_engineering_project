@@ -220,10 +220,10 @@ private:
 	void Person(const Character& actor, float r, float g, float b, int weapon = 0,
 		const std::string& model = "H_Civilian", const std::string& routine = "H_Idle");
 	void Terrain(const TutorialGame& game);
-	void Reservoir(const Obstacle& lake, float time);
+	void Reservoir(const Obstacle& lake);
 	void Effect(const CombatEffect& effect);
 	void Campfire(Vec2 position, float time);
-	void EnvironmentEffect(const Obstacle& obstacle, bool firstLevel, float time);
+	void EnvironmentEffect(const Obstacle& obstacle, float time);
 	void BuildScene(const TutorialGame& game, const Character* speaker);
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
