@@ -352,6 +352,7 @@ private:
 	void RemoteEvents();
 	void ResetRegion();
 	void ScheduleRegional(StoryNpc& npc);
+	void AssignCrossingPost(StoryNpc& npc);
 	void ConfigureRoutine(StoryNpc& npc, bool relocate);
 	void BeginRoutine(StoryNpc& npc, Vec2 destination, StoryTask task, StoryRoutine routine, float dwell);
 	void PlanPath(StoryNpc& npc, bool cautious);

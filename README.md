@@ -47,9 +47,10 @@ use different routines. Maintenance and supply workers wear existing job models;
 weapons are holstered during routine work/rest and crates appear during deliveries.
 Neutral routine paths stay inside their assigned district. Pursuit and support
 can leave it when the situation requires. The five rulers remain Security,
-Organization, Smugglers, Rangers and Union. Automatic faction combat requires a
-sustained sighting inside a small guarded facility area, with a grace period after spawning. Public city streets do not host automatic
-faction-versus-faction shootouts. Carrying a weapon on a public street produces a warning, while
+Organization, Smugglers, Rangers and Union. Hostile patrols can meet at the Old Town road junction
+and on the approach to Cargo Quay. They engage after sustained line of sight and resume
+their patrols if contact breaks or their factions make peace. Service yards also allow faction combat.
+Carrying a weapon on a public street produces a warning, while
 aggression, hostile standing and restricted areas can still provoke guards.
 Pursuit stays within the unit's duty area. Allied factions can answer nearby
 support calls. Talk to a regional

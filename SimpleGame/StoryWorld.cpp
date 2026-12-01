@@ -1135,6 +1135,7 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		ReactResident(npc, playerPosition, playerArmed);
 		GuardThink(npc, dt, playerPosition, playerArmed, noise);
 		FactionCombat(npc, dt);
+		if (npc.m_FactionTarget >= 0) continue;
 		if (npc.m_Alert != StoryAlert::Hostile && npc.m_Alert != StoryAlert::Searching &&
 			npc.m_Alert != StoryAlert::CallingSupport && npc.m_Alert != StoryAlert::Retreating)
 		{
@@ -2571,6 +2572,7 @@ bool StoryWorld::Load(std::istream& input)
 			npc.m_Destination = SafePosition(npc.m_Destination);
 			npc.m_RoutineArrived = false;
 		}
+		AssignCrossingPost(npc);
 		if (!npc.m_Regional || !npc.m_RoutineArrived)
 		{
 			PlanPath(npc, false);

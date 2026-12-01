@@ -191,14 +191,19 @@ void StoryGame::SyncWorldVisuals(float dt)
 		}
 		view.m_Health = int(npc.m_Health);
 		view.m_Visible = !npc.m_Departed;
-		view.m_Alert = npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
+		view.m_Alert = npc.m_FactionTarget >= 0 || npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
 			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating;
 		view.m_Surrender = npc.m_Alert == StoryAlert::Surrendered;
 		view.m_PhoneCall = npc.m_PhonePoseTime > 0;
 		float traveled = Distance(previous, view.m_Position);
 		view.m_Moving = traveled > 0.001f ? 1.0f : 0.0f;
 		view.m_WalkPhase += traveled * 2.8f;
-		if (traveled > 0.001f)
+		const StoryNpc* opponent = npc.m_FactionTarget >= 0 ? m_World.Find(npc.m_FactionTarget) : nullptr;
+		if (opponent)
+		{
+			view.m_Facing = Direction(view.m_Position, opponent->m_Position);
+		}
+		else if (traveled > 0.001f)
 		{
 			view.m_Facing = Direction(previous, view.m_Position);
 		}

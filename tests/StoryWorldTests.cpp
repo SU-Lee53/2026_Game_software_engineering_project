@@ -852,6 +852,37 @@ namespace
 		assert(!world.Shots().empty());
 	}
 
+	void OpposingPatrolsMeetOnTheQuay()
+	{
+		StoryWorld world;
+		SetupRegion(world);
+		const StoryNpc* ranger = nullptr;
+		const StoryNpc* smuggler = nullptr;
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			if (!npc.m_FieldUnit || npc.m_HomeVillage != 3) continue;
+			if (npc.m_DutySlot == 2) ranger = &npc;
+			if (npc.m_DutySlot == 3) smuggler = &npc;
+		}
+		assert(ranger && smuggler && ranger->m_Faction == StoryFaction::Rangers && smuggler->m_Faction == StoryFaction::Smugglers);
+		world.SetFactionRelation(ranger->m_Faction, smuggler->m_Faction, -60);
+		bool exchangedFire = false;
+		for (int step = 0; step < 180 && !exchangedFire; ++step)
+		{
+			world.Tick(0.5f, Vec2(196, 30), false, 0, false);
+			for (const StoryShot& shot : world.Shots())
+			{
+				exchangedFire = exchangedFire ||
+					(shot.m_GuardIndex == ranger->m_VisualIndex && shot.m_TargetNpc == smuggler->m_Id) ||
+					(shot.m_GuardIndex == smuggler->m_VisualIndex && shot.m_TargetNpc == ranger->m_Id);
+			}
+		}
+		assert(exchangedFire);
+		world.SetFactionRelation(ranger->m_Faction, smuggler->m_Faction, 30);
+		world.Tick(1, Vec2(196, 30), false, 0, false);
+		assert(ranger->m_FactionTarget < 0 && smuggler->m_FactionTarget < 0);
+	}
+
 	void PreviousRegionSavesReceiveNewAddressesAndRoutines()
 	{
 		StoryWorld original;
@@ -1165,6 +1196,7 @@ int main()
 	SeparatedCampsDoNotStartAnImmediateWar();
 	PublicWeaponCarryingDoesNotStartGunfire();
 	FactionCombatRequiresAServiceYardEncounterAndObservation();
+	OpposingPatrolsMeetOnTheQuay();
 	PreviousRegionSavesReceiveNewAddressesAndRoutines();
 	SeparatedCitySavesRelocateResidentsAndPlayer();
 	VersionNineCampsBecomeDispersedDuties();

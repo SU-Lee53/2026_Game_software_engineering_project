@@ -20,6 +20,22 @@ namespace
 		return (std::max)(low, (std::min)(high, value));
 	}
 
+	// Two existing field patrols approach each crossing from opposite ends of the road.
+	struct Crossing
+	{
+		Vec2 m_Center;
+		StoryFaction m_Visitor;
+	};
+	const Crossing* AssignedCrossing(const StoryNpc& npc)
+	{
+		static const Crossing oldTown = { Vec2(208, 80), StoryFaction::Organization };
+		static const Crossing quay = { CityLayout::Landmarks[3].m_Stop, StoryFaction::Smugglers };
+		if (!npc.m_Regional || !npc.m_Guard || !npc.m_FieldUnit || (npc.m_DutySlot != 2 && npc.m_DutySlot != 3)) return nullptr;
+		if (npc.m_HomeVillage == 0) return &oldTown;
+		if (npc.m_HomeVillage == 3) return &quay;
+		return nullptr;
+	}
+
 	const CityLayout::Duty& AssignedDuty(const StoryNpc& npc)
 	{
 		int district = Limit(npc.m_HomeVillage, 0, StoryWorld::VillageCount - 1);
@@ -332,6 +348,16 @@ Vec2 StoryWorld::SafePosition(Vec2 desired) const
 	return Vec2(208, 80);
 }
 
+void StoryWorld::AssignCrossingPost(StoryNpc& npc)
+{
+	const Crossing* crossing = AssignedCrossing(npc);
+	if (!crossing) return;
+	const float side = npc.m_DutySlot == 2 ? -1.0f : 1.0f;
+	npc.m_Home = Vec2(crossing->m_Center.x + side * 22, crossing->m_Center.y);
+	npc.m_Visit = Vec2(crossing->m_Center.x + side * 5, crossing->m_Center.y);
+	if (npc.m_DutySlot == 3) npc.m_Faction = crossing->m_Visitor;
+}
+
 void StoryWorld::ConfigureRoutine(StoryNpc& npc, bool relocate)
 {
 	int village = npc.m_HomeVillage;
@@ -374,6 +400,7 @@ void StoryWorld::ConfigureRoutine(StoryNpc& npc, bool relocate)
 		npc.m_ShiftStart = (7 + slot % 3) * 60;
 		npc.m_ShiftEnd = (17 + slot % 3) * 60;
 	}
+	AssignCrossingPost(npc);
 	if (relocate)
 	{
 		npc.m_Position = npc.m_Home;
@@ -563,6 +590,13 @@ void StoryWorld::ScheduleRegional(StoryNpc& npc)
 	}
 	if (npc.m_Guard)
 	{
+		if (AssignedCrossing(npc))
+		{
+			const bool approaching = npc.m_PatrolStep++ % 2 == 0;
+			npc.m_PatrolEnd = approaching ? npc.m_Visit : npc.m_Home;
+			BeginRoutine(npc, npc.m_PatrolEnd, StoryTask::Patrol, StoryRoutine::Patrol, approaching ? 12.0f : 5.0f);
+			return;
+		}
 		const CityLayout::Duty& duty = AssignedDuty(npc);
 		int phase = (npc.m_PatrolStep++ + npc.m_DutySlot) % 6;
 		float stagger = float(npc.m_Id % 17);
@@ -675,9 +709,12 @@ void StoryWorld::Respawn(StoryNpc& npc, Vec2 playerPosition)
 
 void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 {
+	const Crossing* crossing = AssignedCrossing(npc);
+	const bool onApproach = crossing && Distance(npc.m_Position, crossing->m_Center) <= 25;
+	const bool inYard = npc.m_Guard && CityLayout::ServiceArea(npc.m_Position);
 	if (!npc.m_Guard || npc.m_CombatGrace > 0 || npc.m_Alert == StoryAlert::Surrendered ||
 		npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
-		npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating || !CityLayout::ServiceArea(npc.m_Position))
+		npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating || (!onApproach && !inYard))
 	{
 		npc.m_FactionContact = 0;
 		npc.m_FactionTarget = -1;
@@ -688,12 +725,14 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	for (StoryNpc& other : m_Npcs)
 	{
 		if (!other.m_Guard || other.m_Health <= 0 || other.m_Detained || other.m_Departed || other.m_CombatGrace > 0 ||
-			!CityLayout::ServiceArea(other.m_Position) || FactionRelation(npc.m_Faction, other.m_Faction) > -30)
+			other.m_Alert == StoryAlert::Surrendered || FactionRelation(npc.m_Faction, other.m_Faction) > -30)
 		{
 			continue;
 		}
 		float distance = Distance(npc.m_Position, other.m_Position);
-		if (distance < nearest && m_Sight(npc.m_Position, other.m_Position))
+		if (distance >= nearest) continue;
+		const bool sameCrossing = onApproach && AssignedCrossing(other) == crossing && Distance(other.m_Position, crossing->m_Center) <= 25;
+		if ((sameCrossing || (inYard && CityLayout::ServiceArea(other.m_Position))) && m_Sight(npc.m_Position, other.m_Position))
 		{
 			target = &other;
 			nearest = distance;

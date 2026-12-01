@@ -523,7 +523,7 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	};
 	for (size_t i = 0; i < game.m_Residents.size(); ++i)
 	{
-		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().Find(int(i)) : nullptr;
+		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().FindByVisual(false, int(i)) : nullptr;
 		std::string model = npc ? "R_Resident_" + std::to_string(npc->m_HomeVillage) + "_" + std::to_string(npc->m_DutySlot) : "H_Civilian";
 		if (npc && npc->m_Role == StoryRole::Mechanic)
 		{
@@ -543,7 +543,7 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	for (size_t index = 0; index < game.m_Enemies.size(); ++index)
 	{
 		const Character& enemy = game.m_Enemies[index];
-		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().Find(100 + int(index)) : nullptr;
+		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().FindByVisual(true, int(index)) : nullptr;
 		const float colors[6][3] = { {0.4f, 0.5f, 0.4f}, {0.55f, 0.26f, 0.22f}, {0.45f, 0.27f, 0.45f},
 			{0.72f, 0.51f, 0.17f}, {0.25f, 0.46f, 0.3f}, {0.3f, 0.47f, 0.67f} };
 		int faction = npc ? int(npc->m_Faction) : 1;
@@ -570,7 +570,7 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 			(npc->m_Routine == StoryRoutine::Home || npc->m_Routine == StoryRoutine::Social ||
 			 npc->m_Routine == StoryRoutine::Work && (std::string(StoryWorld::DutyName(*npc)) == "maintenance" ||
 			 std::string(StoryWorld::DutyName(*npc)) == "logistics"));
-		bool showLabel = !game.IsStoryMode() || (enemy.m_Alert && !enemy.m_Surrender);
+		bool showLabel = !game.IsStoryMode() || (enemy.m_Alert && !enemy.m_Surrender && (!npc || npc->m_FactionTarget < 0));
 		person(enemy, red, green, blue, game.m_FirstLevel ? Weapon::Bat : holstered ? Weapon::Unarmed : Weapon::Pistol, showLabel, label, model, routineFor(npc, enemy));
 	}
 	person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
