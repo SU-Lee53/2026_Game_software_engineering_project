@@ -11,6 +11,9 @@
 
 namespace
 {
+	constexpr float RunningStepDistance = 4.0f;
+	constexpr float FootstepHearingRadius = 10.0f;
+	constexpr float CanHearingRadius = 20.0f;
 	constexpr int DockWorkerIndex = 6;
 	constexpr int ParcelCourierIndex = 4;
 	constexpr int ParcelRecipientIndex = 22;
@@ -436,6 +439,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CollectedCans = 0;
 	m_CarryingCan = false;
 	m_CanThrow = CanThrow();
+	m_RunDistanceSinceStep = 0;
 	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
 	m_MedicineDelivered = false;
@@ -1024,7 +1028,7 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		m_CanThrow.m_TimeLeft = (std::max)(0.0f, m_CanThrow.m_TimeLeft - dt);
 		if (m_CanThrow.m_TimeLeft == 0)
 		{
-			InvestigateCan(m_CanThrow.m_Landing);
+			InvestigateNoise(m_CanThrow.m_Landing, CanHearingRadius);
 		}
 	}
 	RemoteEvents();
@@ -1212,11 +1216,34 @@ bool StoryWorld::ThrowCan(Vec2 from, Vec2 target)
 	return true;
 }
 
-void StoryWorld::InvestigateCan(Vec2 position)
+void StoryWorld::ReportRunningMovement(Vec2 from, Vec2 to)
+{
+	const float distance = Distance(from, to);
+	m_RunDistanceSinceStep += distance;
+	while (m_RunDistanceSinceStep >= RunningStepDistance)
+	{
+		m_RunDistanceSinceStep -= RunningStepDistance;
+		const float t = 1.0f - m_RunDistanceSinceStep / distance;
+		const Vec2 step(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t);
+		// One guard finishes inspecting this spot even if more footsteps follow nearby.
+		const bool beingInvestigated = std::any_of(m_Npcs.begin(), m_Npcs.end(), [step](const StoryNpc& npc)
+		{
+			return npc.m_Guard && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed &&
+				npc.m_Alert == StoryAlert::Routine && npc.m_Task == StoryTask::InspectNoise &&
+				Distance(npc.m_Destination, step) < FootstepHearingRadius;
+		});
+		if (!beingInvestigated)
+		{
+			InvestigateNoise(step, FootstepHearingRadius);
+		}
+	}
+}
+
+void StoryWorld::InvestigateNoise(Vec2 position, float radius)
 {
 	StoryNpc* listener = nullptr;
 	std::vector<Vec2> path;
-	float nearest = 20;
+	float nearest = radius;
 	for (StoryNpc& npc : m_Npcs)
 	{
 		if (!npc.m_Guard || npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed ||
@@ -2448,6 +2475,7 @@ bool StoryWorld::Load(std::istream& input)
 	m_CollectedCans = collectedCans;
 	m_CarryingCan = carryingCan;
 	m_CanThrow = flight;
+	m_RunDistanceSinceStep = 0;
 	m_ParcelStatus = static_cast<ParcelStatus>(parcelStatus);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);
