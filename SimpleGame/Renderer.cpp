@@ -9,6 +9,15 @@
 #include <algorithm>
 #include <cmath>
 
+namespace
+{
+	float SmoothStep(float start, float end, float value)
+	{
+		const float t = (std::max)(0.0f, (std::min)(1.0f, (value - start) / (end - start)));
+		return t * t * (3.0f - 2.0f * t);
+	}
+}
+
 float Renderer::BaseCameraScale() const
 {
 	return (std::max)(4.0f, m_WindowSizeY / 82.0f);
@@ -348,6 +357,17 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	m_StreamUsedBytes = 0;
 	m_ResourceDelta = (std::max)(0.0f, (std::min)(0.1f, game.m_Elapsed - m_ResourceTime));
 	m_ResourceTime = game.m_Elapsed;
+
+	float dusk = 0;
+	float night = 0;
+	if (game.IsStoryMode())
+	{
+		const float hour = static_cast<const StoryGame&>(game).World().MinutesOfDay() / 60.0f;
+		night = 1.0f - SmoothStep(5.0f, 8.0f, hour) + SmoothStep(18.5f, 21.0f, hour);
+		dusk = SmoothStep(16.0f, 18.5f, hour) * (1.0f - night);
+	}
+	m_StreetlightIntensity = game.IsStoryMode() ? night : 1.0f;
+
 	glActiveTexture(GL_TEXTURE0);
 	glBindFramebuffer(GL_FRAMEBUFFER, m_PostReady ? m_Framebuffer : 0);
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
@@ -383,9 +403,7 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	{
 		sectionStart = std::chrono::steady_clock::now();
 		bool gpuTiming = BeginGpuTimer(GpuPost);
-		// Other modes keep the daytime grade.
-		const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
-		PostProcess(game.m_Player.m_HitFlash, minutesOfDay);
+		PostProcess(game.m_Player.m_HitFlash, dusk, night);
 		if (gpuTiming)
 		{
 			EndGpuTimer(GpuPost);

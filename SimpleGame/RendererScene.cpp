@@ -386,8 +386,12 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 				float y = obstacle.m_Position.y;
 				if (obstacle.m_Style == 5)
 				{
-					Ellipse(x, y - 1.2f, 0.08f, 8, 7, 1, 0.6f, 0.23f, 0.26f);
-					Ellipse(x, y - 3, 0.085f, 3, 4, 1, 0.7f, 0.32f, 0.2f);
+					if (m_StreetlightIntensity <= 0)
+					{
+						return;
+					}
+					Ellipse(x, y - 1.2f, 0.08f, 8, 7, 1, 0.6f, 0.23f, 0.26f * m_StreetlightIntensity);
+					Ellipse(x, y - 3, 0.085f, 3, 4, 1, 0.7f, 0.32f, 0.2f * m_StreetlightIntensity);
 				}
 				else
 				{

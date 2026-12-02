@@ -248,10 +248,10 @@ void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 		Ground(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, 1, 1, 1, 1, 0.26f);
 		UseShader(0);
 	}
-	else if (obstacle.m_Style == 5)
+	else if (obstacle.m_Style == 5 && m_StreetlightIntensity > 0)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		Ellipse(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f, obstacle.m_Height * 0.97f, 2, 2, 1, 0.7f, 0.3f, 0.26f);
+		Ellipse(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f, obstacle.m_Height * 0.97f, 2, 2, 1, 0.7f, 0.3f, 0.26f * m_StreetlightIntensity);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	}
 }
