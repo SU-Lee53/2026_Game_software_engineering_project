@@ -384,7 +384,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 			SceneRect glow(-rx - 9, -ry - 6, rx + 9, ry + 6);
 			AddPart(object, obstacle, glow, 1, ScenePass::Terrain, [this, &obstacle, shadowCenter, shadowSize, shadowYaw]()
 			{
-				float lamps = 1.0f - m_Daylight;
+				float lamps = obstacle.m_Style == 5 ? m_StreetlightIntensity : 1.0f - m_Daylight;
 				if (lamps <= 0)
 				{
 					return;

@@ -288,6 +288,7 @@ public:
 	int NearbyCan(Vec2 position) const;
 	bool PickUpCan(Vec2 position);
 	bool ThrowCan(Vec2 from, Vec2 target);
+	void ReportRunningMovement(Vec2 from, Vec2 to);
 	void HearGunshot(Vec2 position);
 	void CameraChanged(bool destroyed);
 	bool TakeBag(Vec2 playerPosition);
@@ -367,7 +368,7 @@ private:
 	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
 	void CallSupport(StoryNpc& npc);
 	void ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerArmed);
-	void InvestigateCan(Vec2 position);
+	void InvestigateNoise(Vec2 position, float radius);
 	void RemoteEvents();
 	void ResetRegion();
 	void ScheduleRegional(StoryNpc& npc);
@@ -437,6 +438,7 @@ private:
 	unsigned int m_CollectedCans = 0;
 	bool m_CarryingCan = false;
 	CanThrow m_CanThrow;
+	float m_RunDistanceSinceStep = 0;
 	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;
 	bool m_MedicineDelivered = false;

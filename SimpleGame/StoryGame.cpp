@@ -290,7 +290,12 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 		if (movement.x != 0 || movement.y != 0)
 		{
 			float speed = input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
+			const Vec2 start = m_Player.m_Position;
 			Move(m_Player, Vec2(movement.x * speed * walkTime, movement.y * speed * walkTime));
+			if (input.m_Run && !input.m_Aim)
+			{
+				m_World.ReportRunningMovement(start, m_Player.m_Position);
+			}
 		}
 	}
 	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);

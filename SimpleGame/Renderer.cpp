@@ -417,6 +417,7 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
 	const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
 	UpdateSunlight(minutesOfDay);
+	m_StreetlightIntensity = game.IsStoryMode() ? 1.0f - m_Daylight : 1.0f;
 	auto sectionStart = std::chrono::steady_clock::now();
 	const StoryGame::ActionHint hint = game.IsStoryMode() ? static_cast<const StoryGame&>(game).NearbyAction() : StoryGame::ActionHint{};
 	BuildScene(game, hint.m_Speaker);

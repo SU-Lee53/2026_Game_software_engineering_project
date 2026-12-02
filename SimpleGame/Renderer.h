@@ -122,6 +122,7 @@ private:
 	GLint m_SkyUpUniform = -1;
 	Vec2 m_ShadowCast;
 	float m_Daylight = 1;
+	float m_StreetlightIntensity = 1;
 	void UpdateSunlight(int minutesOfDay);
 	float m_ResourceTime = 0;
 	void SetProjection(float left, float right, float bottom, float top, float nearPlane, float farPlane);

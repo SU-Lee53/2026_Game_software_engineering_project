@@ -31,6 +31,32 @@ namespace
 		return saved.substr(0, lead) + saved.substr(parcel);
 	}
 
+	void RunningFootstepsDrawOneNearbyGuardWithoutSight()
+	{
+		StoryWorld world;
+		world.Reset(Walkable, [](Vec2, Vec2) { return false; });
+		world.AddGuard(1, Vec2(105, 80), StoryRole::PumpGuard);
+		world.AddGuard(2, Vec2(109, 80), StoryRole::TrailGuard);
+		const StoryNpc* nearGuard = world.FindByVisual(true, 1);
+		const StoryNpc* otherGuard = world.FindByVisual(true, 2);
+
+		world.ReportRunningMovement(Vec2(99, 80), Vec2(99, 80));
+		world.ReportRunningMovement(Vec2(99, 80), Vec2(101, 80));
+		assert(nearGuard->m_Task != StoryTask::InspectNoise);
+		world.ReportRunningMovement(Vec2(101, 80), Vec2(104, 80));
+		assert(nearGuard->m_Task == StoryTask::InspectNoise);
+		assert(nearGuard->m_Destination.x == 103 && nearGuard->m_Destination.y == 80);
+		world.ReportRunningMovement(Vec2(104, 80), Vec2(108, 80));
+		world.Tick(0.1f, Vec2(108, 80), false, 0, false);
+		assert(nearGuard->m_Alert == StoryAlert::Routine && nearGuard->m_Destination.x == 103);
+		assert(otherGuard->m_Task != StoryTask::InspectNoise);
+
+		world.Reset(Walkable, Sight());
+		world.AddGuard(1, Vec2(116, 80), StoryRole::PumpGuard);
+		world.ReportRunningMovement(Vec2(100, 80), Vec2(104, 80));
+		assert(world.FindByVisual(true, 1)->m_Task != StoryTask::InspectNoise);
+	}
+
 	void ThrownCanDrawsOneGuardToItsLanding()
 	{
 		StoryWorld world;
@@ -900,7 +926,22 @@ namespace
 		for (int second = 0; second < 60; ++second)
 		{
 			world.Tick(1, Vec2(196, 30), false, 0, false);
-			assert(world.Shots().empty());
+			// Only the two designated crossing patrols may meet during this initial period.
+			for (const StoryShot& shot : world.Shots())
+			{
+				const StoryNpc* shooter = world.FindByVisual(true, shot.m_GuardIndex);
+				const StoryNpc* target = world.Find(shot.m_TargetNpc);
+				assert(shooter && target && shooter->m_FieldUnit && target->m_FieldUnit);
+				assert(shooter->m_HomeVillage == target->m_HomeVillage);
+				assert((shooter->m_DutySlot == 2 && target->m_DutySlot == 3) ||
+					(shooter->m_DutySlot == 3 && target->m_DutySlot == 2));
+				const int village = shooter->m_HomeVillage;
+				assert(village == 0 || village == 3);
+				const Vec2 crossing = village == 0 ? Vec2(208, 80) : CityLayout::Landmarks[3].m_Stop;
+				assert(std::hypot(shot.m_From.x - crossing.x, shot.m_From.y - crossing.y) <= 25);
+				assert(std::hypot(shot.m_To.x - crossing.x, shot.m_To.y - crossing.y) <= 25);
+				assert(std::hypot(shot.m_From.x - shot.m_To.x, shot.m_From.y - shot.m_To.y) < 20);
+			}
 		}
 	}
 
@@ -1270,6 +1311,7 @@ namespace
 
 int main()
 {
+	RunningFootstepsDrawOneNearbyGuardWithoutSight();
 	ThrownCanDrawsOneGuardToItsLanding();
 	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();

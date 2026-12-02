@@ -450,10 +450,10 @@ void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 		Ground(obstacle.m_Position.x, obstacle.m_Position.y, obstacle.m_Size.x, obstacle.m_Size.y, 1, 1, 1, 1, 0.26f);
 		UseShader(0);
 	}
-	else if (obstacle.m_Style == 5 && m_Daylight < 1)
+	else if (obstacle.m_Style == 5 && m_StreetlightIntensity > 0)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-		float lamps = 1 - m_Daylight;
+		float lamps = m_StreetlightIntensity;
 		Vec2 head(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f);
 		BeginPuffs();
 		Tint(1, 0.61f, 0.25f, 0.32f * lamps);

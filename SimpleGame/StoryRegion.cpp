@@ -353,7 +353,8 @@ void StoryWorld::AssignCrossingPost(StoryNpc& npc)
 	const Crossing* crossing = AssignedCrossing(npc);
 	if (!crossing) return;
 	const float side = npc.m_DutySlot == 2 ? -1.0f : 1.0f;
-	npc.m_Home = Vec2(crossing->m_Center.x + side * 22, crossing->m_Center.y);
+	// Keep the starting posts clear of the other field unit stationed beside the quay.
+	npc.m_Home = SafePosition(Vec2(crossing->m_Center.x + side * 28, crossing->m_Center.y));
 	npc.m_Visit = Vec2(crossing->m_Center.x + side * 5, crossing->m_Center.y);
 	if (npc.m_DutySlot == 3) npc.m_Faction = crossing->m_Visitor;
 }
