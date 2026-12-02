@@ -215,6 +215,16 @@ struct StoryDialogueOption
 	std::string m_Label;
 };
 
+struct CargoEntry
+{
+	char m_Key;
+	const char* m_Name;
+	int m_Ledger;
+	int m_Receipt;
+};
+
+using CargoManifest = std::array<CargoEntry, 3>;
+
 namespace CityLayout { struct Prop; }
 
 class StoryWorld
@@ -322,6 +332,7 @@ public:
 	bool CanInspectCargoReceipt(Vec2 position) const;
 	std::string InspectCargoReceipt(Vec2 position);
 	std::string CargoJournal() const;
+	const CargoManifest* CargoComparison() const;
 	std::string EvidenceJournal() const;
 	const char* ParcelJournalEntry() const;
 	bool Save(std::ostream& output) const;

@@ -48,6 +48,7 @@ public:
 	bool HasNotice() const { return m_NoticeTime > 0; }
 	std::string TimeAndRelations() const;
 	std::string JournalText() const;
+	bool ShowingJournalOverview() const { return m_ShowJournalOverview; }
 	std::string OptionText() const;
 	const Character* DialogueSpeaker() const;
 	const std::vector<StoryDialogueOption>& DialogueOptions() const { return m_Options; }
@@ -91,6 +92,7 @@ private:
 	Vec2 m_CursorOffset;
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
+	bool m_ShowJournalOverview = false;
 	int m_WaitSecondsRemaining = 0;
 	float m_NoticeTime = 0;
 	bool m_MedicineRewarded = false;

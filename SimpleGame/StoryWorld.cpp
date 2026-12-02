@@ -12,19 +12,11 @@
 
 namespace
 {
-	struct CargoEntry
-	{
-		char m_Key;
-		const char* m_Name;
-		int m_Ledger;
-		int m_Receipt;
-	};
-
-	const CargoEntry NightCargo[] = {
+	const CargoManifest NightCargo = {{
 		{ '5', "배관", 4, 4 },
 		{ '6', "펌프 부품", 8, 6 },
 		{ '7', "전선", 3, 3 }
-	};
+	}};
 
 	enum class CargoDocument { Ledger, Receipt };
 
@@ -2278,6 +2270,11 @@ std::string StoryWorld::InspectCargoReceipt(Vec2 position)
 	m_CargoInquiry = CargoInquiry::ReadReceipt;
 	return "야간 하역 인수표를 일지에 옮겨 적었습니다.\n" + CargoCounts(CargoDocument::Receipt) +
 		"\n" + CargoCounts(CargoDocument::Ledger) + "\n임하늘에게 수량이 다른 화물을 알려주세요.";
+}
+
+const CargoManifest* StoryWorld::CargoComparison() const
+{
+	return m_CargoInquiry == CargoInquiry::ReadReceipt ? &NightCargo : nullptr;
 }
 
 std::string StoryWorld::CargoJournal() const

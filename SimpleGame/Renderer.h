@@ -253,8 +253,10 @@ private:
 	void Hud(const TutorialGame& game, bool aiming, const StoryGame::ActionHint& hint);
 	void ExplorationHud(const StoryGame& story, const StoryGame::ActionHint& hint);
 	void DialogueHud(const StoryGame& story, const Character& speaker);
+	void CargoJournalHud(const CargoManifest& cargo);
 	void HudRect(float x, float y, float width, float height);
 	void HudPlate(float x, float y, float width, float height);
+	void RoundedHudRect(float x, float y, float width, float height, float radius);
 	void Minimap(const StoryGame& game, float hudScale, const StoryObjective& objective);
 	void WeaponWheel(const TutorialGame& game);
 	void DrawClueMarker(Vec2 player, const StoryObjective& objective);

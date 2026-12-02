@@ -680,6 +680,7 @@ namespace
 		};
 
 		assert(!world.CanInspectCargoReceipt(quay));
+		assert(!world.CargoComparison());
 		assert(world.MinutesOfDay() < 9 * 60);
 		assert(world.Choose(7, '3').find("펌프 부품 8상자") != std::string::npos);
 		assert(world.CanInspectCargoReceipt(quay));
@@ -696,16 +697,22 @@ namespace
 		restored.Reset(RegionalBlocked, Sight());
 		assert(restored.Load(accepted));
 		assert(restored.CanInspectCargoReceipt(quay));
+		assert(!restored.CargoComparison());
 		assert(restored.InspectCargoReceipt(quay).find("펌프 부품 6상자") != std::string::npos);
 		assert(restored.InspectCargoReceipt(quay).empty());
 		std::stringstream inspected;
 		assert(restored.Save(inspected));
 		assert(world.Load(inspected));
+		const CargoManifest* comparison = world.CargoComparison();
+		assert(comparison && comparison->size() == 3);
+		assert((*comparison)[1].m_Ledger == 8 && (*comparison)[1].m_Receipt == 6);
 		assert(hasOption(world, '5') && hasOption(world, '6') && hasOption(world, '7'));
 		world.Choose(7, '5');
+		assert(world.CargoComparison());
 		assert(hasOption(world, '6'));
 		world.Choose(7, '6');
 		assert(world.CargoJournal().find("재정산") != std::string::npos);
+		assert(!world.CargoComparison());
 		assert(!hasOption(world, '6'));
 		unsigned int afterReport = world.NewsSerial();
 		world.Choose(7, '6');

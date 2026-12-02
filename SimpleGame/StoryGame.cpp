@@ -534,7 +534,10 @@ void StoryGame::Interact()
 		}
 		return;
 	case InteractionKind::Receipt:
-		m_Dialogue = m_World.InspectCargoReceipt(m_Player.m_Position);
+		if (!m_World.InspectCargoReceipt(m_Player.m_Position).empty())
+		{
+			ShowNotice("부두 인수표를 기록했습니다. J로 야간 하역 장부와 대조하세요.");
+		}
 		return;
 	case InteractionKind::BusStop:
 	{
@@ -728,10 +731,15 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	if (key == 'j')
 	{
 		m_Journal = !m_Journal;
+		m_ShowJournalOverview = false;
 		return;
 	}
 	if (m_Journal)
 	{
+		if (key == 'g' && m_World.CargoComparison())
+		{
+			m_ShowJournalOverview = !m_ShowJournalOverview;
+		}
 		return;
 	}
 	if (key == 'v')

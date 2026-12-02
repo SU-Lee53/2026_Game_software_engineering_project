@@ -242,6 +242,12 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 				return;
 			}
 		}
+		const CargoManifest* cargo = story.m_Journal ? story.World().CargoComparison() : nullptr;
+		if (cargo && !story.ShowingJournalOverview() && !story.m_Paused && !story.m_Finished && !story.m_Choice && story.m_Dialogue.empty())
+		{
+			CargoJournalHud(*cargo);
+			return;
+		}
 		Panel(24, 140, float(m_WindowSizeX - 48), float(m_WindowSizeY - 270));
 		if (story.m_Finished)
 		{
@@ -269,7 +275,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		}
 		else
 		{
-			Text(44, 171, "일지 / J: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 171, cargo ? "일지 / G: 화물 기록 대조   J: 닫기" : "일지 / J: 닫기", 1, 0.78f, 0.4f);
 			Text(44, 205, story.JournalText());
 		}
 		return;
@@ -378,10 +384,14 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 
 void Renderer::HudPlate(float x, float y, float width, float height)
 {
-	const float radius = 6;
+	Tint(0.065f, 0.073f, 0.08f, 0.83f);
+	RoundedHudRect(x, y, width, height, 6);
+}
+
+void Renderer::RoundedHudRect(float x, float y, float width, float height, float radius)
+{
 	const Vec2 centers[] = { { x + width - radius, y + radius }, { x + width - radius, y + height - radius },
 		{ x + radius, y + height - radius }, { x + radius, y + radius } };
-	Tint(0.065f, 0.073f, 0.08f, 0.83f);
 	BeginMesh(Primitive::Fan);
 	for (int corner = 0; corner < 4; ++corner)
 	{
@@ -392,6 +402,110 @@ void Renderer::HudPlate(float x, float y, float width, float height)
 		}
 	}
 	SubmitMesh();
+}
+
+void Renderer::CargoJournalHud(const CargoManifest& cargo)
+{
+	const float unit = (std::min)(m_WindowSizeX / 1672.0f, m_WindowSizeY / 941.0f);
+	if (unit <= 0)
+	{
+		return;
+	}
+	const float coverWidth = 1440;
+	const float coverHeight = 780;
+	UseMaterial(-1);
+	Tint(0.04f, 0.04f, 0.05f, 0.46f);
+	HudRect(0, 0, float(m_WindowSizeX), float(m_WindowSizeY));
+	PushTransform();
+	Translate((m_WindowSizeX - coverWidth * unit) / 2, (m_WindowSizeY - coverHeight * unit) / 2, 0);
+	Scale(unit, unit, 1);
+	auto label = [&](float x, float baseline, const std::string& text, float size, float width)
+	{
+		DrawLabel(x, baseline, 0, text, width * unit, size * unit / 15);
+	};
+	auto ink = [&]() { Tint(0.13f, 0.12f, 0.11f); };
+	auto amber = [&]() { Tint(0.87f, 0.58f, 0.13f); };
+
+	// Cover, stacked paper edges and the shadow under the binding.
+	Tint(0.09f, 0.07f, 0.05f, 0.50f);
+	RoundedHudRect(4, 9, coverWidth, coverHeight, 20);
+	Tint(0.54f, 0.42f, 0.26f);
+	RoundedHudRect(0, 0, coverWidth, coverHeight, 18);
+	Tint(0.14f, 0.14f, 0.15f);
+	RoundedHudRect(4, 4, coverWidth - 8, coverHeight - 8, 15);
+	Tint(0.69f, 0.60f, 0.47f);
+	RoundedHudRect(27, 100, 1386, 647, 12);
+	Tint(0.93f, 0.87f, 0.77f);
+	RoundedHudRect(33, 95, 473, 645, 12);
+	Tint(0.96f, 0.91f, 0.83f);
+	RoundedHudRect(516, 95, 890, 645, 12);
+	Tint(0.34f, 0.28f, 0.22f);
+	HudRect(506, 106, 10, 622);
+	for (float y : { 190.0f, 640.0f })
+	{
+		ink();
+		RoundedHudRect(477, y - 3, 17, 17, 8);
+		RoundedHudRect(529, y - 3, 17, 17, 8);
+		Tint(0.52f, 0.46f, 0.36f);
+		RoundedHudRect(482, y, 59, 11, 5);
+		Tint(0.92f, 0.86f, 0.72f);
+		RoundedHudRect(484, y + 1, 55, 4, 2);
+	}
+
+	amber();
+	HudRect(74, 30, 8, 43);
+	HudRect(74, 168, 9, 180);
+	HudRect(577, 159, 8, 56);
+	Tint(0.98f, 0.95f, 0.88f);
+	label(101, 69, "수사 일지", 46, 400);
+	label(1040, 65, "G  전체 일지", 24, 180);
+	label(1250, 65, "J  닫기", 26, 145);
+	ink();
+	label(106, 238, "사라진", 76, 355);
+	label(106, 337, "두 상자", 76, 355);
+	HudRect(74, 399, 382, 1);
+	amber();
+	HudRect(74, 440, 146, 44);
+	ink();
+	label(87, 473, "현재 목표", 28, 132);
+	label(74, 549, "구시가지의 임하늘에게\n두 기록의 수량 차이 보고", 30, 380);
+	label(600, 209, "화물 기록 대조", 54, 550);
+	label(1224, 209, "단위 · 상자", 24, 155);
+	HudRect(562, 256, 797, 2);
+
+	const float tableX = 562;
+	const float tableY = 296;
+	const float columnWidth = 266;
+	const float rowHeight = 90;
+	const float tableHeight = rowHeight * (1 + cargo.size());
+	Tint(0.89f, 0.82f, 0.70f);
+	HudRect(tableX, tableY, columnWidth * 3, rowHeight);
+	Tint(0.48f, 0.44f, 0.37f);
+	for (int column = 0; column <= 3; ++column)
+	{
+		HudRect(tableX + columnWidth * column, tableY, 1.5f, tableHeight);
+	}
+	for (size_t row = 0; row <= cargo.size() + 1; ++row)
+	{
+		HudRect(tableX, tableY + rowHeight * row, columnWidth * 3, 1.5f);
+	}
+	ink();
+	auto cell = [&](int column, size_t row, const std::string& text, float size)
+	{
+		const float width = m_TextFont.Measure(text) * size / 15;
+		const float x = tableX + columnWidth * column + (columnWidth - width) / 2;
+		label(x, tableY + rowHeight * (row + 0.5f) + size * 0.35f, text, size, width + 3);
+	};
+	cell(0, 0, "품목", 32);
+	cell(1, 0, "야간 하역 장부", 32);
+	cell(2, 0, "부두 인수표", 32);
+	for (size_t i = 0; i < cargo.size(); ++i)
+	{
+		cell(0, i + 1, cargo[i].m_Name, 36);
+		cell(1, i + 1, std::to_string(cargo[i].m_Ledger), 40);
+		cell(2, i + 1, std::to_string(cargo[i].m_Receipt), 40);
+	}
+	PopTransform();
 }
 
 void Renderer::DialogueHud(const StoryGame& story, const Character& speaker)
