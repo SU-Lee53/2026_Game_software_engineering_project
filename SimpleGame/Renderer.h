@@ -118,6 +118,7 @@ private:
 	GLint m_ResourceSkinnedUniform = -1;
 	GLint m_ResourceTintUniform = -1;
 	GLint m_HitFlashUniform = -1;
+	GLint m_PlayerCutawayUniform = -1;
 	GLint m_SunUniform = -1;
 	GLint m_SkyUpUniform = -1;
 	Vec2 m_ShadowCast;

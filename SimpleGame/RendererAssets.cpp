@@ -197,6 +197,7 @@ void Renderer::CreateResourcePipeline()
 	m_ResourceSkinnedUniform = glGetUniformLocation(m_ResourceShader, "u_Skinned");
 	m_ResourceTintUniform = glGetUniformLocation(m_ResourceShader, "u_Tint");
 	m_HitFlashUniform = glGetUniformLocation(m_ResourceShader, "u_HitFlash");
+	m_PlayerCutawayUniform = glGetUniformLocation(m_ResourceShader, "u_PlayerCutaway");
 	m_SunUniform = glGetUniformLocation(m_ResourceShader, "u_Sun");
 	m_SkyUpUniform = glGetUniformLocation(m_ResourceShader, "u_SkyUp");
 	std::vector<ResourcePack::Vertex> vertices;

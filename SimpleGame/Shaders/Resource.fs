@@ -4,6 +4,7 @@ uniform vec4 u_Tint;
 uniform vec4 u_Sun;
 uniform vec3 u_SkyUp;
 uniform float u_HitFlash;
+uniform vec4 u_PlayerCutaway;
 in vec2 v_Uv;
 in vec4 v_Color;
 in vec3 v_Normal;
@@ -28,7 +29,19 @@ void main()
 	float rim = 1.0 - min(abs(n.z), 1.0);
 	color.rgb += vec3(0.95, 0.37, 0.13) * u_HitFlash * (0.18 + 0.82 * rim * rim);
 	color.rgb = pow(max(color.rgb, vec3(0.0)), vec3(1.0 / 2.2));
-	color.a *= u_Tint.a;
+	if (u_PlayerCutaway.z > 0.0)
+	{
+		vec2 offset = (gl_FragCoord.xy - u_PlayerCutaway.xy) * u_PlayerCutaway.zw;
+		float coverage = mix(u_Tint.a, 1.0, smoothstep(0.65, 1.0, length(offset)));
+		// Screen-aligned coverage keeps overlapping walls from filling each other's holes.
+		vec2 pixel = floor(gl_FragCoord.xy);
+		float threshold = fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));
+		if (threshold >= coverage) discard;
+	}
+	else
+	{
+		color.a *= u_Tint.a;
+	}
 	if (color.a < 0.01) discard;
 	FragColor = color;
 }
