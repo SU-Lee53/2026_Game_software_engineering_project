@@ -298,7 +298,9 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 			}
 		}
 	}
-	m_Player.m_Facing = Direction(m_Player.m_Position, input.m_Target);
+	// The camera follows the player through this movement, including a blocked or sliding step.
+	m_CurrentInput.m_Target = Vec2(m_Player.m_Position.x + m_CursorOffset.x, m_Player.m_Position.y + m_CursorOffset.y);
+	m_Player.m_Facing = Direction(m_Player.m_Position, m_CurrentInput.m_Target);
 	// Walk phase advances by distance actually travelled, including along a wall.
 	if ((input.m_Run || dodgeTime > 0 || burstTime > 0) &&
 		std::floor(previousStep / 6.2831853f) != std::floor(m_Player.m_WalkPhase / 6.2831853f))
@@ -311,10 +313,15 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 	}
 }
 
-void StoryGame::Update(float dt, const GameInput& input)
+void StoryGame::SetCurrentInput(const GameInput& input)
 {
 	m_CurrentInput = input;
 	m_CursorOffset = Vec2(input.m_Target.x - m_Player.m_Position.x, input.m_Target.y - m_Player.m_Position.y);
+}
+
+void StoryGame::Update(float dt, const GameInput& input)
+{
+	SetCurrentInput(input);
 	if (ModalOpen() || WeaponWheelOpen())
 	{
 		return;
@@ -632,6 +639,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	{
 		return;
 	}
+	SetCurrentInput(input);
 	if (m_Finished)
 	{
 		if (key == 13)

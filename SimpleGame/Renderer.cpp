@@ -29,12 +29,46 @@ void Renderer::ZoomCamera(double steps)
 	m_CameraZoom = static_cast<float>((std::max)(double(MinimumZoom), (std::min)(double(MaximumZoom), zoom)));
 }
 
-Vec2 Renderer::ScreenToWorld(int x, int y, Vec2 center) const
+void Renderer::UpdateAimCamera(bool aiming, int mouseX, int mouseY, float dt)
 {
-	float scale = CameraScale();
-	float horizontal = (x - m_WindowSizeX * 0.5f) / scale;
-	float vertical = (m_WindowSizeY * 0.5f - y) / (scale * 0.5373f);
-	return Vec2(center.x + (horizontal + vertical) * 0.7071068f, center.y + (vertical - horizontal) * 0.7071068f);
+	constexpr float deadZone = 0.30f; // Fraction of the distance from center to the edge.
+	constexpr float maxPan = 0.15f;
+	Vec2 target;
+	if (aiming && m_WindowSizeX > 0 && m_WindowSizeY > 0)
+	{
+		const float x = 2.0f * mouseX / m_WindowSizeX - 1.0f;
+		const float y = 2.0f * mouseY / m_WindowSizeY - 1.0f;
+		const float extent = (std::max)(std::abs(x), std::abs(y));
+		if (extent > deadZone)
+		{
+			const float strength = ((std::min)(extent, 1.0f) - deadZone) / (1.0f - deadZone);
+			target = Vec2(x / extent * strength * maxPan, y / extent * strength * maxPan);
+		}
+	}
+	const float blend = 1.0f - std::exp(-12.0f * dt);
+	m_AimPan.x += (target.x - m_AimPan.x) * blend;
+	m_AimPan.y += (target.y - m_AimPan.y) * blend;
+}
+
+Vec2 Renderer::GroundOffset(float pixelsX, float pixelsY) const
+{
+	const float scale = CameraScale();
+	const float horizontal = pixelsX / scale;
+	const float vertical = -pixelsY / (scale * 0.5372996f);
+	return Vec2((horizontal + vertical) * 0.7071068f, (vertical - horizontal) * 0.7071068f);
+}
+
+Vec2 Renderer::CameraCenter(Vec2 player) const
+{
+	const Vec2 offset = GroundOffset(m_AimPan.x * m_WindowSizeX, m_AimPan.y * m_WindowSizeY);
+	return Vec2(player.x + offset.x, player.y + offset.y);
+}
+
+Vec2 Renderer::ScreenToWorld(int x, int y, Vec2 player) const
+{
+	const Vec2 center = CameraCenter(player);
+	const Vec2 offset = GroundOffset(x - m_WindowSizeX * 0.5f, y - m_WindowSizeY * 0.5f);
+	return Vec2(center.x + offset.x, center.y + offset.y);
 }
 
 void Renderer::UseMaterial(int material)
@@ -414,7 +448,8 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	ResetTransform();
 	Rotate(-57.5f, 1, 0, 0);
 	Rotate(45, 0, 0, 1);
-	Translate(-game.m_Player.m_Position.x, -game.m_Player.m_Position.y, 0);
+	const Vec2 center = CameraCenter(game.m_Player.m_Position);
+	Translate(-center.x, -center.y, 0);
 	const int minutesOfDay = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().MinutesOfDay() : 12 * 60;
 	UpdateSunlight(minutesOfDay);
 	m_StreetlightIntensity = game.IsStoryMode() ? 1.0f - m_Daylight : 1.0f;
@@ -423,7 +458,7 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	BuildScene(game, hint.m_Speaker);
 	m_FrameTimings.buildSceneMs = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - sectionStart).count();
 	SceneView view;
-	view.m_Center = game.m_Player.m_Position;
+	view.m_Center = center;
 	view.m_Scale = scale;
 	view.m_Width = m_WindowSizeX;
 	view.m_Height = m_WindowSizeY;

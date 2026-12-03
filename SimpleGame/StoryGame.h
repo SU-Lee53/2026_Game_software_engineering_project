@@ -83,6 +83,7 @@ private:
 	ScooterState m_Scooter;
 	void ReturnFromInjury();
 	void OpenPhone();
+	void SetCurrentInput(const GameInput& input);
 	StoryWorld m_World;
 	GameInput m_CurrentInput;
 	Vec2 m_DodgeDirection;

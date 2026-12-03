@@ -176,7 +176,8 @@ void Renderer::DrawClueMarker(Vec2 player, const StoryObjective& objective)
 		return;
 	}
 
-	const Vec2 delta(objective.m_Position.x - player.x, objective.m_Position.y - player.y);
+	const Vec2 cameraCenter = CameraCenter(player);
+	const Vec2 delta(objective.m_Position.x - cameraCenter.x, objective.m_Position.y - cameraCenter.y);
 	const float scale = CameraScale() * 0.7071068f;
 	const Vec2 offset((delta.x - delta.y) * scale, -(delta.x + delta.y) * 0.5373f * scale);
 	const float edgeRatio = (std::max)(std::abs(offset.x) / halfExtent.x, std::abs(offset.y) / halfExtent.y);
@@ -184,7 +185,7 @@ void Renderer::DrawClueMarker(Vec2 player, const StoryObjective& objective)
 	Vec2 direction(0, 1);
 	if (edgeRatio > 1)
 	{
-		// Intersect the ray from the player with the marker bounds.
+		// Intersect the ray from the screen center with the marker bounds.
 		tip = Vec2(center.x + offset.x / edgeRatio, center.y + offset.y / edgeRatio);
 		const float length = std::hypot(offset.x, offset.y);
 		direction = Vec2(offset.x / length, offset.y / length);
@@ -314,7 +315,8 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 	Text(26, float(m_WindowSizeY - 90), game.Interaction(), 1, 0.8f, 0.4f);
 	Text(26, float(m_WindowSizeY - 62), game.m_Message);
 	Vec2 target = game.Target();
-	Vec2 delta(target.x - game.m_Player.m_Position.x, target.y - game.m_Player.m_Position.y);
+	const Vec2 cameraCenter = CameraCenter(game.m_Player.m_Position);
+	Vec2 delta(target.x - cameraCenter.x, target.y - cameraCenter.y);
 	float sx = m_WindowSizeX * 0.5f + (delta.x - delta.y) * 0.7071068f * scale;
 	float sy = m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.7071068f * 0.5373f * scale;
 	sx = (std::max)(25.0f, (std::min)(float(m_WindowSizeX - 125), sx));
@@ -750,7 +752,8 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	}
 	if (hint.m_Key)
 	{
-		Vec2 delta(hint.m_Position.x - story.m_Player.m_Position.x, hint.m_Position.y - story.m_Player.m_Position.y);
+		const Vec2 cameraCenter = CameraCenter(story.m_Player.m_Position);
+		Vec2 delta(hint.m_Position.x - cameraCenter.x, hint.m_Position.y - cameraCenter.y);
 		float camera = CameraScale() / unit;
 		float badgeWidth = measure(hint.m_Label, 22) + 62;
 		float center = width * 0.5f + (delta.x - delta.y) * 0.7071068f * camera;

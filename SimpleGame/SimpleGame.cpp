@@ -92,6 +92,8 @@ void Tick(GLFWwindow* window, std::chrono::steady_clock::time_point now)
 {
 	float dt = (std::min)(0.05f, std::chrono::duration<float>(now - g_LastTick).count());
 	g_LastTick = now;
+	const bool aimCamera = g_Input.m_Aim && !g_Game.ModalOpen() && !g_Game.WeaponWheelOpen() && !g_Game.Scooter().m_Ridden;
+	g_Renderer->UpdateAimCamera(aimCamera, g_MouseX, g_MouseY, dt);
 	g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
 	g_Input.m_Run = glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
 	{
@@ -263,7 +265,7 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 		if (activeKey && !g_Input.m_Keys[activeKey])
 		{
 			g_Input.m_Keys[activeKey] = true;
-			if (activeKey == ' ' && !g_Game.WeaponWheelOpen())
+			if (!g_Game.WeaponWheelOpen())
 			{
 				UpdateViewportAndPointer(window);
 				g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);

@@ -31,9 +31,10 @@ public:
 	~Renderer();
 	bool IsInitialized() const;
 	void Resize(int width, int height);
+	void UpdateAimCamera(bool aiming, int mouseX, int mouseY, float dt);
 	void ZoomCamera(double steps);
 	void Draw(const TutorialGame& game, bool aiming, int mouseX, int mouseY);
-	Vec2 ScreenToWorld(int x, int y, Vec2 center) const;
+	Vec2 ScreenToWorld(int x, int y, Vec2 player) const;
 	const FrameTimings& LastFrameTimings() const { return m_FrameTimings; }
 	unsigned int LastDrawCalls() const { return m_LastDrawCalls + m_LastTextDrawCalls; }
 	int WindowWidth() const { return m_WindowSizeX; }
@@ -266,6 +267,9 @@ private:
 	int m_WindowSizeY = 1;
 	float BaseCameraScale() const;
 	float CameraScale() const;
+	Vec2 CameraCenter(Vec2 player) const;
+	Vec2 GroundOffset(float pixelsX, float pixelsY) const;
+	Vec2 m_AimPan; // Fractions of the framebuffer width and height, positive right and down.
 	static constexpr float MinimumZoom = 0.75f;
 	static constexpr float MaximumZoom = 1.8f;
 	float m_CameraZoom = 1.3f;
