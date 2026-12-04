@@ -413,6 +413,8 @@ void Renderer::DrawScooter(const ScooterState& scooter)
 	Translate(scooter.m_Position.x, scooter.m_Position.y, 0.18f);
 	Rotate(scooter.m_Heading * 57.2957795f + 90, 0, 0, 1);
 	Scale(ScooterState::ModelScale, ScooterState::ModelScale, ScooterState::ModelScale);
+	// Both tire contact points lie on the model's local Y axis at ground height.
+	Rotate(scooter.m_LeanDegrees, 0, 1, 0);
 	if (scooter.m_ImpactTime > 0)
 	{
 		const float remaining = scooter.m_ImpactTime / ScooterState::ImpactDuration;
