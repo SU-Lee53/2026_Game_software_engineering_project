@@ -2,12 +2,14 @@
 uniform sampler2DArray u_Atlas;
 uniform vec4 u_Tint;
 uniform vec4 u_Sun;
+uniform vec4 u_CharacterLamps[2];
 uniform vec3 u_SkyUp;
 uniform float u_HitFlash;
 uniform vec4 u_PlayerCutaway;
 in vec2 v_Uv;
 in vec4 v_Color;
 in vec3 v_Normal;
+in vec3 v_LampViewPosition;
 flat in float v_Layer;
 layout(location = 0) out vec4 FragColor;
 void main()
@@ -25,7 +27,16 @@ void main()
 	float highSun = clamp(dot(normalize(u_Sun.xyz), u_SkyUp), 0.0, 1.0);
 	vec3 sun = mix(vec3(0.88, 0.50, 0.28), vec3(0.68, 0.64, 0.53), smoothstep(0.69, 0.97, highSun));
 	vec3 key = mix(vec3(0.16, 0.23, 0.38), sun, u_Sun.w);
-	color.rgb *= ambient * mix(0.78, 1.0, u_Sun.w) + direct * key;
+	vec3 lighting = ambient * mix(0.78, 1.0, u_Sun.w) + direct * key;
+	for (int i = 0; i < 2; ++i)
+	{
+		if (u_CharacterLamps[i].w <= 0.0) break;
+		vec3 toLamp = u_CharacterLamps[i].xyz - v_LampViewPosition;
+		float d2 = max(dot(toLamp, toLamp), 0.0001);
+		float diffuse = max(dot(n, toLamp * inversesqrt(d2)), 0.0);
+		lighting += vec3(1.0, 0.61, 0.25) * (diffuse * u_CharacterLamps[i].w / (1.0 + 0.025 * d2));
+	}
+	color.rgb *= lighting;
 	float rim = 1.0 - min(abs(n.z), 1.0);
 	color.rgb += vec3(0.95, 0.37, 0.13) * u_HitFlash * (0.18 + 0.82 * rim * rim);
 	color.rgb = pow(max(color.rgb, vec3(0.0)), vec3(1.0 / 2.2));

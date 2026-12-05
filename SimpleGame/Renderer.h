@@ -87,8 +87,18 @@ private:
 	const char* BuildingModel(const Obstacle& obstacle) const;
 	float BuildingScale(const Obstacle& obstacle) const;
 	float VisualHeight(const Obstacle& obstacle) const;
+	struct StreetlightHead
+	{
+		Vec2 position;
+		float height;
+	};
+	static StreetlightHead LampHead(const Obstacle& obstacle);
+	std::vector<StreetlightHead> m_StreetlightHeads;
+	// Two view-space lamp positions, each followed by its faded intensity.
+	using CharacterLights = std::array<float, 8>;
+	CharacterLights LightsForCharacter(Vec2 position) const;
 	void SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones = nullptr,
-		float alpha = 1, float r = 1, float g = 1, float b = 1, float hitFlash = 0);
+		float alpha = 1, float r = 1, float g = 1, float b = 1, float hitFlash = 0, const CharacterLights* lights = nullptr);
 	void SampleResourcePose(const ResourcePack::Model& model, const std::string& clip, float phase,
 		std::vector<Matrix>& bones, Matrix& hand) const;
 	struct PersonPose
@@ -119,6 +129,8 @@ private:
 	GLint m_ResourceTintUniform = -1;
 	GLint m_HitFlashUniform = -1;
 	GLint m_PlayerCutawayUniform = -1;
+	GLint m_CharacterLampsUniform = -1;
+	GLint m_LampModelViewUniform = -1;
 	GLint m_SunUniform = -1;
 	GLint m_SkyUpUniform = -1;
 	Vec2 m_ShadowCast;

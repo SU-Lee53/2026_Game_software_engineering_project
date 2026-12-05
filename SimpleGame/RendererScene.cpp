@@ -304,6 +304,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	}
 	m_Opacity.assign(game.m_Obstacles.size(), 1);
 	m_ObstacleBodies.clear();
+	m_StreetlightHeads.clear();
 	m_ObstacleBodies.reserve(game.m_Obstacles.size());
 	// Static bounds must contain fixed-size labels at the widest zoom.
 	float minimumScale = BaseCameraScale() * MinimumZoom;
@@ -311,6 +312,10 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
 	{
 		const Obstacle& obstacle = game.m_Obstacles[i];
+		if (game.IsStoryMode() && obstacle.m_Style == 5)
+		{
+			m_StreetlightHeads.push_back(LampHead(obstacle));
+		}
 		Actor& cell = cellFor(obstacle.m_Position);
 		Actor& object = cell.AddChild(obstacle);
 		// Include foliage, roof overhangs, signs and projected shadows.

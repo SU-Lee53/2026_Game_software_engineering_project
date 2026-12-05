@@ -8,11 +8,14 @@ layout(location = 5) in vec4 a_Joints;
 layout(location = 6) in vec4 a_Weights;
 uniform mat4 u_Mvp;
 uniform mat3 u_NormalMatrix;
+uniform mat4 u_LampModelView;
+uniform vec4 u_CharacterLamps[2];
 uniform mat4 u_Bones[32];
 uniform int u_Skinned;
 out vec2 v_Uv;
 out vec4 v_Color;
 out vec3 v_Normal;
+out vec3 v_LampViewPosition;
 flat out float v_Layer;
 void main()
 {
@@ -28,5 +31,7 @@ void main()
 	v_Color = a_Color;
 	v_Layer = a_Layer;
 	v_Normal = u_NormalMatrix * mat3(skin) * a_Normal;
-	gl_Position = u_Mvp * skin * vec4(a_Position, 1.0);
+	vec4 posed = skin * vec4(a_Position, 1.0);
+	v_LampViewPosition = u_CharacterLamps[0].w > 0.0 ? (u_LampModelView * posed).xyz : vec3(0.0);
+	gl_Position = u_Mvp * posed;
 }

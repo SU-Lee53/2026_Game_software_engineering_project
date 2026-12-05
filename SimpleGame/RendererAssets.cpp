@@ -198,6 +198,8 @@ void Renderer::CreateResourcePipeline()
 	m_ResourceTintUniform = glGetUniformLocation(m_ResourceShader, "u_Tint");
 	m_HitFlashUniform = glGetUniformLocation(m_ResourceShader, "u_HitFlash");
 	m_PlayerCutawayUniform = glGetUniformLocation(m_ResourceShader, "u_PlayerCutaway");
+	m_CharacterLampsUniform = glGetUniformLocation(m_ResourceShader, "u_CharacterLamps[0]");
+	m_LampModelViewUniform = glGetUniformLocation(m_ResourceShader, "u_LampModelView");
 	m_SunUniform = glGetUniformLocation(m_ResourceShader, "u_Sun");
 	m_SkyUpUniform = glGetUniformLocation(m_ResourceShader, "u_SkyUp");
 	std::vector<ResourcePack::Vertex> vertices;
@@ -294,8 +296,46 @@ void Renderer::SampleResourcePose(const ResourcePack::Model& model, const std::s
 	}
 }
 
+Renderer::CharacterLights Renderer::LightsForCharacter(Vec2 position) const
+{
+	CharacterLights lights = {};
+	if (m_StreetlightIntensity <= 0) return lights;
+	const StreetlightHead* closest[2] = {};
+	float distances[2] = { 1.0f, 1.0f };
+	for (const StreetlightHead& head : m_StreetlightHeads)
+	{
+		// Match the footprint of the outer ground glow.
+		const float dx = (head.position.x - position.x) / 8.0f;
+		const float dy = (head.position.y - position.y) / 7.0f;
+		const float distance = dx * dx + dy * dy;
+		if (distance >= distances[1]) continue;
+		int slot = 1;
+		if (distance < distances[0])
+		{
+			closest[1] = closest[0];
+			distances[1] = distances[0];
+			slot = 0;
+		}
+		closest[slot] = &head;
+		distances[slot] = distance;
+	}
+	// Called before the character transform, in the same view space as the shader normals.
+	for (int slot = 0; slot < 2 && closest[slot]; ++slot)
+	{
+		const StreetlightHead& head = *closest[slot];
+		for (int axis = 0; axis < 3; ++axis)
+		{
+			lights[4 * slot + axis] = m_Transform[axis] * head.position.x + m_Transform[4 + axis] * head.position.y
+				+ m_Transform[8 + axis] * head.height + m_Transform[12 + axis];
+		}
+		const float fade = 1.0f - distances[slot];
+		lights[4 * slot + 3] = fade * fade * m_StreetlightIntensity;
+	}
+	return lights;
+}
+
 void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones,
-	float alpha, float r, float g, float b, float hitFlash)
+	float alpha, float r, float g, float b, float hitFlash, const CharacterLights* lights)
 {
 	UseShader(m_ResourceShader);
 	Matrix transform = Multiply(m_Projection, m_Transform);
@@ -321,6 +361,12 @@ void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vecto
 	{
 		glUniformMatrix4fv(m_ResourceBonesUniform, static_cast<GLsizei>(bones->size()), GL_FALSE, bones->front().data());
 	}
+	const bool lit = lights && (*lights)[3] > 0;
+	if (lit)
+	{
+		glUniform4fv(m_CharacterLampsUniform, 2, lights->data());
+		glUniformMatrix4fv(m_LampModelViewUniform, 1, GL_FALSE, m_Transform.data());
+	}
 	glUniform4f(m_ResourceTintUniform, r, g, b, alpha);
 	if (hitFlash > 0)
 	{
@@ -332,6 +378,11 @@ void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vecto
 	if (hitFlash > 0)
 	{
 		glUniform1f(m_HitFlashUniform, 0);
+	}
+	if (lit)
+	{
+		const CharacterLights off = {};
+		glUniform4fv(m_CharacterLampsUniform, 2, off.data());
 	}
 	++m_DrawCalls;
 	ProfileLog::Get().Count("render.resource_objects");
@@ -409,6 +460,7 @@ void Renderer::Mechanism(const Obstacle& obstacle, bool open, float yaw, float a
 void Renderer::DrawScooter(const ScooterState& scooter)
 {
 	if (!m_ResourceVertexArray) return;
+	const CharacterLights riderLights = scooter.m_Ridden ? LightsForCharacter(scooter.m_Position) : CharacterLights{};
 	PushTransform();
 	Translate(scooter.m_Position.x, scooter.m_Position.y, 0.18f);
 	Rotate(scooter.m_Heading * 57.2957795f + 90, 0, 0, 1);
@@ -431,7 +483,10 @@ void Renderer::DrawScooter(const ScooterState& scooter)
 		SubmitResource(*m_Resources.Find(end < 0 ? "ScooterFrontWheel" : "ScooterRearWheel"));
 		PopTransform();
 	}
-	if (scooter.m_Ridden) SubmitResource(*m_Resources.Find("ScooterRider"));
+	if (scooter.m_Ridden)
+	{
+		SubmitResource(*m_Resources.Find("ScooterRider"), nullptr, 1, 1, 1, 1, 0, &riderLights);
+	}
 	PopTransform();
 }
 
@@ -531,6 +586,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 	{
 		SampleResourcePose(*model, "H_Attack", (std::max)(0.0f, (std::min)(1.0f, 1 - actor.m_Cooldown / 0.65f)), bones, hand);
 	}
+	const CharacterLights lights = LightsForCharacter(actor.m_Position);
 	PushTransform();
 	Translate(actor.m_Position.x, actor.m_Position.y, actor.m_Health > 0 ? 0.18f : 0.4f);
 	Rotate(std::atan2(actor.m_Facing.y, actor.m_Facing.x) * 57.2957795f + 90, 0, 0, 1);
@@ -540,7 +596,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 	}
 	Scale(1.65f, 1.65f, 1.65f);
 	float hit = (std::min)(1.0f, actor.m_HitFlash / 0.2f);
-	SubmitResource(*model, &bones, alpha, r * 1.6f, g * 1.6f, b * 1.6f, hit * hit);
+	SubmitResource(*model, &bones, alpha, r * 1.6f, g * 1.6f, b * 1.6f, hit * hit, &lights);
 	bool phone = routine == "H_PhoneCall" && actor.m_Moving < 0.5f && !actor.m_Alert;
 	bool carry = routine == "H_CarryWalk" && !actor.m_Alert;
 	if ((phone || carry) && actor.m_Health > 0 && !actor.m_Surrender)
