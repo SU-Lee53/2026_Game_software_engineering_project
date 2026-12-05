@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <array>
+#include <chrono>
 #include <cstdint>
 #include "Actor.h"
 
@@ -121,6 +122,10 @@ public:
 	Weapon EquippedWeapon() const { return m_Weapon; }
 	const WeaponAmmo& AmmoFor(Weapon weapon) const { return m_Weapons[static_cast<int>(weapon)]; }
 	bool ModalOpen() const;
+	bool IsHealing() const { return m_HealDeadline != std::chrono::steady_clock::time_point{}; }
+	float HealingProgress() const;
+	void CancelHealing() { m_HealDeadline = {}; }
+	void UpdateHealing(bool released = false);
 	void EquipPreviousWeapon();
 	bool OpenWeaponWheel();
 	bool WeaponWheelOpen() const { return m_WeaponWheelOpen; }
@@ -204,6 +209,7 @@ protected:
 	void SelectWeaponShortcut(unsigned char key);
 	void GrantFirearms(int pistolReserve);
 	void AddReserveAmmo(Weapon weapon, int rounds);
+	void BeginHealing();
 	void BeginReload();
 	void UpdateReload(float dt);
 	bool BeginAttack(Weapon weapon);
@@ -234,6 +240,7 @@ private:
 	void Respawn();
 	int NearestResident() const;
 	GameInput m_Input;
+	std::chrono::steady_clock::time_point m_HealDeadline;
 	bool m_WeaponWheelOpen = false;
 	Weapon m_WeaponWheelSelection = Weapon::Unarmed;
 	static const int ObstacleGridWidth = 35;

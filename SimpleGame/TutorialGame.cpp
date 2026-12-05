@@ -84,12 +84,60 @@ bool TutorialGame::ModalOpen() const
 	return m_Paused || m_Journal || m_Choice || m_Finished || !m_Dialogue.empty();
 }
 
+namespace
+{
+	constexpr std::chrono::milliseconds HealHoldTime(1200);
+}
+
+void TutorialGame::BeginHealing()
+{
+	if (!IsHealing() && m_Heals > 0 && m_Player.m_Health > 0 && m_Player.m_Health < MaxHealth())
+	{
+		m_HealDeadline = std::chrono::steady_clock::now() + HealHoldTime;
+	}
+}
+
+float TutorialGame::HealingProgress() const
+{
+	if (!IsHealing())
+	{
+		return 0;
+	}
+	const auto remaining = m_HealDeadline - std::chrono::steady_clock::now();
+	return 1.0f - (std::max)(0.0f, std::chrono::duration<float>(remaining) / HealHoldTime);
+}
+
+void TutorialGame::UpdateHealing(bool released)
+{
+	if (!IsHealing())
+	{
+		return;
+	}
+	if (ModalOpen() || WeaponWheelOpen() || m_Player.m_Health <= 0 || m_Player.m_Health >= MaxHealth() || m_Heals <= 0)
+	{
+		CancelHealing();
+		return;
+	}
+	const bool fullTreatment = std::chrono::steady_clock::now() >= m_HealDeadline;
+	if (!released && !fullTreatment)
+	{
+		return;
+	}
+
+	CancelHealing();
+	const int restored = (std::min)(fullTreatment ? 65 : 45, MaxHealth() - m_Player.m_Health);
+	m_Player.m_Health += restored;
+	--m_Heals;
+	ShowNotice(std::string(fullTreatment ? "집중 치료 완료" : "빠른 치료 완료") + " · 체력 +" + std::to_string(restored));
+}
+
 bool TutorialGame::OpenWeaponWheel()
 {
 	if (ModalOpen() || m_WeaponWheelOpen)
 	{
 		return false;
 	}
+	CancelHealing();
 	m_WeaponWheelOpen = true;
 	m_WeaponWheelSelection = m_Weapon;
 	return true;
@@ -198,7 +246,7 @@ void TutorialGame::UpdateReload(float dt)
 
 bool TutorialGame::BeginAttack(Weapon weapon)
 {
-	if (m_Player.m_Cooldown > 0 || m_Reload > 0)
+	if (IsHealing() || m_Player.m_Cooldown > 0 || m_Reload > 0)
 	{
 		return false;
 	}
@@ -312,6 +360,7 @@ TutorialGame::TutorialGame()
 
 void TutorialGame::Reset()
 {
+	CancelHealing();
 	m_ObstacleIndexReady = false;
 	m_WorldRoot = Actor();
 	m_WorldRoot.m_Name = "World";
@@ -785,6 +834,7 @@ void TutorialGame::SaveCheckpoint()
 
 void TutorialGame::Respawn()
 {
+	CancelHealing();
 	if (m_FirstLevel)
 	{
 		m_Player.m_Position = Vec2(16, 16);
@@ -840,6 +890,11 @@ void TutorialGame::Press(unsigned char key)
 	{
 		return;
 	}
+	if (key == ' ' && IsHealing())
+	{
+		UpdateHealing();
+		CancelHealing();
+	}
 	if (m_Finished)
 	{
 		if (key == 13)
@@ -850,6 +905,7 @@ void TutorialGame::Press(unsigned char key)
 	}
 	if (key == 27)
 	{
+		CancelHealing();
 		m_Paused = !m_Paused;
 		return;
 	}
@@ -889,6 +945,7 @@ void TutorialGame::Press(unsigned char key)
 	}
 	if (key == 'j')
 	{
+		CancelHealing();
 		m_Journal = !m_Journal;
 		return;
 	}
@@ -921,10 +978,9 @@ void TutorialGame::Press(unsigned char key)
 	{
 		BeginReload();
 	}
-	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < MaxHealth())
+	else if (key == 'q')
 	{
-		--m_Heals;
-		m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 45);
+		BeginHealing();
 	}
 	else if (key >= '1' && key < '1' + WeaponCount)
 	{
@@ -940,6 +996,7 @@ void TutorialGame::Press(unsigned char key)
 void TutorialGame::Update(float dt, const GameInput& input)
 {
 	m_Input = input;
+	UpdateHealing();
 	if (ModalOpen() || m_WeaponWheelOpen)
 	{
 		return;
@@ -977,7 +1034,7 @@ void TutorialGame::Update(float dt, const GameInput& input)
 	if (Length(movement) > 0)
 	{
 		movement = Unit(movement);
-		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : input.m_Run ? 14.0f : 8.4f;
+		float speed = m_Dodge > 0 ? 25.0f : input.m_Aim ? 4.8f : (input.m_Run && !IsHealing()) ? 14.0f : 8.4f;
 		speed *= m_FirstLevel ? 1 + m_Skills[3] * 0.04f : 1;
 		Move(m_Player, Vec2(movement.x * speed * dt, movement.y * speed * dt));
 	}

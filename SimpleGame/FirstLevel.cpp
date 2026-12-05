@@ -157,7 +157,7 @@ void TutorialGame::CollectLoot()
 		if (item->m_Kind == LootKind::Medicine)
 		{
 			m_Heals = (std::min)(99, m_Heals + 1);
-			m_Message = "구급약 획득 (경험치 +10). Q: 체력 45 회복.";
+			m_Message = "구급약 획득 (경험치 +10). Q를 떼면 체력 +45, 1.2초간 누르면 +65.";
 		}
 		else if (item->m_Kind == LootKind::Ammunition)
 		{

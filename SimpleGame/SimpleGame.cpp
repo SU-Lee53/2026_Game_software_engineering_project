@@ -271,6 +271,10 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 				g_Input.m_Target = g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position);
 			}
 			g_Game.Press(activeKey, g_Input);
+			if (g_Game.ModalOpen())
+			{
+				g_Game.CancelHealing();
+			}
 		}
 	}
 	else if (activeKey)
@@ -279,6 +283,10 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 		activeKey = 0;
 		g_Input.m_Keys[releasedKey] =
 			std::find(g_ActiveKeys.begin(), g_ActiveKeys.end(), releasedKey) != g_ActiveKeys.end();
+		if (releasedKey == 'q' && !g_Input.m_Keys[releasedKey])
+		{
+			g_Game.UpdateHealing(true);
+		}
 	}
 }
 
@@ -290,6 +298,7 @@ void FramebufferSize(GLFWwindow*, int width, int height)
 
 void ClearInput()
 {
+	g_Game.CancelHealing();
 	g_WeaponWheelOpensAt = 0;
 	g_Game.CloseWeaponWheel(false);
 	g_Input = GameInput();

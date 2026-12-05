@@ -283,16 +283,17 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 			m_TrailStart = m_Player.m_Position;
 		}
 	}
+	const bool running = input.m_Run && !input.m_Aim && !IsHealing();
 	float walkTime = dt - dodgeTime - burstTime;
 	if (walkTime > 0)
 	{
 		Vec2 movement = MovementDirection(input);
 		if (movement.x != 0 || movement.y != 0)
 		{
-			float speed = input.m_Aim ? 4.8f : input.m_Run ? 14.0f : StoryWorld::WalkSpeed;
+			float speed = input.m_Aim ? 4.8f : running ? 14.0f : StoryWorld::WalkSpeed;
 			const Vec2 start = m_Player.m_Position;
 			Move(m_Player, Vec2(movement.x * speed * walkTime, movement.y * speed * walkTime));
-			if (input.m_Run && !input.m_Aim)
+			if (running)
 			{
 				m_World.ReportRunningMovement(start, m_Player.m_Position);
 			}
@@ -302,7 +303,7 @@ void StoryGame::UpdatePlayer(float dt, const GameInput& input)
 	m_CurrentInput.m_Target = Vec2(m_Player.m_Position.x + m_CursorOffset.x, m_Player.m_Position.y + m_CursorOffset.y);
 	m_Player.m_Facing = Direction(m_Player.m_Position, m_CurrentInput.m_Target);
 	// Walk phase advances by distance actually travelled, including along a wall.
-	if ((input.m_Run || dodgeTime > 0 || burstTime > 0) &&
+	if ((running || dodgeTime > 0 || burstTime > 0) &&
 		std::floor(previousStep / 6.2831853f) != std::floor(m_Player.m_WalkPhase / 6.2831853f))
 	{
 		AddEffect(EffectKind::Dust, previousPosition, m_Player.m_Position, 0.46f);
@@ -322,6 +323,7 @@ void StoryGame::SetCurrentInput(const GameInput& input)
 void StoryGame::Update(float dt, const GameInput& input)
 {
 	SetCurrentInput(input);
+	UpdateHealing();
 	if (ModalOpen() || WeaponWheelOpen())
 	{
 		return;
@@ -381,6 +383,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	if (m_Player.m_Health <= 0)
 	{
 		m_ChainWindow = m_BurstTime = 0;
+		CancelHealing();
 		m_Finished = true;
 		m_WaitSecondsRemaining = 0;
 		ShowNotice("부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.");
@@ -640,6 +643,11 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 		return;
 	}
 	SetCurrentInput(input);
+	if (key == ' ' && IsHealing())
+	{
+		UpdateHealing();
+		CancelHealing();
+	}
 	if (m_Finished)
 	{
 		if (key == 13)
@@ -663,6 +671,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	}
 	if (key == 27)
 	{
+		CancelHealing();
 		m_Paused = !m_Paused;
 		return;
 	}
@@ -743,6 +752,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	}
 	if (key == 'j')
 	{
+		CancelHealing();
 		m_Journal = !m_Journal;
 		m_ShowJournalOverview = false;
 		return;
@@ -758,6 +768,10 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	if (key == 'v')
 	{
 		ToggleScooter();
+		if (m_Scooter.m_Ridden)
+		{
+			CancelHealing();
+		}
 		return;
 	}
 	if (m_Scooter.m_Ridden && key != 'm' && key != 'M')
@@ -816,10 +830,9 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	{
 		BeginReload();
 	}
-	else if (key == 'q' && m_Heals > 0 && m_Player.m_Health < MaxHealth())
+	else if (key == 'q')
 	{
-		--m_Heals;
-		m_Player.m_Health = (std::min)(MaxHealth(), m_Player.m_Health + 45);
+		BeginHealing();
 	}
 	else if (key >= '1' && key < '1' + WeaponCount)
 	{

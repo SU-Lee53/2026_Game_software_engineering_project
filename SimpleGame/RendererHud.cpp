@@ -258,10 +258,10 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		else if (story.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   S: 저장   L: 불러오기   N: 새 게임", 1, 0.78f, 0.4f);
-			Text(44, 210, "WASD: 이동   Shift: 달리기   V: 스쿠터 승하차   Space: 회피 · 청록 고리에서 한 번 더 누르면 가속\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   V: 스쿠터 승하차   Space: 회피 · 청록 고리에서 한 번 더 누르면 가속\nE: 상호작용   C: 연락처   J: 일지\n마우스 왼쪽: 공격   오른쪽: 정밀 조준   F: 비살상 제압·구속\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전\nQ를 일찍 떼면 체력 +45, 1.2초간 누르면 +65 (구급약 1개)\n치료 중 걷기 가능 · Space로 취소하면 구급약 보존\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
 			if (story.HasNotice())
 			{
-				Text(44, 370, story.m_Message);
+				Text(44, 410, story.m_Message);
 			}
 		}
 		else if (story.m_Choice)
@@ -340,7 +340,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		else if (game.m_Paused)
 		{
 			Text(44, 171, "일시 정지 / Esc: 계속   N: 레벨 1 시작   T: 튜토리얼 재시작");
-			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전   Q: 치료\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\nJ: 일지와 기술   F: 비살상 제압\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
+			Text(44, 210, "WASD: 이동   Shift: 달리기   Space: 회피\nE: 상호작용   왼쪽 클릭: 공격   오른쪽 클릭: 정밀 조준\nTab 짧게: 직전 무기   길게: 무기 휠   R: 재장전\nQ를 일찍 떼면 체력 +45, 1.2초간 누르면 +65 (구급약 1개)\n치료 중 걷기 가능 · Space로 취소하면 구급약 보존\n1: 맨손   2: 권총   3: 야구방망이   4: SMG   5: AR   6: 샷건\nJ: 일지와 기술   F: 비살상 제압\n마우스 휠: 화면 확대·축소   F1: 월드 모니터 열기");
 		}
 		else if (game.m_Choice)
 		{
@@ -683,7 +683,8 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	const float healthWidth = (std::min)(355.0f, width * 0.32f);
 	const float healthX = width - margin - healthWidth;
 	const float healthY = width < 820 ? 158 : margin;
-	HudPlate(healthX, healthY, healthWidth, 48);
+	const bool showHealHint = story.m_Heals > 0 && story.m_Player.m_Health < story.MaxHealth() && !story.Scooter().m_Ridden;
+	HudPlate(healthX, healthY, healthWidth, showHealHint ? 76 : 48);
 	ivory();
 	HudRect(healthX + 23, healthY + 12, 9, 23);
 	HudRect(healthX + 16, healthY + 19, 23, 9);
@@ -699,6 +700,11 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	ivory();
 	float health = (std::max)(0.0f, (std::min)(1.0f, float(story.m_Player.m_Health) / story.MaxHealth()));
 	HudRect(barX + 1, healthY + 16, (barWidth - 2) * health, 15);
+
+	if (showHealHint)
+	{
+		label(healthX + 12, healthY + 65, story.IsHealing() ? "떼면 +45 · 고리 완성 +65 · Space 취소" : "Q 짧게 +45   ·   1.2초 유지 +65", 17, healthWidth - 24);
+	}
 
 	const Weapon weapon = story.EquippedWeapon();
 	if (weapon != Weapon::Unarmed)
@@ -840,6 +846,30 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	}
 	SubmitMesh();
 	HudRect(float(x - 1), float(y - 1), 3, 3);
+	if (game.IsHealing())
+	{
+		const float progress = game.HealingProgress();
+		constexpr int segments = 40;
+		StrokeWidth(3);
+		BeginMesh(Primitive::Lines);
+		for (int i = 0; i < segments; ++i)
+		{
+			if ((i + 0.5f) / segments <= progress)
+			{
+				Tint(0.35f, 1.0f, 0.72f);
+			}
+			else
+			{
+				Tint(0.19f, 0.24f, 0.22f);
+			}
+			for (int end = 0; end < 2; ++end)
+			{
+				const float angle = 6.2831853f * (i + end) / segments;
+				Vertex(x + 28 * std::sin(angle), y - 28 * std::cos(angle));
+			}
+		}
+		SubmitMesh();
+	}
 	StrokeWidth(1);
 }
 
