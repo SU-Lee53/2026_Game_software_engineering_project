@@ -104,6 +104,7 @@ private:
 	struct PersonPose
 	{
 		Vec2 m_Position;
+		Vec2 m_StepDirection = Vec2(0, 1); // Across and forward relative to aim.
 		float m_Time = -1;
 		float m_Phase = 0;
 		float m_MoveBlend = 0;

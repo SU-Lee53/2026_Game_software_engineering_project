@@ -490,6 +490,62 @@ void Renderer::DrawScooter(const ScooterState& scooter)
 	PopTransform();
 }
 
+namespace
+{
+	using SkinMatrix = ResourcePack::Matrix;
+
+	// The palette maps rest-space geometry into the animated pose. Anchor each
+	// segment at its parent's posed joint, keeping knee and ankle seams joined.
+	SkinMatrix PoseLegJoint(const SkinMatrix& parent, float x, float y, float z, float pitch, float roll)
+	{
+		const float cp = std::cos(pitch);
+		const float sp = std::sin(pitch);
+		const float cr = std::cos(roll);
+		const float sr = std::sin(roll);
+		SkinMatrix pose = { cr, 0, -sr, 0, sr * sp, cp, cr * sp, 0,
+			sr * cp, -sp, cr * cp, 0, 0, 0, 0, 1 };
+		for (int axis = 0; axis < 3; ++axis)
+		{
+			pose[12 + axis] = parent[12 + axis] + (parent[axis] - pose[axis]) * x
+				+ (parent[4 + axis] - pose[4 + axis]) * y + (parent[8 + axis] - pose[8 + axis]) * z;
+		}
+		return pose;
+	}
+
+	void BlendDirectionalLegs(std::vector<SkinMatrix>& bones, Vec2 direction, float phase, float run, float move)
+	{
+		// AD_HUMAN_V1 survivor palette and bind joints from H_Survivor.glb.
+		constexpr int pelvis = 1;
+		constexpr int leftThigh = 18;
+		constexpr int rightThigh = 21;
+		const float weight = move * (std::min)(1.0f, (1.0f - direction.y) * 3.4f);
+		if (bones.size() != 24 || weight <= 0.001f) return;
+		for (int thigh : { leftThigh, rightThigh })
+		{
+			const float side = thigh == leftThigh ? 1.0f : -1.0f;
+			const float angle = phase * 6.2831853f;
+			const float swing = side * std::sin(angle);
+			const float lift = (std::max)(0.0f, side * std::cos(angle));
+			const float reach = -direction.y * swing * (0.38f + 0.16f * run);
+			// Step out then close the trailing foot without crossing the stance.
+			const float roll = -0.23f * (side * std::abs(direction.x) + direction.x * swing);
+			const float bend = 0.12f + lift * (0.36f + 0.20f * run);
+			const SkinMatrix upper = PoseLegJoint(bones[pelvis], side * 0.095f, 0, 0.90f, reach - bend, roll);
+			const SkinMatrix lower = PoseLegJoint(upper, side * 0.105f, 0, 0.48f, reach + bend, roll);
+			const SkinMatrix foot = PoseLegJoint(lower, side * 0.105f, 0.005f, 0.105f, 0, 0);
+			const SkinMatrix target[] = { upper, lower, foot };
+			for (int joint = 0; joint < 3; ++joint)
+			{
+				SkinMatrix& pose = bones[thigh + joint];
+				for (int k = 0; k < 16; ++k)
+				{
+					pose[k] += (target[joint][k] - pose[k]) * weight;
+				}
+			}
+		}
+	}
+}
+
 void Renderer::Person(const Character& actor, float r, float g, float b, Weapon weapon, const std::string& name,
 	const std::string& routine, float alpha)
 {
@@ -499,6 +555,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 	{
 		return;
 	}
+	const bool player = m_BuiltGame && &actor == &m_BuiltGame->m_Player;
 	PersonPose& state = m_PersonPoses[&actor];
 	float dt = m_ResourceTime - state.m_Time;
 	float dx = actor.m_Position.x - state.m_Position.x;
@@ -507,6 +564,7 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 	bool reset = state.m_Time < 0 || dt < 0 || dt > 0.5f || distance > 20;
 	if (reset)
 	{
+		state.m_StepDirection = Vec2(0, 1);
 		state.m_MoveBlend = actor.m_Moving;
 		state.m_RunBlend = 0;
 		state.m_Phase = std::fmod(std::abs(actor.m_WalkPhase) / 6.2831853f, 1.0f);
@@ -518,7 +576,18 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 		state.m_MoveBlend += (actor.m_Moving - state.m_MoveBlend) * blend;
 		float running = (std::max)(0.0f, (std::min)(1.0f, (speed - 4.5f) / 3.0f));
 		state.m_RunBlend += (running - state.m_RunBlend) * blend;
-		state.m_Phase = std::fmod(state.m_Phase + distance / (2.25f + state.m_RunBlend * 2.0f), 1.0f);
+		float cycleDistance = 2.25f + state.m_RunBlend * 2.0f;
+		if (player && distance > 0.0001f)
+		{
+			// The mesh faces local -Y. Its +X side points left of the aim vector.
+			const float across = (actor.m_Facing.x * dy - actor.m_Facing.y * dx) / distance;
+			const float forward = (actor.m_Facing.x * dx + actor.m_Facing.y * dy) / distance;
+			const float follow = 1.0f - std::exp(-dt / 0.06f);
+			state.m_StepDirection.x += (across - state.m_StepDirection.x) * follow;
+			state.m_StepDirection.y += (forward - state.m_StepDirection.y) * follow;
+			cycleDistance *= 1.0f - 0.28f * std::abs(state.m_StepDirection.x);
+		}
+		state.m_Phase = std::fmod(state.m_Phase + distance / cycleDistance, 1.0f);
 	}
 	state.m_Time = m_ResourceTime;
 	state.m_Position = actor.m_Position;
@@ -585,6 +654,10 @@ void Renderer::Person(const Character& actor, float r, float g, float b, Weapon 
 	else if (!firearm && actor.m_Cooldown > 0)
 	{
 		SampleResourcePose(*model, "H_Attack", (std::max)(0.0f, (std::min)(1.0f, 1 - actor.m_Cooldown / 0.65f)), bones, hand);
+	}
+	else if (player)
+	{
+		BlendDirectionalLegs(bones, state.m_StepDirection, state.m_Phase, state.m_RunBlend, state.m_MoveBlend);
 	}
 	const CharacterLights lights = LightsForCharacter(actor.m_Position);
 	PushTransform();
