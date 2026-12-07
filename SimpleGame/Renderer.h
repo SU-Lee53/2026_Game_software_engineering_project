@@ -261,6 +261,8 @@ private:
 	void RoundedHudRect(float x, float y, float width, float height, float radius);
 	void Minimap(const StoryGame& game, float hudScale, const StoryObjective& objective);
 	void WeaponWheel(const TutorialGame& game);
+	Vec2 GroundToScreen(Vec2 point, Vec2 player) const;
+	void DrawCanLanding(const StoryGame& story, Vec2 target);
 	void DrawClueMarker(Vec2 player, const StoryObjective& objective);
 	void Crosshair(const TutorialGame& game, bool aiming, int x, int y);
 	int m_WindowSizeX = 1;

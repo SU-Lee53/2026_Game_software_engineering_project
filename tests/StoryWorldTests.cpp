@@ -57,6 +57,28 @@ namespace
 		assert(world.FindByVisual(true, 1)->m_Task != StoryTask::InspectNoise);
 	}
 
+	void CanPreviewMatchesThrowAndPreservesInventory()
+	{
+		StoryWorld world;
+		const Vec2 site = StoryWorld::CanSites.front();
+		bool clear = true;
+		world.Reset(Walkable, [&clear](Vec2, Vec2) { return clear; });
+		assert(world.PickUpCan(site));
+		const Vec2 distant(site.x + 50, site.y);
+		Vec2 landing;
+		clear = false;
+		assert(!world.CanLandAt(site, distant, landing));
+		assert(landing.x == site.x + 22 && landing.y == site.y);
+		assert(!world.ThrowCan(site, distant));
+		assert(world.CarryingCan());
+		clear = true;
+		assert(world.CanLandAt(site, distant, landing));
+		assert(world.CarryingCan() && world.ThrownCan().m_TimeLeft == 0);
+		assert(world.ThrowCan(site, distant));
+		assert(world.ThrownCan().m_Landing.x == landing.x && world.ThrownCan().m_Landing.y == landing.y);
+		assert(!world.ThrowCan(site, distant));
+	}
+
 	void ThrownCanDrawsOneGuardToItsLanding()
 	{
 		StoryWorld world;
@@ -1312,6 +1334,7 @@ namespace
 int main()
 {
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();
+	CanPreviewMatchesThrowAndPreservesInventory();
 	ThrownCanDrawsOneGuardToItsLanding();
 	LedgerFollowUpRequiresConsentAndPublishesOnce();
 	BagTakenBeforeSecuritySearch();

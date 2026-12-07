@@ -166,6 +166,44 @@ void Renderer::WeaponWheel(const TutorialGame& game)
 	centeredText(centerX, centerY + outer + 29, "Tab 떼기: 장착   Esc: 취소", 0.86f, 0.9f, 0.93f);
 }
 
+Vec2 Renderer::GroundToScreen(Vec2 point, Vec2 player) const
+{
+	const Vec2 center = CameraCenter(player);
+	const Vec2 delta(point.x - center.x, point.y - center.y);
+	const float scale = CameraScale() * 0.7071068f;
+	return Vec2(m_WindowSizeX * 0.5f + (delta.x - delta.y) * scale,
+		m_WindowSizeY * 0.5f - (delta.x + delta.y) * 0.5372996f * scale);
+}
+
+void Renderer::DrawCanLanding(const StoryGame& story, Vec2 target)
+{
+	Vec2 landing;
+	const bool clear = story.World().CanLandAt(story.m_Player.m_Position, target, landing);
+	const Vec2 p = GroundToScreen(landing, story.m_Player.m_Position);
+	StrokeWidth(3);
+	BeginMesh(Primitive::Lines);
+	if (clear)
+	{
+		Tint(0.35f, 1.0f, 0.72f);
+		for (int i = 0; i < 32; ++i)
+		{
+			for (int end = 0; end < 2; ++end)
+			{
+				const float angle = (i + end) * 6.2831853f / 32;
+				Vertex(p.x + 14 * std::cos(angle), p.y + 8 * std::sin(angle));
+			}
+		}
+	}
+	else
+	{
+		Tint(1, 0.45f, 0.32f);
+		Vertex(p.x - 7, p.y - 7); Vertex(p.x + 7, p.y + 7);
+		Vertex(p.x - 7, p.y + 7); Vertex(p.x + 7, p.y - 7);
+	}
+	SubmitMesh();
+	StrokeWidth(1);
+}
+
 void Renderer::DrawClueMarker(Vec2 player, const StoryObjective& objective)
 {
 	const Vec2 center(m_WindowSizeX * 0.5f, m_WindowSizeY * 0.5f);
@@ -176,12 +214,9 @@ void Renderer::DrawClueMarker(Vec2 player, const StoryObjective& objective)
 		return;
 	}
 
-	const Vec2 cameraCenter = CameraCenter(player);
-	const Vec2 delta(objective.m_Position.x - cameraCenter.x, objective.m_Position.y - cameraCenter.y);
-	const float scale = CameraScale() * 0.7071068f;
-	const Vec2 offset((delta.x - delta.y) * scale, -(delta.x + delta.y) * 0.5373f * scale);
+	Vec2 tip = GroundToScreen(objective.m_Position, player);
+	const Vec2 offset(tip.x - center.x, tip.y - center.y);
 	const float edgeRatio = (std::max)(std::abs(offset.x) / halfExtent.x, std::abs(offset.y) / halfExtent.y);
-	Vec2 tip(center.x + offset.x, center.y + offset.y);
 	Vec2 direction(0, 1);
 	if (edgeRatio > 1)
 	{
@@ -754,7 +789,9 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	if (story.World().CarryingCan())
 	{
 		ivory();
-		label(width - margin - 158, height - margin - (story.m_Reload > 0 ? 92 : 65), "빈 캔 · G 던지기", 20, 158);
+		const char* hintText = story.AimingCan() ? "G 떼면 던지기 · Esc 취소" : "빈 캔 · G 누른 채 겨냥";
+		const float hintWidth = measure(hintText, 20) + 2;
+		label(width - margin - hintWidth, height - margin - (story.m_Reload > 0 ? 92 : 65), hintText, 20, hintWidth);
 	}
 	if (hint.m_Key)
 	{
@@ -846,6 +883,10 @@ void Renderer::Crosshair(const TutorialGame& game, bool aiming, int x, int y)
 	}
 	SubmitMesh();
 	HudRect(float(x - 1), float(y - 1), 3, 3);
+	if (game.IsStoryMode() && static_cast<const StoryGame&>(game).AimingCan())
+	{
+		DrawCanLanding(static_cast<const StoryGame&>(game), ScreenToWorld(x, y, game.m_Player.m_Position));
+	}
 	if (game.IsHealing())
 	{
 		const float progress = game.HealingProgress();

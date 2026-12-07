@@ -287,6 +287,7 @@ public:
 	const CanThrow& ThrownCan() const { return m_CanThrow; }
 	int NearbyCan(Vec2 position) const;
 	bool PickUpCan(Vec2 position);
+	bool CanLandAt(Vec2 from, Vec2 target, Vec2& landing) const;
 	bool ThrowCan(Vec2 from, Vec2 target);
 	void ReportRunningMovement(Vec2 from, Vec2 to);
 	void HearGunshot(Vec2 position);

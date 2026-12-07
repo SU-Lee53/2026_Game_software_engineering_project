@@ -142,6 +142,7 @@ void StoryGame::PopulateStoryWorld(StoryWorld& world) const
 
 void StoryGame::ResetStorySession()
 {
+	CancelCanAim();
 	const int namedGuards = int(m_Enemies.size());
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
@@ -326,6 +327,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	UpdateHealing();
 	if (ModalOpen() || WeaponWheelOpen())
 	{
+		CancelCanAim();
 		return;
 	}
 	m_NoticeTime = (std::max)(0.0f, m_NoticeTime - dt);
@@ -384,6 +386,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 	{
 		m_ChainWindow = m_BurstTime = 0;
 		CancelHealing();
+		CancelCanAim();
 		m_Finished = true;
 		m_WaitSecondsRemaining = 0;
 		ShowNotice("부상당했습니다. Enter를 누르면 치료 후 구시가지로 돌아갑니다. 그동안에도 도시는 움직입니다.");
@@ -545,7 +548,7 @@ void StoryGame::Interact()
 	case InteractionKind::Can:
 		if (m_World.PickUpCan(m_Player.m_Position))
 		{
-			ShowNotice("빈 캔을 주웠습니다. 소리를 낼 바닥을 마우스로 가리키고 G를 누르세요.");
+			ShowNotice("빈 캔을 주웠습니다. G를 누른 채 겨냥하고 떼면 던집니다. × 표시는 투척 불가, Esc는 취소입니다.");
 		}
 		return;
 	case InteractionKind::Receipt:
@@ -631,6 +634,27 @@ void StoryGame::ReturnFromInjury()
 	ShowNotice("치료를 받고 구시가지 정류장으로 돌아왔습니다. 그동안 게임 시간으로 10분이 흘렀습니다.");
 }
 
+void StoryGame::ReleaseCan(Vec2 target)
+{
+	if (!AimingCan())
+	{
+		return;
+	}
+	CancelCanAim();
+	if (ModalOpen() || WeaponWheelOpen() || m_Scooter.m_Ridden || m_WaitSecondsRemaining > 0)
+	{
+		return;
+	}
+	if (m_World.ThrowCan(m_Player.m_Position, target))
+	{
+		ShowNotice("빈 캔을 던졌습니다.");
+	}
+	else
+	{
+		ShowNotice("이곳에는 던질 수 없습니다. 빈 캔은 그대로 가지고 있습니다.");
+	}
+}
+
 void StoryGame::Press(unsigned char key)
 {
 	Press(key, m_CurrentInput);
@@ -643,6 +667,11 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 		return;
 	}
 	SetCurrentInput(input);
+	if (key == 27 && AimingCan())
+	{
+		CancelCanAim();
+		return;
+	}
 	if (key == ' ' && IsHealing())
 	{
 		UpdateHealing();
@@ -770,6 +799,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 		ToggleScooter();
 		if (m_Scooter.m_Ridden)
 		{
+			CancelCanAim();
 			CancelHealing();
 		}
 		return;
@@ -817,14 +847,7 @@ void StoryGame::Press(unsigned char key, const GameInput& input)
 	}
 	else if (key == 'g' && m_World.CarryingCan())
 	{
-		if (!m_World.ThrowCan(m_Player.m_Position, m_CurrentInput.m_Target))
-		{
-			ShowNotice("빈 캔을 던질 수 있는 탁 트인 바닥을 가리키세요.");
-		}
-		else
-		{
-			ShowNotice("빈 캔을 던졌습니다.");
-		}
+		m_AimingCan = true;
 	}
 	else if (key == 'r')
 	{

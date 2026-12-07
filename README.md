@@ -30,7 +30,7 @@ cd SimpleGame
 | 마우스 왼쪽 / 오른쪽 / 휠 | 공격 / 조준 / 확대·축소 |
 | E / 숫자키 | 대화·상호작용 / 대화 선택지 선택 |
 | 1–6 / Tab | 무기 장착 / 짧게 눌러 직전 무기, 길게 눌러 무기 선택 창 열기 |
-| R / F / Q / G | 재장전 / 비살상 타격·결박 / 구급상자 사용 / 캔 던지기 |
+| R / F / Q / G | 재장전 / 비살상 타격·결박 / 구급상자 사용 / G를 누른 채 겨냥, 떼면 캔 던지기 (Esc 취소) |
 | C / J / M | 연락처 / 사건 일지 / 미니맵 전환 |
 | V | 스쿠터 타기·내리기. 운전 중 WASD로 조향·가속, Space로 제동 |
 | Esc | 일시 정지. 정지 중 S로 저장, L로 불러오기, N으로 새 게임 |
@@ -69,7 +69,7 @@ cd SimpleGame
 | Left mouse / right mouse / wheel | Attack / aim / zoom |
 | E / number keys | Talk or interact / select a dialogue option |
 | 1–6 / Tab | Equip a weapon / tap for the previous weapon, hold for the weapon wheel |
-| R / F / Q / G | Reload / strike or restrain / use a medkit / throw a can |
+| R / F / Q / G | Reload / strike or restrain / use a medkit / hold G to aim a can, release to throw (Esc cancels) |
 | C / J / M | Contacts / journal / cycle minimap views |
 | V | Mount or dismount the scooter. While riding, use WASD to steer and accelerate, Space to brake |
 | Esc | Pause. While paused, S saves, L loads, and N starts a new game |

@@ -27,6 +27,9 @@ public:
 	void Update(float dt, const GameInput& input) override;
 	void Press(unsigned char key) override;
 	void Press(unsigned char key, const GameInput& input);
+	bool AimingCan() const { return m_AimingCan; }
+	void CancelCanAim() { m_AimingCan = false; }
+	void ReleaseCan(Vec2 target);
 	std::string Objective() const override;
 	StoryObjective ActiveObjective() const;
 	const ScooterState& Scooter() const { return m_Scooter; }
@@ -94,6 +97,7 @@ private:
 	std::vector<StoryDialogueOption> m_Options;
 	int m_TalkTarget = -1;
 	bool m_ShowJournalOverview = false;
+	bool m_AimingCan = false;
 	int m_WaitSecondsRemaining = 0;
 	float m_NoticeTime = 0;
 	bool m_MedicineRewarded = false;

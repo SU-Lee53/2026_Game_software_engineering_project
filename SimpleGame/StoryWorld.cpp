@@ -1280,16 +1280,23 @@ bool StoryWorld::PickUpCan(Vec2 position)
 	return true;
 }
 
-bool StoryWorld::ThrowCan(Vec2 from, Vec2 target)
+bool StoryWorld::CanLandAt(Vec2 from, Vec2 target, Vec2& landing) const
 {
+	landing = from;
 	if (!m_CarryingCan || m_CanThrow.m_TimeLeft > 0 || !std::isfinite(target.x) || !std::isfinite(target.y))
 	{
 		return false;
 	}
 	float range = (std::min)(Distance(from, target), 22.0f);
 	Vec2 direction = Direction(from, target);
-	Vec2 landing(from.x + direction.x * range, from.y + direction.y * range);
-	if (range < 1 || m_Blocked(landing, 0.8f) || !m_Sight(from, landing))
+	landing = Vec2(from.x + direction.x * range, from.y + direction.y * range);
+	return range >= 1 && !m_Blocked(landing, 0.8f) && m_Sight(from, landing);
+}
+
+bool StoryWorld::ThrowCan(Vec2 from, Vec2 target)
+{
+	Vec2 landing;
+	if (!CanLandAt(from, target, landing))
 	{
 		return false;
 	}

@@ -192,6 +192,7 @@ void UpdateWeaponWheelHold(GLFWwindow* window)
 	glfwGetWindowSize(window, &width, &height);
 	if (width > 0 && height > 0 && g_Game.OpenWeaponWheel())
 	{
+		g_Game.CancelCanAim();
 		glfwGetCursorPos(window, &g_AimCursorX, &g_AimCursorY);
 		g_Input.m_Fire = false;
 		g_Input.m_Aim = false;
@@ -273,6 +274,7 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 			g_Game.Press(activeKey, g_Input);
 			if (g_Game.ModalOpen())
 			{
+				g_Game.CancelCanAim();
 				g_Game.CancelHealing();
 			}
 		}
@@ -283,6 +285,12 @@ void KeyInput(GLFWwindow* window, int key, int, int action, int)
 		activeKey = 0;
 		g_Input.m_Keys[releasedKey] =
 			std::find(g_ActiveKeys.begin(), g_ActiveKeys.end(), releasedKey) != g_ActiveKeys.end();
+		if (releasedKey == 'g' && !g_Input.m_Keys[releasedKey] && g_Game.AimingCan())
+		{
+			glfwGetCursorPos(window, &g_CursorX, &g_CursorY);
+			UpdateViewportAndPointer(window);
+			g_Game.ReleaseCan(g_Renderer->ScreenToWorld(g_MouseX, g_MouseY, g_Game.m_Player.m_Position));
+		}
 		if (releasedKey == 'q' && !g_Input.m_Keys[releasedKey])
 		{
 			g_Game.UpdateHealing(true);
@@ -298,6 +306,7 @@ void FramebufferSize(GLFWwindow*, int width, int height)
 
 void ClearInput()
 {
+	g_Game.CancelCanAim();
 	g_Game.CancelHealing();
 	g_WeaponWheelOpensAt = 0;
 	g_Game.CloseWeaponWheel(false);
