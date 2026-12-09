@@ -52,6 +52,7 @@ public:
 	bool HasNotice() const { return m_NoticeTime > 0; }
 	std::string TimeAndRelations() const;
 	std::string JournalText() const;
+	std::string CaseJournalText() const;
 	bool ShowingJournalOverview() const { return m_ShowJournalOverview; }
 	std::string OptionText() const;
 	const Character* DialogueSpeaker() const;

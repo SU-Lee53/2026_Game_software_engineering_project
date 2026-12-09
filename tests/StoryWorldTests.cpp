@@ -802,6 +802,59 @@ namespace
 		}
 	}
 
+	void FreeRoamCrowdsAndTerritoryConflictSurviveLoading()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(true);
+		assert(!world.BagVisible());
+		assert(world.Npcs().size() == StoryWorld::VillageCount * StoryWorld::ResidentsPerDistrict);
+		assert(world.PlayerRelation(StoryFaction::Security) >= 30);
+
+		const Vec2 player = StoryWorld::VillageCenter(0);
+		world.AddGuard(1, Vec2(player.x + 13, player.y), StoryRole::GangLookout);
+		world.AddGuard(2, Vec2(player.x + 17, player.y), StoryRole::GateGuard);
+		world.HitPerson(true, 1, 1, false, player);
+		assert(world.Notoriety(StoryFaction::Organization) == 1);
+		assert(world.Notoriety(StoryFaction::Security) == 0);
+
+		StoryNpc* pursuer = world.FindByVisual(true, 1);
+		pursuer->m_Regional = true;
+		pursuer->m_HomeVillage = 1;
+		pursuer->m_Home = pursuer->m_PatrolEnd = pursuer->m_Errand = pursuer->m_Social = StoryWorld::VillageCenter(1);
+		pursuer->m_SupportRequested = true;
+		pursuer->m_Health = 100;
+		const int originalRelation = world.FactionRelation(StoryFaction::Security, StoryFaction::Organization);
+		bool allyFired = false;
+		for (int i = 0; i < 24; ++i)
+		{
+			world.Tick(0.5f, player, false, 0, false);
+			for (const StoryShot& shot : world.Shots())
+			{
+				allyFired = allyFired || (shot.m_GuardIndex == 2 && shot.m_TargetNpc == pursuer->m_Id);
+			}
+		}
+		assert(allyFired);
+		assert(world.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		assert(world.Villages()[0].m_Tension >= 60);
+		assert(world.FactionRelation(StoryFaction::Security, StoryFaction::Organization) < originalRelation);
+
+		std::stringstream save;
+		assert(world.Save(save));
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, Sight());
+		assert(restored.Load(save));
+		assert(restored.FreeRoam() && !restored.BagVisible());
+		assert(restored.Npcs().size() == world.Npcs().size());
+		assert(restored.Notoriety(StoryFaction::Organization) == 1);
+		assert(restored.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		for (int i = 0; i < 30; ++i)
+		{
+			restored.Tick(1, StoryWorld::VillageCenter(4), false, 0, false);
+		}
+		assert(restored.Notoriety(StoryFaction::Organization) == 0);
+	}
+
 	void ParcelDeliverySurvivesLoadingAndPaysOutOnce()
 	{
 		StoryWorld world;
@@ -1333,6 +1386,7 @@ namespace
 
 int main()
 {
+	FreeRoamCrowdsAndTerritoryConflictSurviveLoading();
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();
 	CanPreviewMatchesThrowAndPreservesInventory();
 	ThrownCanDrawsOneGuardToItsLanding();
