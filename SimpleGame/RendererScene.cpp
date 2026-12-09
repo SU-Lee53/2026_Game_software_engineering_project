@@ -304,6 +304,7 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	}
 	m_Opacity.assign(game.m_Obstacles.size(), 1);
 	m_ObstacleBodies.clear();
+	m_StreetlightHeads.clear();
 	m_ObstacleBodies.reserve(game.m_Obstacles.size());
 	// Static bounds must contain fixed-size labels at the widest zoom.
 	float minimumScale = BaseCameraScale() * MinimumZoom;
@@ -311,6 +312,10 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 	for (size_t i = 0; i < game.m_Obstacles.size(); ++i)
 	{
 		const Obstacle& obstacle = game.m_Obstacles[i];
+		if (game.IsStoryMode() && obstacle.m_Style == 5)
+		{
+			m_StreetlightHeads.push_back(LampHead(obstacle));
+		}
 		Actor& cell = cellFor(obstacle.m_Position);
 		Actor& object = cell.AddChild(obstacle);
 		// Include foliage, roof overhangs, signs and projected shadows.
@@ -370,7 +375,21 @@ void Renderer::BuildStaticScene(const TutorialGame& game)
 				float alpha = m_Opacity[i];
 				if (obstacle.m_Style < 2)
 				{
+					if (alpha >= 1)
+					{
+						Building(obstacle, alpha);
+						return;
+					}
+					// The camera centers the player's feet. Offset the ellipse toward the torso
+					// in framebuffer pixels (+Y points up), scaling both radii with zoom.
+					const float scale = CameraScale();
+					UseShader(m_ResourceShader);
+					glUniform4f(m_PlayerCutawayUniform, m_WindowSizeX * 0.5f, m_WindowSizeY * 0.5f + 1.7f * scale,
+						1.0f / (2.3f * scale), 1.0f / (3.2f * scale));
 					Building(obstacle, alpha);
+					UseShader(m_ResourceShader);
+					glUniform4f(m_PlayerCutawayUniform, 0, 0, 0, 0);
+					UseShader(0);
 				}
 				else
 				{
@@ -444,7 +463,8 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 		m_Opacity[i] += (std::max)(-fadeStep, (std::min)(fadeStep, target - m_Opacity[i]));
 		if (m_ObstacleBodies[i])
 		{
-			m_ObstacleBodies[i]->m_Pass = m_Opacity[i] < 0.995f ? ScenePass::Transparent : ScenePass::Opaque;
+			const bool fadeWholeProp = game.m_Obstacles[i].m_Style >= 2 && m_Opacity[i] < 0.995f;
+			m_ObstacleBodies[i]->m_Pass = fadeWholeProp ? ScenePass::Transparent : ScenePass::Opaque;
 		}
 	}
 	for (Actor* cell : m_DynamicCells)

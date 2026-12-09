@@ -11,6 +11,7 @@ struct ScooterState
 	float m_Heading = 0;
 	float m_Speed = 0;
 	float m_WheelAngle = 0;
+	float m_LeanDegrees = 0;
 	float m_ImpactTime = 0;
 	bool m_Ridden = false;
 	bool m_Parking = false;

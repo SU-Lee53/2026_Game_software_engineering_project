@@ -255,8 +255,17 @@ void Renderer::Building(const Obstacle& obstacle, float alpha)
 	const auto* binding = WorldAssets::Definition(obstacle);
 	float depth = binding ? binding->m_Depth * scale : obstacle.m_Size.y;
 	float angle = yaw * 0.0174532925f;
+	// The faded sign is alpha-blended text in the building's opaque pass.
+	if (alpha < 1)
+	{
+		glDepthMask(GL_FALSE);
+	}
 	DrawLabel(x + std::sin(angle) * (depth * 0.5f + 0.1f),
 		y - std::cos(angle) * (depth * 0.5f + 0.1f), height * 0.7f, KoreanLabel(obstacle.m_Name));
+	if (alpha < 1)
+	{
+		glDepthMask(GL_TRUE);
+	}
 }
 
 void Renderer::Prop(const Obstacle& obstacle, float alpha, const TutorialGame& game)

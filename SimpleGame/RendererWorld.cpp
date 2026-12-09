@@ -436,6 +436,11 @@ void Renderer::Effect(const CombatEffect& effect)
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
+Renderer::StreetlightHead Renderer::LampHead(const Obstacle& obstacle)
+{
+	return { Vec2(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f), obstacle.m_Height * 0.97f };
+}
+
 void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 {
 	UseMaterial(-1);
@@ -454,12 +459,12 @@ void Renderer::EnvironmentEffect(const Obstacle& obstacle, float time)
 	{
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 		float lamps = m_StreetlightIntensity;
-		Vec2 head(obstacle.m_Position.x, obstacle.m_Position.y - 1.25f);
+		const StreetlightHead head = LampHead(obstacle);
 		BeginPuffs();
 		Tint(1, 0.61f, 0.25f, 0.32f * lamps);
-		Puff(head, obstacle.m_Height * 0.97f, 2.2f, 1.8f);
+		Puff(head.position, head.height, 2.2f, 1.8f);
 		Tint(1, 0.89f, 0.64f, lamps);
-		Puff(head, obstacle.m_Height * 0.97f, 0.54f, 0.42f);
+		Puff(head.position, head.height, 0.54f, 0.42f);
 		SubmitMesh();
 		UseShader(0);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

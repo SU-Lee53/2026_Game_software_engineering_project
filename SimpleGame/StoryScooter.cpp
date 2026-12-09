@@ -81,6 +81,7 @@ void StoryGame::DismountScooter()
 	const Vec2 bike = m_Scooter.m_Position;
 	m_Scooter.m_Speed = 0;
 	m_Scooter.m_Parking = false;
+	m_Scooter.m_LeanDegrees = 0;
 	m_Scooter.m_ImpactTime = 0;
 	for (float offset : { Pi * 0.5f, -Pi * 0.5f, Pi, 0.0f })
 	{
@@ -150,15 +151,18 @@ void StoryGame::RideScooter(float dt, Vec2 input, bool brake)
 	const float desired = throttle ? std::atan2(input.y, input.x) : m_Scooter.m_Heading;
 	std::vector<ScooterImpact> impacts;
 	bool sounded = false;
+	float remaining = dt;
+	float leanTime = 0;
 	// Fixed maximum travel per collision check also covers low frame rates.
-	while (dt > 0.000001f)
+	while (remaining > 0.000001f)
 	{
-		const float step = (std::min)(dt, 0.45f / CruiseSpeed);
-		dt -= step;
+		const float step = (std::min)(remaining, 0.45f / CruiseSpeed);
+		remaining -= step;
 		const float speed = m_Scooter.m_Speed;
 		const float angle = std::remainder(desired - m_Scooter.m_Heading, 2 * Pi);
 		const float turn = (4.8f - 3.2f * speed / CruiseSpeed) * step;
-		const float heading = m_Scooter.m_Heading + (std::max)(-turn, (std::min)(turn, angle));
+		const float headingChange = (std::max)(-turn, (std::min)(turn, angle));
+		const float heading = m_Scooter.m_Heading + headingChange;
 		const bool stopping = brake || m_Scooter.m_Parking;
 		const float target = throttle && !stopping ? CruiseSpeed * (std::max)(0.0f, std::cos(angle)) : 0;
 		const float rate = target > speed ? Acceleration : stopping || throttle ? Brake : RollOff;
@@ -178,6 +182,9 @@ void StoryGame::RideScooter(float dt, Vec2 input, bool brake)
 			}
 			break;
 		}
+		// Only accepted motion contributes. The signed turn fraction is in [-1, 1].
+		const float turnFraction = headingChange / turn;
+		leanTime += turnFraction * (travel / CruiseSpeed);
 		m_Scooter.m_Position = position;
 		m_Scooter.m_Heading = std::remainder(heading, 2 * Pi);
 		m_Scooter.m_Speed = next;
@@ -202,6 +209,13 @@ void StoryGame::RideScooter(float dt, Vec2 input, bool brake)
 				sounded = true;
 			}
 		}
+	}
+	if (dt > 0)
+	{
+		constexpr float maxLeanDegrees = 18.0f;
+		const float targetLean = maxLeanDegrees * (leanTime / dt);
+		const float blend = 1.0f - std::exp(-dt / 0.14f);
+		m_Scooter.m_LeanDegrees += (targetLean - m_Scooter.m_LeanDegrees) * blend;
 	}
 	if (m_Scooter.m_Parking && m_Scooter.m_Speed < 0.01f) DismountScooter();
 }
