@@ -175,7 +175,7 @@ class Glb:
             TEXTURE_NAMES.append(image["name"])
         return TEXTURE_IDS[key]
 
-    def extract(self, name, with_animations=True, register=True):
+    def extract(self, name, with_animations=True, register=True, facade=False):
         human = name.startswith(("H_", "NPC_", "R_"))
         # Rest-space geometry; node transforms are baked exactly once. Skinned
         # meshes retain the shared origin, with axis conversion on both sides.
@@ -189,8 +189,10 @@ class Glb:
             reachable.add(i)
             for child in self.doc["nodes"][i].get("children", []): visit(child)
         for i in self.doc["scenes"][self.doc.get("scene", 0)]["nodes"]: visit(i)
+        facade_parts = []
         for ni, node in enumerate(self.doc["nodes"]):
             if ni not in reachable or "mesh" not in node: continue
+            first_vertex = offset
             for primitive in self.doc["meshes"][node["mesh"]]["primitives"]:
                 assert primitive.get("mode", 4) == 4
                 attr = primitive["attributes"]
@@ -217,6 +219,8 @@ class Glb:
                 else: v[:, 17] = 1
                 ids = self.accessor(primitive["indices"])[:, 0] if "indices" in primitive else np.arange(len(v))
                 vertices.append(v); indices.append(ids + offset); offset += len(v)
+            if facade:
+                facade_parts.append((node["name"], slice(first_vertex, offset)))
         clips = {}
         socket = next((i for i, n in enumerate(self.doc["nodes"]) if n.get("name") == "socket_hand.R"), None)
         if skin and with_animations:
@@ -278,6 +282,8 @@ class Glb:
                         key = "H_Surrender" if mode == "Surrender" else original.replace("H_", "H_Aim")
                         clips[key] = (duration, palettes, out_sockets)
         result = {"vertices": np.concatenate(vertices), "indices": np.concatenate(indices).astype(np.uint32), "bones": len(joints), "clips": clips}
+        if facade_parts:
+            result["facade_parts"] = facade_parts
         result["joint_names"] = [self.doc["nodes"][i]["name"] for i in joints]
         result["inverse_bind"] = np.array([self.axis @ matrix @ self.axis.T for matrix in inverse])
         if human and CANONICAL_JOINTS:
@@ -455,7 +461,7 @@ def prepare_districts():
                 Glb(path).extract(path.stem, with_animations=False)
     for folder in ("Villages/Buildings", "Villages/Props"):
         for path in sorted((SOURCE / "Exports" / folder).glob("*.glb")):
-            Glb(path).extract(path.stem)
+            Glb(path).extract(path.stem, facade=folder == "Villages/Buildings")
     village_map = json.loads((SOURCE / "Documentation/VillageAssetMap.json").read_text(encoding="utf-8-sig"))
     npc_map = json.loads((SOURCE / "Documentation/NPCDistrictAssembly.json").read_text(encoding="utf-8-sig"))
     part_paths = {p.stem: p for folder in ("Humans/Parts", "NPCs/Parts") for p in (SOURCE / "Exports" / folder).glob("*.glb")}
@@ -556,6 +562,78 @@ def prepare_city_assets():
         "basis": "identity; source is already Z-up/-Y forward"}
 
 
+def bake_facade_maps():
+    catalog = json.loads((SOURCE / "Documentation/VillageBuildings.json").read_text(encoding="utf-8-sig"))
+    layers = {}
+    for definition in (row for rows in catalog["districts"].values() for row in rows):
+        name = definition["id"]
+        model = ASSETS[name]
+        vertices = model["vertices"]
+        awnings, balconies, receivers = [], [], []
+        for part, span in model["facade_parts"]:
+            kind = part.split(".")[0]
+            if kind in ("awning", "balcony"):
+                points = vertices[span, :3]
+                bounds = (points.min(axis=0), points.max(axis=0))
+                (awnings if kind == "awning" else balconies).append(bounds)
+            elif part.startswith((name + "_Front_", "sign_board", "Sign_", "medical_cross", "medical_sign")):
+                receivers.append(span)
+        if not awnings and not balconies:
+            continue
+
+        # Fabric strips tile one sloping rectangle. Balcony slabs cast from
+        # their underside. The authored front wall faces model-space -Y.
+        panels = [(lo, hi, 0.0) for lo, hi in balconies]
+        if awnings:
+            lo = np.min([b[0] for b in awnings], axis=0)
+            hi = np.max([b[1] for b in awnings], axis=0)
+            panels.append((lo, hi, (hi[2] - lo[2]) / (hi[1] - lo[1])))
+        wall_y = -definition["dimensions_m"][1] * .5 - .10
+        alpha = facade_visibility(panels, wall_y)
+        key = alpha.tobytes()
+        if key not in layers:
+            layers[key] = len(TEXTURES)
+            assert layers[key] < 64
+            image = np.zeros((256, 256, 4), dtype=np.uint8)
+            image[:, :, 3] = alpha  # Alpha stays linear in the sRGB texture array.
+            TEXTURES.append(image)
+            TEXTURE_NAMES.append("FacadeAO_" + name)
+        assert receivers
+        for span in receivers:
+            pos = vertices[span, :3]
+            assert np.all(np.abs(pos[:, 0]) < 8) and pos[:, 2].min() > -1 and pos[:, 2].max() < 15
+            # Integer = base texture; fraction .5 + AO layer / 128 is exact in float32.
+            vertices[span, 12] += .5 + layers[key] / 128
+
+
+def facade_visibility(panels, wall_y):
+    # 16 m square in facade-local X/Z; pixel centres match Resource.vs.
+    axis = (np.arange(256) + .5) * (16 / 256)
+    x, z = axis[None, :] - 8, axis[:, None] - 1
+    occluded = np.zeros((256, 256))
+    samples = 512
+    for i in range(samples):
+        # Cosine-weighted hemisphere about the wall normal. Lower rays still
+        # count in the full integral but cannot see the overhead sky blockers.
+        radius = math.sqrt((i + .5) / samples)
+        angle = i * math.pi * (3 - math.sqrt(5))
+        dx, dy, dz = radius * math.cos(angle), -math.sqrt(1 - radius**2), radius * math.sin(angle)
+        if dz <= 0:
+            continue
+        blockage = np.zeros_like(occluded)
+        for lo, hi, slope in panels:
+            # Underside plane z = lo.z + slope * (y - lo.y).
+            distance = (lo[2] + slope * (wall_y - lo[1]) - z) / (dz - slope * dy)
+            hit_y = wall_y + dy * distance
+            hit_x = x + dx * distance
+            hit = (distance > 0) & (distance < 2.4) & (lo[1] <= hit_y) & (hit_y <= hi[1])
+            hit = hit & (lo[0] <= hit_x) & (hit_x <= hi[0])
+            fade = np.maximum(0, 1 - (distance / 2.4)**2)**2
+            np.maximum(blockage, np.where(hit, fade, 0), out=blockage)
+        occluded += blockage
+    return np.rint(255 * (1 - occluded / samples)).astype(np.uint8)
+
+
 def write_bindings():
     lines = ['#pragma once', '', '// Generated by tools/prepare_resources.py from the supplied asset catalogs.', 'namespace DistrictResources', '{',
         '\tstruct Building', '\t{', '\t\tint m_District;', '\t\tconst char* m_Label;', '\t\tconst char* m_Model;', '\t\tfloat m_Width;', '\t\tfloat m_Depth;', '\t\tfloat m_Height;', '\t};', '\tstatic const Building Buildings[] =', '\t{']
@@ -597,6 +675,7 @@ def main():
     prepare_districts()
     assemblies()
     prepare_city_assets()
+    bake_facade_maps()
     write_bindings()
     # Keep only models actually used by the game. Source modules remain available
     # for authoring, and all exports are covered by the numerical audit.

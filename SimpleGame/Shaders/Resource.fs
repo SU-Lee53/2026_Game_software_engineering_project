@@ -11,11 +11,21 @@ in vec4 v_Color;
 in vec3 v_Normal;
 in vec3 v_LampViewPosition;
 flat in float v_Layer;
+in vec2 v_FacadeUv;
 layout(location = 0) out vec4 FragColor;
 void main()
 {
 	vec4 color = texture(u_Atlas, vec3(v_Uv, floor(v_Layer))) * v_Color;
-	if (fract(v_Layer) > 0.125)
+	float tag = fract(v_Layer);
+	vec2 facadeDx = dFdx(v_FacadeUv);
+	vec2 facadeDy = dFdy(v_FacadeUv);
+	float visibility = 1.0;
+	if (tag >= 0.5)
+	{
+		float aoLayer = round((tag - 0.5) * 128.0);
+		visibility = textureGrad(u_Atlas, vec3(v_FacadeUv, aoLayer), facadeDx, facadeDy).a;
+	}
+	else if (tag > 0.125)
 	{
 		float luminance = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
 		color.rgb = mix(color.rgb, luminance * u_Tint.rgb * 2.4, 0.8);
@@ -27,7 +37,7 @@ void main()
 	float highSun = clamp(dot(normalize(u_Sun.xyz), u_SkyUp), 0.0, 1.0);
 	vec3 sun = mix(vec3(0.88, 0.50, 0.28), vec3(0.68, 0.64, 0.53), smoothstep(0.69, 0.97, highSun));
 	vec3 key = mix(vec3(0.16, 0.23, 0.38), sun, u_Sun.w);
-	vec3 lighting = ambient * mix(0.78, 1.0, u_Sun.w) + direct * key;
+	vec3 lighting = ambient * visibility * mix(0.78, 1.0, u_Sun.w) + direct * key;
 	for (int i = 0; i < 2; ++i)
 	{
 		if (u_CharacterLamps[i].w <= 0.0) break;

@@ -9990,7 +9990,13 @@
     "soil_BaseColor",
     "grass_BaseColor",
     "mud_BaseColor",
-    "City_SharedAtlas"
+    "City_SharedAtlas",
+    "FacadeAO_V_Sinhang_RowHouse",
+    "FacadeAO_V_Sinhang_Laundry",
+    "FacadeAO_V_Sinhang_Housing",
+    "FacadeAO_V_Ironworks_WorkersCanteen",
+    "FacadeAO_V_Market_MarketHall",
+    "FacadeAO_V_Highland_Library"
   ],
   "building_bindings": [
     {
@@ -17793,5 +17799,5 @@
       "basis": "identity; source is already Z-up/-Y forward"
     }
   },
-  "pack_sha256": "5f96f7586c8dd989a76ca3e55eb2983eaf3248989b546e2412d4e5b3c4fef7a3"
+  "pack_sha256": "1b769830ba4cce1a88247913eaedadb9edbe55ac0edb516f07ffdb341d0b43fe"
 }

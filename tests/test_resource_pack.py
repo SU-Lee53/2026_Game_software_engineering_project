@@ -66,6 +66,34 @@ class ResourcePackChecks(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
 
+    def test_facade_ao_follows_the_overhang_footprints(self):
+        pixel_offset = 24 + sum(4 + len(name.encode("utf-8")) for name in self.textures)
+        pixels = np.frombuffer(self.data, np.uint8, count=len(self.textures) * 256 * 256 * 4,
+                               offset=pixel_offset).reshape(-1, 256, 256, 4)
+        maps = {}
+        for name, (_, vertices, indices, _, _, _) in self.models.items():
+            tags = np.modf(vertices[:, 12])[0]
+            marked = tags >= .5
+            if not marked.any():
+                continue
+            self.assertTrue(name.startswith("V_"))
+            faces = tags[indices.reshape(-1, 3)]
+            self.assertTrue((faces == faces[:, :1]).all(), name)
+            layer, = np.unique(np.rint((tags[marked] - .5) * 128).astype(int))
+            self.assertTrue(self.textures[layer].startswith("FacadeAO_"))
+            maps[name] = pixels[layer, :, :, 3]
+
+        def visibility(name, x, z):
+            return maps[name][int((z + 1) * 16), int((x + 8) * 16)]
+
+        cafe = "V_Market_Cafe"
+        self.assertLess(visibility(cafe, 0, 2.20), visibility(cafe, 0, 1.60))
+        self.assertLess(visibility(cafe, 0, 1.60), visibility(cafe, 0, 1.00))
+        self.assertEqual(visibility(cafe, 0, 2.55), 255)  # Above the fabric.
+        apartments = "V_Market_Apartments"
+        self.assertLess(visibility(apartments, -2, 2.68), 180)
+        self.assertEqual(visibility(apartments, 0, 2.68), 255)  # Gap between balconies.
+
     def test_scooter_pack_has_seated_rider_and_centered_wheels(self):
         textures, parts = read_pack((RUNTIME / "scooter.sgr").read_bytes())
         self.assertEqual(textures, self.textures[:1])
