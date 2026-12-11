@@ -234,6 +234,8 @@ private:
 	void CreateEffectGeometry();
 	std::vector<float> m_CircleVertices;
 	GLuint m_EnvironmentShader = 0;
+	void CreateMultisampleTarget();
+	void ReleaseMultisampleTarget();
 	void ReleaseTarget();
 	void PostProcess(float damage, int minutesOfDay);
 	void UseMaterial(int material);
@@ -290,7 +292,10 @@ private:
 	static constexpr float MaximumZoom = 1.8f;
 	float m_CameraZoom = 1.3f;
 	GLuint m_Materials[MaterialCount] = {};
-	GLuint m_Framebuffer = 0;
+	GLuint m_Framebuffer = 0; // Single-sample color and depth textures for post processing.
+	GLuint m_MultisampleFramebuffer = 0;
+	GLuint m_MultisampleColor = 0;
+	GLuint m_MultisampleDepth = 0;
 	GLuint m_SceneTexture = 0;
 	GLuint m_DepthTexture = 0;
 	GLuint m_PostShader = 0;

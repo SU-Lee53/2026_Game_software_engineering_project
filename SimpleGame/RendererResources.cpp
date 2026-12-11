@@ -296,9 +296,49 @@ GLuint Renderer::LoadShader(const char* vertex, const char* fragment)
 	return program;
 }
 
+void Renderer::CreateMultisampleTarget()
+{
+	constexpr GLsizei samples = 4;
+	GLint maxSamples = 0;
+	glGetIntegerv(GL_MAX_SAMPLES, &maxSamples);
+	if (maxSamples < samples)
+	{
+		return;
+	}
+	glGenFramebuffers(1, &m_MultisampleFramebuffer);
+	glBindFramebuffer(GL_FRAMEBUFFER, m_MultisampleFramebuffer);
+	auto attach = [&](GLuint& buffer, GLenum format, GLenum attachment)
+	{
+		glGenRenderbuffers(1, &buffer);
+		glBindRenderbuffer(GL_RENDERBUFFER, buffer);
+		glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, format, m_WindowSizeX, m_WindowSizeY);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment, GL_RENDERBUFFER, buffer);
+	};
+	attach(m_MultisampleColor, GL_RGBA8, GL_COLOR_ATTACHMENT0);
+	attach(m_MultisampleDepth, GL_DEPTH_COMPONENT24, GL_DEPTH_ATTACHMENT);
+	glBindRenderbuffer(GL_RENDERBUFFER, 0);
+	if (!m_MultisampleFramebuffer || !m_MultisampleColor || !m_MultisampleDepth ||
+		glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+	{
+		std::cerr << "4x MSAA unavailable; using the single-sample scene.\n";
+		ReleaseMultisampleTarget();
+		return;
+	}
+	glEnable(GL_MULTISAMPLE);
+}
+
+void Renderer::ReleaseMultisampleTarget()
+{
+	glDeleteFramebuffers(1, &m_MultisampleFramebuffer);
+	glDeleteRenderbuffers(1, &m_MultisampleColor);
+	glDeleteRenderbuffers(1, &m_MultisampleDepth);
+	m_MultisampleFramebuffer = m_MultisampleColor = m_MultisampleDepth = 0;
+}
+
 void Renderer::ReleaseTarget()
 {
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	ReleaseMultisampleTarget();
 	glDeleteFramebuffers(1, &m_Framebuffer);
 	glDeleteTextures(1, &m_SceneTexture);
 	glDeleteTextures(1, &m_DepthTexture);
@@ -341,6 +381,13 @@ void Renderer::Resize(int width, int height)
 		std::cerr << "Scene framebuffer unavailable; rendering without post processing.\n";
 		ReleaseTarget();
 	}
+	else
+	{
+		CreateMultisampleTarget();
+		UseShader(m_PostShader);
+		glUniform1i(glGetUniformLocation(m_PostShader, "u_FilterEdges"), m_MultisampleFramebuffer == 0);
+		UseShader(0);
+	}
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glBindTexture(GL_TEXTURE_2D, 0);
 	m_BoundTexture = 0;
@@ -348,6 +395,13 @@ void Renderer::Resize(int width, int height)
 
 void Renderer::PostProcess(float damage, int minutesOfDay)
 {
+	if (m_MultisampleFramebuffer)
+	{
+		glBindFramebuffer(GL_READ_FRAMEBUFFER, m_MultisampleFramebuffer);
+		glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_Framebuffer);
+		glBlitFramebuffer(0, 0, m_WindowSizeX, m_WindowSizeY, 0, 0, m_WindowSizeX, m_WindowSizeY,
+			GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT, GL_NEAREST);
+	}
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glDisable(GL_DEPTH_TEST);
 	glDisable(GL_BLEND);
