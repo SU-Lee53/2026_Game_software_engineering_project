@@ -802,6 +802,44 @@ namespace
 		}
 	}
 
+	void FactionCombatSuppliesCanBeCollectedOnlyOnce()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(false);
+		const Vec2 yard = StoryWorld::FieldCamp(0);
+		assert(CityLayout::ServiceArea(yard));
+		world.AddGuard(0, yard, StoryRole::GateGuard);
+		world.AddGuard(2, yard, StoryRole::GangLookout);
+		world.FindByVisual(true, 2)->m_Health = 12;
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.FindByVisual(true, 2)->m_Health == 0);
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.DroppedSupplies().size() == 1);
+		assert(world.DroppedSupplies().front().m_Kind == StorySupplyKind::Medkit);
+		assert(!world.CollectSupply(0, Vec2(10, 350)));
+
+		std::stringstream save;
+		assert(world.Save(save));
+		bool visible = false;
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, [&](Vec2, Vec2) { return visible; });
+		assert(restored.Load(save));
+		assert(restored.DroppedSupplies().size() == 1);
+		assert(!restored.CollectSupply(0, yard));
+		visible = true;
+		assert(restored.CollectSupply(0, yard));
+		assert(!restored.CollectSupply(0, yard));
+		assert(restored.DroppedSupplies().empty());
+
+		std::string legacy = save.str();
+		legacy.resize(legacy.rfind('\n', legacy.rfind('\n', legacy.size() - 2) - 1) + 1);
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 16");
+		std::stringstream oldSave(legacy);
+		assert(restored.Load(oldSave));
+		assert(restored.FreeRoam() && restored.DroppedSupplies().empty());
+	}
+
 	void FreeRoamCrowdsAndTerritoryConflictSurviveLoading()
 	{
 		StoryWorld world;
@@ -1386,6 +1424,7 @@ namespace
 
 int main()
 {
+	FactionCombatSuppliesCanBeCollectedOnlyOnce();
 	FreeRoamCrowdsAndTerritoryConflictSurviveLoading();
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();
 	CanPreviewMatchesThrowAndPreservesInventory();

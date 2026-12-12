@@ -474,6 +474,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CollectedCans = 0;
 	m_CarryingCan = false;
 	m_CanThrow = CanThrow();
+	m_DroppedSupplies.clear();
 	m_RunDistanceSinceStep = 0;
 	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
@@ -1322,6 +1323,26 @@ bool StoryWorld::PickUpCan(Vec2 position)
 	}
 	m_CollectedCans |= 1u << site;
 	m_CarryingCan = true;
+	return true;
+}
+
+bool StoryWorld::CanCollectSupply(size_t index, Vec2 player) const
+{
+	if (index >= m_DroppedSupplies.size())
+	{
+		return false;
+	}
+	const Vec2 position = m_DroppedSupplies[index].m_Position;
+	return Distance(player, position) <= 3 && m_Sight(player, position);
+}
+
+bool StoryWorld::CollectSupply(size_t index, Vec2 player)
+{
+	if (!CanCollectSupply(index, player))
+	{
+		return false;
+	}
+	m_DroppedSupplies.erase(m_DroppedSupplies.begin() + index);
 	return true;
 }
 
@@ -2456,7 +2477,7 @@ std::string StoryWorld::EvidenceJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD " << (m_FreeRoam ? 16 : 15) << '\n';
+	output << "STORYWORLD " << (m_FreeRoam ? 17 : 15) << '\n';
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2528,6 +2549,11 @@ bool StoryWorld::Save(std::ostream& output) const
 		{
 			output << int(village.m_ConflictRival) << ' ' << village.m_ConflictCenter.x << ' ' << village.m_ConflictCenter.y << '\n';
 		}
+		output << m_DroppedSupplies.size() << '\n';
+		for (const StorySupply& supply : m_DroppedSupplies)
+		{
+			output << int(supply.m_Kind) << ' ' << supply.m_Position.x << ' ' << supply.m_Position.y << '\n';
+		}
 	}
 	return bool(output);
 }
@@ -2536,7 +2562,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 16))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 17))
 	{
 		return false;
 	}
@@ -2939,6 +2965,29 @@ bool StoryWorld::Load(std::istream& input)
 		m_Notoriety.fill(0);
 		m_NotorietyQuietTime.fill(0);
 	}
+	std::vector<StorySupply> supplies;
+	if (version >= 17)
+	{
+		size_t supplyCount = 0;
+		if (!(input >> supplyCount) || supplyCount > MaxDroppedSupplies)
+		{
+			return false;
+		}
+		for (size_t index = 0; index < supplyCount; ++index)
+		{
+			int kind = 0;
+			Vec2 point;
+			if (!(input >> kind >> point.x >> point.y) ||
+				(kind != int(StorySupplyKind::PistolAmmo) && kind != int(StorySupplyKind::Medkit)) ||
+				!std::isfinite(point.x) || !std::isfinite(point.y) ||
+				point.x < 0 || point.x > MapWidth || point.y < 0 || point.y > MapHeight)
+			{
+				return false;
+			}
+			supplies.push_back({ point, StorySupplyKind(kind) });
+		}
+	}
+	m_DroppedSupplies.swap(supplies);
 	m_PlayerSighted.fill(false);
 	m_FreeRoam = version >= 16;
 	m_LedgerReport = static_cast<LedgerReport>(ledgerReport);

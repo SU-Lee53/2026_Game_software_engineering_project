@@ -1036,6 +1036,15 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	if (target->m_Health <= 0)
 	{
 		target->m_Alert = StoryAlert::Down;
+		if (m_FreeRoam)
+		{
+			if (m_DroppedSupplies.size() == MaxDroppedSupplies)
+			{
+				m_DroppedSupplies.erase(m_DroppedSupplies.begin());
+			}
+			const bool medkit = (target->m_Id + static_cast<unsigned int>(target->m_Generation)) % 3 == 0;
+			m_DroppedSupplies.push_back({ target->m_Position, medkit ? StorySupplyKind::Medkit : StorySupplyKind::PistolAmmo });
+		}
 	}
 }
 

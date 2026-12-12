@@ -503,6 +503,17 @@ StoryGame::InteractionTarget StoryGame::SelectInteraction() const
 		consider(position, 0.8f, 0.6f, Distance(player, position));
 		selected = { InteractionKind::Can, nullptr, { position, 'E', "빈 캔 줍기" } };
 	}
+	const auto& supplies = m_World.DroppedSupplies();
+	for (size_t index = 0; index < supplies.size(); ++index)
+	{
+		const StorySupply& supply = supplies[index];
+		if (m_World.CanCollectSupply(index, player) &&
+			consider(supply.m_Position, 0.8f, 0.7f, Distance(player, supply.m_Position)))
+		{
+			const char* label = supply.m_Kind == StorySupplyKind::Medkit ? "구급약 줍기" : "권총 탄약 줍기";
+			selected = { InteractionKind::Supply, nullptr, { supply.m_Position, 'E', label }, index };
+		}
+	}
 	Vec2 facility;
 	std::string network = m_World.NetworkPrompt(player, &facility);
 	if (!network.empty() && consider(facility, 4.5f, 1.1f, Distance(player, facility)))
@@ -564,6 +575,37 @@ void StoryGame::Interact()
 			ShowNotice("빈 캔을 주웠습니다. G를 누른 채 겨냥하고 떼면 던집니다. × 표시는 투척 불가, Esc는 취소입니다.");
 		}
 		return;
+	case InteractionKind::Supply:
+	{
+		const StorySupplyKind kind = m_World.DroppedSupplies()[target.m_SupplyIndex].m_Kind;
+		const WeaponAmmo& pistol = AmmoFor(Weapon::Pistol);
+		if (kind == StorySupplyKind::PistolAmmo && (!pistol.m_Owned || pistol.m_Reserve >= 999))
+		{
+			ShowNotice(pistol.m_Owned ? "권총 예비 탄약이 가득 찼습니다." : "권총을 가지고 있어야 탄약을 주울 수 있습니다.");
+			return;
+		}
+		if (kind == StorySupplyKind::Medkit && m_Heals >= 99)
+		{
+			ShowNotice("구급약이 가득 찼습니다.");
+			return;
+		}
+		if (!m_World.CollectSupply(target.m_SupplyIndex, m_Player.m_Position))
+		{
+			return;
+		}
+		if (kind == StorySupplyKind::Medkit)
+		{
+			++m_Heals;
+			ShowNotice("구급약 1개 획득 · Q로 치료");
+		}
+		else
+		{
+			const int rounds = (std::min)(12, 999 - pistol.m_Reserve);
+			AddReserveAmmo(Weapon::Pistol, rounds);
+			ShowNotice("권총 탄약 " + std::to_string(rounds) + "발 획득 · R로 재장전");
+		}
+		return;
+	}
 	case InteractionKind::Receipt:
 		if (!m_World.InspectCargoReceipt(m_Player.m_Position).empty())
 		{

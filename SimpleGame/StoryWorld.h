@@ -189,6 +189,14 @@ struct ScooterImpact
 	bool m_Downed;
 };
 
+enum class StorySupplyKind { PistolAmmo, Medkit };
+
+struct StorySupply
+{
+	Vec2 m_Position;
+	StorySupplyKind m_Kind;
+};
+
 struct CanThrow
 {
 	static constexpr float Duration = 0.55f;
@@ -294,6 +302,9 @@ public:
 	const CanThrow& ThrownCan() const { return m_CanThrow; }
 	int NearbyCan(Vec2 position) const;
 	bool PickUpCan(Vec2 position);
+	const std::vector<StorySupply>& DroppedSupplies() const { return m_DroppedSupplies; }
+	bool CanCollectSupply(size_t index, Vec2 player) const;
+	bool CollectSupply(size_t index, Vec2 player);
 	bool CanLandAt(Vec2 from, Vec2 target, Vec2& landing) const;
 	bool ThrowCan(Vec2 from, Vec2 target);
 	void ReportRunningMovement(Vec2 from, Vec2 to);
@@ -455,6 +466,8 @@ private:
 	unsigned int m_CollectedCans = 0;
 	bool m_CarryingCan = false;
 	CanThrow m_CanThrow;
+	static constexpr size_t MaxDroppedSupplies = 128;
+	std::vector<StorySupply> m_DroppedSupplies;
 	float m_RunDistanceSinceStep = 0;
 	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;

@@ -611,22 +611,32 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	{
 		person(game.m_Player, 0.23f, 0.56f, 0.73f, game.EquippedWeapon(), false, "", "H_Survivor", "H_Idle");
 	}
+	auto addLoot = [&](const Loot& item)
+	{
+		const Vec2 position = item.m_Position;
+		const LootKind kind = item.m_Kind;
+		Actor& object = cellFor(position).AddChild(item);
+		AddPart(object, item, SceneRect(-2, -2, 2, 2), 1, ScenePass::Opaque, [this, position, kind]()
+		{
+			const bool medicine = kind == LootKind::Medicine;
+			const bool crystal = kind == LootKind::Crystal;
+			Ellipse(position.x, position.y, 0.2f, 2, 2, crystal ? 0.3f : 1, medicine ? 0.3f : 0.8f, crystal ? 1 : 0.2f, 0.7f);
+			Resource(medicine ? "G_Medicine" : crystal ? "G_Crystal" : "G_Ammunition",
+				position.x, position.y, 0.22f, 0.9f, 0.7f, crystal ? 1.1f : 0.8f);
+		});
+	};
 	for (const Loot& item : game.m_Loot)
 	{
-		Actor& object = cellFor(item.m_Position).AddChild(item);
-		AddPart(object, item, SceneRect(-2, -2, 2, 2), 1, ScenePass::Opaque, [this, &item]()
-		{
-			bool medicine = item.m_Kind == LootKind::Medicine;
-			bool crystal = item.m_Kind == LootKind::Crystal;
-			Ellipse(item.m_Position.x, item.m_Position.y, 0.2f, 2, 2, crystal ? 0.3f : 1, medicine ? 0.3f : 0.8f, crystal ? 1 : 0.2f, 0.7f);
-			Resource(medicine ? "G_Medicine" : crystal ? "G_Crystal" : "G_Ammunition",
-				item.m_Position.x, item.m_Position.y, 0.22f, 0.9f, 0.7f, crystal ? 1.1f : 0.8f);
-		});
+		addLoot(item);
 	}
 	if (game.IsStoryMode())
 	{
 		const StoryGame& story = static_cast<const StoryGame&>(game);
 		const StoryWorld& world = story.World();
+		for (const StorySupply& supply : world.DroppedSupplies())
+		{
+			addLoot({ supply.m_Position, supply.m_Kind == StorySupplyKind::Medkit ? LootKind::Medicine : LootKind::Ammunition });
+		}
 		if (story.CanChainDash())
 		{
 			Vec2 position = story.m_Player.m_Position;

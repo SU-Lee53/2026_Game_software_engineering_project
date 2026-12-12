@@ -66,12 +66,13 @@ private:
 	void PopulateStoryWorld(StoryWorld& world) const;
 	void ResetStorySession();
 	void ShowNotice(std::string message) override;
-	enum class InteractionKind { None, Can, Network, Camera, Bag, Receipt, BusStop, Person };
+	enum class InteractionKind { None, Can, Supply, Network, Camera, Bag, Receipt, BusStop, Person };
 	struct InteractionTarget
 	{
 		InteractionKind m_Kind = InteractionKind::None;
 		const StoryNpc* m_Npc = nullptr;
 		ActionHint m_Hint = {};
+		size_t m_SupplyIndex = 0;
 	};
 	InteractionTarget SelectInteraction() const;
 	void Interact();
