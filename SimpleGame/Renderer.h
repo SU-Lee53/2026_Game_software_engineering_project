@@ -185,7 +185,7 @@ private:
 	bool m_HasFrame = false;
 	FrameTimings m_FrameTimings;
 	std::chrono::steady_clock::time_point m_FpsStart;
-	enum Material { Grass, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
+	enum Material { CrosswalkPaint = -3, CenterlinePaint = -2, Grass = 0, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
 	std::array<std::array<float, 3>, MaterialCount> m_MaterialScale = {};
 	int m_CurrentMaterial = -1;
 	struct TerrainBatch
@@ -260,7 +260,7 @@ private:
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
 	Actor& AddPart(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
-	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f, float yaw = 0, bool rounded = false);
+	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f, float yaw = 0, bool rounded = false, float laneOffset = 0);
 	void QueueEllipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
 	SceneGraph m_Scene;
 	SceneGraph m_Overlay;

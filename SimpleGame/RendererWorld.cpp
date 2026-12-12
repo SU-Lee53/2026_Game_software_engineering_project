@@ -146,7 +146,14 @@ void Renderer::Terrain(const TutorialGame& game)
 				crossings.push_back(along);
 				for (float stripe = 0.85f; stripe < street.m_Width * 0.5f - 0.6f; stripe += 1.7f)
 				{
-					for (int side : { -1, 1 }) roadMark(along, side * stripe, 2.6f, 0.82f, 0.76f, 0.057f);
+					for (int side : { -1, 1 })
+					{
+						const float across = side * stripe;
+						const float laneOffset = across - side * street.m_Width * 0.25f;
+						QueueGround(CrosswalkPaint, street.m_From.x + axis.x * along - axis.y * across,
+							street.m_From.y + axis.y * along + axis.x * across, 2.6f, 0.82f,
+							0.76f, 0.76f * 0.98f, 0.76f * 0.90f, 1, 0.057f, yaw, false, laneOffset);
+					}
 				}
 			}
 			int steps = int(length / 10);
@@ -154,7 +161,7 @@ void Renderer::Terrain(const TutorialGame& game)
 			{
 				float t = float(mark) / steps;
 				if (std::any_of(crossings.begin(), crossings.end(), [&](float d) { return std::abs(d - length * t) < 3; })) continue;
-				QueueGround(-1, street.m_From.x + dx * t, street.m_From.y + dy * t,
+				QueueGround(CenterlinePaint, street.m_From.x + dx * t, street.m_From.y + dy * t,
 					3, 0.22f, 0.82f, 0.73f, 0.48f, 1, 0.055f, yaw);
 			}
 		}

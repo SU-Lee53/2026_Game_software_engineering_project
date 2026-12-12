@@ -40,7 +40,7 @@ Actor& Renderer::AddPart(Actor& parent, const Actor& source, SceneRect bounds, f
 	});
 }
 
-void Renderer::QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha, float z, float yaw, bool rounded)
+void Renderer::QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha, float z, float yaw, bool rounded, float laneOffset)
 {
 	int cell = width > 40 || depth > 40 ? CellColumns * CellRows :
 		(std::max)(0, (std::min)(CellRows - 1, int(y / 40))) * CellColumns +
@@ -69,6 +69,16 @@ void Renderer::QueueGround(int material, float x, float y, float width, float de
 		vertex.z = z;
 		vertex.u = vertex.x / 6;
 		vertex.v = vertex.y / 6;
+		if (material == CrosswalkPaint)
+		{
+			vertex.v = localY + laneOffset;
+		}
+		else if (material == CenterlinePaint)
+		{
+			// Signed coordinates from -1 to 1 put all four dash edges at unit distance.
+			vertex.u = 2 * localX / width;
+			vertex.v = 2 * localY / depth;
+		}
 		vertex.r = r * (material < 0 ? 1 : m_MaterialScale[material][0]);
 		vertex.g = g * (material < 0 ? 1 : m_MaterialScale[material][1]);
 		vertex.b = b * (material < 0 ? 1 : m_MaterialScale[material][2]);
@@ -148,8 +158,11 @@ void Renderer::SubmitTerrainBatch(const TerrainBatch& batch)
 	Matrix transform = Multiply(m_Projection, m_Transform);
 	glUniformMatrix4fv(m_SurfaceMvpUniform, 1, GL_FALSE, transform.data());
 	glUniform1i(m_TextureUniform, 0);
-	const int surface = batch.m_Material == Asphalt ? 2 : batch.m_Material == Concrete ? 3 : 1;
-	glUniform1i(m_TexturedUniform, m_Texture ? surface : 0);
+	int surface = 0;
+	if (batch.m_Material == CrosswalkPaint) surface = 4;
+	else if (batch.m_Material == CenterlinePaint) surface = 5;
+	else if (m_Texture) surface = batch.m_Material == Asphalt ? 2 : batch.m_Material == Concrete ? 3 : 1;
+	glUniform1i(m_TexturedUniform, surface);
 	glUniform1i(m_FontUniform, 0);
 	BindCurrentTexture();
 	BindVertexStream(m_StaticVertexArray, m_StaticVertexBuffer);
