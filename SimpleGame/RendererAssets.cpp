@@ -201,6 +201,10 @@ void Renderer::CreateResourcePipeline()
 	m_CharacterLampsUniform = glGetUniformLocation(m_ResourceShader, "u_CharacterLamps[0]");
 	m_LampModelViewUniform = glGetUniformLocation(m_ResourceShader, "u_LampModelView");
 	m_SunUniform = glGetUniformLocation(m_ResourceShader, "u_Sun");
+	m_RowHouseWindowsUniform = glGetUniformLocation(m_ResourceShader, "u_RowHouseWindows");
+	const auto& names = m_Resources.m_TextureNames;
+	const auto atlas = std::find(names.begin(), names.end(), "City_SharedAtlas");
+	if (atlas != names.end()) m_CityAtlasLayer = static_cast<int>(atlas - names.begin());
 	m_SkyUpUniform = glGetUniformLocation(m_ResourceShader, "u_SkyUp");
 	std::vector<ResourcePack::Vertex> vertices;
 	std::vector<std::uint32_t> indices;
@@ -335,7 +339,7 @@ Renderer::CharacterLights Renderer::LightsForCharacter(Vec2 position) const
 }
 
 void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones,
-	float alpha, float r, float g, float b, float hitFlash, const CharacterLights* lights)
+	float alpha, float r, float g, float b, float hitFlash, const CharacterLights* lights, const Vec2* rowHousePosition)
 {
 	UseShader(m_ResourceShader);
 	Matrix transform = Multiply(m_Projection, m_Transform);
@@ -367,6 +371,11 @@ void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vecto
 		glUniform4fv(m_CharacterLampsUniform, 2, lights->data());
 		glUniformMatrix4fv(m_LampModelViewUniform, 1, GL_FALSE, m_Transform.data());
 	}
+	const bool drawWindows = rowHousePosition && m_CityAtlasLayer > 0 && m_Daylight < 1.0f;
+	if (drawWindows)
+	{
+		glUniform3f(m_RowHouseWindowsUniform, rowHousePosition->x, rowHousePosition->y, static_cast<float>(m_CityAtlasLayer));
+	}
 	glUniform4f(m_ResourceTintUniform, r, g, b, alpha);
 	if (hitFlash > 0)
 	{
@@ -378,6 +387,10 @@ void Renderer::SubmitResource(const ResourcePack::Model& model, const std::vecto
 	if (hitFlash > 0)
 	{
 		glUniform1f(m_HitFlashUniform, 0);
+	}
+	if (drawWindows)
+	{
+		glUniform3f(m_RowHouseWindowsUniform, 0, 0, 0);
 	}
 	if (lit)
 	{

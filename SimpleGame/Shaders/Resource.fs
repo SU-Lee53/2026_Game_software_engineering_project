@@ -12,13 +12,26 @@ in vec3 v_Normal;
 in vec3 v_LampViewPosition;
 flat in float v_Layer;
 in vec2 v_FacadeUv;
+flat in float v_WindowLight;
 layout(location = 0) out vec4 FragColor;
+// Filter the two glass spans on each axis over the pixel footprint in atlas texels.
+vec2 glassCoverage(vec2 texel, vec2 span)
+{
+	vec2 lo = texel - 0.5 * span;
+	vec2 hi = texel + 0.5 * span;
+	vec2 first = max(vec2(0.0), min(hi, 30.0) - max(lo, 7.0));
+	vec2 second = max(vec2(0.0), min(hi, 57.0) - max(lo, 34.0));
+	return (first + second) / span;
+}
+
 void main()
 {
 	vec4 color = texture(u_Atlas, vec3(v_Uv, floor(v_Layer))) * v_Color;
 	float tag = fract(v_Layer);
 	vec2 facadeDx = dFdx(v_FacadeUv);
 	vec2 facadeDy = dFdy(v_FacadeUv);
+	vec2 texel = v_Uv * 256.0;
+	vec2 texelSpan = max(fwidth(texel), vec2(1.0));
 	float visibility = 1.0;
 	if (tag >= 0.5)
 	{
@@ -47,6 +60,11 @@ void main()
 		lighting += vec3(1.0, 0.61, 0.25) * (diffuse * u_CharacterLamps[i].w / (1.0 + 0.025 * d2));
 	}
 	color.rgb *= lighting;
+	if (v_WindowLight > 0.0)
+	{
+		vec2 pane = glassCoverage(texel, texelSpan);
+		color.rgb += vec3(0.92, 0.49, 0.19) * (v_WindowLight * pane.x * pane.y);
+	}
 	float rim = 1.0 - min(abs(n.z), 1.0);
 	color.rgb += vec3(0.95, 0.37, 0.13) * u_HitFlash * (0.18 + 0.82 * rim * rim);
 	color.rgb = pow(max(color.rgb, vec3(0.0)), vec3(1.0 / 2.2));

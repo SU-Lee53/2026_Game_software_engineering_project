@@ -248,7 +248,9 @@ void Renderer::Building(const Obstacle& obstacle, float alpha)
 	Translate(x, y, 0);
 	Rotate(yaw, 0, 0, 1);
 	Scale(scale, scale, scale);
-	SubmitResource(*model, nullptr, alpha);
+	const std::string& name = obstacle.m_ResourceModel;
+	const bool rowHouse = name == "C_RowHouse_A" || name == "C_RowHouse_B" || name == "C_RowHouse_C";
+	SubmitResource(*model, nullptr, alpha, 1, 1, 1, 0, nullptr, rowHouse ? &obstacle.m_Position : nullptr);
 	PopTransform();
 	UseMaterial(-1);
 	Tint(0.93f, 0.8f, 0.53f, alpha);

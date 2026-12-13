@@ -94,6 +94,28 @@ class ResourcePackChecks(unittest.TestCase):
         self.assertLess(visibility(apartments, -2, 2.68), 180)
         self.assertEqual(visibility(apartments, 0, 2.68), 255)  # Gap between balconies.
 
+    def test_row_house_window_panels_keep_their_identity_across_lods(self):
+        atlas = self.textures.index("City_SharedAtlas")
+        for variant, count in (("A", 18), ("B", 30), ("C", 30)):
+            panel_sets = []
+            for suffix in ("", "_LOD1"):
+                name = f"C_RowHouse_{variant}{suffix}"
+                _, vertices, indices, *_ = self.models[name]
+                faces = indices.reshape(-1, 3)
+                windows = (vertices[:, 12] == atlas) & (vertices[:, 6:8] < 0.25).all(axis=1)
+                self.assertTrue((windows[faces] == windows[faces[:, :1]]).all(), name)
+                corners = vertices[faces[windows[faces[:, 0]]]]
+                # Match the shader's local panel center and storey on all three corners.
+                right = np.stack((-corners[:, :, 4], corners[:, :, 3]), axis=2)
+                center = corners[:, :, :2] - right * (corners[:, :, 6:7] * 256 - 32) * (1.5 / 58)
+                keys = np.floor(np.concatenate((center + 0.5, corners[:, :, 2:3] / 3), axis=2))
+                self.assertTrue((keys == keys[:, :1]).all(), name)
+                panels, frequency = np.unique(keys[:, 0], axis=0, return_counts=True)
+                self.assertEqual(len(panels), count, name)
+                self.assertTrue((frequency == 2).all(), name)
+                panel_sets.append(panels)
+            np.testing.assert_array_equal(*panel_sets)
+
     def test_scooter_pack_has_seated_rider_and_centered_wheels(self):
         textures, parts = read_pack((RUNTIME / "scooter.sgr").read_bytes())
         self.assertEqual(textures, self.textures[:1])
