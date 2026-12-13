@@ -802,6 +802,32 @@ namespace
 		}
 	}
 
+	void WantedPatrolSplitsSearchAtLastKnownPosition()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(false);
+		const Vec2 lastSeen(208, 80);
+		world.AddGuard(1, Vec2(208, 70), StoryRole::GangLookout);
+		world.HitPerson(true, 1, 1, false, lastSeen);
+		world.AddGuard(2, Vec2(218, 79), StoryRole::GangLookout);
+		world.AddGuard(3, Vec2(220, 82), StoryRole::GangLookout);
+		world.Tick(0.1f, Vec2(25, 350), false, 0, false);
+
+		const StoryNpc* lead = world.FindByVisual(true, 1);
+		const StoryNpc* partner = world.FindByVisual(true, 2);
+		assert(lead->m_Alert == StoryAlert::Searching && lead->m_Task == StoryTask::Search);
+		assert(lead->m_Destination.x == lastSeen.x && lead->m_Destination.y == lastSeen.y);
+		assert(partner->m_Alert == StoryAlert::Searching && partner->m_Task == StoryTask::Support);
+		assert(partner->m_LastKnownPlayer.x == lastSeen.x && partner->m_LastKnownPlayer.y == lastSeen.y);
+		assert(std::abs(partner->m_Destination.x - lastSeen.x) > 10);
+		assert(!partner->m_Path.empty());
+		assert(world.FindByVisual(true, 3)->m_Alert != StoryAlert::Searching);
+
+		world.Tick(0.1f, partner->m_Position, false, 0, false);
+		assert(partner->m_Alert == StoryAlert::Hostile && partner->m_Task == StoryTask::Pursue);
+	}
+
 	void FactionCombatSuppliesCanBeCollectedOnlyOnce()
 	{
 		StoryWorld world;
@@ -1424,6 +1450,7 @@ namespace
 
 int main()
 {
+	WantedPatrolSplitsSearchAtLastKnownPosition();
 	FactionCombatSuppliesCanBeCollectedOnlyOnce();
 	FreeRoamCrowdsAndTerritoryConflictSurviveLoading();
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();

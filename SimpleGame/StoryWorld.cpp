@@ -945,8 +945,16 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 	{
 		if (npc.m_TravelTime <= 0)
 		{
-			CallSupport(npc);
-			npc.m_Alert = sees ? StoryAlert::Hostile : StoryAlert::Searching;
+			if (!sees && wanted)
+			{
+				npc.m_SupportRequested = true;
+				BeginSearch(npc);
+			}
+			else
+			{
+				CallSupport(npc);
+				npc.m_Alert = sees ? StoryAlert::Hostile : StoryAlert::Searching;
+			}
 		}
 		return;
 	}
@@ -1033,9 +1041,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 		}
 		else
 		{
-			npc.m_Alert = StoryAlert::Searching;
-			npc.m_SearchTime = 0;
-			SetDestination(npc, npc.m_LastKnownPlayer, StoryTask::Search, false);
+			BeginSearch(npc);
 		}
 	}
 	else if (npc.m_Alert == StoryAlert::Searching)
@@ -1043,6 +1049,10 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 		if (sees)
 		{
 			npc.m_Alert = StoryAlert::Hostile;
+			if (wanted)
+			{
+				SetDestination(npc, distance > 13 ? playerPosition : npc.m_Position, StoryTask::Pursue, false);
+			}
 		}
 		else
 		{
@@ -1061,6 +1071,144 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 	}
 }
 
+bool StoryWorld::CanAnswerSupport(const StoryNpc& caller, const StoryNpc& other) const
+{
+	return &other != &caller && other.m_Guard && other.m_Health > 0 && !other.m_Detained && !other.m_Departed &&
+		FactionRelation(caller.m_Faction, other.m_Faction) >= 30 && other.m_Alert != StoryAlert::Surrendered &&
+		other.m_Alert != StoryAlert::Retreating && other.m_Alert != StoryAlert::CallingSupport &&
+		(other.m_Loyalty >= 40 || other.m_Health >= 60) &&
+		(!m_FreeRoam || PlayerRelation(other.m_Faction) < 30);
+}
+
+bool StoryWorld::AssignSideSearch(const StoryNpc& lead, StoryNpc& partner)
+{
+	const Vec2 origin = lead.m_LastKnownPlayer;
+	const Vec2 approach = Direction(lead.m_Position, origin);
+	constexpr float searchDistance = 14;
+	constexpr float maxPathLength = 40;
+	float shortest = maxPathLength;
+	std::vector<Vec2> bestPath;
+	for (int direction = 0; direction < 8; ++direction)
+	{
+		const float angle = direction * 0.7853982f;
+		const Vec2 heading(std::cos(angle), std::sin(angle));
+		if (std::abs(heading.x * approach.x + heading.y * approach.y) > 0.65f)
+		{
+			continue;
+		}
+		const Vec2 point(origin.x + heading.x * searchDistance, origin.y + heading.y * searchDistance);
+		if (!Road(point) || m_Blocked(point, 1) || Distance(point, partner.m_Position) > maxPathLength)
+		{
+			continue;
+		}
+		std::vector<Vec2> path = m_Navigation->Find(partner.m_Position, point, false, false);
+		if (path.empty() || Distance(path.back(), point) > 0.5f)
+		{
+			continue;
+		}
+		float length = 0;
+		Vec2 previous = partner.m_Position;
+		for (Vec2 waypoint : path)
+		{
+			length += Distance(previous, waypoint);
+			previous = waypoint;
+		}
+		if (length <= shortest)
+		{
+			shortest = length;
+			bestPath.swap(path);
+		}
+	}
+	if (bestPath.empty())
+	{
+		return false;
+	}
+	if (!CanPursuePlayer(partner))
+	{
+		RaiseNotoriety(partner.m_Faction, 10);
+	}
+	partner.m_Alert = StoryAlert::Searching;
+	partner.m_Task = StoryTask::Support;
+	partner.m_SearchTime = 0;
+	partner.m_TravelRoute = partner.m_TravelVillage = -1;
+	partner.m_LastKnownPlayer = origin;
+	partner.m_Destination = bestPath.back();
+	partner.m_RoutineArrived = false;
+	partner.m_Path.swap(bestPath);
+	partner.m_PathIndex = 0;
+	partner.m_PathRetry = 8;
+	Log("순찰대가 마지막 목격 지점과 옆길을 나눠 수색합니다.");
+	return true;
+}
+
+void StoryWorld::BeginSearch(StoryNpc& npc)
+{
+	npc.m_Alert = StoryAlert::Searching;
+	npc.m_SearchTime = 0;
+	SetDestination(npc, npc.m_LastKnownPlayer, StoryTask::Search, false);
+	if (!CanPursuePlayer(npc))
+	{
+		return;
+	}
+
+	StoryNpc* closest = nullptr;
+	StoryNpc* assignedSupport = nullptr;
+	const StoryNpc* lead = nullptr;
+	bool sideOccupied = false;
+	float nearest = 28;
+	for (StoryNpc& other : m_Npcs)
+	{
+		if (!CanAnswerSupport(npc, other) || other.m_Alert == StoryAlert::Hostile || other.m_FactionTarget >= 0)
+		{
+			continue;
+		}
+		const bool sameSearch = other.m_Alert == StoryAlert::Searching &&
+			Distance(other.m_LastKnownPlayer, npc.m_LastKnownPlayer) <= 8;
+		if (sameSearch && other.m_Task == StoryTask::Search)
+		{
+			lead = &other;
+			continue;
+		}
+		if (sameSearch && other.m_Task == StoryTask::Support && Distance(other.m_Destination, other.m_LastKnownPlayer) > 4)
+		{
+			sideOccupied = true;
+			continue;
+		}
+		if (other.m_Alert == StoryAlert::Searching)
+		{
+			if (sameSearch && other.m_Task == StoryTask::Support)
+			{
+				assignedSupport = &other;
+			}
+			continue;
+		}
+		const float distance = Distance(other.m_Position, npc.m_LastKnownPlayer);
+		if (distance < nearest)
+		{
+			closest = &other;
+			nearest = distance;
+		}
+	}
+	if (lead)
+	{
+		if (sideOccupied || !AssignSideSearch(*lead, npc))
+		{
+			npc.m_Alert = StoryAlert::Routine;
+			SetDestination(npc, npc.m_Home, StoryTask::Return, false);
+		}
+	}
+	else if (!sideOccupied)
+	{
+		StoryNpc* partner = assignedSupport ? assignedSupport : closest;
+		if (partner && !AssignSideSearch(npc, *partner) && assignedSupport)
+		{
+			// Keep the lead at the sighting if its backup cannot reach an open side street.
+			partner->m_Alert = StoryAlert::Routine;
+			SetDestination(*partner, partner->m_Home, StoryTask::Return, false);
+		}
+	}
+}
+
 void StoryWorld::CallSupport(StoryNpc& npc)
 {
 	npc.m_SupportRequested = true;
@@ -1068,20 +1216,44 @@ void StoryWorld::CallSupport(StoryNpc& npc)
 	{
 		m_OrganizationAlerted = true;
 	}
+	const bool wanted = CanPursuePlayer(npc);
+	auto available = [&](const StoryNpc& other)
+	{
+		return CanAnswerSupport(npc, other) && other.m_Alert != StoryAlert::Hostile &&
+			Distance(other.m_Position, wanted ? npc.m_LastKnownPlayer : npc.m_Position) <= (wanted ? 28.0f : 65.0f);
+	};
+	StoryNpc* nearest = nullptr;
+	if (wanted)
+	{
+		float bestDistance = 66;
+		for (StoryNpc& other : m_Npcs)
+		{
+			if (available(other))
+			{
+				if (other.m_Alert == StoryAlert::Searching &&
+					Distance(other.m_LastKnownPlayer, npc.m_LastKnownPlayer) <= 8)
+				{
+					return;
+				}
+				const float distance = Distance(other.m_Position, npc.m_LastKnownPlayer);
+				if (distance < bestDistance)
+				{
+					bestDistance = distance;
+					nearest = &other;
+				}
+			}
+		}
+	}
 	int responders = 0;
 	for (StoryNpc& other : m_Npcs)
 	{
-		if (&other == &npc || FactionRelation(other.m_Faction, npc.m_Faction) < 30 || !other.m_Guard || other.m_Health <= 0 ||
-			other.m_Detained || other.m_Departed || other.m_Alert == StoryAlert::Surrendered ||
-			other.m_Alert == StoryAlert::Retreating || other.m_Alert == StoryAlert::Hostile ||
-			other.m_Alert == StoryAlert::CallingSupport ||
-			(other.m_Loyalty < 40 && other.m_Health < 60) || Distance(other.m_Position, npc.m_Position) > 65)
+		if (wanted ? &other != nearest : !available(other))
 		{
 			continue;
 		}
 		if (m_FreeRoam)
 		{
-			if (PlayerRelation(other.m_Faction) >= 30 || (other.m_Faction != npc.m_Faction && !CanPursuePlayer(npc)))
+			if (other.m_Faction != npc.m_Faction && !wanted)
 			{
 				continue;
 			}
@@ -1096,6 +1268,10 @@ void StoryWorld::CallSupport(StoryNpc& npc)
 		other.m_Alert = StoryAlert::Searching;
 		SetDestination(other, npc.m_LastKnownPlayer, StoryTask::Support, false);
 		++responders;
+		if (wanted)
+		{
+			break;
+		}
 	}
 	Log(responders > 0 ? "A field unit called nearby allies to the last known position." :
 		"A field unit called for support, but no ally was close enough to answer.");

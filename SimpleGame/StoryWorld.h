@@ -386,6 +386,9 @@ private:
 	void Schedule(StoryNpc& npc, Vec2 playerPosition);
 	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
 	void CallSupport(StoryNpc& npc);
+	void BeginSearch(StoryNpc& npc);
+	bool AssignSideSearch(const StoryNpc& lead, StoryNpc& partner);
+	bool CanAnswerSupport(const StoryNpc& caller, const StoryNpc& other) const;
 	void ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerArmed);
 	void InvestigateNoise(Vec2 position, float radius);
 	void RemoteEvents();

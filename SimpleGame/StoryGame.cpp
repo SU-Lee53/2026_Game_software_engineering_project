@@ -1013,6 +1013,7 @@ std::string StoryGame::JournalText() const
 	std::ostringstream text;
 	text << "구역 현황 · 지명도는 시야를 끊고 숨어 있으면 내려갑니다.\n";
 	text << "우호도 +30부터 아군 · 추격대가 들어오면 구역 경비가 엄호합니다.\n";
+	text << "순찰대가 시야를 놓치면 마지막 목격 지점과 옆길을 나눠 수색합니다.\n";
 	for (int district = 0; district < StoryWorld::VillageCount; ++district)
 	{
 		const StoryVillage& zone = m_World.Villages()[district];
