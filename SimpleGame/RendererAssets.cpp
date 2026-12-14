@@ -163,8 +163,7 @@ void Renderer::CreateResourcePipeline()
 			std::string name = "R_Resident_" + std::to_string(district) + "_" + std::to_string(slot);
 			if (!m_Resources.Find(name))
 			{
-				std::cerr << "Required resident model missing: " << name << '\n';
-				return;
+				std::cerr << "Using H_Civilian for missing resident model: " << name << '\n';
 			}
 		}
 		for (int slot = 0; slot < 6; ++slot)

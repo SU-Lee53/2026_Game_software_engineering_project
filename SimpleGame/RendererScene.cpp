@@ -557,7 +557,23 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 	for (size_t i = 0; i < game.m_Residents.size(); ++i)
 	{
 		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().FindByVisual(false, int(i)) : nullptr;
-		std::string model = npc ? "R_Resident_" + std::to_string(npc->m_HomeVillage) + "_" + std::to_string(npc->m_DutySlot) : "H_Civilian";
+		std::string model = "H_Civilian";
+		if (npc)
+		{
+			// Keep simulation slots intact. Reuse outfits without courier satchels for extra residents.
+			int slot = npc->m_DutySlot;
+			if (slot >= 20)
+			{
+				const int outfit = (slot - 20) % 18;
+				const int firstCourier = npc->m_HomeVillage == 0 ? 15 : 0;
+				slot = outfit < firstCourier ? outfit : outfit + 2;
+			}
+			std::string resident = "R_Resident_" + std::to_string(npc->m_HomeVillage) + "_" + std::to_string(slot);
+			if (m_Resources.Find(resident))
+			{
+				model = resident;
+			}
+		}
 		if (npc && npc->m_Role == StoryRole::Mechanic)
 		{
 			model = "NPC_Ironworks_Mechanic";
