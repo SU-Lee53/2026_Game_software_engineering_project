@@ -248,7 +248,9 @@ void Renderer::Building(const Obstacle& obstacle, float alpha)
 	Translate(x, y, 0);
 	Rotate(yaw, 0, 0, 1);
 	Scale(scale, scale, scale);
-	SubmitResource(*model, nullptr, alpha);
+	const std::string& name = obstacle.m_ResourceModel;
+	const bool rowHouse = name == "C_RowHouse_A" || name == "C_RowHouse_B" || name == "C_RowHouse_C";
+	SubmitResource(*model, nullptr, alpha, 1, 1, 1, 0, nullptr, rowHouse ? &obstacle.m_Position : nullptr);
 	PopTransform();
 	UseMaterial(-1);
 	Tint(0.93f, 0.8f, 0.53f, alpha);
@@ -441,7 +443,7 @@ void Renderer::Draw(const TutorialGame& game, bool aiming, int mouseX, int mouse
 	m_ResourceDelta = (std::max)(0.0f, (std::min)(0.1f, game.m_Elapsed - m_ResourceTime));
 	m_ResourceTime = game.m_Elapsed;
 	glActiveTexture(GL_TEXTURE0);
-	glBindFramebuffer(GL_FRAMEBUFFER, m_PostReady ? m_Framebuffer : 0);
+	glBindFramebuffer(GL_FRAMEBUFFER, m_MultisampleFramebuffer ? m_MultisampleFramebuffer : m_Framebuffer);
 	glViewport(0, 0, m_WindowSizeX, m_WindowSizeY);
 	glClearColor(0.19f, 0.24f, 0.27f, 1);
 	glDepthMask(GL_TRUE);

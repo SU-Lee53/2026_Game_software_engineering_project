@@ -99,7 +99,8 @@ private:
 	using CharacterLights = std::array<float, 8>;
 	CharacterLights LightsForCharacter(Vec2 position) const;
 	void SubmitResource(const ResourcePack::Model& model, const std::vector<Matrix>* bones = nullptr,
-		float alpha = 1, float r = 1, float g = 1, float b = 1, float hitFlash = 0, const CharacterLights* lights = nullptr);
+		float alpha = 1, float r = 1, float g = 1, float b = 1, float hitFlash = 0, const CharacterLights* lights = nullptr,
+		const Vec2* rowHousePosition = nullptr);
 	void SampleResourcePose(const ResourcePack::Model& model, const std::string& clip, float phase,
 		std::vector<Matrix>& bones, Matrix& hand) const;
 	struct PersonPose
@@ -130,6 +131,8 @@ private:
 	GLint m_ResourceSkinnedUniform = -1;
 	GLint m_ResourceTintUniform = -1;
 	GLint m_HitFlashUniform = -1;
+	GLint m_RowHouseWindowsUniform = -1;
+	int m_CityAtlasLayer = -1;
 	GLint m_PlayerCutawayUniform = -1;
 	GLint m_CharacterLampsUniform = -1;
 	GLint m_LampModelViewUniform = -1;
@@ -185,7 +188,7 @@ private:
 	bool m_HasFrame = false;
 	FrameTimings m_FrameTimings;
 	std::chrono::steady_clock::time_point m_FpsStart;
-	enum Material { Grass, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
+	enum Material { CrosswalkPaint = -3, CenterlinePaint = -2, Grass = 0, Asphalt, Concrete, Brick, Roof, Water, Wood, MaterialCount };
 	std::array<std::array<float, 3>, MaterialCount> m_MaterialScale = {};
 	int m_CurrentMaterial = -1;
 	struct TerrainBatch
@@ -234,6 +237,8 @@ private:
 	void CreateEffectGeometry();
 	std::vector<float> m_CircleVertices;
 	GLuint m_EnvironmentShader = 0;
+	void CreateMultisampleTarget();
+	void ReleaseMultisampleTarget();
 	void ReleaseTarget();
 	void PostProcess(float damage, int minutesOfDay);
 	void UseMaterial(int material);
@@ -258,7 +263,7 @@ private:
 	void RenderScene(SceneGraph& scene, const SceneView& view);
 	Actor& AddDrawable(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
 	Actor& AddPart(Actor& parent, const Actor& source, SceneRect bounds, float height, ScenePass pass, std::function<void()> draw);
-	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f, float yaw = 0, bool rounded = false);
+	void QueueGround(int material, float x, float y, float width, float depth, float r, float g, float b, float alpha = 1, float z = 0.02f, float yaw = 0, bool rounded = false, float laneOffset = 0);
 	void QueueEllipse(float x, float y, float z, float rx, float ry, float r, float g, float b, float alpha);
 	SceneGraph m_Scene;
 	SceneGraph m_Overlay;
@@ -290,7 +295,10 @@ private:
 	static constexpr float MaximumZoom = 1.8f;
 	float m_CameraZoom = 1.3f;
 	GLuint m_Materials[MaterialCount] = {};
-	GLuint m_Framebuffer = 0;
+	GLuint m_Framebuffer = 0; // Single-sample color and depth textures for post processing.
+	GLuint m_MultisampleFramebuffer = 0;
+	GLuint m_MultisampleColor = 0;
+	GLuint m_MultisampleDepth = 0;
 	GLuint m_SceneTexture = 0;
 	GLuint m_DepthTexture = 0;
 	GLuint m_PostShader = 0;

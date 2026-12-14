@@ -1,6 +1,7 @@
 ﻿#version 330 core
 uniform sampler2D u_Scene;
 uniform sampler2D u_Depth;
+uniform bool u_FilterEdges;
 uniform float u_CloudTime;
 uniform vec2 u_Texel;
 uniform float u_Damage;
@@ -58,12 +59,16 @@ float ContactShade(float depth)
 void main()
 {
 	vec3 center = texture(u_Scene, v_UV).rgb;
-	vec3 north = texture(u_Scene, v_UV + vec2(0.0, u_Texel.y)).rgb;
-	vec3 south = texture(u_Scene, v_UV - vec2(0.0, u_Texel.y)).rgb;
-	vec3 east = texture(u_Scene, v_UV + vec2(u_Texel.x, 0.0)).rgb;
-	vec3 west = texture(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
-	float edge = length(north - south) + length(east - west);
-	vec3 color = mix(center, (center * 4.0 + north + south + east + west) / 8.0, smoothstep(0.2, 0.9, edge) * 0.7);
+	vec3 color = center;
+	if (u_FilterEdges)
+	{
+		vec3 north = texture(u_Scene, v_UV + vec2(0.0, u_Texel.y)).rgb;
+		vec3 south = texture(u_Scene, v_UV - vec2(0.0, u_Texel.y)).rgb;
+		vec3 east = texture(u_Scene, v_UV + vec2(u_Texel.x, 0.0)).rgb;
+		vec3 west = texture(u_Scene, v_UV - vec2(u_Texel.x, 0.0)).rgb;
+		float edge = length(north - south) + length(east - west);
+		color = mix(center, (center * 4.0 + north + south + east + west) / 8.0, smoothstep(0.2, 0.9, edge) * 0.7);
+	}
 	float depth = texture(u_Depth, v_UV).r;
 	if (depth < 1.0)
 	{

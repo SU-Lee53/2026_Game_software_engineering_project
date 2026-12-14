@@ -3,6 +3,7 @@ uniform sampler2D u_Texture;
 uniform int u_Textured;
 uniform int u_Font;
 in vec2 v_Uv;
+in vec2 v_SurfacePosition;
 in vec4 v_Color;
 layout(location = 0) out vec4 FragColor;
 float cellHash(vec2 p)
@@ -27,6 +28,25 @@ void main()
 	{
 		color.a *= texture(u_Texture, v_Uv).r;
 		if (color.a < 0.01) discard;
+	}
+	else if (u_Textured == 4 || u_Textured == 5)
+	{
+		// Static terrain vertices are in city coordinates. Let the asphalt show through worn paint.
+		vec2 footprint = fwidth(v_SurfacePosition);
+		float pixel = max(footprint.x, footprint.y);
+		float detail = 1.0 - smoothstep(0.09, 0.34, pixel);
+		float chips = smoothstep(0.30, 0.67, pavementNoise(v_SurfacePosition * 3.6));
+		if (u_Textured == 4)
+		{
+			float wheelDistance = abs(abs(v_Uv.y) - 0.82);
+			float track = 1.0 - smoothstep(0.16, 0.72, wheelDistance);
+			color.a *= 1.0 - track * mix(0.22, 0.20 + 0.78 * chips, detail);
+		}
+		else
+		{
+			float edge = max(smoothstep(0.90, 1.0, abs(v_Uv.x)), smoothstep(0.49, 1.0, abs(v_Uv.y)));
+			color.a *= 1.0 - edge * chips * detail * 0.85;
+		}
 	}
 	else if (u_Textured != 0)
 	{
