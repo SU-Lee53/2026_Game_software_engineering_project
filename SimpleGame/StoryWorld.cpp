@@ -2662,7 +2662,7 @@ std::string StoryWorld::EvidenceJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD " << (m_FreeRoam ? 18 : 15) << '\n';
+	output << "STORYWORLD " << (m_FreeRoam ? 19 : 15) << '\n';
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2757,6 +2757,17 @@ bool StoryWorld::Save(std::ostream& output) const
 		{
 			saveIncidents(npc);
 		}
+		const auto precision = output.precision(std::numeric_limits<float>::max_digits10);
+		output << "TIMERS " << m_RunDistanceSinceStep << '\n';
+		for (const StoryVillage& village : m_Villages)
+		{
+			output << village.m_ConflictCooldown << '\n';
+		}
+		for (const StoryNpc& npc : m_Npcs)
+		{
+			output << npc.m_PathRetry << ' ' << npc.m_PhonePoseTime << '\n';
+		}
+		output.precision(precision);
 	}
 	return bool(output);
 }
@@ -2765,7 +2776,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 18))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 19))
 	{
 		return false;
 	}
@@ -3160,7 +3171,6 @@ bool StoryWorld::Load(std::istream& input)
 				return false;
 			}
 			village.m_ConflictRival = StoryFaction(rival);
-			village.m_ConflictCooldown = 0;
 		}
 	}
 	else
@@ -3232,6 +3242,46 @@ bool StoryWorld::Load(std::istream& input)
 			village.m_Incidents.fill(0);
 		}
 	}
+	float runDistance = 0;
+	if (version >= 19)
+	{
+		std::string marker;
+		if (!(input >> marker >> runDistance) || marker != "TIMERS" || !std::isfinite(runDistance) ||
+			runDistance < 0 || runDistance >= RunningStepDistance)
+		{
+			return false;
+		}
+		auto readTimer = [&](float& timer, float maximum)
+		{
+			return (input >> timer) && std::isfinite(timer) && timer >= 0 && timer <= maximum;
+		};
+		for (StoryVillage& village : m_Villages)
+		{
+			if (!readTimer(village.m_ConflictCooldown, 4))
+			{
+				return false;
+			}
+		}
+		for (StoryNpc& npc : loaded)
+		{
+			if (!readTimer(npc.m_PathRetry, 8) || !readTimer(npc.m_PhonePoseTime, 3))
+			{
+				return false;
+			}
+		}
+	}
+	else
+	{
+		for (StoryVillage& village : m_Villages)
+		{
+			village.m_ConflictCooldown = 0;
+			if (version < 16)
+			{
+				village.m_ConflictRival = StoryFaction::Residents;
+				village.m_ConflictCenter = Vec2();
+			}
+		}
+	}
 	m_DroppedSupplies.swap(supplies);
 	m_PlayerSighted.fill(false);
 	m_FreeRoam = version >= 16;
@@ -3239,7 +3289,7 @@ bool StoryWorld::Load(std::istream& input)
 	m_CollectedCans = collectedCans;
 	m_CarryingCan = carryingCan;
 	m_CanThrow = flight;
-	m_RunDistanceSinceStep = 0;
+	m_RunDistanceSinceStep = runDistance;
 	m_ParcelStatus = static_cast<ParcelStatus>(parcelStatus);
 	m_Npcs.swap(loaded);
 	m_News.swap(news);

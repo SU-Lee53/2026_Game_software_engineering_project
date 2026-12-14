@@ -906,7 +906,11 @@ namespace
 		assert(world.Villages()[0].m_ConflictRival == StoryFaction::Organization);
 		assert(world.Villages()[0].m_Tension >= 60);
 		assert(world.FactionRelation(StoryFaction::Security, StoryFaction::Organization) < originalRelation);
-
+		const float cooldown = world.Villages()[0].m_ConflictCooldown;
+		assert(cooldown > 0);
+		pursuer->m_PathRetry = 1.25f;
+		pursuer->m_PhonePoseTime = 0.75f;
+		world.ReportRunningMovement(Vec2(10, 350), Vec2(13, 350));
 		std::stringstream save;
 		assert(world.Save(save));
 		StoryWorld restored;
@@ -916,11 +920,33 @@ namespace
 		assert(restored.Npcs().size() == world.Npcs().size());
 		assert(restored.Notoriety(StoryFaction::Organization) == 1);
 		assert(restored.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		assert(restored.Villages()[0].m_ConflictCooldown == cooldown);
+		assert(restored.FindByVisual(true, 1)->m_PathRetry == 1.25f);
+		assert(restored.FindByVisual(true, 1)->m_PhonePoseTime == 0.75f);
+		std::ostringstream roundTrip;
+		assert(restored.Save(roundTrip));
+		assert(roundTrip.str().find("TIMERS 3\n") != std::string::npos);
 		for (int i = 0; i < 30; ++i)
 		{
 			restored.Tick(1, StoryWorld::VillageCenter(4), false, 0, false);
 		}
 		assert(restored.Notoriety(StoryFaction::Organization) == 0);
+
+		std::string legacy = save.str();
+		const size_t timers = legacy.rfind("TIMERS ");
+		assert(timers != std::string::npos);
+		std::string damaged = legacy;
+		const size_t firstCooldown = damaged.find('\n', timers) + 1;
+		damaged.replace(firstCooldown, damaged.find('\n', firstCooldown) - firstCooldown, "5");
+		std::stringstream invalid(damaged);
+		assert(!restored.Load(invalid));
+		legacy.resize(timers);
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 18");
+		std::stringstream previous(legacy);
+		assert(restored.Load(previous));
+		assert(restored.Villages()[0].m_ConflictCooldown == 0);
+		assert(restored.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		assert(restored.FindByVisual(true, 1)->m_PhonePoseTime == 0);
 	}
 
 	void ParcelDeliverySurvivesLoadingAndPaysOutOnce()
