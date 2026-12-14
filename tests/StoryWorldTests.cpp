@@ -944,19 +944,27 @@ namespace
 		StoryWorld world;
 		world.Reset(RegionalBlocked, Sight());
 		world.EnableFreeRoam(true);
+		const size_t residents = world.Npcs().size();
 		world.PopulateStreetThugs();
 		const size_t count = world.Npcs().size();
-		assert(count == StoryWorld::StreetThugCount);
+		assert(count == residents + StoryWorld::StreetThugCount);
+		std::set<std::pair<float, float>> starts;
 		int perDistrict[StoryWorld::VillageCount] = {};
 		for (const StoryNpc& npc : world.Npcs())
 		{
-			++perDistrict[npc.m_HomeVillage];
-			for (const StoryNpc& other : world.Npcs())
+			if (npc.m_Role != StoryRole::StreetThug)
 			{
-				assert(npc.m_Id == other.m_Id || npc.m_Position.x != other.m_Position.x || npc.m_Position.y != other.m_Position.y);
+				continue;
 			}
+			assert(npc.m_HomeVillage >= 0 && npc.m_HomeVillage < StoryWorld::VillageCount);
+			++perDistrict[npc.m_HomeVillage];
+			starts.emplace(npc.m_Position.x, npc.m_Position.y);
 		}
-		for (int total : perDistrict) assert(total == 6);
+		assert(starts.size() == StoryWorld::StreetThugCount);
+		for (int total : perDistrict)
+		{
+			assert(total == StoryWorld::StreetThugCount / StoryWorld::VillageCount);
+		}
 		world.PopulateStreetThugs();
 		assert(world.Npcs().size() == count);
 		const Vec2 player(196, 30);
