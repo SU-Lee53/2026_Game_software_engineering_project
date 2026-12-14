@@ -110,6 +110,9 @@ struct StoryVillage
 	int m_TravelReports = 0;
 	int m_PhoneReports = 0;
 	float m_Tension = 0;
+	StoryFaction m_ConflictRival = StoryFaction::Residents;
+	Vec2 m_ConflictCenter;
+	float m_ConflictCooldown = 0;
 };
 
 struct StoryRoute
@@ -186,6 +189,14 @@ struct ScooterImpact
 	bool m_Downed;
 };
 
+enum class StorySupplyKind { PistolAmmo, Medkit };
+
+struct StorySupply
+{
+	Vec2 m_Position;
+	StorySupplyKind m_Kind;
+};
+
 struct CanThrow
 {
 	static constexpr float Duration = 0.55f;
@@ -232,6 +243,7 @@ class StoryWorld
 public:
 	static constexpr int VillageCount = 5;
 	static constexpr int FactionCount = 6;
+	static constexpr int ResidentsPerDistrict = 44;
 	static constexpr float MapWidth = 1400;
 	static constexpr float MapHeight = 880;
 	static constexpr int GameSecondsPerSecond = 10;
@@ -256,6 +268,9 @@ public:
 	static Vec2 RelayPosition(int village);
 	static Vec2 RoutePosition(int route);
 	void PopulateRegion();
+	void EnableFreeRoam(bool newGame);
+	bool FreeRoam() const { return m_FreeRoam; }
+	int Notoriety(StoryFaction faction) const;
 	const std::array<StoryVillage, VillageCount>& Villages() const { return m_Villages; }
 	const std::array<StoryRoute, 5>& Routes() const { return m_Routes; }
 	int VillageAt(Vec2 position) const;
@@ -287,6 +302,9 @@ public:
 	const CanThrow& ThrownCan() const { return m_CanThrow; }
 	int NearbyCan(Vec2 position) const;
 	bool PickUpCan(Vec2 position);
+	const std::vector<StorySupply>& DroppedSupplies() const { return m_DroppedSupplies; }
+	bool CanCollectSupply(size_t index, Vec2 player) const;
+	bool CollectSupply(size_t index, Vec2 player);
 	bool CanLandAt(Vec2 from, Vec2 target, Vec2& landing) const;
 	bool ThrowCan(Vec2 from, Vec2 target);
 	void ReportRunningMovement(Vec2 from, Vec2 to);
@@ -311,7 +329,7 @@ public:
 	unsigned int NewsSerial() const { return m_NewsSerial; }
 	BagHolder Bag() const { return m_Bag; }
 	Vec2 BagPosition() const { return m_BagPosition; }
-	bool BagVisible() const { return m_Bag == BagHolder::PumpHouse || m_Bag == BagHolder::Hidden; }
+	bool BagVisible() const { return !m_FreeRoam && (m_Bag == BagHolder::PumpHouse || m_Bag == BagHolder::Hidden); }
 	bool PlayerKnowsBag() const { return m_BagLead != BagLead::Unknown; }
 	Vec2 BagLeadPosition() const { return m_BagLeadPosition; }
 	bool PlayerKnowsDriver() const { return m_PlayerKnowsDriver; }
@@ -368,6 +386,9 @@ private:
 	void Schedule(StoryNpc& npc, Vec2 playerPosition);
 	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
 	void CallSupport(StoryNpc& npc);
+	void BeginSearch(StoryNpc& npc);
+	bool AssignSideSearch(const StoryNpc& lead, StoryNpc& partner);
+	bool CanAnswerSupport(const StoryNpc& caller, const StoryNpc& other) const;
 	void ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerArmed);
 	void InvestigateNoise(Vec2 position, float radius);
 	void RemoteEvents();
@@ -379,6 +400,11 @@ private:
 	void PlanPath(StoryNpc& npc, bool cautious);
 	int CourierRoute(int current, int home, int sequence) const;
 	void TickRegion(float dt, Vec2 playerPosition);
+	void RaiseNotoriety(StoryFaction faction, float amount);
+	void ReportFactionFight(int district, StoryFaction rival, Vec2 position);
+	bool RouteOpenForTravel(int route) const;
+	void UpdateTerritoryConflict(Vec2 playerPosition);
+	bool CanPursuePlayer(const StoryNpc& npc) const;
 	void SpreadRumors();
 	void Respawn(StoryNpc& npc, Vec2 playerPosition);
 	Vec2 SafePosition(Vec2 desired) const;
@@ -390,6 +416,10 @@ private:
 	std::array<StoryRoute, 5> m_Routes;
 	std::array<std::array<int, FactionCount>, FactionCount> m_FactionRelations = {};
 	std::array<int, FactionCount> m_PlayerRelations = {};
+	bool m_FreeRoam = false;
+	std::array<float, FactionCount> m_Notoriety = {};
+	std::array<float, FactionCount> m_NotorietyQuietTime = {};
+	std::array<bool, FactionCount> m_PlayerSighted = {};
 	float m_RumorTimer = 0;
 	float m_PhoneTimer = 0;
 	int m_PlayerVillage = 0;
@@ -439,6 +469,8 @@ private:
 	unsigned int m_CollectedCans = 0;
 	bool m_CarryingCan = false;
 	CanThrow m_CanThrow;
+	static constexpr size_t MaxDroppedSupplies = 128;
+	std::vector<StorySupply> m_DroppedSupplies;
 	float m_RunDistanceSinceStep = 0;
 	ParcelStatus m_ParcelStatus = ParcelStatus::Available;
 	bool m_MedicineStarted = false;

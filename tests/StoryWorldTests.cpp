@@ -802,6 +802,123 @@ namespace
 		}
 	}
 
+	void WantedPatrolSplitsSearchAtLastKnownPosition()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(false);
+		const Vec2 lastSeen(208, 80);
+		world.AddGuard(1, Vec2(208, 70), StoryRole::GangLookout);
+		world.HitPerson(true, 1, 1, false, lastSeen);
+		world.AddGuard(2, Vec2(218, 79), StoryRole::GangLookout);
+		world.AddGuard(3, Vec2(220, 82), StoryRole::GangLookout);
+		world.Tick(0.1f, Vec2(25, 350), false, 0, false);
+
+		const StoryNpc* lead = world.FindByVisual(true, 1);
+		const StoryNpc* partner = world.FindByVisual(true, 2);
+		assert(lead->m_Alert == StoryAlert::Searching && lead->m_Task == StoryTask::Search);
+		assert(lead->m_Destination.x == lastSeen.x && lead->m_Destination.y == lastSeen.y);
+		assert(partner->m_Alert == StoryAlert::Searching && partner->m_Task == StoryTask::Support);
+		assert(partner->m_LastKnownPlayer.x == lastSeen.x && partner->m_LastKnownPlayer.y == lastSeen.y);
+		assert(std::abs(partner->m_Destination.x - lastSeen.x) > 10);
+		assert(!partner->m_Path.empty());
+		assert(world.FindByVisual(true, 3)->m_Alert != StoryAlert::Searching);
+
+		world.Tick(0.1f, partner->m_Position, false, 0, false);
+		assert(partner->m_Alert == StoryAlert::Hostile && partner->m_Task == StoryTask::Pursue);
+	}
+
+	void FactionCombatSuppliesCanBeCollectedOnlyOnce()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(false);
+		const Vec2 yard = StoryWorld::FieldCamp(0);
+		assert(CityLayout::ServiceArea(yard));
+		world.AddGuard(0, yard, StoryRole::GateGuard);
+		world.AddGuard(2, yard, StoryRole::GangLookout);
+		world.FindByVisual(true, 2)->m_Health = 12;
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.FindByVisual(true, 2)->m_Health == 0);
+		world.Tick(1, Vec2(10, 350), false, 0, false);
+		assert(world.DroppedSupplies().size() == 1);
+		assert(world.DroppedSupplies().front().m_Kind == StorySupplyKind::Medkit);
+		assert(!world.CollectSupply(0, Vec2(10, 350)));
+
+		std::stringstream save;
+		assert(world.Save(save));
+		bool visible = false;
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, [&](Vec2, Vec2) { return visible; });
+		assert(restored.Load(save));
+		assert(restored.DroppedSupplies().size() == 1);
+		assert(!restored.CollectSupply(0, yard));
+		visible = true;
+		assert(restored.CollectSupply(0, yard));
+		assert(!restored.CollectSupply(0, yard));
+		assert(restored.DroppedSupplies().empty());
+
+		std::string legacy = save.str();
+		legacy.resize(legacy.rfind('\n', legacy.rfind('\n', legacy.size() - 2) - 1) + 1);
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 16");
+		std::stringstream oldSave(legacy);
+		assert(restored.Load(oldSave));
+		assert(restored.FreeRoam() && restored.DroppedSupplies().empty());
+	}
+
+	void FreeRoamCrowdsAndTerritoryConflictSurviveLoading()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(true);
+		assert(!world.BagVisible());
+		assert(world.Npcs().size() == StoryWorld::VillageCount * StoryWorld::ResidentsPerDistrict);
+		assert(world.PlayerRelation(StoryFaction::Security) >= 30);
+
+		const Vec2 player = StoryWorld::VillageCenter(0);
+		world.AddGuard(1, Vec2(player.x + 13, player.y), StoryRole::GangLookout);
+		world.AddGuard(2, Vec2(player.x + 17, player.y), StoryRole::GateGuard);
+		world.HitPerson(true, 1, 1, false, player);
+		assert(world.Notoriety(StoryFaction::Organization) == 1);
+		assert(world.Notoriety(StoryFaction::Security) == 0);
+
+		StoryNpc* pursuer = world.FindByVisual(true, 1);
+		pursuer->m_Regional = true;
+		pursuer->m_HomeVillage = 1;
+		pursuer->m_Home = pursuer->m_PatrolEnd = pursuer->m_Errand = pursuer->m_Social = StoryWorld::VillageCenter(1);
+		pursuer->m_SupportRequested = true;
+		pursuer->m_Health = 100;
+		const int originalRelation = world.FactionRelation(StoryFaction::Security, StoryFaction::Organization);
+		bool allyFired = false;
+		for (int i = 0; i < 24; ++i)
+		{
+			world.Tick(0.5f, player, false, 0, false);
+			for (const StoryShot& shot : world.Shots())
+			{
+				allyFired = allyFired || (shot.m_GuardIndex == 2 && shot.m_TargetNpc == pursuer->m_Id);
+			}
+		}
+		assert(allyFired);
+		assert(world.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		assert(world.Villages()[0].m_Tension >= 60);
+		assert(world.FactionRelation(StoryFaction::Security, StoryFaction::Organization) < originalRelation);
+
+		std::stringstream save;
+		assert(world.Save(save));
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, Sight());
+		assert(restored.Load(save));
+		assert(restored.FreeRoam() && !restored.BagVisible());
+		assert(restored.Npcs().size() == world.Npcs().size());
+		assert(restored.Notoriety(StoryFaction::Organization) == 1);
+		assert(restored.Villages()[0].m_ConflictRival == StoryFaction::Organization);
+		for (int i = 0; i < 30; ++i)
+		{
+			restored.Tick(1, StoryWorld::VillageCenter(4), false, 0, false);
+		}
+		assert(restored.Notoriety(StoryFaction::Organization) == 0);
+	}
+
 	void ParcelDeliverySurvivesLoadingAndPaysOutOnce()
 	{
 		StoryWorld world;
@@ -1333,6 +1450,9 @@ namespace
 
 int main()
 {
+	WantedPatrolSplitsSearchAtLastKnownPosition();
+	FactionCombatSuppliesCanBeCollectedOnlyOnce();
+	FreeRoamCrowdsAndTerritoryConflictSurviveLoading();
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();
 	CanPreviewMatchesThrowAndPreservesInventory();
 	ThrownCanDrawsOneGuardToItsLanding();

@@ -52,6 +52,7 @@ public:
 	bool HasNotice() const { return m_NoticeTime > 0; }
 	std::string TimeAndRelations() const;
 	std::string JournalText() const;
+	std::string CaseJournalText() const;
 	bool ShowingJournalOverview() const { return m_ShowJournalOverview; }
 	std::string OptionText() const;
 	const Character* DialogueSpeaker() const;
@@ -65,12 +66,13 @@ private:
 	void PopulateStoryWorld(StoryWorld& world) const;
 	void ResetStorySession();
 	void ShowNotice(std::string message) override;
-	enum class InteractionKind { None, Can, Network, Camera, Bag, Receipt, BusStop, Person };
+	enum class InteractionKind { None, Can, Supply, Network, Camera, Bag, Receipt, BusStop, Person };
 	struct InteractionTarget
 	{
 		InteractionKind m_Kind = InteractionKind::None;
 		const StoryNpc* m_Npc = nullptr;
 		ActionHint m_Hint = {};
+		size_t m_SupplyIndex = 0;
 	};
 	InteractionTarget SelectInteraction() const;
 	void Interact();

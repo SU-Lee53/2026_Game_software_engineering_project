@@ -427,6 +427,10 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_Sight = sight;
 	m_Navigation->Build(blocked);
 	m_Npcs.clear();
+	m_FreeRoam = false;
+	m_Notoriety.fill(0);
+	m_NotorietyQuietTime.fill(0);
+	m_PlayerSighted.fill(false);
 	ResetRegion();
 	m_LoadedLayoutVersion = 11;
 	m_Shots.clear();
@@ -470,6 +474,7 @@ void StoryWorld::Reset(BlockedQuery blocked, SightQuery sight)
 	m_CollectedCans = 0;
 	m_CarryingCan = false;
 	m_CanThrow = CanThrow();
+	m_DroppedSupplies.clear();
 	m_RunDistanceSinceStep = 0;
 	m_ParcelStatus = ParcelStatus::Available;
 	m_MedicineStarted = false;
@@ -720,7 +725,7 @@ void StoryWorld::PlanPath(StoryNpc& npc, bool cautious)
 
 void StoryWorld::Move(StoryNpc& npc, float dt, bool cautious)
 {
-	if (npc.m_TravelRoute >= 0 && m_Routes[npc.m_TravelRoute].m_Blocked)
+	if (npc.m_TravelRoute >= 0 && !RouteOpenForTravel(npc.m_TravelRoute))
 	{
 		return;
 	}
@@ -728,7 +733,7 @@ void StoryWorld::Move(StoryNpc& npc, float dt, bool cautious)
 	{
 		PlanPath(npc, cautious);
 	}
-	float speed = npc.m_Task == StoryTask::Pursue ? 6.2f : npc.m_Task == StoryTask::Retreat ? 5.4f :
+	float speed = npc.m_Task == StoryTask::Pursue ? 6.2f + (m_FreeRoam ? Notoriety(npc.m_Faction) * 0.7f : 0) : npc.m_Task == StoryTask::Retreat ? 5.4f :
 		npc.m_Task == StoryTask::Flee ? 5.0f : npc.m_Task == StoryTask::Support ? 4.2f :
 		npc.m_Courier ? 3.6f : npc.m_Guard ? 2.8f : 2.0f;
 	float remaining = dt * speed;
@@ -914,14 +919,19 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 		npc.m_Faction == StoryFaction::Smugglers ? playerPosition.x > 285 && playerPosition.y > 116 && playerPosition.y < 174 :
 		playerPosition.x < 115 && playerPosition.y > 65 && playerPosition.y < 112 && m_Organization < 0);
 	int standing = PlayerRelation(npc.m_Faction);
-	bool factionHostile = standing <= -30;
+	const bool wanted = CanPursuePlayer(npc);
+	const bool factionHostile = standing <= -30 || wanted;
+	if (wanted && sees)
+	{
+		m_PlayerSighted[int(npc.m_Faction)] = true;
+	}
 	if (standing >= 30 && npc.m_Alert != StoryAlert::Hostile && npc.m_Alert != StoryAlert::Retreating)
 	{
 		return;
 	}
 	float dutyDistance = (std::min)((std::min)(Distance(playerPosition, npc.m_Home), Distance(playerPosition, npc.m_PatrolEnd)),
 		(std::min)(Distance(playerPosition, npc.m_Errand), Distance(playerPosition, npc.m_Social)));
-	if (npc.m_Regional && dutyDistance > 90 &&
+	if (npc.m_Regional && !wanted && dutyDistance > 90 &&
 		(npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
 		 npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating))
 	{
@@ -935,8 +945,16 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 	{
 		if (npc.m_TravelTime <= 0)
 		{
-			CallSupport(npc);
-			npc.m_Alert = sees ? StoryAlert::Hostile : StoryAlert::Searching;
+			if (!sees && wanted)
+			{
+				npc.m_SupportRequested = true;
+				BeginSearch(npc);
+			}
+			else
+			{
+				CallSupport(npc);
+				npc.m_Alert = sees ? StoryAlert::Hostile : StoryAlert::Searching;
+			}
 		}
 		return;
 	}
@@ -976,6 +994,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 			distance < (playerArmed || factionHostile || npc.m_Faction == StoryFaction::Smugglers ? 21.0f : 9.0f))
 		{
 			npc.m_Alert = StoryAlert::Hostile;
+			npc.m_TravelRoute = npc.m_TravelVillage = -1;
 		}
 	}
 	else if (npc.m_Alert == StoryAlert::Suspicious)
@@ -1009,7 +1028,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 			}
 			if (distance > 13 && (npc.m_PathIndex >= npc.m_Path.size() || Distance(npc.m_Destination, playerPosition) > 6))
 			{
-				SetDestination(npc, playerPosition, StoryTask::Search, false);
+				SetDestination(npc, playerPosition, wanted ? StoryTask::Pursue : StoryTask::Search, false);
 			}
 			float attackRange = npc.m_Faction == StoryFaction::Smugglers ? 20.0f :
 				npc.m_Faction == StoryFaction::Organization ? 23.0f : 27.0f;
@@ -1022,9 +1041,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 		}
 		else
 		{
-			npc.m_Alert = StoryAlert::Searching;
-			npc.m_SearchTime = 0;
-			SetDestination(npc, npc.m_LastKnownPlayer, StoryTask::Search, false);
+			BeginSearch(npc);
 		}
 	}
 	else if (npc.m_Alert == StoryAlert::Searching)
@@ -1032,6 +1049,10 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 		if (sees)
 		{
 			npc.m_Alert = StoryAlert::Hostile;
+			if (wanted)
+			{
+				SetDestination(npc, distance > 13 ? playerPosition : npc.m_Position, StoryTask::Pursue, false);
+			}
 		}
 		else
 		{
@@ -1050,6 +1071,144 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 	}
 }
 
+bool StoryWorld::CanAnswerSupport(const StoryNpc& caller, const StoryNpc& other) const
+{
+	return &other != &caller && other.m_Guard && other.m_Health > 0 && !other.m_Detained && !other.m_Departed &&
+		FactionRelation(caller.m_Faction, other.m_Faction) >= 30 && other.m_Alert != StoryAlert::Surrendered &&
+		other.m_Alert != StoryAlert::Retreating && other.m_Alert != StoryAlert::CallingSupport &&
+		(other.m_Loyalty >= 40 || other.m_Health >= 60) &&
+		(!m_FreeRoam || PlayerRelation(other.m_Faction) < 30);
+}
+
+bool StoryWorld::AssignSideSearch(const StoryNpc& lead, StoryNpc& partner)
+{
+	const Vec2 origin = lead.m_LastKnownPlayer;
+	const Vec2 approach = Direction(lead.m_Position, origin);
+	constexpr float searchDistance = 14;
+	constexpr float maxPathLength = 40;
+	float shortest = maxPathLength;
+	std::vector<Vec2> bestPath;
+	for (int direction = 0; direction < 8; ++direction)
+	{
+		const float angle = direction * 0.7853982f;
+		const Vec2 heading(std::cos(angle), std::sin(angle));
+		if (std::abs(heading.x * approach.x + heading.y * approach.y) > 0.65f)
+		{
+			continue;
+		}
+		const Vec2 point(origin.x + heading.x * searchDistance, origin.y + heading.y * searchDistance);
+		if (!Road(point) || m_Blocked(point, 1) || Distance(point, partner.m_Position) > maxPathLength)
+		{
+			continue;
+		}
+		std::vector<Vec2> path = m_Navigation->Find(partner.m_Position, point, false, false);
+		if (path.empty() || Distance(path.back(), point) > 0.5f)
+		{
+			continue;
+		}
+		float length = 0;
+		Vec2 previous = partner.m_Position;
+		for (Vec2 waypoint : path)
+		{
+			length += Distance(previous, waypoint);
+			previous = waypoint;
+		}
+		if (length <= shortest)
+		{
+			shortest = length;
+			bestPath.swap(path);
+		}
+	}
+	if (bestPath.empty())
+	{
+		return false;
+	}
+	if (!CanPursuePlayer(partner))
+	{
+		RaiseNotoriety(partner.m_Faction, 10);
+	}
+	partner.m_Alert = StoryAlert::Searching;
+	partner.m_Task = StoryTask::Support;
+	partner.m_SearchTime = 0;
+	partner.m_TravelRoute = partner.m_TravelVillage = -1;
+	partner.m_LastKnownPlayer = origin;
+	partner.m_Destination = bestPath.back();
+	partner.m_RoutineArrived = false;
+	partner.m_Path.swap(bestPath);
+	partner.m_PathIndex = 0;
+	partner.m_PathRetry = 8;
+	Log("순찰대가 마지막 목격 지점과 옆길을 나눠 수색합니다.");
+	return true;
+}
+
+void StoryWorld::BeginSearch(StoryNpc& npc)
+{
+	npc.m_Alert = StoryAlert::Searching;
+	npc.m_SearchTime = 0;
+	SetDestination(npc, npc.m_LastKnownPlayer, StoryTask::Search, false);
+	if (!CanPursuePlayer(npc))
+	{
+		return;
+	}
+
+	StoryNpc* closest = nullptr;
+	StoryNpc* assignedSupport = nullptr;
+	const StoryNpc* lead = nullptr;
+	bool sideOccupied = false;
+	float nearest = 28;
+	for (StoryNpc& other : m_Npcs)
+	{
+		if (!CanAnswerSupport(npc, other) || other.m_Alert == StoryAlert::Hostile || other.m_FactionTarget >= 0)
+		{
+			continue;
+		}
+		const bool sameSearch = other.m_Alert == StoryAlert::Searching &&
+			Distance(other.m_LastKnownPlayer, npc.m_LastKnownPlayer) <= 8;
+		if (sameSearch && other.m_Task == StoryTask::Search)
+		{
+			lead = &other;
+			continue;
+		}
+		if (sameSearch && other.m_Task == StoryTask::Support && Distance(other.m_Destination, other.m_LastKnownPlayer) > 4)
+		{
+			sideOccupied = true;
+			continue;
+		}
+		if (other.m_Alert == StoryAlert::Searching)
+		{
+			if (sameSearch && other.m_Task == StoryTask::Support)
+			{
+				assignedSupport = &other;
+			}
+			continue;
+		}
+		const float distance = Distance(other.m_Position, npc.m_LastKnownPlayer);
+		if (distance < nearest)
+		{
+			closest = &other;
+			nearest = distance;
+		}
+	}
+	if (lead)
+	{
+		if (sideOccupied || !AssignSideSearch(*lead, npc))
+		{
+			npc.m_Alert = StoryAlert::Routine;
+			SetDestination(npc, npc.m_Home, StoryTask::Return, false);
+		}
+	}
+	else if (!sideOccupied)
+	{
+		StoryNpc* partner = assignedSupport ? assignedSupport : closest;
+		if (partner && !AssignSideSearch(npc, *partner) && assignedSupport)
+		{
+			// Keep the lead at the sighting if its backup cannot reach an open side street.
+			partner->m_Alert = StoryAlert::Routine;
+			SetDestination(*partner, partner->m_Home, StoryTask::Return, false);
+		}
+	}
+}
+
 void StoryWorld::CallSupport(StoryNpc& npc)
 {
 	npc.m_SupportRequested = true;
@@ -1057,22 +1216,62 @@ void StoryWorld::CallSupport(StoryNpc& npc)
 	{
 		m_OrganizationAlerted = true;
 	}
+	const bool wanted = CanPursuePlayer(npc);
+	auto available = [&](const StoryNpc& other)
+	{
+		return CanAnswerSupport(npc, other) && other.m_Alert != StoryAlert::Hostile &&
+			Distance(other.m_Position, wanted ? npc.m_LastKnownPlayer : npc.m_Position) <= (wanted ? 28.0f : 65.0f);
+	};
+	StoryNpc* nearest = nullptr;
+	if (wanted)
+	{
+		float bestDistance = 66;
+		for (StoryNpc& other : m_Npcs)
+		{
+			if (available(other))
+			{
+				if (other.m_Alert == StoryAlert::Searching &&
+					Distance(other.m_LastKnownPlayer, npc.m_LastKnownPlayer) <= 8)
+				{
+					return;
+				}
+				const float distance = Distance(other.m_Position, npc.m_LastKnownPlayer);
+				if (distance < bestDistance)
+				{
+					bestDistance = distance;
+					nearest = &other;
+				}
+			}
+		}
+	}
 	int responders = 0;
 	for (StoryNpc& other : m_Npcs)
 	{
-		if (&other == &npc || FactionRelation(other.m_Faction, npc.m_Faction) < 30 || !other.m_Guard || other.m_Health <= 0 ||
-			other.m_Detained || other.m_Departed || other.m_Alert == StoryAlert::Surrendered ||
-			other.m_Alert == StoryAlert::Retreating || other.m_Alert == StoryAlert::Hostile ||
-			other.m_Alert == StoryAlert::CallingSupport ||
-			(other.m_Loyalty < 40 && other.m_Health < 60) || Distance(other.m_Position, npc.m_Position) > 65)
+		if (wanted ? &other != nearest : !available(other))
 		{
 			continue;
 		}
+		if (m_FreeRoam)
+		{
+			if (other.m_Faction != npc.m_Faction && !wanted)
+			{
+				continue;
+			}
+			if (other.m_Faction != npc.m_Faction && !CanPursuePlayer(other))
+			{
+				RaiseNotoriety(other.m_Faction, 10);
+			}
+		}
+		other.m_TravelRoute = other.m_TravelVillage = -1;
 		other.m_LastKnownPlayer = npc.m_LastKnownPlayer;
 		other.m_SearchTime = 0;
 		other.m_Alert = StoryAlert::Searching;
 		SetDestination(other, npc.m_LastKnownPlayer, StoryTask::Support, false);
 		++responders;
+		if (wanted)
+		{
+			break;
+		}
 	}
 	Log(responders > 0 ? "A field unit called nearby allies to the last known position." :
 		"A field unit called for support, but no ally was close enough to answer.");
@@ -1108,7 +1307,11 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 			InvestigateNoise(m_CanThrow.m_Landing, CanHearingRadius);
 		}
 	}
-	RemoteEvents();
+	if (!m_FreeRoam)
+	{
+		RemoteEvents();
+	}
+	m_PlayerSighted.fill(false);
 	TickRegion(dt, playerPosition);
 	for (StoryNpc& npc : m_Npcs)
 	{
@@ -1157,6 +1360,25 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 				}
 			}
 		}
+	}
+	if (m_FreeRoam)
+	{
+		for (int faction = 0; faction < FactionCount; ++faction)
+		{
+			if (m_PlayerSighted[faction])
+			{
+				m_NotorietyQuietTime[faction] = 15;
+			}
+			else if (m_NotorietyQuietTime[faction] > 0)
+			{
+				m_NotorietyQuietTime[faction] = (std::max)(0.0f, m_NotorietyQuietTime[faction] - dt);
+			}
+			else
+			{
+				m_Notoriety[faction] = (std::max)(0.0f, m_Notoriety[faction] - 2.0f * dt);
+			}
+		}
+		return;
 	}
 	StoryNpc* debtor = FindMutable(25);
 	StoryNpc* collector = FindMutable(105);
@@ -1280,6 +1502,26 @@ bool StoryWorld::PickUpCan(Vec2 position)
 	return true;
 }
 
+bool StoryWorld::CanCollectSupply(size_t index, Vec2 player) const
+{
+	if (index >= m_DroppedSupplies.size())
+	{
+		return false;
+	}
+	const Vec2 position = m_DroppedSupplies[index].m_Position;
+	return Distance(player, position) <= 3 && m_Sight(player, position);
+}
+
+bool StoryWorld::CollectSupply(size_t index, Vec2 player)
+{
+	if (!CanCollectSupply(index, player))
+	{
+		return false;
+	}
+	m_DroppedSupplies.erase(m_DroppedSupplies.begin() + index);
+	return true;
+}
+
 bool StoryWorld::CanLandAt(Vec2 from, Vec2 target, Vec2& landing) const
 {
 	landing = from;
@@ -1378,12 +1620,16 @@ void StoryWorld::InvestigateNoise(Vec2 position, float radius)
 
 void StoryWorld::HearGunshot(Vec2 position)
 {
+	std::array<bool, FactionCount> alerted = {};
 	for (StoryNpc& npc : m_Npcs)
 	{
 		if (npc.m_Guard && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed &&
-			PlayerRelation(npc.m_Faction) < 30 && Distance(npc.m_Position, position) < 46)
+			PlayerRelation(npc.m_Faction) < 30 && Distance(npc.m_Position, position) < 46 &&
+			(!m_FreeRoam || (VillageAt(npc.m_Position) == VillageAt(position) && m_Sight(npc.m_Position, position))))
 		{
+			alerted[int(npc.m_Faction)] = true;
 			npc.m_Alert = StoryAlert::Hostile;
+			npc.m_TravelRoute = npc.m_TravelVillage = -1;
 			npc.m_LastKnownPlayer = position;
 			npc.m_SearchTime = 0;
 		}
@@ -1393,6 +1639,16 @@ void StoryWorld::HearGunshot(Vec2 position)
 			npc.m_Alert = StoryAlert::Suspicious;
 			npc.m_TravelTime = 12;
 			SetDestination(npc, npc.m_Regional ? npc.m_Home : CivilianSafePoint(npc.m_Position, position), StoryTask::Flee, true);
+		}
+	}
+	if (m_FreeRoam)
+	{
+		for (int faction = 0; faction < FactionCount; ++faction)
+		{
+			if (alerted[faction])
+			{
+				RaiseNotoriety(StoryFaction(faction), 6);
+			}
 		}
 	}
 	Log("Nearby witnesses heard a gunshot.");
@@ -1439,6 +1695,13 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 	npc->m_Health = (std::max)(0.0f, npc->m_Health - damage);
 	ChangePlayerRelation(npc->m_Faction, guard ? -10 : -15);
 	int village = VillageAt(npc->m_Position);
+	if (m_FreeRoam)
+	{
+		const StoryFaction faction = guard ? npc->m_Faction : village >= 0 ? m_Villages[village].m_Ruler : StoryFaction::Security;
+		SetPlayerRelation(faction, (std::min)(PlayerRelation(faction), 20));
+		RaiseNotoriety(faction, npc->m_Health <= 0 ? 32.0f : 16.0f);
+		npc->m_TravelRoute = npc->m_TravelVillage = -1;
+	}
 	if (village >= 0)
 	{
 		m_Villages[village].m_Tension = (std::min)(100.0f, m_Villages[village].m_Tension + 15);
@@ -1496,6 +1759,7 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 			if (other.m_Guard && FactionRelation(other.m_Faction, npc->m_Faction) >= 30)
 			{
 				other.m_Reported = true;
+				other.m_TravelRoute = other.m_TravelVillage = -1;
 				other.m_Alert = StoryAlert::Hostile;
 				other.m_LastKnownPlayer = attacker;
 				securityInformed = securityInformed || other.m_Faction == StoryFaction::Security;
@@ -1557,13 +1821,13 @@ bool StoryWorld::SubdueGuard(int visualIndex)
 
 bool StoryWorld::CanRequestLedgerInterview(const StoryNpc& npc) const
 {
-	return !npc.m_Guard && npc.m_VisualIndex == DockWorkerIndex && m_ReporterHasCopy &&
+	return !m_FreeRoam && !npc.m_Guard && npc.m_VisualIndex == DockWorkerIndex && m_ReporterHasCopy &&
 		m_PlayerKnowsLedger && m_LedgerReport == LedgerReport::AwaitingSource;
 }
 
 bool StoryWorld::CanExchangeParcel(const StoryNpc& npc) const
 {
-	return !npc.m_Guard &&
+	return !m_FreeRoam && !npc.m_Guard &&
 		((npc.m_VisualIndex == ParcelCourierIndex && m_ParcelStatus == ParcelStatus::Available) ||
 		 (npc.m_VisualIndex == ParcelRecipientIndex && m_ParcelStatus == ParcelStatus::Carrying));
 }
@@ -1588,7 +1852,7 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 	{
 		return options;
 	}
-	if (npc->m_Regional && npc->m_Guard)
+	if (npc->m_Guard && (npc->m_Regional || m_FreeRoam))
 	{
 		StoryFaction neighbor = StoryFaction((int(npc->m_Faction) % VillageCount) + 1);
 		StoryFaction other = StoryFaction(((int(npc->m_Faction) + 1) % VillageCount) + 1);
@@ -1597,6 +1861,10 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 			{ '5', std::string("협정 파기 — ") + KoreanLabel(FactionLabel(neighbor)) },
 			{ '6', std::string("동맹 주선 — ") + KoreanLabel(FactionLabel(other)) },
 			{ '7', std::string("협정 파기 — ") + KoreanLabel(FactionLabel(other)) }, { '4', "대화 끝내기" } };
+	}
+	if (m_FreeRoam)
+	{
+		return { { '1', "요즘 동네 분위기 묻기" }, { '4', "대화 끝내기" } };
 	}
 	if (npc->m_Regional && !npc->m_Guard && npc->m_VisualIndex >= 25)
 	{
@@ -1696,6 +1964,10 @@ std::string StoryWorld::Greeting(int npcId) const
 		return npc->m_Courier ? "지구를 오가며 소포와 소식을 전해요. 검문소가 닫히면 더 못 가죠." :
 			std::string("사는 곳은 ") + KoreanLabel(VillageName(npc->m_HomeVillage)) + "입니다. 뭐가 궁금하세요?";
 	}
+	if (m_FreeRoam)
+	{
+		return npc->m_Guard ? "이 근처를 맡고 있습니다. 무슨 일이죠?" : "동네 일로 나왔어요. 무슨 일이세요?";
+	}
 	switch (npc->m_Role)
 	{
 	case StoryRole::Mechanic:
@@ -1755,7 +2027,7 @@ std::string StoryWorld::Choose(int npcId, char option)
 	{
 		return "대화를 끝냈습니다.";
 	}
-	if (npc->m_Regional && npc->m_Guard)
+	if (npc->m_Guard && (npc->m_Regional || m_FreeRoam))
 	{
 		StoryFaction neighbor = StoryFaction((int(npc->m_Faction) % VillageCount) + 1);
 		if (option == '1' || option == '2')
@@ -1776,6 +2048,15 @@ std::string StoryWorld::Choose(int npcId, char option)
 			return allied ? "두 세력이 서로 지원하고 싸움을 멈춥니다." : "협정이 파기됐습니다. 주변 순찰대끼리 충돌할 수 있습니다.";
 		}
 		return "순찰대가 근무에 복귀합니다.";
+	}
+	if (m_FreeRoam)
+	{
+		const int district = VillageAt(npc->m_Position);
+		if (district >= 0 && m_Villages[district].m_Tension >= 60)
+		{
+			return "교전이 이어지고 있어요. 다들 장사 접고 집으로 돌아가고 있어요.";
+		}
+		return "오늘도 사람들이 일하러 나왔어요. 소란이 일면 다른 구역에도 금방 소문이 돌아요.";
 	}
 	if (npc->m_Regional && !npc->m_Guard && option == '1' && npc->m_VisualIndex >= 25)
 	{
@@ -2138,6 +2419,10 @@ std::string StoryWorld::Choose(int npcId, char option)
 
 std::vector<StoryDialogueOption> StoryWorld::PhoneOptions() const
 {
+	if (m_FreeRoam)
+	{
+		return { { '5', "현재 지구의 지배 세력에 전화 / 휴전 협상" }, { '4', "전화기 넣기" } };
+	}
 	std::vector<StoryDialogueOption> options = {
 		{ '1', PlayerHasEvidence() && !m_OrganizationHasCopy ? "조직 연락책에게 증거 사본 보내기" : "조직 연락책에게 전화" },
 		{ '2', PlayerHasEvidence() && !m_PoliceHasCopy ? "경찰 감찰팀에 증거 사본 보내기" : "경찰 감찰팀에 연락" }
@@ -2164,7 +2449,12 @@ std::string StoryWorld::Phone(char option)
 	}
 	if (option == '5')
 	{
-		SetPlayerRelation(m_Villages[m_PlayerVillage].m_Ruler, 40);
+		const StoryFaction ruler = m_Villages[m_PlayerVillage].m_Ruler;
+		if (m_FreeRoam && Notoriety(ruler) > 0)
+		{
+			return "아직 순찰대가 수색 중입니다. 지명도가 사라진 뒤 휴전을 요청하세요.";
+		}
+		SetPlayerRelation(ruler, 40);
 		Log(m_Villages[m_PlayerVillage].m_Name + " agreed to a player truce by phone.");
 		return "휴전이 성사됐습니다. 지역 세력 순찰대가 물러납니다.";
 	}
@@ -2291,7 +2581,7 @@ std::string StoryWorld::Lead(bool brief) const
 bool StoryWorld::CanInspectCargoReceipt(Vec2 position) const
 {
 	const Vec2 quayEntrance = CityLayout::Landmarks[3].m_Stop;
-	return m_CargoInquiry == CargoInquiry::HasCopy && Distance(position, quayEntrance) < 5 &&
+	return !m_FreeRoam && m_CargoInquiry == CargoInquiry::HasCopy && Distance(position, quayEntrance) < 5 &&
 		m_Sight(position, quayEntrance);
 }
 
@@ -2308,7 +2598,7 @@ std::string StoryWorld::InspectCargoReceipt(Vec2 position)
 
 const CargoManifest* StoryWorld::CargoComparison() const
 {
-	return m_CargoInquiry == CargoInquiry::ReadReceipt ? &NightCargo : nullptr;
+	return !m_FreeRoam && m_CargoInquiry == CargoInquiry::ReadReceipt ? &NightCargo : nullptr;
 }
 
 std::string StoryWorld::CargoJournal() const
@@ -2363,7 +2653,7 @@ std::string StoryWorld::EvidenceJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD 15\n";
+	output << "STORYWORLD " << (m_FreeRoam ? 17 : 15) << '\n';
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2424,6 +2714,23 @@ bool StoryWorld::Save(std::ostream& output) const
 	output << static_cast<int>(m_ParcelStatus) << ' ' << m_CollectedCans << ' ' << m_CarryingCan << ' '
 		<< m_CanThrow.m_TimeLeft << ' ' << m_CanThrow.m_From.x << ' ' << m_CanThrow.m_From.y << ' '
 		<< m_CanThrow.m_Landing.x << ' ' << m_CanThrow.m_Landing.y << ' ' << static_cast<int>(m_LedgerReport) << '\n';
+	if (m_FreeRoam)
+	{
+		for (int faction = 0; faction < FactionCount; ++faction)
+		{
+			output << m_Notoriety[faction] << ' ' << m_NotorietyQuietTime[faction] << ' ';
+		}
+		output << '\n';
+		for (const StoryVillage& village : m_Villages)
+		{
+			output << int(village.m_ConflictRival) << ' ' << village.m_ConflictCenter.x << ' ' << village.m_ConflictCenter.y << '\n';
+		}
+		output << m_DroppedSupplies.size() << '\n';
+		for (const StorySupply& supply : m_DroppedSupplies)
+		{
+			output << int(supply.m_Kind) << ' ' << supply.m_Position.x << ' ' << supply.m_Position.y << '\n';
+		}
+	}
 	return bool(output);
 }
 
@@ -2431,7 +2738,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 15))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 17))
 	{
 		return false;
 	}
@@ -2532,7 +2839,7 @@ bool StoryWorld::Load(std::istream& input)
 			if (!(input >> routine >> npc.m_Errand.x >> npc.m_Errand.y >> npc.m_Social.x >> npc.m_Social.y
 				>> npc.m_PatrolEnd.x >> npc.m_PatrolEnd.y >> npc.m_DutySlot >> npc.m_RoutineWait
 				>> npc.m_RoutineArrived >> npc.m_CombatGrace >> npc.m_FactionContact >> npc.m_FactionTarget) ||
-				routine < 0 || routine > 7 || npc.m_DutySlot < 0 || npc.m_DutySlot >= 20 ||
+				routine < 0 || routine > 7 || npc.m_DutySlot < 0 || npc.m_DutySlot >= (version >= 16 && !npc.m_Guard ? ResidentsPerDistrict : 20) ||
 				!std::isfinite(npc.m_RoutineWait) || npc.m_RoutineWait < 0 || npc.m_RoutineWait > 600 ||
 				!std::isfinite(npc.m_CombatGrace) || npc.m_CombatGrace < 0 || npc.m_CombatGrace > 60 ||
 				!std::isfinite(npc.m_FactionContact) || npc.m_FactionContact < 0 || npc.m_FactionContact > 1e6f ||
@@ -2803,6 +3110,62 @@ bool StoryWorld::Load(std::istream& input)
 	{
 		return false;
 	}
+	if (version >= 16)
+	{
+		for (int faction = 0; faction < FactionCount; ++faction)
+		{
+			float& level = m_Notoriety[faction];
+			float& quiet = m_NotorietyQuietTime[faction];
+			if (!(input >> level >> quiet) || !std::isfinite(level) || level < 0 || level > 100 ||
+				!std::isfinite(quiet) || quiet < 0 || quiet > 15)
+			{
+				return false;
+			}
+		}
+		for (StoryVillage& village : m_Villages)
+		{
+			int rival = 0;
+			Vec2& point = village.m_ConflictCenter;
+			if (!(input >> rival >> point.x >> point.y) || rival < 0 || rival >= FactionCount ||
+				rival == int(village.m_Ruler) || !std::isfinite(point.x) || !std::isfinite(point.y) ||
+				point.x < 0 || point.x > MapWidth || point.y < 0 || point.y > MapHeight)
+			{
+				return false;
+			}
+			village.m_ConflictRival = StoryFaction(rival);
+			village.m_ConflictCooldown = 0;
+		}
+	}
+	else
+	{
+		m_Notoriety.fill(0);
+		m_NotorietyQuietTime.fill(0);
+	}
+	std::vector<StorySupply> supplies;
+	if (version >= 17)
+	{
+		size_t supplyCount = 0;
+		if (!(input >> supplyCount) || supplyCount > MaxDroppedSupplies)
+		{
+			return false;
+		}
+		for (size_t index = 0; index < supplyCount; ++index)
+		{
+			int kind = 0;
+			Vec2 point;
+			if (!(input >> kind >> point.x >> point.y) ||
+				(kind != int(StorySupplyKind::PistolAmmo) && kind != int(StorySupplyKind::Medkit)) ||
+				!std::isfinite(point.x) || !std::isfinite(point.y) ||
+				point.x < 0 || point.x > MapWidth || point.y < 0 || point.y > MapHeight)
+			{
+				return false;
+			}
+			supplies.push_back({ point, StorySupplyKind(kind) });
+		}
+	}
+	m_DroppedSupplies.swap(supplies);
+	m_PlayerSighted.fill(false);
+	m_FreeRoam = version >= 16;
 	m_LedgerReport = static_cast<LedgerReport>(ledgerReport);
 	m_CollectedCans = collectedCans;
 	m_CarryingCan = carryingCan;

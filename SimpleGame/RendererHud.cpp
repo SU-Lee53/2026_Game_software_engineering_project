@@ -311,8 +311,8 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		}
 		else
 		{
-			Text(44, 171, cargo ? "일지 / G: 화물 기록 대조   J: 닫기" : "일지 / J: 닫기", 1, 0.78f, 0.4f);
-			Text(44, 205, story.JournalText());
+			Text(44, 171, cargo ? "도시 현황 / G: 화물 기록 대조   J: 닫기" : "도시 현황 / J: 닫기", 1, 0.78f, 0.4f);
+			Text(44, 205, story.ShowingJournalOverview() ? story.CaseJournalText() : story.JournalText());
 		}
 		return;
 	}
@@ -705,6 +705,16 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	HudRect(x, 89, 4, 30);
 	ivory();
 	label(x + 18, 110, objective.m_Title, 25, headerWidth - x - 22);
+	std::string pursuit;
+	for (int faction = 1; faction < StoryWorld::FactionCount; ++faction)
+	{
+		const StoryFaction group = StoryFaction(faction);
+		const int level = story.World().Notoriety(group);
+		if (level > 0)
+		{
+			pursuit += "  " + KoreanLabel(StoryWorld::FactionLabel(group)) + ' ' + std::to_string(level) + "/5";
+		}
+	}
 	if (story.Scooter().m_Ridden)
 	{
 		const int kmh = static_cast<int>(std::round(story.Scooter().m_Speed * 5.0f / StoryWorld::WalkSpeed));
@@ -712,7 +722,14 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 	}
 	else
 	{
-		label(x + 18, 138, "WASD 이동   E 상호작용   V 스쿠터   J 일지", 18, width - x - 35);
+		label(x + 18, 138, "WASD 이동   E 상호작용   V 스쿠터   J 구역 현황", 18, width - x - 35);
+	}
+	if (!pursuit.empty())
+	{
+		const float pursuitWidth = (std::min)(width * 0.55f, measure(pursuit, 18) + 80);
+		HudPlate(x, 151, pursuitWidth, 33);
+		Tint(1, 0.65f, 0.37f);
+		label(x + 12, 173, "지명도" + pursuit, 18, pursuitWidth - 24);
 	}
 
 	const float healthWidth = (std::min)(355.0f, width * 0.32f);

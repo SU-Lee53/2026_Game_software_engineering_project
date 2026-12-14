@@ -75,9 +75,11 @@ void StoryGame::StartNewGame()
 {
 	ResetStoryActors();
 	PopulateStoryWorld(m_World);
+	m_World.EnableFreeRoam(true);
 	ResetStorySession();
+	m_Weapons[static_cast<int>(Weapon::Pistol)] = { true, GetWeaponInfo(Weapon::Pistol).m_MagazineSize, 24 };
 	ParkScooterNearPlayer();
-	ShowNotice("동료를 잃은 날, 경찰 압수품이 사라졌다. 운전사의 가방이 첫 단서다.");
+	ShowNotice("구시가지 경비대는 아군입니다. 2 권총 · V 스쿠터 · J 구역 현황");
 	SyncWorldVisuals();
 }
 
@@ -144,8 +146,19 @@ void StoryGame::ResetStorySession()
 {
 	CancelCanAim();
 	const int namedGuards = int(m_Enemies.size());
+	const int namedResidents = int(m_Residents.size());
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
+		if (!npc.m_Guard && npc.m_VisualIndex >= namedResidents)
+		{
+			if (npc.m_VisualIndex >= int(m_Residents.size()))
+			{
+				m_Residents.resize(npc.m_VisualIndex + 1);
+			}
+			Character& resident = m_Residents[npc.m_VisualIndex];
+			resident.m_Position = resident.m_Home = npc.m_Position;
+			resident.m_Name = KoreanLabel(StoryWorld::VillageName(npc.m_HomeVillage)) + " 주민";
+		}
 		if (npc.m_Guard && npc.m_VisualIndex >= namedGuards)
 		{
 			if (npc.m_VisualIndex >= int(m_Enemies.size()))
@@ -490,6 +503,17 @@ StoryGame::InteractionTarget StoryGame::SelectInteraction() const
 		consider(position, 0.8f, 0.6f, Distance(player, position));
 		selected = { InteractionKind::Can, nullptr, { position, 'E', "빈 캔 줍기" } };
 	}
+	const auto& supplies = m_World.DroppedSupplies();
+	for (size_t index = 0; index < supplies.size(); ++index)
+	{
+		const StorySupply& supply = supplies[index];
+		if (m_World.CanCollectSupply(index, player) &&
+			consider(supply.m_Position, 0.8f, 0.7f, Distance(player, supply.m_Position)))
+		{
+			const char* label = supply.m_Kind == StorySupplyKind::Medkit ? "구급약 줍기" : "권총 탄약 줍기";
+			selected = { InteractionKind::Supply, nullptr, { supply.m_Position, 'E', label }, index };
+		}
+	}
 	Vec2 facility;
 	std::string network = m_World.NetworkPrompt(player, &facility);
 	if (!network.empty() && consider(facility, 4.5f, 1.1f, Distance(player, facility)))
@@ -551,6 +575,37 @@ void StoryGame::Interact()
 			ShowNotice("빈 캔을 주웠습니다. G를 누른 채 겨냥하고 떼면 던집니다. × 표시는 투척 불가, Esc는 취소입니다.");
 		}
 		return;
+	case InteractionKind::Supply:
+	{
+		const StorySupplyKind kind = m_World.DroppedSupplies()[target.m_SupplyIndex].m_Kind;
+		const WeaponAmmo& pistol = AmmoFor(Weapon::Pistol);
+		if (kind == StorySupplyKind::PistolAmmo && (!pistol.m_Owned || pistol.m_Reserve >= 999))
+		{
+			ShowNotice(pistol.m_Owned ? "권총 예비 탄약이 가득 찼습니다." : "권총을 가지고 있어야 탄약을 주울 수 있습니다.");
+			return;
+		}
+		if (kind == StorySupplyKind::Medkit && m_Heals >= 99)
+		{
+			ShowNotice("구급약이 가득 찼습니다.");
+			return;
+		}
+		if (!m_World.CollectSupply(target.m_SupplyIndex, m_Player.m_Position))
+		{
+			return;
+		}
+		if (kind == StorySupplyKind::Medkit)
+		{
+			++m_Heals;
+			ShowNotice("구급약 1개 획득 · Q로 치료");
+		}
+		else
+		{
+			const int rounds = (std::min)(12, 999 - pistol.m_Reserve);
+			AddReserveAmmo(Weapon::Pistol, rounds);
+			ShowNotice("권총 탄약 " + std::to_string(rounds) + "발 획득 · R로 재장전");
+		}
+		return;
+	}
 	case InteractionKind::Receipt:
 		if (!m_World.InspectCargoReceipt(m_Player.m_Position).empty())
 		{
@@ -894,7 +949,16 @@ std::string StoryGame::Objective() const
 
 StoryObjective StoryGame::ActiveObjective() const
 {
-	return m_World.CurrentObjective();
+	const int district = m_World.VillageAt(m_Player.m_Position);
+	if (district < 0)
+	{
+		return { "신항 · 자유 탐색" };
+	}
+	const StoryVillage& village = m_World.Villages()[district];
+	const std::string name = KoreanLabel(StoryWorld::VillageName(district));
+	const std::string faction = KoreanLabel(StoryWorld::FactionLabel(village.m_Ruler));
+	return { name + " · " + faction + (village.m_Tension >= 60 && village.m_ConflictRival != StoryFaction::Residents ?
+		" 구역전" : m_World.PlayerRelation(village.m_Ruler) >= 30 ? " 우호" : "") };
 }
 
 StoryGame::ActionHint StoryGame::NearbyAction() const
@@ -945,6 +1009,44 @@ std::string StoryGame::TimeAndRelations() const
 }
 
 std::string StoryGame::JournalText() const
+{
+	std::ostringstream text;
+	text << "구역 현황 · 지명도는 시야를 끊고 숨어 있으면 내려갑니다.\n";
+	text << "우호도 +30부터 아군 · 추격대가 들어오면 구역 경비가 엄호합니다.\n";
+	text << "순찰대가 시야를 놓치면 마지막 목격 지점과 옆길을 나눠 수색합니다.\n";
+	for (int district = 0; district < StoryWorld::VillageCount; ++district)
+	{
+		const StoryVillage& zone = m_World.Villages()[district];
+		text << KoreanLabel(StoryWorld::VillageName(district)) << " · " << KoreanLabel(StoryWorld::FactionLabel(zone.m_Ruler))
+			<< " · 내 우호도 " << m_World.PlayerRelation(zone.m_Ruler)
+			<< " · 지명도 " << m_World.Notoriety(zone.m_Ruler) << "/5 · 긴장 " << int(zone.m_Tension);
+		if (zone.m_ConflictRival != StoryFaction::Residents)
+		{
+			text << " · " << (zone.m_Tension >= 60 ? "구역전 · 배달 우회" : "충돌") << " 상대 " << KoreanLabel(StoryWorld::FactionLabel(zone.m_ConflictRival));
+		}
+		text << '\n';
+	}
+	text << "조직 간 관계 · -30 이하는 적대, +30 이상은 동맹\n";
+	for (int faction = 1; faction < StoryWorld::FactionCount - 1; ++faction)
+	{
+		const StoryFaction own = StoryFaction(faction);
+		text << KoreanLabel(StoryWorld::FactionLabel(own));
+		for (int other = faction + 1; other < StoryWorld::FactionCount; ++other)
+		{
+			const StoryFaction rival = StoryFaction(other);
+			text << "  /  " << KoreanLabel(StoryWorld::FactionLabel(rival)) << ' ' << m_World.FactionRelation(own, rival);
+		}
+		text << '\n';
+	}
+	text << "\n최근 사건";
+	for (const std::string& event : m_World.RecentPlayerNews(5))
+	{
+		text << '\n' << KoreanEvent(event);
+	}
+	return text.str();
+}
+
+std::string StoryGame::CaseJournalText() const
 {
 	std::ostringstream text;
 	int residents = 0;
@@ -1004,7 +1106,7 @@ std::string StoryGame::JournalText() const
 	{
 		text << "\n" << m_World.CargoJournal();
 	}
-	text << "\n도시에는 5개 지구에 주민이 20명씩 있고, 세력 인원 100명이 돌아다닙니다."
+	text << "\n시민과 각 세력은 다섯 지구에서 각자의 일과를 보냅니다."
 		<< "\n전화 중계기와 도로 검문소에서 E를 눌러 통신과 통행을 제어할 수 있습니다."
 		<< "\n지역 순찰대와 대화해 휴전이나 세력 간 협정을 맺을 수 있습니다."
 		<< "\n최근 사건";
@@ -1158,6 +1260,7 @@ bool StoryGame::LoadGame(const char* path)
 	{
 		return false;
 	}
+	restored.EnableFreeRoam(false);
 	ResetStoryActors();
 	m_World = std::move(restored);
 	ResetStorySession();
