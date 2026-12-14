@@ -758,6 +758,67 @@ void Renderer::ExplorationHud(const StoryGame& story, const StoryGame::ActionHin
 		label(healthX + 12, healthY + 65, story.IsHealing() ? "떼면 +45 · 고리 완성 +65 · Space 취소" : "Q 짧게 +45   ·   1.2초 유지 +65", 17, healthWidth - 24);
 	}
 
+	// Keep the five standings between the district and health panels when space permits.
+	const StoryWorld& world = story.World();
+	const StoryFaction ruler = village >= 0 ? world.Villages()[village].m_Ruler : StoryFaction::None;
+	constexpr int firstGroup = static_cast<int>(StoryFaction::Security);
+	constexpr int groups = StoryWorld::FactionCount - firstGroup;
+	const float room = healthX - headerWidth - 2 * margin;
+	const bool stacked = room < groups * 136;
+	const float panelWidth = stacked ? (std::min)(300.0f, width - 2 * margin) : (std::min)(room, groups * 150.0f);
+	const float panelX = stacked ? width - margin - panelWidth :
+		(std::max)(headerWidth + margin, (std::min)((width - panelWidth) / 2, healthX - margin - panelWidth));
+	const float panelY = stacked ? healthY + (showHealHint ? 86 : 58) : margin;
+	const float cell = stacked ? panelWidth : panelWidth / groups;
+	HudPlate(panelX, panelY, panelWidth, stacked ? groups * 26.0f + 12 : 56);
+	for (int i = 0; i < groups; ++i)
+	{
+		const StoryFaction group = static_cast<StoryFaction>(firstGroup + i);
+		const int relation = world.PlayerRelation(group);
+		const float left = panelX + (stacked ? 0 : i * cell);
+		const float top = panelY + (stacked ? 6 + i * 26.0f : 0);
+		const float baseline = top + (stacked ? 19 : 25);
+		const float trackX = left + (stacked ? 94 : 12);
+		const float trackY = top + (stacked ? 10 : 36);
+		const float trackWidth = cell - (stacked ? 156 : 24);
+		const float zero = trackX + trackWidth / 2;
+		const float offset = trackWidth * relation / 200.0f;
+
+		if (group == ruler)
+		{
+			Tint(1, 0.76f, 0.30f);
+			HudRect(left + 4, baseline - 15, 3, 16);
+		}
+		else
+		{
+			ivory();
+		}
+		label(left + 12, baseline, KoreanLabel(StoryWorld::FactionLabel(group)), 18, 76);
+		Tint(0.29f, 0.32f, 0.35f);
+		HudRect(trackX, trackY, trackWidth, 7);
+		if (relation >= 30)
+		{
+			Tint(0.36f, 0.93f, 0.68f);
+		}
+		else if (relation <= -30)
+		{
+			Tint(1, 0.46f, 0.38f);
+		}
+		else
+		{
+			Tint(0.80f, 0.84f, 0.88f);
+		}
+		if (relation != 0)
+		{
+			HudRect(zero + (std::min)(0.0f, offset), trackY, std::abs(offset), 7);
+		}
+		const std::string score = (relation > 0 ? "+" : "") + std::to_string(relation);
+		const float scoreWidth = measure(score, 17);
+		label(left + cell - 12 - scoreWidth, baseline, score, 17, scoreWidth + 2);
+		ivory();
+		HudRect(zero - 1, trackY - 2, 2, 11);
+	}
+
 	const Weapon weapon = story.EquippedWeapon();
 	if (weapon != Weapon::Unarmed)
 	{
