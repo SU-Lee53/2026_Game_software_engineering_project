@@ -311,6 +311,34 @@ namespace
 		assert(DeleteFileA(path));
 	}
 
+	void FreeRoamGrantsMissingWeaponsWithoutRefillingOwnedSlots()
+	{
+		struct Session : StoryGame
+		{
+			void SimulatePartialInventory()
+			{
+				m_Weapons[static_cast<int>(Weapon::Smg)] = {};
+				m_Weapons[static_cast<int>(Weapon::Pistol)] = { true, 0, 0 };
+			}
+		};
+		Session game;
+		for (int i = 0; i < WeaponCount; ++i)
+		{
+			assert(game.AmmoFor(static_cast<Weapon>(i)).m_Owned);
+		}
+		game.SimulatePartialInventory();
+		char directory[MAX_PATH] = {};
+		char path[MAX_PATH] = {};
+		assert(GetTempPathA(MAX_PATH, directory));
+		assert(GetTempFileNameA(directory, "sgw", 0, path));
+		assert(game.SaveGame(path));
+		assert(game.LoadGame(path));
+		assert(game.AmmoFor(Weapon::Smg).m_Owned);
+		const WeaponAmmo& pistol = game.AmmoFor(Weapon::Pistol);
+		assert(pistol.m_Owned && pistol.m_Loaded == 0 && pistol.m_Reserve == 0);
+		assert(DeleteFileA(path));
+	}
+
 	void ScooterAcceleratesBrakesParksAndRestores()
 	{
 		StoryGame game;
@@ -1666,6 +1694,7 @@ int main()
 	BagTakenBeforeSecuritySearch();
 	EvidenceDeliveryAdvancesTheObjectiveAfterCombat();
 	SaveFailureAndDamagedLoadPreserveProgress();
+	FreeRoamGrantsMissingWeaponsWithoutRefillingOwnedSlots();
 	ScooterAcceleratesBrakesParksAndRestores();
 	ScooterContactsUseSpeedAndRequireSeparation();
 	ScooterContactsRespectWallsAndGlancingDistance();

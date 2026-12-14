@@ -14,6 +14,7 @@
 
 namespace
 {
+	constexpr int StartingPistolReserve = 24;
 	constexpr int BusStopMenu = -2;
 	constexpr int ShortWaitMinutes = 15;
 	constexpr int LongWaitMinutes = 60;
@@ -78,7 +79,7 @@ void StoryGame::StartNewGame()
 	m_World.EnableFreeRoam(true);
 	m_World.PopulateStreetThugs();
 	ResetStorySession();
-	m_Weapons[static_cast<int>(Weapon::Pistol)] = { true, GetWeaponInfo(Weapon::Pistol).m_MagazineSize, 24 };
+	GrantFirearms(StartingPistolReserve);
 	ParkScooterNearPlayer();
 	ShowNotice("구시가지 경비대는 아군, 조직은 적입니다. 거리의 깡패를 조심하세요. J 구역 현황");
 	SyncWorldVisuals();
@@ -1305,10 +1306,10 @@ bool StoryGame::LoadGame(const char* path)
 	else if (m_World.GunIssued() || bagContentsClaimed || weapon == static_cast<int>(Weapon::Pistol) ||
 		legacyPistol.m_Loaded > 0 || legacyPistol.m_Reserve > 0)
 	{
-		GrantFirearms(0);
 		legacyPistol.m_Owned = true;
 		m_Weapons[static_cast<int>(Weapon::Pistol)] = legacyPistol;
 	}
+	GrantFirearms(StartingPistolReserve);
 	EquipWeapon(static_cast<Weapon>(weapon));
 	m_PreviousWeapon = m_Weapon;
 	m_Heals = heals;
