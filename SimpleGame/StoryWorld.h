@@ -176,7 +176,7 @@ struct StoryNpc : StoryRumors
 	bool m_FieldUnit = false;
 	bool m_Courier = false;
 	int m_TravelRoute = -1;
-	int m_TravelVillage = -1;
+	int m_TravelVillage = -1; // Final delivery district, including during a detour.
 	float m_RespawnTime = 0;
 	int m_Generation = 0;
 	StoryRoutine m_Routine = StoryRoutine::Home;
@@ -410,7 +410,8 @@ private:
 	void ConfigureRoutine(StoryNpc& npc, bool relocate);
 	void BeginRoutine(StoryNpc& npc, Vec2 destination, StoryTask task, StoryRoutine routine, float dwell);
 	void PlanPath(StoryNpc& npc, bool cautious);
-	int CourierRoute(int current, int home, int sequence) const;
+	int CourierRoute(int current, int goal, int sequence) const;
+	void ScheduleCourier(StoryNpc& npc);
 	void TickRegion(float dt, Vec2 playerPosition);
 	void RaiseNotoriety(StoryFaction faction, float amount);
 	void ReportFactionFight(int district, StoryFaction rival, Vec2 position);

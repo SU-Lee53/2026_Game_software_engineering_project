@@ -686,17 +686,17 @@ bool StoryWorld::RouteOpenForTravel(int route) const
 	return !m_FreeRoam || (!m_Villages[road.m_From].AtWar() && !m_Villages[road.m_To].AtWar());
 }
 
-int StoryWorld::CourierRoute(int current, int home, int sequence) const
+int StoryWorld::CourierRoute(int current, int goal, int sequence) const
 {
-	if (current != home)
+	if (current != goal)
 	{
 		int queue[VillageCount] = {};
 		int distance[VillageCount];
 		std::fill(distance, distance + VillageCount, -1);
 		int begin = 0;
 		int end = 1;
-		queue[0] = home;
-		distance[home] = 0;
+		queue[0] = goal;
+		distance[goal] = 0;
 		while (begin < end)
 		{
 			int at = queue[begin++];
@@ -740,6 +740,56 @@ int StoryWorld::CourierRoute(int current, int home, int sequence) const
 		}
 	}
 	return -1;
+}
+
+void StoryWorld::ScheduleCourier(StoryNpc& npc)
+{
+	const int current = VillageAt(npc.m_Position);
+	const int courier = npc.m_HomeVillage * 2 + npc.m_DutySlot % 2;
+	if (current < 0)
+	{
+		// Outside the districts, keep the current leg until its road opens again.
+		npc.m_TravelTime = 2;
+		if (npc.m_TravelRoute < 0)
+		{
+			BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 20);
+		}
+		return;
+	}
+	if (npc.m_TravelRoute >= 0 && VillageAt(npc.m_Destination) == current)
+	{
+		// Already across the border. Finish the local leg without using the closed road.
+		npc.m_TravelRoute = -1;
+		if (npc.m_TravelVillage == current)
+		{
+			npc.m_TravelVillage = -1;
+		}
+		PlanPath(npc, false);
+		return;
+	}
+	const bool offShift = MinutesOfDay() < npc.m_ShiftStart || MinutesOfDay() >= npc.m_ShiftEnd;
+	if (npc.m_TravelVillage < 0 && current == npc.m_HomeVillage && offShift)
+	{
+		BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 90);
+		return;
+	}
+	const int goal = npc.m_TravelVillage >= 0 ? npc.m_TravelVillage : npc.m_HomeVillage;
+	const int route = CourierRoute(current, goal, npc.m_Id + npc.m_PatrolStep);
+	if (route < 0)
+	{
+		npc.m_TravelTime = 2;
+		return;
+	}
+	const StoryRoute& road = m_Routes[route];
+	const int next = road.m_From == current ? road.m_To : road.m_From;
+	if (npc.m_TravelVillage < 0)
+	{
+		npc.m_TravelVillage = current == goal ? next : goal;
+		++npc.m_PatrolStep;
+	}
+	npc.m_TravelRoute = route;
+	const float dwell = next == npc.m_TravelVillage ? float(25 + npc.m_Id % 20) : 0.0f;
+	BeginRoutine(npc, CourierStop(next, courier), StoryTask::Visit, StoryRoutine::Courier, dwell);
 }
 
 void StoryWorld::ScheduleRegional(StoryNpc& npc)
@@ -795,6 +845,14 @@ void StoryWorld::ScheduleRegional(StoryNpc& npc)
 			}
 		}
 	}
+	if (npc.m_Courier && npc.m_TravelRoute >= 0 && !RouteOpenForTravel(npc.m_TravelRoute))
+	{
+		if (npc.m_TravelTime <= 0)
+		{
+			ScheduleCourier(npc);
+		}
+		return;
+	}
 	if (!npc.m_RoutineArrived)
 	{
 		if (Distance(npc.m_Position, npc.m_Destination) > 1)
@@ -806,7 +864,11 @@ void StoryWorld::ScheduleRegional(StoryNpc& npc)
 		npc.m_PathIndex = 0;
 		if (npc.m_Courier && npc.m_TravelRoute >= 0)
 		{
-			npc.m_TravelRoute = npc.m_TravelVillage = -1;
+			npc.m_TravelRoute = -1;
+			if (VillageAt(npc.m_Position) == npc.m_TravelVillage)
+			{
+				npc.m_TravelVillage = -1;
+			}
 		}
 		return;
 	}
@@ -816,30 +878,9 @@ void StoryWorld::ScheduleRegional(StoryNpc& npc)
 	}
 	if (npc.m_Courier)
 	{
-		int current = VillageAt(npc.m_Position);
-		if (current < 0)
+		if (npc.m_TravelTime <= 0)
 		{
-			BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 20);
-			return;
-		}
-		bool offShift = MinutesOfDay() < npc.m_ShiftStart || MinutesOfDay() >= npc.m_ShiftEnd;
-		if (current == npc.m_HomeVillage && offShift)
-		{
-			BeginRoutine(npc, npc.m_Home, StoryTask::Return, StoryRoutine::Home, 90);
-			return;
-		}
-		int route = CourierRoute(current, npc.m_HomeVillage, npc.m_Id + npc.m_PatrolStep++);
-		if (route >= 0)
-		{
-			const StoryRoute& road = m_Routes[route];
-			int target = road.m_From == current ? road.m_To : road.m_From;
-			npc.m_TravelRoute = route;
-			npc.m_TravelVillage = target;
-			BeginRoutine(npc, CourierStop(target, npc.m_HomeVillage * 2 + npc.m_DutySlot % 2), StoryTask::Visit, StoryRoutine::Courier, 25 + npc.m_Id % 20);
-		}
-		else
-		{
-			npc.m_RoutineWait = 10;
+			ScheduleCourier(npc);
 		}
 		return;
 	}

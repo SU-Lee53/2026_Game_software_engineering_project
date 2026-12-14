@@ -652,6 +652,7 @@ void StoryWorld::SetDestination(StoryNpc& npc, Vec2 destination, StoryTask task,
 	npc.m_RoutineArrived = false;
 	if (npc.m_Regional && task == StoryTask::Flee)
 	{
+		npc.m_TravelRoute = npc.m_TravelVillage = -1;
 		npc.m_Routine = StoryRoutine::Shelter;
 		npc.m_RoutineWait = 15;
 	}
@@ -681,7 +682,7 @@ void StoryWorld::PlanPath(StoryNpc& npc, bool cautious)
 	{
 		const StoryRoute& road = m_Routes[npc.m_TravelRoute];
 		const CityLayout::Route& route = CityLayout::Routes[npc.m_TravelRoute];
-		bool forward = road.m_To == npc.m_TravelVillage;
+		bool forward = road.m_To == VillageAt(npc.m_Destination);
 		Vec2 points[8];
 		int count = route.m_PointCount;
 		for (int index = 0; index < count; ++index)

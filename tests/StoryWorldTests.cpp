@@ -1427,6 +1427,44 @@ namespace
 		}
 	}
 
+	void CourierDetoursOrWaitsForAnOpenRoad()
+	{
+		for (bool isolated : { false, true })
+		{
+			StoryWorld world;
+			SetupRegion(world);
+			StoryNpc* courier = world.FindByVisual(false, 40);
+			assert(courier && courier->m_Courier);
+			courier->m_Position = StoryWorld::VillageCenter(2);
+			courier->m_TravelRoute = 2;
+			courier->m_TravelVillage = 3;
+			courier->m_Destination = StoryWorld::VillageCenter(3);
+			courier->m_Task = StoryTask::Visit;
+			courier->m_RoutineArrived = false;
+			auto toggle = [&](int route)
+			{
+				Vec2 checkpoint = StoryWorld::RoutePosition(route);
+				std::string message;
+				assert(world.InteractNetwork(Vec2(checkpoint.x + 8, checkpoint.y + 8), message));
+			};
+			toggle(2);
+			if (isolated) toggle(3);
+			world.Tick(1, Vec2(10, 350), false, 0, false);
+			if (isolated)
+			{
+				assert(courier->m_TravelRoute == 2 && courier->m_TravelTime > 0);
+				toggle(3);
+				world.Tick(2, Vec2(10, 350), false, 0, false);
+			}
+			assert(courier->m_TravelRoute == 3 && courier->m_TravelVillage == 3);
+			assert(world.VillageAt(courier->m_Destination) == 4);
+			courier->m_Position = courier->m_Destination;
+			world.Tick(1, Vec2(10, 350), false, 0, false);
+			world.Tick(1, Vec2(10, 350), false, 0, false);
+			assert(courier->m_TravelRoute == 4 && world.VillageAt(courier->m_Destination) == 3);
+		}
+	}
+
 	void RegionSaveRestoresNetworksRumorsAndTreaties()
 	{
 		StoryWorld original;
@@ -1520,6 +1558,7 @@ int main()
 	RepeatedIncidentsSurviveLoadingWithoutDuplicateReports();
 	DisabledRelayStopsPhoneRumors();
 	TravelersCarryRumorsButClosedRoadsStopThem();
+	CourierDetoursOrWaitsForAnOpenRoad();
 	RegionSaveRestoresNetworksRumorsAndTreaties();
 	NavigationDoesNotCrossBlockedGround();
 	return 0;
