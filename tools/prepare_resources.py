@@ -385,7 +385,7 @@ def write_pack():
                 "clips": {k: {"seconds": x[0], "frames": len(x[1])} for k, x in asset["clips"].items()}}
     manifest["pack_sha256"] = hashlib.sha256(temporary.read_bytes()).hexdigest()
     temporary.replace(path)
-    archive = OUTPUT / "game-assets.zip"
+    archive = OUTPUT / "EXTRACT-HERE-BEFORE-BUILD.zip"
     temporary_archive = archive.with_suffix(".zip.tmp")
     with zipfile.ZipFile(temporary_archive, "w") as output:
         # A fixed timestamp gives identical packs a reproducible archive.
