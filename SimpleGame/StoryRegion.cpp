@@ -619,7 +619,10 @@ void StoryWorld::ReportFactionFight(int district, StoryFaction rival, Vec2 posit
 			{
 				StoryVillage& adjacent = m_Villages[neighbor];
 				adjacent.m_Tension = (std::min)(100.0f, adjacent.m_Tension + 20);
-				AddRumor(neighbor, RumorViolence);
+				StoryRumors news;
+				news.m_Rumors = RumorViolence;
+				news.m_Incidents[district] = village.m_Incidents[district];
+				ShareLocalNews(neighbor, news);
 			}
 		}
 	}
@@ -947,6 +950,7 @@ void StoryWorld::Respawn(StoryNpc& npc, Vec2 playerPosition)
 		npc.m_PathRetry = 0;
 		npc.m_TravelRoute = npc.m_TravelVillage = -1;
 		npc.m_Rumors = 0;
+		npc.m_Incidents.fill(0);
 		npc.m_RespawnTime = 0;
 		npc.m_RoutineArrived = true;
 		npc.m_RoutineWait = float(3 + npc.m_Id % 5);
@@ -1028,6 +1032,8 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	{
 		const StoryFaction rival = npc.m_Faction == zone->m_Ruler ? target->m_Faction : npc.m_Faction;
 		ReportFactionFight(district, rival, npc.m_Position);
+		npc.m_Incidents[district] = zone->m_Incidents[district];
+		target->m_Incidents[district] = zone->m_Incidents[district];
 	}
 	npc.m_Cooldown = 2.5f;
 	m_Shots.push_back({ npc.m_VisualIndex, npc.m_Position, target->m_Position, target->m_Id });
@@ -1098,18 +1104,61 @@ void StoryWorld::TickRegion(float dt, Vec2 playerPosition)
 	}
 }
 
+StoryRumors StoryRumors::NewFor(const StoryRumors& recipient) const
+{
+	StoryRumors news;
+	news.m_Rumors = m_Rumors & ~recipient.m_Rumors;
+	for (int district = 0; district < DistrictCount; ++district)
+	{
+		if (m_Incidents[district] > recipient.m_Incidents[district])
+		{
+			news.m_Rumors |= StoryWorld::RumorViolence;
+			news.m_Incidents[district] = m_Incidents[district];
+		}
+	}
+	return news;
+}
+
+void StoryRumors::Learn(const StoryRumors& news)
+{
+	m_Rumors |= news.m_Rumors;
+	for (int district = 0; district < DistrictCount; ++district)
+	{
+		m_Incidents[district] = (std::max)(m_Incidents[district], news.m_Incidents[district]);
+	}
+}
+
 void StoryWorld::AddRumor(int village, std::uint32_t rumor)
 {
 	if (village < 0 || village >= VillageCount)
 	{
 		return;
 	}
-	m_Villages[village].m_Rumors |= rumor;
+	StoryRumors news;
+	news.m_Rumors = rumor;
+	if (m_FreeRoam && (rumor & RumorViolence))
+	{
+		// Group repeated reports from one fight until a minute passes without violence.
+		StoryVillage& origin = m_Villages[village];
+		int& incident = origin.m_Incidents[village];
+		if (incident == 0 || m_RealSeconds - origin.m_LastViolenceTime >= 60)
+		{
+			++incident;
+		}
+		origin.m_LastViolenceTime = m_RealSeconds;
+		news.m_Incidents[village] = incident;
+	}
+	ShareLocalNews(village, news);
+}
+
+void StoryWorld::ShareLocalNews(int village, const StoryRumors& news)
+{
+	m_Villages[village].Learn(news);
 	for (StoryNpc& npc : m_Npcs)
 	{
 		if (npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed && VillageAt(npc.m_Position) == village)
 		{
-			npc.m_Rumors |= rumor;
+			npc.Learn(news);
 			break;
 		}
 	}
@@ -1117,10 +1166,11 @@ void StoryWorld::AddRumor(int village, std::uint32_t rumor)
 
 void StoryWorld::SpreadRumors()
 {
-	std::vector<std::uint32_t> known;
+	std::vector<StoryRumors> known;
+	known.reserve(m_Npcs.size());
 	for (const StoryNpc& npc : m_Npcs)
 	{
-		known.push_back(npc.m_Rumors);
+		known.push_back(npc);
 	}
 	for (size_t index = 0; index < m_Npcs.size(); ++index)
 	{
@@ -1130,11 +1180,16 @@ void StoryWorld::SpreadRumors()
 			continue;
 		}
 		int village = VillageAt(npc.m_Position);
-		if (village >= 0 && npc.m_Courier && (npc.m_Rumors & ~m_Villages[village].m_Rumors))
+		StoryRumors delivery;
+		if (village >= 0 && npc.m_Courier)
 		{
-			m_Villages[village].m_Rumors |= npc.m_Rumors;
+			delivery = known[index].NewFor(m_Villages[village]);
+		}
+		if (delivery.m_Rumors)
+		{
+			m_Villages[village].Learn(delivery);
 			++m_Villages[village].m_TravelReports;
-			if (npc.m_Rumors & RumorViolence)
+			if (delivery.m_Rumors & RumorViolence)
 			{
 				m_Villages[village].m_Tension = (std::min)(100.0f, m_Villages[village].m_Tension + 20);
 			}
@@ -1143,8 +1198,8 @@ void StoryWorld::SpreadRumors()
 		for (size_t other = 0; other < m_Npcs.size(); ++other)
 		{
 			StoryNpc& listener = m_Npcs[other];
-			if (listener.m_Health <= 0 || listener.m_Detained || listener.m_Departed || !known[index] ||
-				(known[index] & ~listener.m_Rumors) == 0 || Distance(npc.m_Position, listener.m_Position) > 12)
+			if (listener.m_Health <= 0 || listener.m_Detained || listener.m_Departed || !known[index].m_Rumors ||
+				Distance(npc.m_Position, listener.m_Position) > 12 || !known[index].NewFor(listener).m_Rumors)
 			{
 				continue;
 			}
@@ -1155,7 +1210,7 @@ void StoryWorld::SpreadRumors()
 				(npc.m_Courier || listener.m_Courier || npc.m_HomeVillage == listener.m_HomeVillage);
 			if ((local || roadside) && m_Sight(npc.m_Position, listener.m_Position))
 			{
-				listener.m_Rumors |= known[index];
+				listener.Learn(known[index]);
 			}
 		}
 	}
@@ -1165,13 +1220,13 @@ void StoryWorld::SpreadRumors()
 	}
 	m_PhoneTimer = 0;
 	// A call transfers one hop per interval; both ends need a working relay and a live person.
-	std::array<std::uint32_t, VillageCount> outgoing = {};
+	std::array<StoryRumors, VillageCount> outgoing = {};
 	for (const StoryNpc& npc : m_Npcs)
 	{
 		int village = VillageAt(npc.m_Position);
 		if (village >= 0 && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed)
 		{
-			outgoing[village] |= npc.m_Rumors;
+			outgoing[village].Learn(npc);
 		}
 	}
 	for (const StoryRoute& route : m_Routes)
@@ -1184,8 +1239,8 @@ void StoryWorld::SpreadRumors()
 			{
 				continue;
 			}
-			std::uint32_t news = outgoing[from] & ~m_Villages[to].m_Rumors;
-			if (!news)
+			const StoryRumors news = outgoing[from].NewFor(m_Villages[to]);
+			if (!news.m_Rumors)
 			{
 				continue;
 			}
@@ -1193,20 +1248,20 @@ void StoryWorld::SpreadRumors()
 			{
 				if (receiver.m_Health > 0 && !receiver.m_Detained && !receiver.m_Departed && VillageAt(receiver.m_Position) == to)
 				{
-					receiver.m_Rumors |= news;
+					receiver.Learn(news);
 					receiver.m_PhonePoseTime = 3;
 					for (StoryNpc& sender : m_Npcs)
 					{
 						if (sender.m_Health > 0 && !sender.m_Detained && !sender.m_Departed &&
-							VillageAt(sender.m_Position) == from && (sender.m_Rumors & news))
+							VillageAt(sender.m_Position) == from && sender.NewFor(m_Villages[to]).m_Rumors)
 						{
 							sender.m_PhonePoseTime = 3;
 							break;
 						}
 					}
-					m_Villages[to].m_Rumors |= news;
+					m_Villages[to].Learn(news);
 					++m_Villages[to].m_PhoneReports;
-					if (news & RumorViolence)
+					if (news.m_Rumors & RumorViolence)
 					{
 						m_Villages[to].m_Tension = (std::min)(100.0f, m_Villages[to].m_Tension + 20);
 					}

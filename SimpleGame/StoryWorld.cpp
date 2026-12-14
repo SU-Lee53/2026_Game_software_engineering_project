@@ -1708,6 +1708,10 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 	}
 	npc->m_Rumors |= RumorViolence;
 	AddRumor(village, RumorViolence);
+	if (village >= 0)
+	{
+		npc->m_Incidents[village] = m_Villages[village].m_Incidents[village];
+	}
 	npc->m_Affinity -= 20;
 	npc->m_Alert = npc->m_Health > 0 ? StoryAlert::Hostile : StoryAlert::Down;
 	npc->m_LastKnownPlayer = attacker;
@@ -1756,6 +1760,10 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 		{
 			witnessed = true;
 			other.m_Rumors |= RumorViolence;
+			if (village >= 0)
+			{
+				other.m_Incidents[village] = npc->m_Incidents[village];
+			}
 			if (other.m_Guard && FactionRelation(other.m_Faction, npc->m_Faction) >= 30)
 			{
 				other.m_Reported = true;
@@ -2653,7 +2661,7 @@ std::string StoryWorld::EvidenceJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD " << (m_FreeRoam ? 17 : 15) << '\n';
+	output << "STORYWORLD " << (m_FreeRoam ? 18 : 15) << '\n';
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2730,6 +2738,24 @@ bool StoryWorld::Save(std::ostream& output) const
 		{
 			output << int(supply.m_Kind) << ' ' << supply.m_Position.x << ' ' << supply.m_Position.y << '\n';
 		}
+		output << "INCIDENTS\n";
+		auto saveIncidents = [&](const StoryRumors& source)
+		{
+			for (int serial : source.m_Incidents)
+			{
+				output << serial << ' ';
+			}
+			output << '\n';
+		};
+		for (const StoryVillage& village : m_Villages)
+		{
+			output << village.m_LastViolenceTime << ' ';
+			saveIncidents(village);
+		}
+		for (const StoryNpc& npc : m_Npcs)
+		{
+			saveIncidents(npc);
+		}
 	}
 	return bool(output);
 }
@@ -2738,7 +2764,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 17))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 18))
 	{
 		return false;
 	}
@@ -3161,6 +3187,48 @@ bool StoryWorld::Load(std::istream& input)
 				return false;
 			}
 			supplies.push_back({ point, StorySupplyKind(kind) });
+		}
+	}
+	if (version >= 18)
+	{
+		std::string marker;
+		if (!(input >> marker) || marker != "INCIDENTS")
+		{
+			return false;
+		}
+		auto loadIncidents = [&](StoryRumors& source)
+		{
+			for (int& serial : source.m_Incidents)
+			{
+				if (!(input >> serial) || serial < 0 || serial > 1000000000)
+				{
+					return false;
+				}
+			}
+			return true;
+		};
+		for (StoryVillage& village : m_Villages)
+		{
+			if (!(input >> village.m_LastViolenceTime) || !std::isfinite(village.m_LastViolenceTime) ||
+				village.m_LastViolenceTime > m_RealSeconds || !loadIncidents(village))
+			{
+				return false;
+			}
+		}
+		for (StoryNpc& npc : loaded)
+		{
+			if (!loadIncidents(npc))
+			{
+				return false;
+			}
+		}
+	}
+	else
+	{
+		for (StoryVillage& village : m_Villages)
+		{
+			village.m_LastViolenceTime = -60;
+			village.m_Incidents.fill(0);
 		}
 	}
 	m_DroppedSupplies.swap(supplies);

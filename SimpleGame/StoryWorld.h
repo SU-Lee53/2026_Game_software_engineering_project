@@ -100,13 +100,23 @@ struct StoryBuilding
 	int m_ArtDistrict = -1;
 };
 
-struct StoryVillage
+struct StoryRumors
+{
+	static constexpr int DistrictCount = 5;
+	std::uint32_t m_Rumors = 0;
+	std::array<int, DistrictCount> m_Incidents = {};
+
+	StoryRumors NewFor(const StoryRumors& recipient) const;
+	void Learn(const StoryRumors& news);
+};
+
+struct StoryVillage : StoryRumors
 {
 	std::string m_Name;
 	Vec2 m_Center;
 	StoryFaction m_Ruler = StoryFaction::Security;
 	bool m_PhoneEnabled = true;
-	std::uint32_t m_Rumors = 0;
+	float m_LastViolenceTime = -60;
 	int m_TravelReports = 0;
 	int m_PhoneReports = 0;
 	float m_Tension = 0;
@@ -124,7 +134,7 @@ struct StoryRoute
 	bool m_Blocked = false;
 };
 
-struct StoryNpc
+struct StoryNpc : StoryRumors
 {
 	int m_Id = 0;
 	int m_VisualIndex = -1;
@@ -169,7 +179,6 @@ struct StoryNpc
 	int m_TravelVillage = -1;
 	float m_RespawnTime = 0;
 	int m_Generation = 0;
-	std::uint32_t m_Rumors = 0;
 	StoryRoutine m_Routine = StoryRoutine::Home;
 	Vec2 m_Errand;
 	Vec2 m_Social;
@@ -243,7 +252,7 @@ namespace CityLayout { struct Prop; }
 class StoryWorld
 {
 public:
-	static constexpr int VillageCount = 5;
+	static constexpr int VillageCount = StoryRumors::DistrictCount;
 	static constexpr int FactionCount = 6;
 	static constexpr int ResidentsPerDistrict = 44;
 	static constexpr float MapWidth = 1400;
@@ -408,6 +417,7 @@ private:
 	void UpdateTerritoryConflict(Vec2 playerPosition);
 	bool CanPursuePlayer(const StoryNpc& npc) const;
 	void SpreadRumors();
+	void ShareLocalNews(int village, const StoryRumors& news);
 	void Respawn(StoryNpc& npc, Vec2 playerPosition);
 	Vec2 SafePosition(Vec2 desired) const;
 	void FactionCombat(StoryNpc& npc, float dt);

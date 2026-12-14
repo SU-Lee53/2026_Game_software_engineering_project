@@ -859,6 +859,10 @@ namespace
 		assert(restored.DroppedSupplies().empty());
 
 		std::string legacy = save.str();
+		legacy.resize(legacy.rfind("INCIDENTS\n"));
+		legacy.replace(0, legacy.find('\n'), "STORYWORLD 17");
+		std::stringstream previous(legacy);
+		assert(restored.Load(previous) && restored.DroppedSupplies().size() == 1);
 		legacy.resize(legacy.rfind('\n', legacy.rfind('\n', legacy.size() - 2) - 1) + 1);
 		legacy.replace(0, legacy.find('\n'), "STORYWORLD 16");
 		std::stringstream oldSave(legacy);
@@ -1355,6 +1359,26 @@ namespace
 		assert(!(world.Villages()[1].m_Rumors & StoryWorld::RumorEvidence));
 	}
 
+	void RepeatedIncidentsSurviveLoadingWithoutDuplicateReports()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(false);
+		world.AddRumor(0, StoryWorld::RumorViolence);
+		world.Tick(8, Vec2(10, 350), false, 0, false);
+		assert(world.Villages()[2].m_PhoneReports == 1);
+		std::stringstream save;
+		assert(world.Save(save));
+		assert(world.Load(save));
+		world.AddRumor(0, StoryWorld::RumorViolence);
+		world.Tick(8, Vec2(10, 350), false, 0, false);
+		assert(world.Villages()[2].m_PhoneReports == 1);
+		world.Tick(60, Vec2(10, 350), false, 0, false);
+		world.AddRumor(0, StoryWorld::RumorViolence);
+		world.Tick(8, Vec2(10, 350), false, 0, false);
+		assert(world.Villages()[2].m_PhoneReports == 2);
+	}
+
 	void DisabledRelayStopsPhoneRumors()
 	{
 		StoryWorld world;
@@ -1493,6 +1517,7 @@ int main()
 	VersionTenSavesRefreshModelArrivalsAndBlockedPositions();
 	FieldUnitRespawnsQuicklyAtAnotherLocation();
 	PhoneRumorsTravelOneHopAndIgnoreRoadClosures();
+	RepeatedIncidentsSurviveLoadingWithoutDuplicateReports();
 	DisabledRelayStopsPhoneRumors();
 	TravelersCarryRumorsButClosedRoadsStopThem();
 	RegionSaveRestoresNetworksRumorsAndTreaties();
