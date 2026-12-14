@@ -99,6 +99,21 @@ class SnapshotStoreTests(unittest.TestCase):
 				self.store.accept(make_snapshot(sequence=sequence, entities=[make_entity(alert=alert)]))
 				self.assertEqual(self.store.state()["worlds"][0]["villages"][0]["status"], status)
 
+	def test_faction_combat_tracks_live_targets_without_player_alerts(self):
+		entities = [make_entity("a", kind="mob", faction_target="b"), make_entity("b", kind="mob", faction_target="a")]
+		self.store.accept(make_snapshot(entities=entities))
+		world = self.store.state()["worlds"][0]
+		self.assertEqual(world["villages"][0]["status"], "danger")
+		self.assertEqual(world["counts"]["alerted"], 2)
+		self.assertEqual(world["snapshot"]["entities"][0]["faction_target"], "b")
+		entities[1]["health"] = 0
+		self.store.accept(make_snapshot(sequence=1, entities=entities))
+		world = self.store.state()["worlds"][0]
+		self.assertEqual(world["counts"]["alerted"], 0)
+		self.assertEqual(world["villages"][0]["status"], "caution")
+		for target in ("a", "missing"):
+			self.assert_rejected(make_snapshot(sequence=2, entities=[make_entity("a", faction_target=target)]))
+
 	def test_world_and_village_counts_remain_separate(self):
 		snapshot = make_snapshot(entities=[make_entity("person-0"), make_entity("person-1", village_id="harbor", kind="mob", alert="hostile")])
 		snapshot["villages"].extend([{"id": "harbor", "name": "항구"}, {"id": "empty", "name": "빈 마을"}])

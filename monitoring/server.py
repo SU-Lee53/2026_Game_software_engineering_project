@@ -225,6 +225,8 @@ def validate_snapshot(value):
 			raise SnapshotError(path + ".kind must be npc or mob")
 		for key in ("role", "faction", "task", "alert"):
 			canonical[key] = _text(_field(entity, key, path), path + "." + key, 64, TOKEN_PATTERN)
+		if "faction_target" in entity:
+			canonical["faction_target"] = _identifier(entity["faction_target"], path + ".faction_target")
 		if "duty" in entity:
 			canonical["duty"] = _text(entity["duty"], path + ".duty", 64, TOKEN_PATTERN)
 		canonical["health"] = _number(_field(entity, "health", path), path + ".health")
@@ -260,6 +262,15 @@ def validate_snapshot(value):
 				canonical[key] = _position(entity[key], path + "." + key)
 		canonical["active"] = canonical["health"] > 0 and not canonical["detained"] and not canonical["departed"] and canonical["alert"] != "down"
 		snapshot["entities"].append(canonical)
+	active_ids = {entity["id"] for entity in snapshot["entities"] if entity["active"]}
+	for entity in snapshot["entities"]:
+		target = entity.get("faction_target")
+		if target is None:
+			continue
+		if target == entity["id"] or target not in entity_ids:
+			raise SnapshotError("faction_target must reference another entity in this snapshot")
+		if not entity["active"] or target not in active_ids:
+			del entity["faction_target"]
 	relations = _object(value.get("relations", {}), "relations")
 	if len(relations) > 64:
 		raise SnapshotError("relations must contain at most 64 entries")
@@ -290,8 +301,9 @@ def summarize_entities(entities):
 		counts["down"] += int(entity["health"] <= 0 or entity["alert"] == "down")
 		counts["detained"] += int(entity["detained"])
 		counts["departed"] += int(entity["departed"])
-		counts["alerted"] += int(entity["active"] and (entity["alert"] in ALERTED_STATES or entity["task"] == "flee"))
-		danger = danger or (entity["active"] and entity["alert"] in ("hostile", "calling_support"))
+		fighting = "faction_target" in entity
+		counts["alerted"] += int(entity["active"] and (fighting or entity["alert"] in ALERTED_STATES or entity["task"] == "flee"))
+		danger = danger or (entity["active"] and (fighting or entity["alert"] in ("hostile", "calling_support")))
 	status = "danger" if danger else "caution" if counts["alerted"] or counts["down"] or counts["detained"] else "normal"
 	return counts, status
 

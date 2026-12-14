@@ -686,6 +686,15 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 		output << ",\"position\":{\"x\":" << Finite(npc.m_Position.x) << ",\"y\":" << Finite(npc.m_Position.y) << '}';
 		output << ",\"destination\":{\"x\":" << Finite(npc.m_Destination.x) << ",\"y\":" << Finite(npc.m_Destination.y) << '}';
 		output << ",\"active\":" << active << ",\"detained\":" << npc.m_Detained << ",\"departed\":" << npc.m_Departed;
+		if (active && npc.m_FactionTarget >= 0)
+		{
+			const StoryNpc* target = world.Find(npc.m_FactionTarget);
+			if (target && target != &npc && target->m_Health > 0 && !target->m_Detained && !target->m_Departed &&
+				target->m_Alert != StoryAlert::Down && target->m_Alert != StoryAlert::Surrendered)
+			{
+				output << ",\"faction_target\":\"person-" << target->m_Id << '"';
+			}
+		}
 		output << ",\"affinity\":" << npc.m_Affinity << ",\"trust\":" << npc.m_Trust;
 		output << ",\"home_village_id\":\"village-" << npc.m_HomeVillage << "\",\"field_unit\":" << npc.m_FieldUnit;
 		output << ",\"courier\":" << npc.m_Courier << ",\"generation\":" << npc.m_Generation;

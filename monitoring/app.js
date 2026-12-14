@@ -79,7 +79,17 @@
 
 	function isAlerted(entity)
 	{
-		return entityStatus(entity) === "active" && (["suspicious", "hostile", "searching", "calling_support", "retreating"].includes(entity.alert) || entity.task === "flee");
+		return entityStatus(entity) === "active" && (Boolean(entity.faction_target) || ["suspicious", "hostile", "searching", "calling_support", "retreating"].includes(entity.alert) || entity.task === "flee");
+	}
+
+	function activity(entity)
+	{
+		return entity.faction_target ? "세력 교전" : translated("task", entity.task);
+	}
+
+	function alertLabel(entity)
+	{
+		return entity.faction_target ? "교전 중" : translated("alert", entity.alert);
 	}
 
 	function matchesState(entity, status)
@@ -240,7 +250,7 @@
 				if (filters.village.value && filters.village.value !== villageKey(world, entity.village_id)) continue;
 				if (filters.kind.value && filters.kind.value !== entity.kind) continue;
 				if (!matchesState(entity, filters.status.value)) continue;
-				const searchText = [entity.name, entity.id, entity.role, entity.faction, entity.task, translated("role", entity.role), translated("faction", entity.faction), translated("task", entity.task)].map(display).join(" ").toLocaleLowerCase("ko-KR");
+				const searchText = [entity.name, entity.id, entity.role, entity.faction, entity.task, translated("role", entity.role), translated("faction", entity.faction), activity(entity), entity.faction_target || ""].map(display).join(" ").toLocaleLowerCase("ko-KR");
 				if (query && !searchText.includes(query)) continue;
 				result.push({ world, entity });
 			}
@@ -282,7 +292,7 @@
 			track.setAttribute("aria-hidden", "true");
 			track.append(fill);
 			healthCell.append(track);
-			row.append(nameCell, kindCell, locationCell, statusCell, healthCell, node("td", "", translated("task", entity.task)), node("td", isAlerted(entity) ? "caution" : "muted", translated("alert", entity.alert)), node("td", "", translated("faction", entity.faction)), node("td", "", position(entity.position)));
+			row.append(nameCell, kindCell, locationCell, statusCell, healthCell, node("td", "", activity(entity)), node("td", isAlerted(entity) ? "caution" : "muted", alertLabel(entity)), node("td", "", translated("faction", entity.faction)), node("td", "", position(entity.position)));
 			return row;
 		});
 		body.replaceChildren(...rows);
@@ -316,7 +326,7 @@
 			["월드", worldName(world)], ["월드 ID", worldId(world)], ["구역", villageName(world, entity.village_id)],
 			["종류", translated("kind", entity.kind)], ["역할", translated("role", entity.role)], ["소속", translated("faction", entity.faction)],
 			["상태", translated("status", entityStatus(entity))], ["체력", format(entity.health) + " / " + format(entity.max_health)],
-			["행동", translated("task", entity.task)], ["경계", translated("alert", entity.alert)], ["현재 위치", position(entity.position)], ["목적지", position(entity.destination)],
+			["행동", activity(entity)], ...(entity.faction_target ? [["교전 대상", entity.faction_target]] : []), ["경계", alertLabel(entity)], ["현재 위치", position(entity.position)], ["목적지", position(entity.destination)],
 			["호감도", display(entity.affinity)], ["신뢰도", display(entity.trust)], ["구금", entity.detained ? "예" : "아니요"], ["이탈", entity.departed ? "예" : "아니요"],
 			["소속 구역", entity.home_village_id ? villageName(world, entity.home_village_id) : "—"], ["전달자", entity.courier ? "예" : "아니요"],
 			["재생성 횟수", format(entity.generation)], ["재생성 대기", format(entity.respawn_seconds) + "초"],
