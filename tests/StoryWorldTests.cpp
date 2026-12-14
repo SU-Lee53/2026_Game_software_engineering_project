@@ -870,6 +870,93 @@ namespace
 		assert(restored.FreeRoam() && restored.DroppedSupplies().empty());
 	}
 
+	void LocalPatrolsChooseSidesInStreetFights()
+	{
+		const Vec2 player(196, 30);
+		for (int standing : { -30, 0, 30 })
+		{
+			StoryWorld world;
+			world.Reset(RegionalBlocked, Sight());
+			world.EnableFreeRoam(true);
+			assert(world.PlayerRelation(StoryFaction::Organization) <= -30);
+			world.SetPlayerRelation(StoryFaction::Security, standing);
+			world.AddGuard(0, Vec2(203, 30), StoryRole::GateGuard);
+			world.AddGuard(1, Vec2(198, 30), StoryRole::StreetThug);
+			world.AddGuard(2, Vec2(201, 30), StoryRole::GangCollector);
+			world.SetPlayerRelation(StoryFaction::Organization, 40);
+			world.Tick(1, player, false, 0, false);
+			const StoryNpc* thug = world.FindByVisual(true, 1);
+			assert(thug->m_Alert == StoryAlert::Hostile && thug->m_Faction == StoryFaction::None);
+			assert(world.Options(thug->m_Id).empty());
+			bool attackedPlayer = false;
+			bool defendedPlayer = false;
+			bool thugAttacked = false;
+			for (const StoryShot& shot : world.Shots())
+			{
+				assert(shot.m_GuardIndex != 2);
+				if (shot.m_GuardIndex == 1) thugAttacked = shot.m_TargetNpc < 0;
+				if (shot.m_GuardIndex == 0)
+				{
+					attackedPlayer = shot.m_TargetNpc < 0;
+					defendedPlayer = shot.m_TargetNpc == thug->m_Id;
+				}
+			}
+			assert(thugAttacked);
+			assert(attackedPlayer == (standing == -30));
+			assert(defendedPlayer == (standing == 30));
+			assert(world.Villages()[0].m_ConflictRival == StoryFaction::Residents);
+			world.HitPerson(true, 1, 5, false, player);
+			assert(world.PlayerRelation(StoryFaction::Security) == standing);
+			assert(world.Notoriety(StoryFaction::Security) == 0);
+		}
+	}
+
+	void StreetThugsRoamIndependentlyAndSurviveLoading()
+	{
+		StoryWorld world;
+		world.Reset(RegionalBlocked, Sight());
+		world.EnableFreeRoam(true);
+		world.PopulateStreetThugs();
+		const size_t count = world.Npcs().size();
+		assert(count == StoryWorld::StreetThugCount);
+		int perDistrict[StoryWorld::VillageCount] = {};
+		for (const StoryNpc& npc : world.Npcs())
+		{
+			++perDistrict[npc.m_HomeVillage];
+			for (const StoryNpc& other : world.Npcs())
+			{
+				assert(npc.m_Id == other.m_Id || npc.m_Position.x != other.m_Position.x || npc.m_Position.y != other.m_Position.y);
+			}
+		}
+		for (int total : perDistrict) assert(total == 6);
+		world.PopulateStreetThugs();
+		assert(world.Npcs().size() == count);
+		const Vec2 player(196, 30);
+		StoryNpc* first = world.FindByVisual(true, 0);
+		StoryNpc* other = world.FindByVisual(true, 1);
+		assert(first && other && world.Options(first->m_Id).empty());
+		other->m_Position = Vec2(230, 30);
+		world.HitPerson(true, 0, 10, false, player);
+		world.Tick(0.5f, player, false, 0, false);
+		assert(first->m_Alert == StoryAlert::Hostile && other->m_Alert == StoryAlert::Routine);
+		assert(world.FactionRelation(first->m_Faction, other->m_Faction) == 0);
+		const int id = first->m_Id;
+		std::stringstream save;
+		assert(world.Save(save));
+		StoryWorld restored;
+		restored.Reset(RegionalBlocked, Sight());
+		assert(restored.Load(save));
+		restored.PopulateStreetThugs();
+		assert(restored.Npcs().size() == count);
+		assert(restored.Find(id)->m_Health == 65 && restored.Find(id)->m_Role == StoryRole::StreetThug);
+		restored.Tick(1, player, false, 0, false, false);
+		assert(restored.Find(id)->m_Task == StoryTask::Patrol);
+		assert(restored.VillageAt(restored.Find(id)->m_Destination) != 0);
+		restored.HitPerson(true, 0, 100, false, player);
+		restored.Tick(35, player, false, 0, false, false);
+		assert(restored.Find(id)->m_Generation == 1 && restored.Find(id)->m_Health > 0);
+	}
+
 	void FreeRoamCrowdsAndTerritoryConflictSurviveLoading()
 	{
 		StoryWorld world;
@@ -1569,6 +1656,8 @@ int main()
 {
 	WantedPatrolSplitsSearchAtLastKnownPosition();
 	FactionCombatSuppliesCanBeCollectedOnlyOnce();
+	LocalPatrolsChooseSidesInStreetFights();
+	StreetThugsRoamIndependentlyAndSurviveLoading();
 	FreeRoamCrowdsAndTerritoryConflictSurviveLoading();
 	RunningFootstepsDrawOneNearbyGuardWithoutSight();
 	CanPreviewMatchesThrowAndPreservesInventory();

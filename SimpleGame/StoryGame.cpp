@@ -76,10 +76,11 @@ void StoryGame::StartNewGame()
 	ResetStoryActors();
 	PopulateStoryWorld(m_World);
 	m_World.EnableFreeRoam(true);
+	m_World.PopulateStreetThugs();
 	ResetStorySession();
 	m_Weapons[static_cast<int>(Weapon::Pistol)] = { true, GetWeaponInfo(Weapon::Pistol).m_MagazineSize, 24 };
 	ParkScooterNearPlayer();
-	ShowNotice("구시가지 경비대는 아군입니다. 2 권총 · V 스쿠터 · J 구역 현황");
+	ShowNotice("구시가지 경비대는 아군, 조직은 적입니다. 거리의 깡패를 조심하세요. J 구역 현황");
 	SyncWorldVisuals();
 }
 
@@ -167,6 +168,11 @@ void StoryGame::ResetStorySession()
 			}
 			Character& guard = m_Enemies[npc.m_VisualIndex];
 			guard.m_Position = guard.m_Home = npc.m_Position;
+			if (npc.m_Role == StoryRole::StreetThug)
+			{
+				guard.m_Name = "거리의 깡패 " + std::to_string(npc.m_DutySlot + 1);
+				continue;
+			}
 			std::string assignment = StoryWorld::DutyName(npc);
 			std::replace(assignment.begin(), assignment.end(), '_', ' ');
 			guard.m_Name = KoreanLabel(StoryWorld::FactionLabel(npc.m_Faction)) + " / " + KoreanLabel(assignment);
@@ -217,6 +223,10 @@ void StoryGame::SyncWorldVisuals(float dt)
 		if (opponent)
 		{
 			view.m_Facing = Direction(view.m_Position, opponent->m_Position);
+		}
+		else if (npc.m_Role == StoryRole::StreetThug && npc.m_Alert == StoryAlert::Hostile)
+		{
+			view.m_Facing = Direction(view.m_Position, m_Player.m_Position);
 		}
 		else if (traveled > 0.001f)
 		{
@@ -370,7 +380,9 @@ void StoryGame::Update(float dt, const GameInput& input)
 	bool attacked = false;
 	for (const StoryShot& shot : m_World.Shots())
 	{
-		AddEffect(EffectKind::Shot, shot.m_From, shot.m_To, 0.18f);
+		const StoryNpc* attacker = m_World.FindByVisual(true, shot.m_GuardIndex);
+		const bool brawl = attacker && attacker->m_Role == StoryRole::StreetThug;
+		AddEffect(brawl ? EffectKind::Swing : EffectKind::Shot, shot.m_From, shot.m_To, brawl ? 0.28f : 0.18f);
 		if (shot.m_TargetNpc >= 0)
 		{
 			continue;
@@ -378,8 +390,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 		attacked = true;
 		if (m_Dodge <= 0)
 		{
-			const StoryNpc* attacker = m_World.Find(100 + shot.m_GuardIndex);
-			int power = attacker && attacker->m_Faction == StoryFaction::Smugglers ? 11 :
+			int power = brawl ? 6 : attacker && attacker->m_Faction == StoryFaction::Smugglers ? 11 :
 				attacker && attacker->m_Faction == StoryFaction::Organization ? 7 : 9;
 			m_Player.m_Health -= (std::max)(4, power - m_Skills[1]);
 			m_Player.m_HitFlash = 0.3f;
@@ -548,7 +559,7 @@ StoryGame::InteractionTarget StoryGame::SelectInteraction() const
 	}
 	for (const StoryNpc& npc : m_World.Npcs())
 	{
-		if (npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
+		if (npc.m_Role == StoryRole::StreetThug || npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed || npc.m_Alert == StoryAlert::Hostile ||
 			npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating)
 		{
 			continue;
@@ -1018,7 +1029,7 @@ std::string StoryGame::JournalText() const
 {
 	std::ostringstream text;
 	text << "구역 현황 · 지명도는 시야를 끊고 숨어 있으면 내려갑니다.\n";
-	text << "우호도 +30부터 아군 · 추격대가 들어오면 구역 경비가 엄호합니다.\n";
+	text << "깡패와 싸울 때 구역 경비가 목격하면 우호도 +30부터 내 편, -30 이하면 깡패 편입니다.\n";
 	text << "순찰대가 시야를 놓치면 마지막 목격 지점과 옆길을 나눠 수색합니다.\n";
 	for (int district = 0; district < StoryWorld::VillageCount; ++district)
 	{
@@ -1087,7 +1098,7 @@ std::string StoryGame::CaseJournalText() const
 		{
 			++rangers;
 		}
-		else
+		else if (npc.m_Faction == StoryFaction::Union)
 		{
 			++unionMembers;
 		}
@@ -1267,6 +1278,7 @@ bool StoryGame::LoadGame(const char* path)
 		return false;
 	}
 	restored.EnableFreeRoam(false);
+	restored.PopulateStreetThugs();
 	ResetStoryActors();
 	m_World = std::move(restored);
 	ResetStorySession();

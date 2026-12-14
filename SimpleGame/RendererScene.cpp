@@ -546,6 +546,7 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 			{
 				Tint(1, 0.73f, 0.35f);
 				std::string text = character.m_Surrender ? "F: 제압" : character.m_Alert ? "!" : KoreanLabel(idleLabel);
+				if (character.m_Alert && label && std::string(idleLabel) == "깡패") text = "깡패 !";
 				if (showTalkKey)
 				{
 					text = label ? "E · " + text : "E";
@@ -595,6 +596,13 @@ void Renderer::BuildScene(const TutorialGame& game, const Character* speaker)
 		const StoryNpc* npc = game.IsStoryMode() ? static_cast<const StoryGame&>(game).World().FindByVisual(true, int(index)) : nullptr;
 		const float colors[6][3] = { {0.4f, 0.5f, 0.4f}, {0.55f, 0.26f, 0.22f}, {0.45f, 0.27f, 0.45f},
 			{0.72f, 0.51f, 0.17f}, {0.25f, 0.46f, 0.3f}, {0.3f, 0.47f, 0.67f} };
+		if (npc && npc->m_Role == StoryRole::StreetThug)
+		{
+			const std::string model = "R_Resident_" + std::to_string(npc->m_DutySlot % 5) + "_" + std::to_string(3 + npc->m_DutySlot % 17);
+			person(enemy, 0.9f, 0.27f, 0.12f, Weapon::Unarmed, true, "깡패",
+				m_Resources.Find(model) ? model : "H_Civilian", routineFor(npc, enemy));
+			continue;
+		}
 		int faction = npc ? int(npc->m_Faction) : 1;
 		float red = enemy.m_Surrender ? 0.7f : colors[faction][0];
 		float green = enemy.m_Surrender ? 0.62f : colors[faction][1];

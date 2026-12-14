@@ -25,7 +25,8 @@ enum class StoryRole
 	GangCollector,
 	GangLookout,
 	WarehouseEnforcer,
-	WarehouseRunner
+	WarehouseRunner,
+	StreetThug
 };
 
 enum class StoryTask
@@ -63,7 +64,8 @@ enum class StoryFaction
 	Organization,
 	Smugglers,
 	Rangers,
-	Union
+	Union,
+	None // No membership or entry in the diplomatic tables.
 };
 
 enum class BagHolder
@@ -253,7 +255,8 @@ class StoryWorld
 {
 public:
 	static constexpr int VillageCount = StoryRumors::DistrictCount;
-	static constexpr int FactionCount = 6;
+	static constexpr int FactionCount = static_cast<int>(StoryFaction::None);
+	static constexpr int StreetThugCount = VillageCount * 6;
 	static constexpr int ResidentsPerDistrict = 44;
 	static constexpr float MapWidth = 1400;
 	static constexpr float MapHeight = 880;
@@ -280,6 +283,7 @@ public:
 	static Vec2 RoutePosition(int route);
 	void PopulateRegion();
 	void EnableFreeRoam(bool newGame);
+	void PopulateStreetThugs();
 	bool FreeRoam() const { return m_FreeRoam; }
 	int Notoriety(StoryFaction faction) const;
 	const std::array<StoryVillage, VillageCount>& Villages() const { return m_Villages; }
@@ -421,7 +425,9 @@ private:
 	void ShareLocalNews(int village, const StoryRumors& news);
 	void Respawn(StoryNpc& npc, Vec2 playerPosition);
 	Vec2 SafePosition(Vec2 desired) const;
-	void FactionCombat(StoryNpc& npc, float dt);
+	void UpdateStreetThug(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerPresent);
+	StoryNpc* WitnessedStreetFight(const StoryNpc& guard, Vec2 playerPosition);
+	void FactionCombat(StoryNpc& npc, float dt, StoryNpc* streetTarget);
 	void ChangePlayerRelation(StoryFaction faction, int amount);
 	bool AtDestination(const StoryNpc& npc, float radius = 2.8f) const;
 	StoryNpc* FindMutable(int npcId);

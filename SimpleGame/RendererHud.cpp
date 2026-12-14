@@ -1136,7 +1136,7 @@ void Renderer::Minimap(const StoryGame& story, float hudScale, const StoryObject
 			{
 				continue;
 			}
-			int relation = world.PlayerRelation(npc.m_Faction);
+			int relation = npc.m_Role == StoryRole::StreetThug ? -100 : world.PlayerRelation(npc.m_Faction);
 			marker(npc.m_Position, 1.4f, npc.m_Guard ? relation <= -30 ? 1.0f : relation >= 30 ? 0.3f : 0.95f : 0.75f,
 				npc.m_Guard ? relation <= -30 ? 0.2f : relation >= 30 ? 0.9f : 0.65f : 0.8f, npc.m_Guard ? 0.3f : 0.85f);
 		}

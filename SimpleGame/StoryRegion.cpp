@@ -189,6 +189,7 @@ const char* StoryWorld::RoutineName(StoryRoutine routine)
 
 const char* StoryWorld::DutyName(const StoryNpc& npc)
 {
+	if (npc.m_Role == StoryRole::StreetThug) return "roaming";
 	if (!npc.m_Regional) return "story";
 	if (!npc.m_Guard) return "civilian";
 	const char* names[] = { "street_patrol", "facility_guard", "maintenance", "logistics" };
@@ -203,7 +204,7 @@ const char* StoryWorld::VillageName(int index)
 const char* StoryWorld::FactionLabel(StoryFaction faction)
 {
 	const char* names[] = { "Residents", "Security", "Organization", "Smugglers", "Rangers", "Union" };
-	return names[Limit(int(faction), 0, FactionCount - 1)];
+	return faction == StoryFaction::None ? "Unaffiliated" : names[Limit(int(faction), 0, FactionCount - 1)];
 }
 
 Vec2 StoryWorld::RelayPosition(int village)
@@ -275,12 +276,14 @@ Vec2 StoryWorld::RestoredPlayerPosition(Vec2 position) const
 
 int StoryWorld::PlayerRelation(StoryFaction faction) const
 {
+	if (faction == StoryFaction::None) return 0;
 	return Limit(faction == StoryFaction::Security ? m_Security : faction == StoryFaction::Organization ? m_Organization :
 		faction == StoryFaction::Residents ? m_Residents : m_PlayerRelations[int(faction)], -100, 100);
 }
 
 void StoryWorld::SetPlayerRelation(StoryFaction faction, int relation)
 {
+	if (faction == StoryFaction::None) return;
 	relation = Limit(relation, -100, 100);
 	if (faction == StoryFaction::Security)
 	{
@@ -321,12 +324,13 @@ void StoryWorld::ChangePlayerRelation(StoryFaction faction, int amount)
 
 int StoryWorld::FactionRelation(StoryFaction first, StoryFaction second) const
 {
+	if (first == StoryFaction::None || second == StoryFaction::None) return 0;
 	return m_FactionRelations[int(first)][int(second)];
 }
 
 void StoryWorld::SetFactionRelation(StoryFaction first, StoryFaction second, int relation)
 {
-	if (first == second)
+	if (first == second || first == StoryFaction::None || second == StoryFaction::None)
 	{
 		return;
 	}
@@ -521,7 +525,7 @@ void StoryWorld::EnableFreeRoam(bool newGame)
 	m_News.clear();
 	m_NewsSerial = 0;
 	SetPlayerRelation(StoryFaction::Security, 40);
-	SetPlayerRelation(StoryFaction::Organization, -20);
+	SetPlayerRelation(StoryFaction::Organization, -60);
 	for (int district : { 0, 3 })
 	{
 		StoryNpc* first = nullptr;
@@ -574,11 +578,13 @@ void StoryWorld::EnableFreeRoam(bool newGame)
 
 int StoryWorld::Notoriety(StoryFaction faction) const
 {
+	if (faction == StoryFaction::None) return 0;
 	return static_cast<int>(std::ceil(m_Notoriety[int(faction)] / 20.0f));
 }
 
 void StoryWorld::RaiseNotoriety(StoryFaction faction, float amount)
 {
+	if (faction == StoryFaction::None) return;
 	const int index = int(faction);
 	m_Notoriety[index] = (std::min)(100.0f, m_Notoriety[index] + amount);
 	m_NotorietyQuietTime[index] = 15;
@@ -1004,7 +1010,139 @@ void StoryWorld::Respawn(StoryNpc& npc, Vec2 playerPosition)
 	npc.m_RespawnTime = 1;
 }
 
-void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
+void StoryWorld::PopulateStreetThugs()
+{
+	int visual = 0;
+	int count = 0;
+	for (const StoryNpc& npc : m_Npcs)
+	{
+		if (npc.m_Guard)
+		{
+			visual = (std::max)(visual, npc.m_VisualIndex + 1);
+		}
+		if (npc.m_Role == StoryRole::StreetThug) ++count;
+	}
+	for (int slot = count; slot < StreetThugCount; ++slot)
+	{
+		const int district = slot % VillageCount;
+		Vec2 start = slot == 0 ? Vec2(230, 33) : CityLayout::Duties[district * 24 + (district * 7 + 1 + (slot / VillageCount) * 3) % 20].m_Entry;
+		AddGuard(visual++, SafePosition(start), StoryRole::StreetThug);
+		StoryNpc& npc = m_Npcs.back();
+		npc.m_HomeVillage = district;
+		npc.m_DutySlot = slot;
+		npc.m_PatrolStep = slot;
+		npc.m_Task = StoryTask::Patrol;
+		npc.m_CombatGrace = 3;
+		npc.m_TravelTime = 4 + slot % 10;
+	}
+}
+
+void StoryWorld::UpdateStreetThug(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerPresent)
+{
+	if (npc.m_Health <= 0)
+	{
+		if (npc.m_RespawnTime <= 0) npc.m_RespawnTime = 35;
+		npc.m_RespawnTime -= dt;
+		if (npc.m_RespawnTime > 0) return;
+		for (int offset = 0; offset < VillageCount; ++offset)
+		{
+			const int district = (npc.m_DutySlot + npc.m_Generation + 1 + offset) % VillageCount;
+			const Vec2 start = SafePosition(CityLayout::Duties[district * 24 + (npc.m_DutySlot % VillageCount + 7 + (npc.m_DutySlot / VillageCount) * 3) % 20].m_Entry);
+			if (Distance(start, playerPosition) < 55 || Distance(start, npc.m_Position) < 35) continue;
+			npc.m_Position = npc.m_Home = npc.m_Destination = start;
+			npc.m_HomeVillage = district;
+			npc.m_Health = 75;
+			npc.m_Alert = StoryAlert::Routine;
+			npc.m_Task = StoryTask::Patrol;
+			npc.m_RespawnTime = npc.m_SearchTime = npc.m_TravelTime = npc.m_Cooldown = 0;
+			npc.m_CombatGrace = 3;
+			npc.m_Nonlethal = npc.m_InScooterContact = false;
+			npc.m_Path.clear();
+			npc.m_PathIndex = 0;
+			npc.m_Rumors = 0;
+			npc.m_Incidents.fill(0);
+			++npc.m_Generation;
+			return;
+		}
+		npc.m_RespawnTime = 2;
+		return;
+	}
+	const float distance = Distance(npc.m_Position, playerPosition);
+	const bool chasing = npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching;
+	if (playerPresent && npc.m_CombatGrace <= 0 && distance < (chasing ? 38 : 28) && m_Sight(npc.m_Position, playerPosition))
+	{
+		if (!chasing) Log("거리의 깡패가 시비를 걸어옵니다.");
+		npc.m_Alert = StoryAlert::Hostile;
+		npc.m_LastKnownPlayer = playerPosition;
+		npc.m_SearchTime = 0;
+		npc.m_TravelTime = 0;
+		if (distance <= 3)
+		{
+			npc.m_Task = StoryTask::Pursue;
+			npc.m_Destination = npc.m_Position;
+			npc.m_Path.clear();
+			npc.m_PathIndex = 0;
+			if (npc.m_Cooldown <= 0)
+			{
+				m_Shots.push_back({ npc.m_VisualIndex, npc.m_Position, playerPosition });
+				npc.m_Cooldown = 1.3f;
+				AddRumor(VillageAt(npc.m_Position), RumorViolence);
+			}
+			return;
+		}
+		if (npc.m_Task != StoryTask::Pursue || Distance(npc.m_Destination, playerPosition) > 2 || npc.m_Path.empty())
+		{
+			SetDestination(npc, playerPosition, StoryTask::Pursue, false);
+		}
+	}
+	else if (chasing && playerPresent && npc.m_SearchTime < 6)
+	{
+		npc.m_Alert = StoryAlert::Searching;
+		npc.m_SearchTime += dt;
+		SetDestination(npc, npc.m_LastKnownPlayer, StoryTask::Search, false);
+	}
+	else
+	{
+		npc.m_Alert = StoryAlert::Routine;
+		if (npc.m_TravelTime > 0) return;
+		if (npc.m_Task != StoryTask::Patrol || AtDestination(npc) || (npc.m_Path.empty() && npc.m_PathRetry <= 0))
+		{
+			npc.m_PatrolStep = (npc.m_PatrolStep % 20 + 1) % 20;
+			const int step = npc.m_PatrolStep;
+			const int district = (step + npc.m_DutySlot * 2) % VillageCount;
+			const int post = (step * 7 + npc.m_DutySlot * 3) % 20;
+			SetDestination(npc, SafePosition(FieldPost(district, post)), StoryTask::Patrol, false);
+		}
+	}
+	Move(npc, dt, false);
+}
+
+StoryNpc* StoryWorld::WitnessedStreetFight(const StoryNpc& guard, Vec2 playerPosition)
+{
+	if (!guard.m_Guard || guard.m_Alert == StoryAlert::Surrendered || guard.m_Alert == StoryAlert::Retreating ||
+		Distance(guard.m_Position, playerPosition) >= 28 || std::abs(PlayerRelation(guard.m_Faction)) < 30)
+	{
+		return nullptr;
+	}
+	const int district = VillageAt(playerPosition);
+	if (district < 0 || m_Villages[district].m_Ruler != guard.m_Faction || VillageAt(guard.m_Position) != district)
+	{
+		return nullptr;
+	}
+	for (StoryNpc& other : m_Npcs)
+	{
+		if (other.m_Role == StoryRole::StreetThug && other.m_Health > 0 && !other.m_Departed && !other.m_Detained &&
+			other.m_Alert == StoryAlert::Hostile &&
+			Distance(other.m_Position, playerPosition) <= 18 && Distance(guard.m_Position, other.m_Position) <= 25 &&
+			m_Sight(guard.m_Position, other.m_Position) && m_Sight(guard.m_Position, playerPosition))
+		{
+			return &other;
+		}
+	}
+	return nullptr;
+}
+
+void StoryWorld::FactionCombat(StoryNpc& npc, float dt, StoryNpc* streetTarget)
 {
 	if (!npc.m_Guard)
 	{
@@ -1018,18 +1156,19 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	const bool localConflict = zone && zone->m_Tension >= 15 &&
 		zone->m_ConflictRival != StoryFaction::Residents &&
 		(npc.m_Faction == zone->m_Ruler || npc.m_Faction == zone->m_ConflictRival);
-	if ((npc.m_CombatGrace > 0 && !localConflict) || npc.m_Alert == StoryAlert::Surrendered ||
+	if ((npc.m_CombatGrace > 0 && !localConflict && !streetTarget) || npc.m_Alert == StoryAlert::Surrendered ||
 		npc.m_Alert == StoryAlert::Hostile || npc.m_Alert == StoryAlert::Searching ||
-		npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating || (!onApproach && !inYard && !localConflict))
+		npc.m_Alert == StoryAlert::CallingSupport || npc.m_Alert == StoryAlert::Retreating || (!onApproach && !inYard && !localConflict && !streetTarget))
 	{
 		npc.m_FactionContact = 0;
 		npc.m_FactionTarget = -1;
 		return;
 	}
-	StoryNpc* target = nullptr;
+	StoryNpc* target = streetTarget;
 	float nearest = 20;
 	for (StoryNpc& other : m_Npcs)
 	{
+		if (streetTarget) break;
 		if (!other.m_Guard || other.m_Health <= 0 || other.m_Detained || other.m_Departed ||
 			(other.m_CombatGrace > 0 && !localConflict) || other.m_Alert == StoryAlert::Surrendered)
 		{
@@ -1069,7 +1208,7 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	}
 	npc.m_Rumors |= RumorViolence;
 	target->m_Rumors |= RumorViolence;
-	if (zone && (npc.m_Faction == zone->m_Ruler || target->m_Faction == zone->m_Ruler))
+	if (!streetTarget && zone && (npc.m_Faction == zone->m_Ruler || target->m_Faction == zone->m_Ruler))
 	{
 		const StoryFaction rival = npc.m_Faction == zone->m_Ruler ? target->m_Faction : npc.m_Faction;
 		ReportFactionFight(district, rival, npc.m_Position);

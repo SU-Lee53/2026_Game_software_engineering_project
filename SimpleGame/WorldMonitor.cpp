@@ -192,6 +192,7 @@ namespace
 		case StoryRole::GangLookout: return "gang_lookout";
 		case StoryRole::WarehouseEnforcer: return "warehouse_enforcer";
 		case StoryRole::WarehouseRunner: return "warehouse_runner";
+		case StoryRole::StreetThug: return "street_thug";
 		default: return "unknown";
 		}
 	}
@@ -206,6 +207,7 @@ namespace
 		case StoryFaction::Smugglers: return "smugglers";
 		case StoryFaction::Rangers: return "rangers";
 		case StoryFaction::Union: return "union";
+		case StoryFaction::None: return "unaffiliated";
 		default: return "unknown";
 		}
 	}
@@ -710,7 +712,11 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 			}
 		}
 		output << ",\"affinity\":" << npc.m_Affinity << ",\"trust\":" << npc.m_Trust;
-		output << ",\"home_village_id\":\"village-" << npc.m_HomeVillage << "\",\"field_unit\":" << npc.m_FieldUnit;
+		if (npc.m_Role != StoryRole::StreetThug)
+		{
+			output << ",\"home_village_id\":\"village-" << npc.m_HomeVillage << '"';
+		}
+		output << ",\"field_unit\":" << npc.m_FieldUnit;
 		output << ",\"courier\":" << npc.m_Courier << ",\"generation\":" << npc.m_Generation;
 		output << ",\"respawn_seconds\":" << Finite(npc.m_RespawnTime) << ",\"rumors\":" << npc.m_Rumors;
 		output << ",\"duty\":\"" << StoryWorld::DutyName(npc) << '"';

@@ -3,16 +3,16 @@
 (() => {
 	const $ = (id) => document.getElementById(id);
 	const labels = {
-		duty: { street_patrol: "가로 순찰", facility_guard: "시설 경비", maintenance: "시설 정비", logistics: "보급·운반", civilian: "주민 생활", story: "퀘스트 인물" },
-		kind: { npc: "주민 NPC", mob: "세력 NPC" },
+		duty: { roaming: "자유 배회", street_patrol: "가로 순찰", facility_guard: "시설 경비", maintenance: "시설 정비", logistics: "보급·운반", civilian: "주민 생활", story: "퀘스트 인물" },
+		kind: { npc: "주민 NPC", mob: "전투 NPC" },
 		mood: { calm: "평온", tense: "긴장", fearful: "공포", isolated: "통신 두절", welcoming: "우호" },
 		routine: { home: "집에서 휴식", working: "근무", errand: "장보기·용무", socializing: "이웃 방문·휴식", guard_post: "초소 근무", local_patrol: "담당 구역 순찰", courier: "배송·보급", sheltering: "대피", work: "근무", visit: "방문", patrol: "순찰", hide_bag: "가방 은닉", recover_bag: "가방 회수", search: "수색", flee: "대피", return: "복귀", support: "지원", retreat: "후퇴", pursue: "추적" },
 		status: { active: "활동 중", inactive: "비활동", down: "쓰러짐", detained: "구금", departed: "이탈" },
 		village: { normal: "정상", caution: "주의", danger: "위험" },
 		alert: { routine: "평상", suspicious: "의심", hostile: "적대", searching: "수색", surrendered: "항복", down: "쓰러짐", calling_support: "지원 요청", retreating: "후퇴" },
 		task: { work: "일하는 중", visit: "방문", patrol: "순찰", hide_bag: "가방 은닉", recover_bag: "가방 회수", search: "수색", flee: "도주", return: "복귀", support: "지원", retreat: "후퇴", pursue: "추적" },
-		faction: { residents: "주민", security: "경비대", organization: "조직", smugglers: "밀수단", rangers: "수비대", union: "협동조합" },
-		role: { mechanic: "정비공", shopkeeper: "상점 주인", fisherman: "어부", representative: "대표", resident: "주민", debtor: "채무자", gate_guard: "입구 경비", pump_guard: "펌프 경비", trail_guard: "샛길 경비", security_chief: "경비 대장", roving_guard: "순회 경비", gang_collector: "조직 수금원", gang_lookout: "조직 망꾼", warehouse_enforcer: "창고 행동대원", warehouse_runner: "창고 운반책" },
+		faction: { unaffiliated: "무소속", residents: "주민", security: "경비대", organization: "조직", smugglers: "밀수단", rangers: "수비대", union: "협동조합" },
+		role: { street_thug: "거리의 깡패", mechanic: "정비공", shopkeeper: "상점 주인", fisherman: "어부", representative: "대표", resident: "주민", debtor: "채무자", gate_guard: "입구 경비", pump_guard: "펌프 경비", trail_guard: "샛길 경비", security_chief: "경비 대장", roving_guard: "순회 경비", gang_collector: "조직 수금원", gang_lookout: "조직 망꾼", warehouse_enforcer: "창고 행동대원", warehouse_runner: "창고 운반책" },
 		relations: { karma: "카르마", organization: "조직", residents: "주민", security: "경비대", police: "경찰", smugglers: "밀수단", rangers: "수비대", union: "협동조합" }
 	};
 	const state = {
@@ -202,7 +202,7 @@
 				title.append(node("p", "world-label", worldName(world)), node("h3", "", display(village.name)));
 				header.append(title, node("span", "badge " + (live ? village.status : "stale"), live ? translated("village", village.status) : connectionLabel(world)));
 				const countRow = node("div", "card-counts");
-				for (const [kind, label] of [["npc", "주민"], ["mob", "세력 NPC"]])
+				for (const [kind, label] of [["npc", "주민"], ["mob", "전투 NPC"]])
 				{
 					const block = node("div");
 					const value = node("div", "card-count-value", format(counts(village.counts, kind + "_active")));

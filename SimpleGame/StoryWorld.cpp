@@ -525,7 +525,8 @@ void StoryWorld::AddGuard(int visualIndex, Vec2 position, StoryRole role)
 	npc.m_Role = role;
 	npc.m_Position = npc.m_Home = npc.m_Destination = position;
 	npc.m_Visit = position;
-	npc.m_Faction = role == StoryRole::GangCollector || role == StoryRole::GangLookout ? StoryFaction::Organization :
+	npc.m_Faction = role == StoryRole::StreetThug ? StoryFaction::None :
+		role == StoryRole::GangCollector || role == StoryRole::GangLookout ? StoryFaction::Organization :
 		role == StoryRole::WarehouseEnforcer || role == StoryRole::WarehouseRunner ? StoryFaction::Smugglers : StoryFaction::Security;
 	npc.m_Affinity = npc.m_Faction == StoryFaction::Organization ? 10 :
 		role == StoryRole::SecurityChief ? -25 : npc.m_Faction == StoryFaction::Smugglers ? -30 : -15;
@@ -535,6 +536,11 @@ void StoryWorld::AddGuard(int visualIndex, Vec2 position, StoryRole role)
 		role == StoryRole::WarehouseEnforcer ? 70 : role == StoryRole::WarehouseRunner ? 35 : 55;
 	npc.m_Loyalty = role == StoryRole::SecurityChief ? 85 : role == StoryRole::GangLookout ? 35 : 60;
 	npc.m_Caution = role == StoryRole::GangLookout ? 85 : 55;
+	if (role == StoryRole::StreetThug)
+	{
+		npc.m_Affinity = npc.m_Loyalty = 0;
+		npc.m_Task = StoryTask::Patrol;
+	}
 	npc.m_KnowsBag = role == StoryRole::PumpGuard;
 	m_Npcs.push_back(npc);
 }
@@ -1314,11 +1320,21 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 	}
 	m_PlayerSighted.fill(false);
 	TickRegion(dt, playerPosition, playerPresent);
+	// Resolve individual encounters before local patrols choose sides, regardless of NPC order.
+	bool streetFight = false;
+	bool interventionReported = false;
 	for (StoryNpc& npc : m_Npcs)
 	{
 		npc.m_Cooldown = (std::max)(0.0f, npc.m_Cooldown - dt);
 		npc.m_TravelTime = (std::max)(0.0f, npc.m_TravelTime - dt);
 		npc.m_PathRetry = (std::max)(0.0f, npc.m_PathRetry - dt);
+		if (npc.m_Role != StoryRole::StreetThug || npc.m_Departed || npc.m_Detained) continue;
+		UpdateStreetThug(npc, dt, playerPosition, playerPresent);
+		streetFight = streetFight || npc.m_Alert == StoryAlert::Hostile;
+	}
+	for (StoryNpc& npc : m_Npcs)
+	{
+		if (npc.m_Role == StoryRole::StreetThug) continue;
 		npc.m_SupportCooldown = (std::max)(0.0f, npc.m_SupportCooldown - dt);
 		if (npc.m_SupportCooldown <= 0 && npc.m_Alert == StoryAlert::Routine)
 		{
@@ -1333,8 +1349,27 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 			continue;
 		}
 		ReactResident(npc, playerPosition, playerPresent && playerArmed);
+		StoryNpc* streetTarget = streetFight ? WitnessedStreetFight(npc, playerPosition) : nullptr;
+		if (streetTarget)
+		{
+			const bool friendly = PlayerRelation(npc.m_Faction) >= 30;
+			const bool joining = friendly ? npc.m_FactionTarget != streetTarget->m_Id : npc.m_Alert != StoryAlert::Hostile;
+			if (joining && !interventionReported)
+			{
+				Log(KoreanLabel(FactionLabel(npc.m_Faction)) +
+					(friendly ? " · 순찰대가 깡패를 막아 줍니다." : " · 순찰대가 깡패 편에 섰습니다."));
+				interventionReported = true;
+			}
+			if (!friendly)
+			{
+				npc.m_Alert = StoryAlert::Hostile;
+				npc.m_LastKnownPlayer = playerPosition;
+				npc.m_SupportRequested = true;
+				streetTarget = nullptr;
+			}
+		}
 		GuardThink(npc, dt, playerPosition, playerArmed, noise, playerPresent);
-		FactionCombat(npc, dt);
+		FactionCombat(npc, dt, streetTarget);
 		if (npc.m_FactionTarget >= 0) continue;
 		if (npc.m_Alert != StoryAlert::Hostile && npc.m_Alert != StoryAlert::Searching &&
 			npc.m_Alert != StoryAlert::CallingSupport && npc.m_Alert != StoryAlert::Retreating)
@@ -1581,7 +1616,7 @@ void StoryWorld::InvestigateNoise(Vec2 position, float radius)
 	for (StoryNpc& npc : m_Npcs)
 	{
 		if (!npc.m_Guard || npc.m_Health <= 0 || npc.m_Detained || npc.m_Departed ||
-			npc.m_Alert != StoryAlert::Routine || npc.m_TravelRoute >= 0 ||
+			npc.m_Role == StoryRole::StreetThug || npc.m_Alert != StoryAlert::Routine || npc.m_TravelRoute >= 0 ||
 			(npc.m_Task != StoryTask::Patrol && npc.m_Task != StoryTask::Work &&
 			 npc.m_Task != StoryTask::Return && npc.m_Task != StoryTask::Visit))
 		{
@@ -1625,7 +1660,7 @@ void StoryWorld::HearGunshot(Vec2 position)
 	for (StoryNpc& npc : m_Npcs)
 	{
 		if (npc.m_Guard && npc.m_Health > 0 && !npc.m_Detained && !npc.m_Departed &&
-			PlayerRelation(npc.m_Faction) < 30 && Distance(npc.m_Position, position) < 46 &&
+			npc.m_Role != StoryRole::StreetThug && PlayerRelation(npc.m_Faction) < 30 && Distance(npc.m_Position, position) < 46 &&
 			(!m_FreeRoam || (VillageAt(npc.m_Position) == VillageAt(position) && m_Sight(npc.m_Position, position))))
 		{
 			alerted[int(npc.m_Faction)] = true;
@@ -1694,6 +1729,15 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 	bool selfDefense = guard && (npc->m_Alert == StoryAlert::Hostile || npc->m_Alert == StoryAlert::Searching ||
 		npc->m_Alert == StoryAlert::CallingSupport || npc->m_Alert == StoryAlert::Retreating);
 	npc->m_Health = (std::max)(0.0f, npc->m_Health - damage);
+	if (npc->m_Role == StoryRole::StreetThug)
+	{
+		npc->m_LastKnownPlayer = attacker;
+		npc->m_CombatGrace = npc->m_TravelTime = npc->m_SearchTime = 0;
+		npc->m_Alert = npc->m_Health > 0 ? StoryAlert::Hostile : StoryAlert::Down;
+		npc->m_Nonlethal = nonlethal && npc->m_Health <= 0;
+		AddRumor(VillageAt(npc->m_Position), RumorViolence);
+		return;
+	}
 	ChangePlayerRelation(npc->m_Faction, guard ? -10 : -15);
 	int village = VillageAt(npc->m_Position);
 	if (m_FreeRoam)
@@ -1756,7 +1800,7 @@ void StoryWorld::HitPerson(bool guard, int visualIndex, int damage, bool nonleth
 	bool organizationInformed = false;
 	for (StoryNpc& other : m_Npcs)
 	{
-		if (&other != npc && other.m_Health > 0 && Distance(other.m_Position, npc->m_Position) < 22 &&
+		if (&other != npc && other.m_Role != StoryRole::StreetThug && other.m_Health > 0 && Distance(other.m_Position, npc->m_Position) < 22 &&
 			m_Sight(other.m_Position, npc->m_Position))
 		{
 			witnessed = true;
@@ -1861,6 +1905,7 @@ std::vector<StoryDialogueOption> StoryWorld::Options(int npcId) const
 	{
 		return options;
 	}
+	if (npc->m_Role == StoryRole::StreetThug) return options;
 	if (npc->m_Guard && (npc->m_Regional || m_FreeRoam))
 	{
 		StoryFaction neighbor = StoryFaction((int(npc->m_Faction) % VillageCount) + 1);
@@ -2016,6 +2061,7 @@ std::string StoryWorld::Choose(int npcId, char option)
 	{
 		return "더 이상 대화할 수 없습니다.";
 	}
+	if (npc->m_Role == StoryRole::StreetThug) return "대화할 수 없습니다.";
 	if (option == '8' && CanRequestLedgerInterview(*npc))
 	{
 		m_LedgerReport = LedgerReport::SourceConsented;
@@ -2662,7 +2708,7 @@ std::string StoryWorld::EvidenceJournal() const
 
 bool StoryWorld::Save(std::ostream& output) const
 {
-	output << "STORYWORLD " << (m_FreeRoam ? 19 : 15) << '\n';
+	output << "STORYWORLD " << (m_FreeRoam ? 20 : 15) << '\n';
 	output << m_GameSeconds << ' ' << m_RealSeconds << ' ' << int(m_Bag) << ' ' << m_BagPosition.x << ' ' << m_BagPosition.y << '\n';
 	output << m_Karma << ' ' << m_Organization << ' ' << m_Residents << ' ' << m_Security << ' ' << m_Police << '\n';
 	output << PlayerKnowsBag() << ' ' << (m_BagLead == BagLead::VillageHall) << ' ' << m_PlayerKnowsDriver << ' '
@@ -2776,7 +2822,7 @@ bool StoryWorld::Load(std::istream& input)
 {
 	std::string title;
 	int version = 0;
-	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 19))
+	if (!(input >> title >> version) || title != "STORYWORLD" || (version < 6 || version > 20))
 	{
 		return false;
 	}
@@ -2823,7 +2869,9 @@ bool StoryWorld::Load(std::istream& input)
 			>> npc.m_SupportCooldown >> npc.m_Affinity >> npc.m_Trust >> npc.m_Caution >> npc.m_Courage
 			>> npc.m_Loyalty >> npc.m_ShiftStart >> npc.m_ShiftEnd >> npc.m_PatrolStep >> npc.m_KnowsBag >> npc.m_Reported
 			>> npc.m_Detained >> npc.m_Departed >> npc.m_Nonlethal >> npc.m_SupportRequested) ||
-			faction < 0 || faction >= FactionCount || role < 0 || role > 14 || alert < 0 || alert > 7 ||
+			faction < 0 || faction > int(StoryFaction::None) || role < 0 || role > int(StoryRole::StreetThug) ||
+			(faction == int(StoryFaction::None)) != (role == int(StoryRole::StreetThug)) ||
+			(role == int(StoryRole::StreetThug) && (version < 20 || !npc.m_Guard)) || alert < 0 || alert > 7 ||
 			task < 0 || task > static_cast<int>(version >= 13 ? StoryTask::InspectNoise : StoryTask::Pursue) ||
 			!std::isfinite(npc.m_Position.x) || !std::isfinite(npc.m_Position.y) ||
 			!std::isfinite(npc.m_Visit.x) || !std::isfinite(npc.m_Visit.y) ||
@@ -2874,10 +2922,12 @@ bool StoryWorld::Load(std::istream& input)
 		if (version >= 8)
 		{
 			int routine = 0;
+			const int slotLimit = role == int(StoryRole::StreetThug) ? StreetThugCount :
+				(version >= 16 && !npc.m_Guard ? ResidentsPerDistrict : 20);
 			if (!(input >> routine >> npc.m_Errand.x >> npc.m_Errand.y >> npc.m_Social.x >> npc.m_Social.y
 				>> npc.m_PatrolEnd.x >> npc.m_PatrolEnd.y >> npc.m_DutySlot >> npc.m_RoutineWait
 				>> npc.m_RoutineArrived >> npc.m_CombatGrace >> npc.m_FactionContact >> npc.m_FactionTarget) ||
-				routine < 0 || routine > 7 || npc.m_DutySlot < 0 || npc.m_DutySlot >= (version >= 16 && !npc.m_Guard ? ResidentsPerDistrict : 20) ||
+				routine < 0 || routine > 7 || npc.m_DutySlot < 0 || npc.m_DutySlot >= slotLimit ||
 				!std::isfinite(npc.m_RoutineWait) || npc.m_RoutineWait < 0 || npc.m_RoutineWait > 600 ||
 				!std::isfinite(npc.m_CombatGrace) || npc.m_CombatGrace < 0 || npc.m_CombatGrace > 60 ||
 				!std::isfinite(npc.m_FactionContact) || npc.m_FactionContact < 0 || npc.m_FactionContact > 1e6f ||
@@ -2900,6 +2950,11 @@ bool StoryWorld::Load(std::istream& input)
 			{
 				return false;
 			}
+		}
+		if (role == int(StoryRole::StreetThug) && (npc.m_Regional || npc.m_FieldUnit || npc.m_Courier ||
+			npc.m_PatrolStep < 0 || npc.m_TravelRoute >= 0))
+		{
+			return false;
 		}
 		npc.m_Faction = StoryFaction(faction);
 		npc.m_Role = StoryRole(role);
