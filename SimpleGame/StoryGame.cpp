@@ -354,12 +354,12 @@ void StoryGame::Update(float dt, const GameInput& input)
 	m_Elapsed += dt;
 	UpdateEffects(dt);
 	m_Player.m_Moving = 0;
-	if (!waiting)
+	if (!waiting && !m_Finished)
 	{
 		UpdatePlayer(dt, input);
 	}
 	bool canInFlight = m_World.ThrownCan().m_TimeLeft > 0;
-	m_World.Tick(dt, m_Player.m_Position, !m_Scooter.m_Ridden && IsFirearm(m_Weapon), m_Noise, m_Camera == 0);
+	m_World.Tick(dt, m_Player.m_Position, !m_Scooter.m_Ridden && IsFirearm(m_Weapon), m_Noise, m_Camera == 0, !m_Finished);
 	if (canInFlight && m_World.ThrownCan().m_TimeLeft == 0)
 	{
 		Vec2 landing = m_World.ThrownCan().m_Landing;
@@ -395,8 +395,13 @@ void StoryGame::Update(float dt, const GameInput& input)
 			ShowNotice(KoreanEvent(news.back()));
 		}
 	}
+	if (m_Finished)
+	{
+		return;
+	}
 	if (m_Player.m_Health <= 0)
 	{
+		m_Reload = 0;
 		m_ChainWindow = m_BurstTime = 0;
 		CancelHealing();
 		CancelCanAim();
@@ -683,8 +688,9 @@ void StoryGame::ReturnFromInjury()
 	m_Heals = (std::max)(0, m_Heals - 1);
 	for (int step = 0; step < 60; ++step)
 	{
-		m_World.Tick(1, m_Player.m_Position, false, 0, m_Camera == 0);
+		m_World.Tick(1, m_Player.m_Position, false, 0, m_Camera == 0, false);
 	}
+	m_LastNewsSerial = m_World.NewsSerial();
 	SyncWorldVisuals();
 	ShowNotice("치료를 받고 구시가지 정류장으로 돌아왔습니다. 그동안 게임 시간으로 10분이 흘렀습니다.");
 }

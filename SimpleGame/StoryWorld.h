@@ -307,7 +307,7 @@ public:
 	void AddResident(int visualIndex, Vec2 position, StoryRole role);
 	void AddGuard(int visualIndex, Vec2 position, StoryRole role);
 	static const char* ResidentName(int visualIndex);
-	void Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive);
+	void Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive, bool playerPresent = true);
 	static const std::array<Vec2, 14> CanSites;
 	bool CanAtSite(size_t index) const { return index < CanSites.size() && (m_CollectedCans & (1u << index)) == 0; }
 	bool CarryingCan() const { return m_CarryingCan; }
@@ -396,7 +396,7 @@ private:
 	void SetDestination(StoryNpc& npc, Vec2 destination, StoryTask task, bool cautious);
 	void Move(StoryNpc& npc, float dt, bool cautious);
 	void Schedule(StoryNpc& npc, Vec2 playerPosition);
-	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise);
+	void GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise, bool playerPresent);
 	void CallSupport(StoryNpc& npc);
 	void BeginSearch(StoryNpc& npc);
 	bool AssignSideSearch(const StoryNpc& lead, StoryNpc& partner);
@@ -412,7 +412,7 @@ private:
 	void PlanPath(StoryNpc& npc, bool cautious);
 	int CourierRoute(int current, int goal, int sequence) const;
 	void ScheduleCourier(StoryNpc& npc);
-	void TickRegion(float dt, Vec2 playerPosition);
+	void TickRegion(float dt, Vec2 playerPosition, bool playerPresent);
 	void RaiseNotoriety(StoryFaction faction, float amount);
 	void ReportFactionFight(int district, StoryFaction rival, Vec2 position);
 	void UpdateTerritoryConflict(Vec2 playerPosition);

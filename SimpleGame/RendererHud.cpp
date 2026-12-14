@@ -288,7 +288,7 @@ void Renderer::Hud(const TutorialGame& game, bool aiming, const StoryGame::Actio
 		if (story.m_Finished)
 		{
 			Text(44, 171, "부상", 1, 0.78f, 0.4f);
-			Text(44, 209, "Enter: 치료 후 구시가지로 돌아갑니다. 게임 시간으로 10분이 흐릅니다.");
+			Text(44, 209, "부상 중에도 도시는 계속 움직입니다.\nEnter: 치료 후 구시가지로 돌아갑니다. 치료에 게임 시간 10분이 더 걸립니다.");
 		}
 		else if (story.m_Paused)
 		{

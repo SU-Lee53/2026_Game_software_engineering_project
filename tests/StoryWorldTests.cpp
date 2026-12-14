@@ -1341,6 +1341,35 @@ namespace
 		assert(world.VillageAt(unit->m_Position) == unit->m_HomeVillage);
 	}
 
+	void InjuryKeepsTheCityRunningUntilTreatment()
+	{
+		StoryGame game;
+		game.m_Player.m_Health = 0;
+		game.Update(0.01f, GameInput());
+		assert(game.m_Finished && game.ModalOpen() && !game.SimulationPaused());
+		const int start = game.World().MinutesOfDay();
+		const Vec2 position = game.m_Player.m_Position;
+		GameInput input;
+		input.m_Keys['w'] = true;
+		for (int step = 0; step < 7; ++step)
+		{
+			game.Update(1, input);
+			for (const StoryShot& shot : game.World().Shots())
+			{
+				assert(shot.m_TargetNpc >= 0);
+			}
+		}
+		assert(game.World().MinutesOfDay() == start + 1);
+		assert(game.m_Player.m_Position.x == position.x && game.m_Player.m_Position.y == position.y);
+		game.Press(13);
+		assert(!game.m_Finished && game.m_Player.m_Health > 0);
+		assert(game.World().MinutesOfDay() == start + 11);
+		game.Press(27);
+		assert(game.SimulationPaused());
+		game.Update(7, GameInput());
+		assert(game.World().MinutesOfDay() == start + 11);
+	}
+
 	void PhoneRumorsTravelOneHopAndIgnoreRoadClosures()
 	{
 		StoryWorld world;
@@ -1554,6 +1583,7 @@ int main()
 	FactionWorkersAndPatrolsHaveDifferentRoutines();
 	VersionTenSavesRefreshModelArrivalsAndBlockedPositions();
 	FieldUnitRespawnsQuicklyAtAnotherLocation();
+	InjuryKeepsTheCityRunningUntilTreatment();
 	PhoneRumorsTravelOneHopAndIgnoreRoadClosures();
 	RepeatedIncidentsSurviveLoadingWithoutDuplicateReports();
 	DisabledRelayStopsPhoneRumors();

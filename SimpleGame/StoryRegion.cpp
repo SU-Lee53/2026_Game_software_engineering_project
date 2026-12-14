@@ -1094,7 +1094,7 @@ void StoryWorld::FactionCombat(StoryNpc& npc, float dt)
 	}
 }
 
-void StoryWorld::TickRegion(float dt, Vec2 playerPosition)
+void StoryWorld::TickRegion(float dt, Vec2 playerPosition, bool playerPresent)
 {
 	int current = VillageAt(playerPosition);
 	if (current >= 0)
@@ -1110,7 +1110,7 @@ void StoryWorld::TickRegion(float dt, Vec2 playerPosition)
 			village.m_ConflictRival = StoryFaction::Residents;
 		}
 	}
-	if (m_FreeRoam)
+	if (m_FreeRoam && playerPresent)
 	{
 		UpdateTerritoryConflict(playerPosition);
 	}

@@ -907,7 +907,7 @@ void StoryWorld::Schedule(StoryNpc& npc, Vec2 playerPosition)
 	SetDestination(npc, patrol, StoryTask::Patrol, false);
 }
 
-void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise)
+void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool playerArmed, float noise, bool playerPresent)
 {
 	if (!npc.m_Guard || npc.m_Health <= 0 || npc.m_Detained || npc.m_Alert == StoryAlert::Surrendered)
 	{
@@ -915,7 +915,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 	}
 	float distance = Distance(npc.m_Position, playerPosition);
 	float sightRange = npc.m_Role == StoryRole::GangLookout ? 35.0f : 28.0f;
-	bool sees = distance < sightRange && m_Sight(npc.m_Position, playerPosition);
+	bool sees = playerPresent && distance < sightRange && m_Sight(npc.m_Position, playerPosition);
 	bool restricted = !npc.m_Regional && (npc.m_Faction == StoryFaction::Security ? playerPosition.x > 248 && playerPosition.y > 195 :
 		npc.m_Faction == StoryFaction::Smugglers ? playerPosition.x > 285 && playerPosition.y > 116 && playerPosition.y < 174 :
 		playerPosition.x < 115 && playerPosition.y > 65 && playerPosition.y < 112 && m_Organization < 0);
@@ -966,7 +966,7 @@ void StoryWorld::GuardThink(StoryNpc& npc, float dt, Vec2 playerPosition, bool p
 			npc.m_Cooldown = 2.4f;
 			m_Shots.push_back({ npc.m_VisualIndex, npc.m_Position, playerPosition });
 		}
-		if (AtDestination(npc) && distance > 24)
+		if (AtDestination(npc) && (!playerPresent || distance > 24))
 		{
 			npc.m_Alert = StoryAlert::Routine;
 			npc.m_SearchTime = 0;
@@ -1291,7 +1291,7 @@ void StoryWorld::ReactResident(StoryNpc& npc, Vec2 playerPosition, bool playerAr
 	SetDestination(npc, npc.m_Regional ? npc.m_Home : CivilianSafePoint(npc.m_Position, playerPosition), StoryTask::Flee, true);
 }
 
-void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive)
+void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noise, bool cameraActive, bool playerPresent)
 {
 	if (dt <= 0)
 	{
@@ -1313,7 +1313,7 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		RemoteEvents();
 	}
 	m_PlayerSighted.fill(false);
-	TickRegion(dt, playerPosition);
+	TickRegion(dt, playerPosition, playerPresent);
 	for (StoryNpc& npc : m_Npcs)
 	{
 		npc.m_Cooldown = (std::max)(0.0f, npc.m_Cooldown - dt);
@@ -1332,8 +1332,8 @@ void StoryWorld::Tick(float dt, Vec2 playerPosition, bool playerArmed, float noi
 		{
 			continue;
 		}
-		ReactResident(npc, playerPosition, playerArmed);
-		GuardThink(npc, dt, playerPosition, playerArmed, noise);
+		ReactResident(npc, playerPosition, playerPresent && playerArmed);
+		GuardThink(npc, dt, playerPosition, playerArmed, noise, playerPresent);
 		FactionCombat(npc, dt);
 		if (npc.m_FactionTarget >= 0) continue;
 		if (npc.m_Alert != StoryAlert::Hostile && npc.m_Alert != StoryAlert::Searching &&
