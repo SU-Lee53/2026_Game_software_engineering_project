@@ -2,9 +2,16 @@
 
 [English](#english)
 
+> [!IMPORTANT]
+> **클론 후 첫 빌드 전** [EXTRACT-HERE-BEFORE-BUILD.zip](Resource/Runtime/EXTRACT-HERE-BEFORE-BUILD.zip)을 **같은 폴더에** 풀어 주세요. [압축 해제 및 실행 방법](#빌드-및-실행)
+
 신항은 다섯 구역으로 이어진 항구도시를 자유롭게 탐험하는 오픈월드 RPG입니다. 플레이어가 한곳에 머물러도 주민은 출근하고, 배달원은 구역을 오가며 소식을 전합니다. 적대 세력의 순찰대가 마주치면 교전이 벌어지고, 구역전으로 번지면 인근 주민은 대피하고 배달원은 우회로를 찾습니다.
 
-새 게임에서는 주민 220명과 세력 NPC 129명, 총 349명이 활동합니다. 구시가지에서 출발해 순찰대와 휴전을 협상하거나 세력 간 동맹을 주선해 보세요. **J**를 누르면 구역별 우호도와 지명도, 긴장도를 확인할 수 있습니다.
+새 게임은 구시가지에서 시작합니다. 도시에는 주민 220명, 세력 NPC 129명, 무소속 깡패 30명까지 총 **379명**이 활동합니다. 깡패들은 구역마다 6명씩 배치된 뒤 각자 구역 경계를 넘어 돌아다닙니다.
+
+- **세력 우호도** — 처음에는 경비대가 우호적이고(+40) 조직은 적대적입니다(−60). 화면 상단의 막대는 다섯 세력과 플레이어의 관계를 보여 줍니다. 현재 구역을 지배하는 세력의 이름은 금색입니다. **J**를 누르면 구역별 지명도와 긴장도도 확인할 수 있습니다.
+- **거리에서 벌어지는 싸움** — 깡패와의 싸움을 목격한 지역 지배 세력의 순찰대는 우호도가 +30 이상이면 플레이어를 돕고, −30 이하면 깡패 편에 설 수 있습니다.
+- **기본 지급** — 처음부터 모든 무기를 보유합니다. 기존 저장 파일을 불러오면 미보유 무기만 추가되고 기존 무기의 잔탄과 세력 관계는 유지됩니다.
 
 ## F1 키로 도시 관찰하기
 
@@ -20,13 +27,22 @@ Python 3.10 이상과 웹 브라우저가 필요합니다. 게임을 실행하�
 
 Windows에서 Visual Studio 2022의 **C++를 사용한 데스크톱 개발** 워크로드(v143, Windows SDK)를 설치하세요. 실행에는 OpenGL 3.3을 지원하는 그래픽 드라이버가 필요합니다.
 
-**리소스 압축 풀기.** 게임 리소스는 `Resource/Runtime/game-assets.zip`에 들어 있습니다. 일반 빌드에서는 MSBuild가 자동으로 압축을 풉니다. 직접 풀려면 **저장소 루트**(`SimpleGame.sln`이 있는 폴더)에서 아래 명령을 실행하세요. 압축을 풀면 ZIP과 같은 폴더에 **`Resource/Runtime/game-assets.sgr`**가 생깁니다.
+### 1. 클론 후 게임 리소스 압축 풀기
+
+저장소에는 게임이 읽는 `game-assets.sgr`가 ZIP으로만 들어 있습니다. 첫 빌드 전에 아래 두 방법 중 하나로 압축을 풀어 주세요. MSBuild에도 자동 압축 해제 단계가 있지만, 직접 풀면 빌드 전에 파일 위치를 확인할 수 있습니다.
+
+**파일 탐색기**에서 `Resource\Runtime` 폴더를 열고 `EXTRACT-HERE-BEFORE-BUILD.zip`을 우클릭한 뒤 **모두 압축 풀기**를 선택합니다. 대상 경로 끝에 붙는 `EXTRACT-HERE-BEFORE-BUILD` 폴더 이름을 지워 경로가 `Resource\Runtime`으로 끝나게 합니다. 압축을 푼 뒤 ZIP과 `game-assets.sgr`가 나란히 있어야 합니다.
+
+**PowerShell**을 사용한다면 `SimpleGame.sln`이 있는 저장소 루트에서 실행합니다. 마지막 줄이 `True`이면 파일이 올바른 위치에 있습니다.
 
 ```powershell
-Expand-Archive -LiteralPath .\Resource\Runtime\game-assets.zip -DestinationPath .\Resource\Runtime -Force
+tar.exe -xf .\Resource\Runtime\EXTRACT-HERE-BEFORE-BUILD.zip -C .\Resource\Runtime
+Test-Path -LiteralPath .\Resource\Runtime\game-assets.sgr -PathType Leaf
 ```
 
-**컴파일 및 실행.** Visual Studio 2022용 Developer PowerShell을 열고 저장소 루트에서 실행하세요. Release 빌드는 빌드 명령과 실행 경로의 `Debug`를 `Release`로 바꾸면 됩니다.
+### 2. x64로 빌드하고 실행하기
+
+Visual Studio 2022용 Developer PowerShell을 열고 저장소 루트에서 실행하세요. Release 빌드는 빌드 명령과 실행 경로의 `Debug`를 `Release`로 바꾸면 됩니다.
 
 ```powershell
 msbuild SimpleGame.sln /p:Configuration=Debug /p:Platform=x64
@@ -58,9 +74,16 @@ cd SimpleGame
 
 # Sinhang / Living City
 
+> [!IMPORTANT]
+> **Before your first build**, extract [EXTRACT-HERE-BEFORE-BUILD.zip](Resource/Runtime/EXTRACT-HERE-BEFORE-BUILD.zip) **in place**. See [Build and run](#build-and-run).
+
 Sinhang is an open-world RPG set in a port city with five connected districts. Even when you stand still, residents go to work, couriers carry news, and rival patrols clash. When fighting escalates into a district war, nearby residents seek shelter and couriers look for alternate routes.
 
-A new game starts with 220 residents and 129 faction NPCs, 349 people in all. Explore Old Town, negotiate truces with patrols, or broker alliances between factions. Press **J** to check your standing, notoriety, and local tension.
+You start in Old Town. The city has **379 NPCs**, including 220 residents, 129 faction members and 30 unaffiliated street thugs. Six thugs start in each district and roam independently across district boundaries.
+
+- **Faction standings** — Security starts friendly (+40) and the Organization starts hostile (−60). The bars at the top of the screen show your standing with all five factions. The faction controlling your district appears in gold. Press **J** to check notoriety and local tension.
+- **Street fights** — If a patrol from the ruling faction sees you fighting a thug, it may help you at +30 or higher or side with the thug at −30 or lower.
+- **Starting equipment** — You start with all weapons. Loading an older save adds any missing weapons and preserves your existing ammo and faction standings.
 
 ## Watch the city with F1
 
@@ -76,13 +99,22 @@ The simulation continues while you use the browser or minimize the game. Pausing
 
 On Windows, install Visual Studio 2022 with **Desktop development with C++**, the v143 toolset, and the Windows SDK. The game requires an OpenGL 3.3 graphics driver.
 
-**Extract the game assets.** MSBuild automatically unpacks `Resource/Runtime/game-assets.zip` during a normal build. To extract it manually, run this command from the **repository root** (the folder containing `SimpleGame.sln`). It places **`Resource/Runtime/game-assets.sgr`** beside the ZIP.
+### 1. Extract the game assets after cloning
+
+The repository ships `game-assets.sgr` inside a ZIP. Use either method below before your first build. MSBuild also attempts automatic extraction, but extracting first lets you verify the location.
+
+**File Explorer** — Open `Resource\Runtime`, right-click `EXTRACT-HERE-BEFORE-BUILD.zip`, and choose **Extract All**. Remove the final `EXTRACT-HERE-BEFORE-BUILD` folder name from the suggested destination so it ends in `Resource\Runtime`. The ZIP and `game-assets.sgr` should appear side by side.
+
+**PowerShell** — From the repository root containing `SimpleGame.sln`, run the following commands. The last line should return `True`.
 
 ```powershell
-Expand-Archive -LiteralPath .\Resource\Runtime\game-assets.zip -DestinationPath .\Resource\Runtime -Force
+tar.exe -xf .\Resource\Runtime\EXTRACT-HERE-BEFORE-BUILD.zip -C .\Resource\Runtime
+Test-Path -LiteralPath .\Resource\Runtime\game-assets.sgr -PathType Leaf
 ```
 
-**Compile and launch.** Open Developer PowerShell for Visual Studio 2022 at the repository root. For a Release build, replace `Debug` with `Release` in the build command and executable path.
+### 2. Build and run on x64
+
+Open Developer PowerShell for Visual Studio 2022 at the repository root. For a Release build, replace `Debug` with `Release` in the build command and executable path.
 
 ```powershell
 msbuild SimpleGame.sln /p:Configuration=Debug /p:Platform=x64
