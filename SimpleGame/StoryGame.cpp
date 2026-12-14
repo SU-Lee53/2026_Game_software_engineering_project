@@ -338,7 +338,7 @@ void StoryGame::Update(float dt, const GameInput& input)
 {
 	SetCurrentInput(input);
 	UpdateHealing();
-	if (ModalOpen() || WeaponWheelOpen())
+	if (SimulationPaused())
 	{
 		CancelCanAim();
 		return;
@@ -957,7 +957,7 @@ StoryObjective StoryGame::ActiveObjective() const
 	const StoryVillage& village = m_World.Villages()[district];
 	const std::string name = KoreanLabel(StoryWorld::VillageName(district));
 	const std::string faction = KoreanLabel(StoryWorld::FactionLabel(village.m_Ruler));
-	return { name + " · " + faction + (village.m_Tension >= 60 && village.m_ConflictRival != StoryFaction::Residents ?
+	return { name + " · " + faction + (village.AtWar() ?
 		" 구역전" : m_World.PlayerRelation(village.m_Ruler) >= 30 ? " 우호" : "") };
 }
 
@@ -1022,7 +1022,7 @@ std::string StoryGame::JournalText() const
 			<< " · 지명도 " << m_World.Notoriety(zone.m_Ruler) << "/5 · 긴장 " << int(zone.m_Tension);
 		if (zone.m_ConflictRival != StoryFaction::Residents)
 		{
-			text << " · " << (zone.m_Tension >= 60 ? "구역전 · 배달 우회" : "충돌") << " 상대 " << KoreanLabel(StoryWorld::FactionLabel(zone.m_ConflictRival));
+			text << " · " << (zone.AtWar() ? "구역전 · 배달 우회" : "충돌") << " 상대 " << KoreanLabel(StoryWorld::FactionLabel(zone.m_ConflictRival));
 		}
 		text << '\n';
 	}

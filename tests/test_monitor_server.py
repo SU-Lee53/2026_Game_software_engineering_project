@@ -251,6 +251,25 @@ class SnapshotStoreTests(unittest.TestCase):
 		self.assertEqual(stored["entities"][0]["task"], "portal_wait")
 		self.assertNotIn("future_extension", stored)
 
+	def test_free_roam_district_reports_war_and_effective_closures(self):
+		snapshot = make_snapshot()
+		district = snapshot["villages"][0]
+		district.update(notoriety=3, at_war=True, conflict_rival="organization",
+			conflict_center={"x": 208, "y": 80}, roads=3, closed_roads=2, closed_checkpoints=1)
+		self.store.accept(snapshot)
+		result = self.store.state()["worlds"][0]["villages"][0]
+		self.assertEqual(result["status"], "danger")
+		for key, value in district.items():
+			self.assertEqual(result[key], value)
+		snapshot["sequence"] = 1
+		for key, value in (("notoriety", 6), ("closed_checkpoints", 3), ("at_war", 1), ("conflict_center", {})):
+			invalid = copy.deepcopy(snapshot)
+			invalid["villages"][0][key] = value
+			self.assert_rejected(invalid)
+		district["at_war"] = False
+		self.store.accept(snapshot)
+		self.assertEqual(self.store.state()["worlds"][0]["villages"][0]["status"], "caution")
+
 	def test_region_metadata_survives_validation_and_aggregation(self):
 		snapshot = make_snapshot(entities=[make_entity(home_village_id="outskirts", courier=True, field_unit=False, generation=3, respawn_seconds=2.5, rumors=5,
 			routine="working", routine_wait_seconds=42, activity_arrived=True, home_position={"x": 4, "y": 5}, work_position={"x": 8, "y": 9})])

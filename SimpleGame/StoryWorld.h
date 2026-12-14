@@ -113,6 +113,8 @@ struct StoryVillage
 	StoryFaction m_ConflictRival = StoryFaction::Residents;
 	Vec2 m_ConflictCenter;
 	float m_ConflictCooldown = 0;
+
+	bool AtWar() const { return m_ConflictRival != StoryFaction::Residents && m_Tension >= 60; }
 };
 
 struct StoryRoute
@@ -273,6 +275,7 @@ public:
 	int Notoriety(StoryFaction faction) const;
 	const std::array<StoryVillage, VillageCount>& Villages() const { return m_Villages; }
 	const std::array<StoryRoute, 5>& Routes() const { return m_Routes; }
+	bool RouteOpenForTravel(int route) const;
 	int VillageAt(Vec2 position) const;
 	Vec2 RestoredPlayerPosition(Vec2 position) const;
 	int PlayerRelation(StoryFaction faction) const;
@@ -402,7 +405,6 @@ private:
 	void TickRegion(float dt, Vec2 playerPosition);
 	void RaiseNotoriety(StoryFaction faction, float amount);
 	void ReportFactionFight(int district, StoryFaction rival, Vec2 position);
-	bool RouteOpenForTravel(int route) const;
 	void UpdateTerritoryConflict(Vec2 playerPosition);
 	bool CanPursuePlayer(const StoryNpc& npc) const;
 	void SpreadRumors();

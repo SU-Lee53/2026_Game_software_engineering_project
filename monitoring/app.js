@@ -222,7 +222,22 @@
 					const yardActive = yardUnits.filter((entity) => entityStatus(entity) === "active").length;
 					card.append(node("p", "world-meta", "구역 근무 병력 " + format(yardActive) + "/" + format(yardUnits.length) + "명"));
 					card.append(node("p", "world-meta", "분위기: " + translated("mood", village.mood) + " · 긴장도 " + format(village.tension) + "/100"));
-					card.append(node("p", "world-meta", "전화 " + (village.phone_enabled ? "연결" : "차단") + " · 도로 차단 " + format(village.closed_roads) + "/" + format(village.roads)));
+					if (typeof village.notoriety === "number")
+					{
+						card.append(node("p", "world-meta", "지배 세력에 대한 내 지명도 " + format(village.notoriety) + "/5"));
+					}
+					if (village.conflict_rival || village.at_war)
+					{
+						const conflict = village.at_war ? "구역전" : "충돌";
+						const rival = village.conflict_rival ? " 상대 " + translated("faction", village.conflict_rival) : "";
+						const center = village.conflict_center ? " · 중심 " + position(village.conflict_center) : "";
+						card.append(node("p", "world-meta", conflict + rival + center));
+					}
+					card.append(node("p", "world-meta", "전화 " + (village.phone_enabled ? "연결" : "차단") + " · 배달 통행 제한 " + format(village.closed_roads) + "/" + format(village.roads)));
+					if (typeof village.closed_checkpoints === "number" && village.closed_roads > 0)
+					{
+						card.append(node("p", "world-meta", "검문소 폐쇄 " + format(village.closed_checkpoints) + " · 구역전으로 추가 제한 " + format(village.closed_roads - village.closed_checkpoints)));
+					}
 					card.append(node("p", "world-meta", "알려진 소문 " + format(village.rumor_count) + "종 · 이동 전파 " + format(village.travel_reports) + "회 · 전화 전파 " + format(village.phone_reports) + "회"));
 				}
 				else if (village.area_kind === "wilderness")

@@ -590,7 +590,7 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 	output << std::setprecision(7) << std::boolalpha;
 	auto sentAt = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 	int minute = (world.MinutesOfDay() % 1440 + 1440) % 1440;
-	bool paused = game.m_Paused || game.m_Journal || game.m_Choice || game.m_Finished || !game.m_Dialogue.empty();
+	const bool paused = game.SimulationPaused();
 	output << "{\"schema_version\":1,\"type\":\"world.snapshot\",\"world\":{\"id\":";
 	JsonString(output, m_WorldId, 128);
 	output << ",\"name\":";
@@ -612,6 +612,7 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 		int mixedUse = 0;
 		int rumors = 0;
 		int closed = 0;
+		int checkpoints = 0;
 		int roads = 0;
 		for (const StoryNpc& npc : world.Npcs())
 		{
@@ -633,14 +634,19 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 		{
 			rumors += bits & 1;
 		}
-		for (const StoryRoute& route : world.Routes())
+		for (int road = 0; road < int(world.Routes().size()); ++road)
 		{
+			const StoryRoute& route = world.Routes()[road];
 			if (route.m_From != index && route.m_To != index)
 			{
 				continue;
 			}
 			++roads;
 			if (route.m_Blocked)
+			{
+				++checkpoints;
+			}
+			if (!world.RouteOpenForTravel(road))
 			{
 				++closed;
 			}
@@ -649,6 +655,14 @@ std::string WorldMonitor::BuildSnapshot(const StoryGame& game) const
 		JsonString(output, village.m_Name, MaxNameCharacters);
 		output << ",\"area_kind\":\"district\",\"ruler\":\"" << FactionName(village.m_Ruler);
 		output << "\",\"mood\":\"" << world.VillageMood(index) << "\",\"tension\":" << Finite(village.m_Tension);
+		output << ",\"notoriety\":" << world.Notoriety(village.m_Ruler);
+		output << ",\"at_war\":" << village.AtWar() << ",\"closed_checkpoints\":" << checkpoints;
+		if (village.m_ConflictRival != StoryFaction::Residents)
+		{
+			output << ",\"conflict_rival\":\"" << FactionName(village.m_ConflictRival) << '"';
+			output << ",\"conflict_center\":{\"x\":" << Finite(village.m_ConflictCenter.x)
+				<< ",\"y\":" << Finite(village.m_ConflictCenter.y) << '}';
+		}
 		output << ",\"phone_enabled\":" << village.m_PhoneEnabled << ",\"rumor_count\":" << rumors;
 		output << ",\"travel_reports\":" << village.m_TravelReports << ",\"phone_reports\":" << village.m_PhoneReports;
 		output << ",\"landmark\":";

@@ -195,6 +195,14 @@ def validate_snapshot(value):
 		for key in ("area_kind", "ruler", "mood"):
 			if key in village:
 				canonical[key] = _text(village[key], path + "." + key, 64, TOKEN_PATTERN)
+		if "notoriety" in village:
+			canonical["notoriety"] = _integer(village["notoriety"], path + ".notoriety", 0, 5)
+		if "at_war" in village:
+			canonical["at_war"] = _boolean(village["at_war"], path + ".at_war")
+		if "conflict_rival" in village:
+			canonical["conflict_rival"] = _text(village["conflict_rival"], path + ".conflict_rival", 64, TOKEN_PATTERN)
+		if "conflict_center" in village:
+			canonical["conflict_center"] = _position(village["conflict_center"], path + ".conflict_center")
 		if "landmark" in village:
 			canonical["landmark"] = _text(village["landmark"], path + ".landmark")
 		if "phone_enabled" in village:
@@ -206,6 +214,8 @@ def validate_snapshot(value):
 				canonical[key] = _integer(village[key], path + "." + key, 0)
 		if canonical.get("closed_roads", 0) > canonical.get("roads", 0):
 			raise SnapshotError(path + ".closed_roads cannot exceed roads")
+		if "closed_checkpoints" in village:
+			canonical["closed_checkpoints"] = _integer(village["closed_checkpoints"], path + ".closed_checkpoints", 0, canonical.get("closed_roads", 0))
 		snapshot["villages"].append(canonical)
 	entity_ids = set()
 	for index, entity in enumerate(_array(_field(value, "entities", "snapshot"), "entities", MAX_ENTITIES)):
@@ -366,6 +376,10 @@ class SnapshotStore:
 				villages = []
 				for village in snapshot["villages"]:
 					village_counts, status = summarize_entities(by_village[village["id"]])
+					if village.get("at_war"):
+						status = "danger"
+					elif village.get("conflict_rival") and status == "normal":
+						status = "caution"
 					villages.append({**village, "status": status, "counts": village_counts})
 				result["worlds"].append({
 					"snapshot": copy.deepcopy(snapshot),

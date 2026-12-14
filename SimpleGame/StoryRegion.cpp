@@ -671,17 +671,16 @@ void StoryWorld::BeginRoutine(StoryNpc& npc, Vec2 destination, StoryTask task, S
 
 bool StoryWorld::RouteOpenForTravel(int route) const
 {
+	if (route < 0 || route >= int(m_Routes.size()))
+	{
+		return false;
+	}
 	const StoryRoute& road = m_Routes[route];
 	if (road.m_Blocked)
 	{
 		return false;
 	}
-	auto atWar = [this](int district)
-	{
-		const StoryVillage& village = m_Villages[district];
-		return village.m_ConflictRival != StoryFaction::Residents && village.m_Tension >= 60;
-	};
-	return !m_FreeRoam || (!atWar(road.m_From) && !atWar(road.m_To));
+	return !m_FreeRoam || (!m_Villages[road.m_From].AtWar() && !m_Villages[road.m_To].AtWar());
 }
 
 int StoryWorld::CourierRoute(int current, int home, int sequence) const
@@ -752,7 +751,7 @@ void StoryWorld::ScheduleRegional(StoryNpc& npc)
 		if (district >= 0)
 		{
 			const StoryVillage& village = m_Villages[district];
-			if (!npc.m_Guard && village.m_Tension >= 60 && village.m_ConflictRival != StoryFaction::Residents &&
+			if (!npc.m_Guard && village.AtWar() &&
 				Distance(npc.m_Position, village.m_ConflictCenter) < 55)
 			{
 				if (npc.m_Routine != StoryRoutine::Shelter)

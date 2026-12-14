@@ -39,6 +39,7 @@ public:
 	bool CanChainDash() const { return m_ChainWindow > 0; }
 	std::string Interaction() const override;
 	Vec2 Target() const override;
+	bool SimulationPaused() const { return ModalOpen() || WeaponWheelOpen(); }
 	bool IsStoryMode() const override { return true; }
 	struct ActionHint
 	{
